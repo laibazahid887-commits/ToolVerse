@@ -1,0 +1,193 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="/tool/favicon-generator/style.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-6">
+<main class="main-container">
+<!-- BLOCK 2: TOOL HERO HEADER -->
+
+<!-- BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS -->
+<section class="card-wrapper">
+  <!-- WORKSPACE CARD HEADING -->
+  <div class="tool-workspace-header">
+    <div class="tool-workspace-title">
+      <div class="tool-workspace-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      </div>
+      <span>Multi-Format Favicon Studio</span>
+    </div>
+    <div class="tool-workspace-pill">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Ready</span>
+    </div>
+  </div>
+
+<!-- INPUT PANEL: DROPZONE -->
+<div class="dropzone-canvas" id="dropzone">
+<input accept="image/*" hidden="" id="fileInput" type="file"/>
+<div class="drop-cloud-icon">☁️</div>
+<h3 class="drop-title-text">Drag &amp; Drop your logo here</h3>
+<p class="drop-sub-text">or click to browse files from your computer (PNG, JPG, WEBP)</p>
+<div class="drop-pill-row">
+<span class="drop-pill-tag">🖼️ PNG / JPG / WEBP</span>
+<span class="drop-pill-tag">📦 Includes ZIP &amp; All Sizes</span>
+<span class="drop-pill-tag sample" id="samplePill">🚀 Try Sample Logo</span>
+</div>
+</div>
+<!-- ACTION TRIGGER BAR -->
+<div class="cta-wrapper">
+<button class="btn-primary-cta" id="processBtn">
+<span>Generate Favicon Package</span>
+<span class="hidden" id="spinner">⏳</span>
+</button>
+</div>
+<!-- OUTPUT PANEL -->
+<div class="result-card hidden" id="resultCard">
+<div class="result-header-row">
+<h3 class="result-title">Generated Favicon Package</h3>
+<div class="result-actions">
+<a class="btn-action-sm success" download="favicon-pack.zip" href="#" id="downloadZipBtn">📦 Download Full ZIP Package</a>
+</div>
+</div>
+<div class="stats-grid">
+<div class="stat-box">
+<span class="stat-label">Original Logo Size</span>
+<span class="stat-val" id="origSizeText">0 KB</span>
+</div>
+<div class="stat-box">
+<span class="stat-label">ZIP Bundle Size</span>
+<span class="stat-val" id="zipSizeText">0 KB</span>
+</div>
+<div class="stat-box">
+<span class="stat-label">Icons Generated</span>
+<span class="stat-val" id="totalIconsText">7 Icon Sizes</span>
+</div>
+</div>
+<!-- MULTI-SIZE GALLERY GRID -->
+<h4 style="font-size: 1.1rem; font-weight: 800; margin: 1.5rem 0 1rem;">Individual Icon Downloads</h4>
+<div class="items-grid" id="itemsGrid"></div>
+</div>
+</section>
+<!-- BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION -->
+<section class="seo-section">
+<div class="section-tag">SIMPLE WORKFLOW</div>
+<h2 class="section-h2">How to Create a Complete Favicon Package in 3 Steps</h2>
+<p class="section-sub">Generate all required website icons for iOS, Android, and Desktop browsers.</p>
+<div class="steps-row">
+<div class="step-card-box">
+<div class="step-card-icon">📁</div>
+<span class="step-card-num">01</span>
+<h3 class="step-card-title">Upload Brand Logo</h3>
+<p class="step-card-desc">Drag and drop your high-res logo into the workspace dropzone above.</p>
+</div>
+<div class="step-card-box">
+<div class="step-card-icon">🌟</div>
+<span class="step-card-num">02</span>
+<h3 class="step-card-title">Multi-Size Pack Generation</h3>
+<p class="step-card-desc">Our Python engine builds 16x16, 32x32, 48x48, 180x180, 192x192, and 512x512 PNGs + favicon.ico.</p>
+</div>
+<div class="step-card-box">
+<div class="step-card-icon">📥</div>
+<span class="step-card-num">03</span>
+<h3 class="step-card-title">Download ZIP or Files</h3>
+<p class="step-card-desc">Download the complete ZIP archive or individual icon files to drop into your site.</p>
+</div>
+</div>
+<div style="margin-top: 4rem;">
+<div class="section-tag">ENGINE FEATURES</div>
+<h2 class="section-h2">Key Features &amp; Benefits of Favicon Generator</h2>
+<p class="section-sub">Optimized for web developers, designers, and site managers.</p>
+<div class="features-2x2">
+<div class="feature-box">
+<div class="feature-icon-sq">🌟</div>
+<div class="feature-info">
+<h4>Complete Multi-Size Package</h4>
+<p>Generates favicon.ico, 16px, 32px, 48px, Apple Touch Icon (180px), Android (192px), and PWA (512px).</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">⚡</div>
+<div class="feature-info">
+<h4>Ultra Fast Python Engine</h4>
+<p>Instant pixel-perfect downscaling powered by Python Pillow with Lanczos resampling.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">🔒</div>
+<div class="feature-info">
+<h4>100% Privacy Guarantee</h4>
+<p>Logos are processed in memory and discarded instantly. Zero files stored on cloud servers.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">💻</div>
+<div class="feature-info">
+<h4>Transparent PNG Support</h4>
+<p>Preserves 100% alpha transparency for rounded logos, icons, and vector symbols.</p>
+</div>
+</div>
+</div>
+</div>
+<div style="margin-top: 4rem;">
+<div class="section-tag">GOT QUESTIONS?</div>
+<h2 class="section-h2">Frequently Asked Questions</h2>
+<p class="section-sub">Everything you need to know about website favicons.</p>
+<div class="faq-accordion-list">
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Which favicon sizes are included in the ZIP package? <span>+</span></div>
+<div class="faq-card-ans hidden">The package includes favicon.ico (multi-resolution), 16x16 PNG, 32x32 PNG, 48x48 PNG, 180x180 Apple Touch Icon, 192x192 Android Icon, 512x512 PWA Icon, and site.webmanifest.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">How do I install the favicon on my website? <span>+</span></div>
+<div class="faq-card-ans hidden">Extract the ZIP into your website root directory and copy the HTML snippet provided into your site's &lt;head&gt; tag.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Is this Favicon Generator free? <span>+</span></div>
+<div class="faq-card-ans hidden">Yes, it is 100% free with unlimited usage and zero registration required.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Is my privacy protected? <span>+</span></div>
+<div class="faq-card-ans hidden">Yes! Images are processed in memory and never stored permanently on our servers.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- BLOCK 5: RELATED TOOLS CAROUSEL & FOOTER -->
+<section class="carousel-section">
+<div class="carousel-header-row">
+<h3 class="carousel-title">Related Design Tools</h3>
+<a class="carousel-link" href="#">View All 136 Tools →</a>
+</div>
+<div class="carousel-cards-grid">
+<a class="mini-tool-card" href="/tool/svg-to-png">
+<span class="mini-tool-tag">Raster</span>
+<h4 class="mini-tool-title">SVG to PNG</h4>
+<p class="mini-tool-desc">Rasterize SVG vector files to HD PNG images.</p>
+</a>
+<a class="mini-tool-card" href="/tool/jpg-to-png">
+<span class="mini-tool-tag">Format</span>
+<h4 class="mini-tool-title">JPG to PNG</h4>
+<p class="mini-tool-desc">Convert JPG images to lossless PNG format.</p>
+</a>
+<a class="mini-tool-card" href="/tool/crop-image">
+<span class="mini-tool-tag">Edit</span>
+<h4 class="mini-tool-title">Crop Image</h4>
+<p class="mini-tool-desc">Crop photos with custom selection handles.</p>
+</a>
+<a class="mini-tool-card" href="/tool/convert-to-jpg">
+<span class="mini-tool-tag">Format</span>
+<h4 class="mini-tool-title">Convert To JPG</h4>
+<p class="mini-tool-desc">Convert any image format to standard JPG.</p>
+</a>
+</div>
+</section>
+</main>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/favicon-generator/app.js"></script><script src="/tool/favicon-generator/script.js"></script>
+{% endblock %}

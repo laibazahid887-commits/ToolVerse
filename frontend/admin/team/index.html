@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Access Management — System Users & Role Control — ToolVerse Admin{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    {% include "admin/components/team/header_actions.html" %}
+    {% include "admin/components/team/kpi_cards.html" %}
+    <!-- Top Section: System Users & Staff Table -->
+    {% include "admin/components/team/team_table.html" %}
+
+    <!-- Bottom Section: Role Permissions & Section Visibility -->
+    {% include "admin/components/team/role_permissions.html" %}
+
+    <!-- Collapsible Task Board for Worker Delegations -->
+    <div class="pt-2">
+        {% include "admin/components/team/tasks_board.html" %}
+    </div>
+</div>
+
+{% include "admin/components/team/team_modals.html" %}
+{% endblock %}
+
+{% block extra_scripts %}
+{% include "admin/components/team/team_scripts.html" %}
+{% endblock %}

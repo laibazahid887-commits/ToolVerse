@@ -1,0 +1,1023 @@
+<!-- JAVASCRIPT CONTROLLER FOR COMPOSER, PRESETS & GEMINI AI -->
+<script>
+    let isSourceMode = false;
+
+    // Ready-made ToolVerse Content Presets (Clean Pure Blog Text)
+    const TOOLVERSE_PRESETS = {
+        avif_image: {
+            title: "AVIF vs WebP vs JPG: The Ultimate 2026 Image Format Comparison Guide",
+            slug: "avif-vs-webp-vs-jpg-comparison-guide",
+            category: "IMAGE EDITING TOOLS",
+            excerpt: "Detailed comparison, compression advantages, and best practices to help you choose the best image format for speed, quality, and privacy.",
+            seo_title: "AVIF vs WebP vs JPG: Image Format Comparison Guide | ToolVerse",
+            meta_description: "Learn how AVIF and WebP compress images up to 70% better than standard JPG. Fast, private, and efficient image optimization guide.",
+            og_title: "AVIF vs WebP vs JPG: Complete 2026 Image Format Guide",
+            og_description: "Discover why modern next-gen image formats deliver faster page loads and crystal-clear visual quality.",
+            content: `
+<h2>1. Introduction to Next-Generation Image Formats</h2>
+<p>
+    Images make up over 65% of an average webpage's total download weight. Upgrading your visual assets from legacy JPG to modern AVIF or WebP formats can reduce bandwidth consumption by up to 70% while improving page load speed and user retention.
+</p>
+<p>
+    With broad support across modern browsers, adopting next-generation image formats is essential for high-performance web applications and responsive media publishing.
+</p>
+
+<h2>2. Key Advantages and Format Comparison</h2>
+<p>
+    Choosing the right format depends on your balance between visual detail and file weight:
+</p>
+<ul>
+    <li><strong>AVIF Format:</strong> Offers the highest compression efficiency (up to 70% smaller than legacy JPG) and is ideal for high-resolution hero imagery and banners.</li>
+    <li><strong>WebP Format:</strong> Delivers universal browser compatibility (over 99% global support) with excellent compression for both photos and transparent graphics.</li>
+    <li><strong>Standard JPG:</strong> Serves as a reliable fallback format for legacy devices and older embedded viewers.</li>
+</ul>
+
+<h2>3. Step-by-Step Optimization Workflow</h2>
+<p>
+    Optimizing your image assets takes only a few seconds:
+</p>
+<ol>
+    <li><strong>Step 1:</strong> Select your high-resolution original photograph or graphic.</li>
+    <li><strong>Step 2:</strong> Use an on-device conversion tool to transcode your image to AVIF or WebP with a target quality of 85% to 90%.</li>
+    <li><strong>Step 3:</strong> Review the optimized file size and download your clean, web-ready asset.</li>
+</ol>
+
+<p>
+    <strong>Pro-Tip:</strong> Always compress your hero imagery before deployment. Pairing AVIF with responsive picture tags guarantees fast load times across both mobile and desktop screens.
+</p>
+
+<h2>4. Summary and Final Recommendations</h2>
+<p>
+    Upgrading your image pipeline is one of the highest-impact optimizations you can make for user experience and search engine visibility. Start converting and compressing your assets with private, client-side tools today.
+</p>
+            `.trim()
+        },
+        dev_json: {
+            title: "JSON Formatting and AST Validation: A Practical Guide for Developers",
+            slug: "json-formatting-and-ast-validation-guide",
+            category: "DEVELOPMENT TOOLS",
+            excerpt: "How modern software engineers format, validate, and inspect JSON payloads safely in browser sandboxes without leaking confidential data.",
+            seo_title: "JSON Formatting and Validation Guide | ToolVerse Dev Tools",
+            meta_description: "Format, validate, and beautify complex JSON payloads quickly. Discover best practices for client-side debugging and data privacy.",
+            og_title: "JSON Formatting and AST Validation Guide",
+            og_description: "Clean up unformatted JSON payloads with instant error highlighting and local privacy.",
+            content: `
+<h2>1. The Importance of Safe Payload Formatting</h2>
+<p>
+    Pasting confidential API responses, database dumps, or authentication tokens into online formatters is a major vector for unintended data exposure. Using private, on-device formatters ensures that your code and credentials never leave your browser.
+</p>
+
+<h2>2. Core Features of Client-Side JSON Tooling</h2>
+<ul>
+    <li><strong>Instant Syntax Error Highlighting:</strong> Identify mismatched brackets, trailing commas, and unquoted keys in real time.</li>
+    <li><strong>One-Click Beautification:</strong> Standardize indentation with 2-space or 4-space formatting for immediate readability.</li>
+    <li><strong>Complete Privacy:</strong> Zero network transmission ensures proprietary schemas and private customer records remain secure.</li>
+    <li><strong>Fast Minification:</strong> Strip whitespace instantly for compact production payloads.</li>
+</ul>
+
+<p>
+    <strong>Pro-Tip:</strong> When inspecting authentication payloads or private user records, always use client-side formatters to guarantee zero server-side logging.
+</p>
+
+<h2>3. Conclusion</h2>
+<p>
+    Having a fast, secure, and intuitive JSON formatter in your browser toolkit streamlines daily debugging and prevents costly data leakage incidents.
+</p>
+            `.trim()
+        },
+        pdf_security: {
+            title: "Private PDF Processing: Merging, Splitting and Protecting Documents Safely",
+            slug: "private-pdf-processing-and-security-guide",
+            category: "PDF TOOLS",
+            excerpt: "A practical guide to merging, splitting, and securing PDF files on-device without cloud upload risks.",
+            seo_title: "Private PDF Processing Guide | ToolVerse PDF Suite",
+            meta_description: "Learn how to manage and protect sensitive PDF contracts and invoices directly on your device with complete privacy.",
+            og_title: "Private PDF Processing and Security Guide",
+            og_description: "Merge and protect PDF files in browser memory with zero cloud risk.",
+            content: `
+<h2>1. Why Private PDF Processing Matters</h2>
+<p>
+    Confidential contracts, invoices, and legal agreements should never be uploaded to unknown third-party cloud servers. Utilizing client-side processing allows you to manipulate documents directly in your device's memory.
+</p>
+
+<h2>2. Essential PDF Operations</h2>
+<ul>
+    <li><strong>Document Merging:</strong> Combine multiple invoices or reports into a single unified PDF file.</li>
+    <li><strong>Page Splitting:</strong> Extract specific pages or divide large documents into manageable sections.</li>
+    <li><strong>Secure Encryption:</strong> Protect confidential records with standard password encryption without cloud exposure.</li>
+</ul>
+
+<p>
+    <strong>Pro-Tip:</strong> Always verify that your PDF utility runs locally in your browser memory before processing sensitive business agreements.
+</p>
+
+<h2>3. Summary</h2>
+<p>
+    On-device PDF tools give you the convenience of web utilities alongside the security of local software.
+</p>
+            `.trim()
+        },
+        seo_meta: {
+            title: "Essential Technical SEO and OpenGraph Best Practices for 2026",
+            slug: "essential-seo-and-opengraph-best-practices",
+            category: "TOOLS & META TAGS",
+            excerpt: "A practical checklist to optimize title tags, meta descriptions, and social preview cards for maximum visibility.",
+            seo_title: "Technical SEO & OpenGraph Optimization Guide | ToolVerse",
+            meta_description: "Master title tags, meta descriptions, and OpenGraph social cards with actionable tips and best practices.",
+            og_title: "Essential Technical SEO and OpenGraph Best Practices",
+            og_description: "Boost search click-through rates and social sharing engagement with structured metadata.",
+            content: `
+<h2>1. The Role of Structured Metadata</h2>
+<p>
+    Search engines and social platforms rely on structured HTML tags to understand page content and generate rich search snippets and sharing cards.
+</p>
+
+<h2>2. Key Metadata Checklist</h2>
+<ul>
+    <li><strong>Title Tags:</strong> Keep titles between 50 and 60 characters with your primary intent keyword near the front.</li>
+    <li><strong>Meta Descriptions:</strong> Write compelling 140 to 160 character summaries that encourage clicks from search results.</li>
+    <li><strong>OpenGraph Cards:</strong> Pair your articles with clean 1200x630 visual images for high engagement on social feeds.</li>
+    <li><strong>Canonical URLs:</strong> Use self-referencing canonical tags to avoid duplicate content indexation issues.</li>
+</ul>
+
+<p>
+    <strong>Pro-Tip:</strong> Preview your social cards across Twitter, LinkedIn, and Discord before publishing new articles to ensure images and text display cleanly.
+</p>
+
+<h2>3. Conclusion</h2>
+<p>
+    Taking a few minutes to audit and optimize your metadata before publishing ensures your content reaches the widest possible audience.
+</p>
+            `.trim()
+        },
+        domain_dns: {
+            title: "Domain and DNS Health Check: How to Prevent Outages and Email Delivery Issues",
+            slug: "domain-and-dns-health-check-guide",
+            category: "DOMAINS TOOLS",
+            excerpt: "Learn how to inspect A, CNAME, MX, SPF, DKIM, and DMARC records to ensure site uptime and email deliverability.",
+            seo_title: "Domain & DNS Health Check Guide | ToolVerse Domains",
+            meta_description: "Audit domain DNS records, MX routing, and SPF authentication policies to eliminate downtime and prevent email spoofing.",
+            og_title: "Domain and DNS Health Check Guide",
+            og_description: "A complete guide to auditing DNS records and maintaining reliable domain uptime.",
+            content: `
+<h2>1. Why DNS Health is Crucial</h2>
+<p>
+    A misconfigured DNS record or missing email authentication policy can lead to unexpected site downtime and cause critical business emails to land in spam folders.
+</p>
+
+<h2>2. Critical DNS Records Every Webmaster Should Audit</h2>
+<ul>
+    <li><strong>A and AAAA Records:</strong> Point your domain to the correct edge server IP addresses.</li>
+    <li><strong>MX and SPF Records:</strong> Verify mail routing and authorize outbound mail servers to prevent delivery rejection.</li>
+    <li><strong>DKIM and DMARC Policies:</strong> Provide cryptographic proof that emails legitimately originate from your domain.</li>
+</ul>
+
+<p>
+    <strong>Pro-Tip:</strong> Audit your domain records periodically after making DNS changes to verify global propagation.
+</p>
+
+<h2>3. Summary</h2>
+<p>
+    Proactive DNS monitoring ensures your website remains accessible and your email communications reach their destination.
+</p>
+            `.trim()
+        },
+        clean_blank: {
+            title: "",
+            slug: "",
+            category: "IMAGE EDITING TOOLS",
+            excerpt: "",
+            seo_title: "",
+            meta_description: "",
+            og_title: "",
+            og_description: "",
+            content: `<p><br></p>`
+        }
+    };
+
+    // Load a selected ToolVerse preset into the form
+    function loadToolVersePreset(key) {
+        const preset = TOOLVERSE_PRESETS[key];
+        if (!preset) return;
+
+        document.getElementById('h1HeadlineInput').value = preset.title;
+        document.getElementById('urlSlugInput').value = preset.slug;
+        document.getElementById('taxonomyHubSelect').value = preset.category;
+        document.getElementById('shortExcerptInput').value = preset.excerpt;
+        document.getElementById('seoTitleInput').value = preset.seo_title || '';
+        document.getElementById('metaDescriptionInput').value = preset.meta_description || '';
+        document.getElementById('ogTitleInput').value = preset.og_title || '';
+        document.getElementById('ogDescriptionInput').value = preset.og_description || '';
+        
+        updateMetaTitleCount(preset.seo_title || '');
+        updateMetaDescCount(preset.meta_description || '');
+
+        const visualEditor = document.getElementById('visualEditor');
+        const hiddenInput = document.getElementById('articleBodyInput');
+        visualEditor.innerHTML = preset.content;
+        hiddenInput.value = preset.content;
+
+        if (key === 'clean_blank') {
+            showToast('Editor canvas cleared', 'info');
+        } else {
+            showToast(`Loaded "${preset.title.slice(0, 32)}..." preset!`, 'success');
+        }
+    }
+
+    // Auto-generate URL slug when typing in H1 headline
+    function handleH1Input(title) {
+        const isCreate = !document.getElementById('articleId').value;
+        if (isCreate) {
+            const slug = title
+                .toLowerCase()
+                .trim()
+                .replace(/[^a-z0-9\s-]/g, '')
+                .replace(/[\s-]+/g, '-')
+                .replace(/^-+|-+$/g, '');
+            document.getElementById('urlSlugInput').value = slug;
+        }
+    }
+
+    // Initialize visual editor on page load with clean ToolVerse defaults
+    function initVisualEditor() {
+        const visualEditor = document.getElementById('visualEditor');
+        const hiddenInput = document.getElementById('articleBodyInput');
+        
+        let initialContent = hiddenInput.value.trim();
+        if (!initialContent) {
+            loadToolVersePreset('avif_image');
+        } else {
+            visualEditor.innerHTML = initialContent;
+            hiddenInput.value = initialContent;
+        }
+
+        // Initialize Meta Counters & SERP Snippet
+        const seoTitle = document.getElementById('seoTitleInput');
+        if (seoTitle) updateMetaTitleCount(seoTitle.value);
+        const metaDesc = document.getElementById('metaDescriptionInput');
+        if (metaDesc) updateMetaDescCount(metaDesc.value);
+        updateBlogSerpSnippet();
+
+        // Initialize Featured Image Preview
+        const featInput = document.getElementById('featuredAssetUrlInput');
+        if (featInput && featInput.value) {
+            updateFeaturedImagePreview(featInput.value);
+        }
+    }
+
+    // Sync visual editor content to hidden textarea
+    function syncVisualToHidden() {
+        const visualEditor = document.getElementById('visualEditor');
+        const hiddenInput = document.getElementById('articleBodyInput');
+        hiddenInput.value = visualEditor.innerHTML;
+    }
+
+    // Sync source code textarea back to visual editor
+    function syncSourceToVisual() {
+        const visualEditor = document.getElementById('visualEditor');
+        const hiddenInput = document.getElementById('articleBodyInput');
+        visualEditor.innerHTML = hiddenInput.value;
+    }
+
+    // Execute standard rich text command (bold, italic, lists, undo, redo)
+    function execCmd(command, value = null) {
+        const visualEditor = document.getElementById('visualEditor');
+        visualEditor.focus();
+        document.execCommand(command, false, value);
+        syncVisualToHidden();
+    }
+
+    // Apply formatted visual block from dropdown (Clean Pure Blog Text)
+    function applyVisualFormat(type) {
+        const visualEditor = document.getElementById('visualEditor');
+        visualEditor.focus();
+
+        let blockHtml = '';
+        if (type === 'h2') {
+            blockHtml = `<h2>Section Heading Here</h2><p><br></p>`;
+        } else if (type === 'h3') {
+            blockHtml = `<h3>Subheading Title Here</h3><p><br></p>`;
+        } else if (type === 'quote') {
+            blockHtml = `<p><strong>Pro-Tip:</strong> Add an important insight, practical tip, or key takeaway here.</p><p><br></p>`;
+        } else if (type === 'ul') {
+            blockHtml = `<ul><li><strong>Key Point 1:</strong> First notable item or feature description.</li><li><strong>Key Point 2:</strong> Second notable item or feature description.</li></ul><p><br></p>`;
+        } else if (type === 'ol') {
+            blockHtml = `<ol><li><strong>Step 1:</strong> First actionable step description.</li><li><strong>Step 2:</strong> Second actionable step description.</li></ol><p><br></p>`;
+        } else if (type === 'p') {
+            execCmd('formatBlock', '<p>');
+            return;
+        }
+
+        if (blockHtml) {
+            document.execCommand('insertHTML', false, blockHtml);
+            syncVisualToHidden();
+        }
+    }
+
+    // Insert visual link
+    function insertVisualLink() {
+        const url = prompt('Enter Destination URL:', 'https://toolverse.com/all-tools');
+        if (url) {
+            const visualEditor = document.getElementById('visualEditor');
+            visualEditor.focus();
+            execCmd('createLink', url);
+        }
+    }
+
+    // Modal Image Uploader & Inserter for WYSIWYG Editor
+    let selectedModalFile = null;
+
+    function openInsertImageModal() {
+        selectedModalFile = null;
+        const modal = document.getElementById('insertImageModal');
+        if (!modal) return;
+        
+        // Reset inputs
+        const fileInput = document.getElementById('modalFileInput');
+        if (fileInput) fileInput.value = '';
+        const altInput = document.getElementById('modalAltTextInput');
+        if (altInput) altInput.value = '';
+        const urlInput = document.getElementById('modalImageUrlInput');
+        if (urlInput) urlInput.value = '';
+        const urlAltInput = document.getElementById('modalUrlAltTextInput');
+        if (urlAltInput) urlAltInput.value = '';
+
+        // Reset dropzone view
+        const placeholder = document.getElementById('modalUploadPlaceholder');
+        const preview = document.getElementById('modalSelectedFilePreview');
+        if (placeholder) placeholder.classList.remove('hidden');
+        if (preview) preview.classList.add('hidden');
+
+        switchImageModalTab('pc');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeInsertImageModal() {
+        const modal = document.getElementById('insertImageModal');
+        if (modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    }
+
+    function switchImageModalTab(mode) {
+        const tabPc = document.getElementById('tabUploadFromPc');
+        const tabUrl = document.getElementById('tabImageUrl');
+        const contentPc = document.getElementById('imageTabPcContent');
+        const contentUrl = document.getElementById('imageTabUrlContent');
+
+        if (mode === 'pc') {
+            tabPc.className = 'flex-1 py-2 px-3 rounded-xl bg-indigo-600 text-white text-xs font-mono font-bold transition-all shadow-sm';
+            tabUrl.className = 'flex-1 py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-mono font-medium hover:bg-slate-200 dark:hover:bg-slate-700 transition-all';
+            contentPc.classList.remove('hidden');
+            contentUrl.classList.add('hidden');
+        } else {
+            tabUrl.className = 'flex-1 py-2 px-3 rounded-xl bg-indigo-600 text-white text-xs font-mono font-bold transition-all shadow-sm';
+            tabPc.className = 'flex-1 py-2 px-3 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-xs font-mono font-medium hover:bg-slate-200 dark:hover:bg-slate-700 transition-all';
+            contentUrl.classList.remove('hidden');
+            contentPc.classList.add('hidden');
+        }
+    }
+
+    function handleModalFileSelect(input) {
+        if (!input.files || !input.files[0]) return;
+        selectedModalFile = input.files[0];
+
+        const placeholder = document.getElementById('modalUploadPlaceholder');
+        const preview = document.getElementById('modalSelectedFilePreview');
+        const img = document.getElementById('modalSelectedImg');
+        const name = document.getElementById('modalSelectedFileName');
+
+        const reader = new FileReader();
+        reader.onload = function(e) {
+            img.src = e.target.result;
+            name.textContent = `${selectedModalFile.name} (${Math.round(selectedModalFile.size / 1024)} KB)`;
+            placeholder.classList.add('hidden');
+            preview.classList.remove('hidden');
+            preview.classList.add('flex');
+        };
+        reader.readAsDataURL(selectedModalFile);
+    }
+
+    async function submitModalImageUpload() {
+        if (!selectedModalFile) {
+            showToast('Please select an image file first', 'error');
+            return;
+        }
+
+        const altText = (document.getElementById('modalAltTextInput').value.trim()) || 'ToolVerse Article Demonstration';
+        const btn = document.getElementById('confirmUploadBtn');
+        const origBtnText = btn.innerHTML;
+        btn.innerHTML = `<span class="material-symbols-outlined text-sm animate-spin">sync</span><span>Uploading...</span>`;
+        btn.disabled = true;
+
+        try {
+            const formData = new FormData();
+            formData.append('file', selectedModalFile);
+
+            const res = await fetch('/admin/api/media/upload', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await res.json();
+
+            const fileUrl = (data.media && data.media.file_url) || (data.items && data.items[0] && data.items[0].file_url);
+
+            if (data.success && fileUrl) {
+                const imgHtml = `
+<figure class="my-6 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-lg bg-slate-950">
+    <img src="${fileUrl}" alt="${altText}" class="w-full object-cover max-h-[460px] rounded-2xl" loading="lazy" />
+    <figcaption class="text-xs text-center text-slate-500 dark:text-slate-400 py-2 px-3 font-mono bg-slate-900/60">${altText}</figcaption>
+</figure><p><br></p>`;
+                
+                const visualEditor = document.getElementById('visualEditor');
+                visualEditor.focus();
+                document.execCommand('insertHTML', false, imgHtml);
+                syncVisualToHidden();
+
+                closeInsertImageModal();
+                showToast('Image uploaded and inserted into article!', 'success');
+            } else {
+                showToast(data.error || 'Failed to upload image', 'error');
+            }
+        } catch (err) {
+            showToast('Upload error: ' + err.message, 'error');
+        } finally {
+            btn.innerHTML = origBtnText;
+            btn.disabled = false;
+        }
+    }
+
+    function submitModalImageUrl() {
+        const url = document.getElementById('modalImageUrlInput').value.trim();
+        if (!url) {
+            showToast('Please enter an image URL', 'error');
+            return;
+        }
+        const altText = document.getElementById('modalUrlAltTextInput').value.trim() || 'ToolVerse Article Graphic';
+        const imgHtml = `
+<figure class="my-6 rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-800 shadow-lg bg-slate-950">
+    <img src="${url}" alt="${altText}" class="w-full object-cover max-h-[460px] rounded-2xl" loading="lazy" />
+    <figcaption class="text-xs text-center text-slate-500 dark:text-slate-400 py-2 px-3 font-mono bg-slate-900/60">${altText}</figcaption>
+</figure><p><br></p>`;
+
+        const visualEditor = document.getElementById('visualEditor');
+        visualEditor.focus();
+        document.execCommand('insertHTML', false, imgHtml);
+        syncVisualToHidden();
+
+        closeInsertImageModal();
+        showToast('Image inserted into article!', 'success');
+    }
+
+    // Featured Image PC Upload Handler (Cover Image)
+    async function handleFeaturedFileUpload(input) {
+        if (!input.files || !input.files[0]) return;
+        const file = input.files[0];
+
+        const uploadBtn = document.getElementById('uploadFromPcBtn');
+        const origBtnText = uploadBtn ? uploadBtn.innerHTML : '';
+        if (uploadBtn) {
+            uploadBtn.innerHTML = `<span class="material-symbols-outlined text-sm animate-spin">sync</span><span>Uploading...</span>`;
+            uploadBtn.disabled = true;
+        }
+
+        showToast(`Uploading "${file.name}" from PC...`, 'info');
+
+        try {
+            const formData = new FormData();
+            formData.append('file', file);
+
+            const res = await fetch('/admin/api/media/upload', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await res.json();
+
+            const fileUrl = (data.media && data.media.file_url) || (data.items && data.items[0] && data.items[0].file_url);
+
+            if (data.success && fileUrl) {
+                document.getElementById('featuredAssetUrlInput').value = fileUrl;
+                updateFeaturedImagePreview(fileUrl);
+                
+                // Auto-fill OpenGraph image if blank
+                const ogInput = document.getElementById('ogImageUrlInput');
+                if (ogInput && !ogInput.value.trim()) {
+                    ogInput.value = fileUrl;
+                }
+
+                showToast('Featured cover image uploaded successfully!', 'success');
+            } else {
+                showToast(data.error || 'Failed to upload featured cover image', 'error');
+            }
+        } catch (err) {
+            showToast('Featured cover upload error: ' + err.message, 'error');
+        } finally {
+            if (uploadBtn) {
+                uploadBtn.innerHTML = origBtnText;
+                uploadBtn.disabled = false;
+            }
+            input.value = '';
+        }
+    }
+
+    // OG Social Image PC Upload Handler
+    async function handleOgFileUpload(input) {
+        if (!input.files || !input.files[0]) return;
+        const file = input.files[0];
+
+        const uploadBtn = document.getElementById('uploadOgFromPcBtn');
+        const origBtnText = uploadBtn ? uploadBtn.innerHTML : '';
+        if (uploadBtn) {
+            uploadBtn.innerHTML = `<span class="material-symbols-outlined text-sm animate-spin">sync</span><span>Uploading...</span>`;
+            uploadBtn.disabled = true;
+        }
+
+        showToast(`Uploading OG Social Image "${file.name}"...`, 'info');
+
+        try {
+            const formData = new FormData();
+            formData.append('file', file);
+
+            const res = await fetch('/admin/api/media/upload', {
+                method: 'POST',
+                body: formData
+            });
+            const data = await res.json();
+
+            const fileUrl = (data.media && data.media.file_url) || (data.items && data.items[0] && data.items[0].file_url);
+
+            if (data.success && fileUrl) {
+                document.getElementById('ogImageUrlInput').value = fileUrl;
+                showToast('OG Social Image uploaded successfully!', 'success');
+            } else {
+                showToast(data.error || 'Failed to upload OG Social Image', 'error');
+            }
+        } catch (err) {
+            showToast('OG image upload error: ' + err.message, 'error');
+        } finally {
+            if (uploadBtn) {
+                uploadBtn.innerHTML = origBtnText;
+                uploadBtn.disabled = false;
+            }
+            input.value = '';
+        }
+    }
+
+    function updateFeaturedImagePreview(url) {
+        const previewImg = document.getElementById('featuredImagePreview');
+        if (previewImg) {
+            previewImg.src = url || '/static/images/blog_hero_bg.jpg';
+        }
+    }
+
+    function setDefaultFeaturedImage() {
+        const defaultUrl = '/static/images/blog_hero_bg.jpg';
+        document.getElementById('featuredAssetUrlInput').value = defaultUrl;
+        updateFeaturedImagePreview(defaultUrl);
+        showToast('Default ToolVerse Hero Image selected', 'success');
+    }
+
+    function removeFeaturedImage() {
+        document.getElementById('featuredAssetUrlInput').value = '';
+        updateFeaturedImagePreview('/static/images/blog_hero_bg.jpg');
+        showToast('Cover image cleared', 'info');
+    }
+
+    // Meta Title and Description Character Counters & SERP Snippet
+    function updateMetaTitleCount(val = '') {
+        const counter = document.getElementById('metaTitleCounter');
+        if (!counter) return;
+        const len = val.length;
+        counter.textContent = `${len} / 60`;
+        if (len > 60) {
+            counter.className = 'text-[10px] text-rose-400 font-mono font-bold px-2 py-0.5 rounded-full bg-rose-500/10 border border-rose-500/20';
+        } else if (len >= 40) {
+            counter.className = 'text-[10px] text-emerald-400 font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20';
+        } else {
+            counter.className = 'text-[10px] text-slate-400 font-mono font-bold px-2 py-0.5 rounded-full bg-slate-900 border border-slate-800';
+        }
+    }
+
+    function updateMetaDescCount(val = '') {
+        const counter = document.getElementById('metaDescCounter');
+        if (!counter) return;
+        const len = val.length;
+        counter.textContent = `${len} / 160`;
+        if (len > 160) {
+            counter.className = 'text-[10px] text-rose-400 font-mono font-bold px-2 py-0.5 rounded-full bg-rose-500/10 border border-rose-500/20';
+        } else if (len >= 120) {
+            counter.className = 'text-[10px] text-emerald-400 font-mono font-bold px-2 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20';
+        } else {
+            counter.className = 'text-[10px] text-slate-400 font-mono font-bold px-2 py-0.5 rounded-full bg-slate-900 border border-slate-800';
+        }
+    }
+
+    function updateBlogSerpSnippet() {
+        const seoTitleInput = document.getElementById('seoTitleInput');
+        const metaDescInput = document.getElementById('metaDescriptionInput');
+        const h1Input = document.getElementById('h1HeadlineInput');
+        const slugInput = document.getElementById('urlSlugInput');
+        const excerptInput = document.getElementById('shortExcerptInput');
+
+        const titleElem = document.getElementById('blogSerpTitlePreview');
+        const descElem = document.getElementById('blogSerpDescPreview');
+        const slugElem = document.getElementById('blogSerpSlugPreview');
+
+        const title = (seoTitleInput && seoTitleInput.value.trim()) || (h1Input && h1Input.value.trim()) || 'Blog Article Title | ToolVerse';
+        const desc = (metaDescInput && metaDescInput.value.trim()) || (excerptInput && excerptInput.value.trim()) || 'Article meta description snippet displayed on Google search results...';
+        const slug = (slugInput && slugInput.value.trim()) || 'article-slug';
+
+        if (titleElem) titleElem.innerText = title;
+        if (descElem) descElem.innerText = desc;
+        if (slugElem) slugElem.innerText = `https://toolverse.dev/blog/${slug}`;
+    }
+
+    // Auto-generate Meta Title and Description from Headline and Content
+    function autoGenerateMetaTags() {
+        const title = document.getElementById('h1HeadlineInput').value.trim();
+        const excerpt = document.getElementById('shortExcerptInput').value.trim();
+
+        if (!title) {
+            showToast('Please provide an H1 headline first', 'error');
+            return;
+        }
+
+        // Meta Title: title + brand, capped at ~60 chars
+        let metaTitle = `${title} | ToolVerse`;
+        if (metaTitle.length > 60) {
+            metaTitle = title.slice(0, 57).trim() + '...';
+        }
+        document.getElementById('seoTitleInput').value = metaTitle;
+        updateMetaTitleCount(metaTitle);
+
+        // Meta Description: excerpt or fallback, capped at ~155 chars
+        let metaDesc = excerpt || `Comprehensive guide and practical insights on ${title}. Discover optimal speed, security, and best practices with ToolVerse.`;
+        if (metaDesc.length > 155) {
+            metaDesc = metaDesc.slice(0, 152).trim() + '...';
+        }
+        document.getElementById('metaDescriptionInput').value = metaDesc;
+        updateMetaDescCount(metaDesc);
+
+        // Also update OG tags if blank
+        const ogTitle = document.getElementById('ogTitleInput');
+        if (ogTitle && !ogTitle.value.trim()) ogTitle.value = title;
+        const ogDesc = document.getElementById('ogDescriptionInput');
+        if (ogDesc && !ogDesc.value.trim()) ogDesc.value = metaDesc;
+
+        updateBlogSerpSnippet();
+        showToast('Generated Search Engine Meta Title & Description!', 'success');
+    }
+
+    // Full Article Live Preview Modal Controller
+    function openArticlePreviewModal() {
+        syncVisualToHidden();
+
+        const title = document.getElementById('h1HeadlineInput').value.trim() || 'Untitled Article Draft';
+        const slug = document.getElementById('urlSlugInput').value.trim() || 'article-preview';
+        const seoTitle = document.getElementById('seoTitleInput').value.trim() || title;
+        const metaDesc = document.getElementById('metaDescriptionInput').value.trim() || document.getElementById('shortExcerptInput').value.trim() || 'No description provided yet.';
+        const category = document.getElementById('taxonomyHubSelect').value || 'ARTICLE';
+        const author = document.getElementById('authorInput').value.trim() || 'Alex Dev (Platform Architect)';
+        const date = document.getElementById('scheduleDateInput').value.trim() || 'Today';
+        const excerpt = document.getElementById('shortExcerptInput').value.trim();
+        const featuredImg = document.getElementById('featuredAssetUrlInput').value.trim() || '/static/images/blog_hero_bg.jpg';
+        const content = document.getElementById('articleBodyInput').value.trim();
+
+        // Populate SERP Preview
+        document.getElementById('previewSerpUrl').textContent = `https://toolverse.com/blog/${slug}`;
+        document.getElementById('previewSerpTitle').textContent = seoTitle;
+        document.getElementById('previewSerpDesc').textContent = metaDesc;
+
+        // Populate Mockup
+        document.getElementById('previewCategoryPill').textContent = category;
+        document.getElementById('previewDate').textContent = date;
+        document.getElementById('previewAuthor').textContent = author;
+        document.getElementById('previewArticleTitle').textContent = title;
+        
+        const excerptElem = document.getElementById('previewArticleExcerpt');
+        if (excerpt) {
+            excerptElem.textContent = excerpt;
+            excerptElem.classList.remove('hidden');
+        } else {
+            excerptElem.classList.add('hidden');
+        }
+
+        document.getElementById('previewFeaturedImg').src = featuredImg;
+        document.getElementById('previewArticleBody').innerHTML = content || '<p class="text-slate-400 italic">No article body content yet...</p>';
+
+        const modal = document.getElementById('previewArticleModal');
+        modal.classList.remove('hidden');
+        modal.classList.add('flex');
+    }
+
+    function closeArticlePreviewModal() {
+        const modal = document.getElementById('previewArticleModal');
+        if (modal) {
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+    }
+
+    // Toggle between visual WYSIWYG and HTML source view
+    function toggleSourceView() {
+        const visualEditor = document.getElementById('visualEditor');
+        const hiddenInput = document.getElementById('articleBodyInput');
+        const btn = document.getElementById('toggleSourceBtn');
+
+        isSourceMode = !isSourceMode;
+
+        if (isSourceMode) {
+            syncVisualToHidden();
+            visualEditor.classList.add('hidden');
+            hiddenInput.classList.remove('hidden');
+            hiddenInput.focus();
+            btn.className = 'px-2.5 py-1 rounded-lg bg-indigo-600 text-white border border-indigo-500 text-[11px] font-mono font-bold transition-colors';
+            btn.textContent = '👁️ Visual Editor';
+        } else {
+            syncSourceToVisual();
+            hiddenInput.classList.add('hidden');
+            visualEditor.classList.remove('hidden');
+            visualEditor.focus();
+            btn.className = 'px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800 text-[11px] font-mono transition-colors';
+            btn.textContent = '</> HTML Source';
+        }
+    }
+
+    // Handle quick topic select dropdown
+    function handleQuickTopicSelect(selectElem) {
+        if (!selectElem.value) return;
+        const topic = selectElem.value;
+        const cat = selectElem.options[selectElem.selectedIndex].getAttribute('data-cat') || '';
+        
+        document.getElementById('geminiKeywordInput').value = topic;
+        if (cat) {
+            document.getElementById('geminiCategorySelect').value = cat;
+            document.getElementById('taxonomyHubSelect').value = cat;
+        }
+        showToast(`Topic selected: "${topic}"`, 'info');
+    }
+
+    // Modal Controller Functions
+    function closeAiTitlesModal() {
+        const m = document.getElementById('aiTitlesModal');
+        if (m) {
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+    }
+
+    function closeAiEngagementModal() {
+        const m = document.getElementById('aiEngagementModal');
+        if (m) {
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+    }
+
+    function selectAiTitle(title, category) {
+        document.getElementById('h1HeadlineInput').value = title;
+        handleH1Input(title);
+        if (category) {
+            document.getElementById('taxonomyHubSelect').value = category;
+            document.getElementById('geminiCategorySelect').value = category;
+        }
+        closeAiTitlesModal();
+        showToast(`Selected headline: "${title.slice(0, 35)}..."`, 'success');
+    }
+
+    // AI Brainstorming & Complete Article Synthesis for ToolVerse
+    async function triggerGeminiAI(action) {
+        const keyword = document.getElementById('geminiKeywordInput').value.trim() || document.getElementById('h1HeadlineInput').value.trim() || 'AVIF to JPG Conversion';
+        const category = document.getElementById('geminiCategorySelect').value || document.getElementById('taxonomyHubSelect').value;
+        const tone = document.getElementById('geminiToneSelect').value;
+        const research = document.getElementById('geminiResearchInput').value.trim();
+
+        const fullArticleBtn = document.getElementById('writeFullArticleBtn');
+        const origBtnText = fullArticleBtn ? fullArticleBtn.innerHTML : '';
+        
+        if (action === 'full_article' && fullArticleBtn) {
+            fullArticleBtn.innerHTML = `<span class="material-symbols-outlined text-sm animate-spin">sync</span><span>Synthesizing Article with AI...</span>`;
+            fullArticleBtn.disabled = true;
+        }
+
+        showToast(`AI Engine is synthesizing ${action.replace('_', ' ')} for "${keyword}"...`, 'info');
+
+        try {
+            const res = await fetch('/admin/api/blog/ai-generate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ keyword, category, tone, action, research })
+            });
+            const data = await res.json();
+
+            if (data.success) {
+                if (action === 'titles' && data.titles) {
+                    const listContainer = document.getElementById('aiTitlesList');
+                    listContainer.innerHTML = '';
+                    
+                    data.titles.forEach((title, idx) => {
+                        const item = document.createElement('div');
+                        item.className = 'p-3 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-cyan-500/60 transition-all flex items-center justify-between gap-3 group cursor-pointer';
+                        item.onclick = () => selectAiTitle(title, data.category);
+                        item.innerHTML = `
+                            <div class="flex items-center gap-2.5 flex-1 min-w-0">
+                                <span class="w-5 h-5 rounded-full bg-cyan-500/10 text-cyan-400 font-mono text-[10px] font-bold flex items-center justify-center flex-shrink-0">${idx + 1}</span>
+                                <span class="text-xs font-medium text-slate-200 group-hover:text-white transition-colors truncate font-sans">${title}</span>
+                            </div>
+                            <button type="button" class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 text-[10px] font-mono font-bold group-hover:bg-cyan-500 group-hover:text-slate-950 transition-all flex-shrink-0">
+                                Use
+                            </button>
+                        `;
+                        listContainer.appendChild(item);
+                    });
+
+                    const modal = document.getElementById('aiTitlesModal');
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    showToast('Generated 5 high-converting headlines!', 'success');
+
+                } else if (action === 'engagement_map' && data.outline) {
+                    const contentContainer = document.getElementById('aiEngagementContent');
+                    contentContainer.innerHTML = `
+                        <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1">
+                            <span class="text-[10px] uppercase font-bold text-amber-400">1. Narrative Hook</span>
+                            <p class="text-xs text-slate-300 font-sans">${data.outline.hook}</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1.5">
+                            <span class="text-[10px] uppercase font-bold text-cyan-400">2. Core Content Pillars</span>
+                            <ul class="space-y-1 text-xs text-slate-300 font-sans">
+                                ${data.outline.core_pillars.map(p => `<li class="flex items-start gap-1.5"><span class="text-cyan-400">▸</span><span>${p}</span></li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1">
+                            <span class="text-[10px] uppercase font-bold text-emerald-400">3. High-Conversion CTA & Conclusion</span>
+                            <p class="text-xs text-slate-300 font-sans">${data.outline.conclusion}</p>
+                        </div>
+                    `;
+
+                    const modal = document.getElementById('aiEngagementModal');
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    showToast('Engagement map generated!', 'success');
+
+                } else if (action === 'full_article') {
+                    if (data.title) {
+                        document.getElementById('h1HeadlineInput').value = data.title;
+                        handleH1Input(data.title);
+                    }
+                    if (data.slug) {
+                        document.getElementById('urlSlugInput').value = data.slug;
+                    }
+                    if (data.category) {
+                        document.getElementById('taxonomyHubSelect').value = data.category;
+                        document.getElementById('geminiCategorySelect').value = data.category;
+                    }
+                    if (data.excerpt) {
+                        document.getElementById('shortExcerptInput').value = data.excerpt;
+                    }
+                    if (data.seo_title) {
+                        document.getElementById('seoTitleInput').value = data.seo_title;
+                        updateMetaTitleCount(data.seo_title);
+                    }
+                    if (data.meta_description) {
+                        document.getElementById('metaDescriptionInput').value = data.meta_description;
+                        updateMetaDescCount(data.meta_description);
+                    }
+                    if (data.og_title) {
+                        document.getElementById('ogTitleInput').value = data.og_title;
+                    }
+                    if (data.og_description) {
+                        document.getElementById('ogDescriptionInput').value = data.og_description;
+                    }
+                    if (data.author && !document.getElementById('authorInput').value) {
+                        document.getElementById('authorInput').value = data.author;
+                    }
+                    if (data.content) {
+                        document.getElementById('visualEditor').innerHTML = data.content;
+                        document.getElementById('articleBodyInput').value = data.content;
+                    }
+                    
+                    // Smooth scroll to visual editor
+                    document.getElementById('visualEditor').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    showToast(`Article for "${keyword}" generated and formatted successfully!`, 'success');
+                }
+            } else {
+                showToast(data.error || 'AI generation failed', 'error');
+            }
+        } catch (err) {
+            showToast('AI error: ' + err.message, 'error');
+        } finally {
+            if (action === 'full_article' && fullArticleBtn) {
+                fullArticleBtn.innerHTML = origBtnText;
+                fullArticleBtn.disabled = false;
+            }
+        }
+    }
+
+    // Deploy Payload / Save Post
+    async function deployPayload() {
+        syncVisualToHidden();
+
+        const title = document.getElementById('h1HeadlineInput').value.trim();
+        const slug = document.getElementById('urlSlugInput').value.trim();
+        const content = document.getElementById('articleBodyInput').value.trim();
+
+        if (!title) {
+            showToast('H1 Headline is required', 'error');
+            document.getElementById('h1HeadlineInput').focus();
+            return;
+        }
+
+        const id = document.getElementById('articleId').value;
+        const payload = {
+            id: id ? parseInt(id) : null,
+            title: title,
+            slug: slug,
+            content: content,
+            excerpt: document.getElementById('shortExcerptInput').value.trim(),
+            status: document.getElementById('deploymentStatusSelect').value,
+            category: document.getElementById('taxonomyHubSelect').value,
+            author: document.getElementById('authorInput').value.trim(),
+            schedule_date: document.getElementById('scheduleDateInput').value.trim(),
+            featured: document.getElementById('featuredCheckbox').checked,
+            featured_image_url: document.getElementById('featuredAssetUrlInput').value.trim(),
+            seo_title: document.getElementById('seoTitleInput').value.trim(),
+            meta_description: document.getElementById('metaDescriptionInput').value.trim(),
+            robots_matrix: document.getElementById('robotsMatrixSelect').value,
+            og_title: document.getElementById('ogTitleInput').value.trim(),
+            og_description: document.getElementById('ogDescriptionInput').value.trim(),
+            og_image_url: document.getElementById('ogImageUrlInput').value.trim(),
+            custom_head_code: document.getElementById('headCustomCodeInput').value.trim(),
+            custom_body_code: document.getElementById('bodyCustomCodeInput').value.trim(),
+            custom_footer_code: document.getElementById('footerCustomCodeInput').value.trim()
+        };
+
+        const btn = document.getElementById('deployPayloadBtn');
+        const origText = btn.innerHTML;
+        btn.innerHTML = `<span class="material-symbols-outlined text-sm animate-spin">sync</span><span>Deploying Payload...</span>`;
+        btn.disabled = true;
+
+        try {
+            const res = await fetch('/admin/api/blog/save', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+
+            if (data.success) {
+                showToast(id ? 'Article payload updated successfully!' : 'Article deployed successfully to Content Engine!', 'success');
+                setTimeout(() => {
+                    window.location.href = "{{ url_for('admin.blog_management') }}";
+                }, 750);
+            } else {
+                btn.innerHTML = origText;
+                btn.disabled = false;
+                showToast(data.error || 'Failed to deploy payload', 'error');
+            }
+        } catch (err) {
+            btn.innerHTML = origText;
+            btn.disabled = false;
+            showToast('Deployment error: ' + err.message, 'error');
+        }
+    }
+
+    // Toast Notification Dispatcher
+    function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        
+        let bgClass = 'bg-slate-900 border-slate-700 text-slate-200';
+        let icon = 'info';
+        
+        if (type === 'success') {
+            bgClass = 'bg-slate-900/95 border-emerald-500/40 text-emerald-300 shadow-emerald-500/10';
+            icon = 'check_circle';
+        } else if (type === 'error') {
+            bgClass = 'bg-slate-900/95 border-rose-500/40 text-rose-300 shadow-rose-500/10';
+            icon = 'error';
+        }
+
+        toast.className = `flex items-center gap-2.5 px-4 py-3 rounded-2xl border text-xs font-mono shadow-2xl transition-all duration-300 transform translate-y-2 opacity-0 pointer-events-auto ${bgClass}`;
+        toast.innerHTML = `
+            <span class="material-symbols-outlined text-base flex-shrink-0">${icon}</span>
+            <span class="font-medium">${message}</span>
+        `;
+        
+        container.appendChild(toast);
+        
+        requestAnimationFrame(() => {
+            toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+
+        setTimeout(() => {
+            toast.classList.add('translate-y-2', 'opacity-0');
+            setTimeout(() => toast.remove(), 300);
+        }, 3500);
+    }
+
+    // Initialize visual editor on page load
+    document.addEventListener('DOMContentLoaded', initVisualEditor);
+</script>

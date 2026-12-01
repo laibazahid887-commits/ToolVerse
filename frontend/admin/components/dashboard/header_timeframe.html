@@ -1,0 +1,50 @@
+<!-- Modern SaaS Hero Banner: Platform Telemetry & Earnings Pulse -->
+<div class="relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 p-6 sm:p-7 shadow-sm transition-all">
+    <!-- Ambient Glow Orbs -->
+    <div class="absolute -right-16 -top-16 w-56 h-56 bg-indigo-500/10 rounded-full blur-3xl pointer-events-none"></div>
+    <div class="absolute right-1/3 -bottom-16 w-48 h-48 bg-purple-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 flex flex-col xl:flex-row xl:items-center justify-between gap-6">
+        <!-- Title & Badges -->
+        <div class="flex items-start gap-4">
+            <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center shadow-lg shadow-indigo-500/25 shrink-0">
+                <span class="material-symbols-outlined text-2xl">monitoring</span>
+            </div>
+            <div class="space-y-1.5">
+                <div class="flex flex-wrap items-center gap-2.5">
+                    <h1 class="font-outfit text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight">Platform Telemetry & Pulse</h1>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-mono font-bold">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse"></span> Live SQLite Stream
+                    </span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-2xl">
+                    Real-time execution counters, hardware latency telemetry, and sandbox monitoring across all discovered tools.
+                </p>
+            </div>
+        </div>
+
+        <!-- Controls: Timeframe Filter Pills & Action Buttons -->
+        <div class="flex flex-wrap items-center gap-3">
+            <!-- Global Timeframe Filter Pills -->
+            <div class="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-xs font-mono" id="timeframeFilterBar">
+                <button type="button" onclick="setDashboardTimeframe('today', this)" class="timeframe-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">Today</button>
+                <button type="button" onclick="setDashboardTimeframe('week', this)" class="timeframe-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">This Week</button>
+                <button type="button" onclick="setDashboardTimeframe('month', this)" class="timeframe-btn px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold transition-all shadow-sm">This Month</button>
+                <button type="button" onclick="setDashboardTimeframe('year', this)" class="timeframe-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">This Year</button>
+                <button type="button" onclick="setDashboardTimeframe('all', this)" class="timeframe-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">All-Time</button>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button onclick="refreshTelemetryData()" id="refreshBtn" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-900/90 hover:bg-slate-50 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white text-xs font-mono font-semibold transition-all inline-flex items-center gap-2 shadow-sm">
+                    <span class="material-symbols-outlined text-sm text-indigo-500 dark:text-indigo-400">refresh</span>
+                    <span>Refresh</span>
+                </button>
+                <button onclick="exportMetricsCSV()" class="px-3.5 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-600/20 hover:bg-indigo-100 dark:hover:bg-indigo-600/30 border border-indigo-200 dark:border-indigo-500/30 text-indigo-600 dark:text-indigo-300 hover:text-indigo-700 dark:hover:text-white text-xs font-mono font-bold transition-all inline-flex items-center gap-2 shadow-sm">
+                    <span class="material-symbols-outlined text-sm">download</span>
+                    <span>CSV</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+

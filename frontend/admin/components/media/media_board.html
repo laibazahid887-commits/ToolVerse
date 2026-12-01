@@ -1,0 +1,383 @@
+<!-- Media Library Filter Bar & Assets Board -->
+<div class="glass-panel rounded-3xl border border-slate-200 dark:border-slate-800/80 overflow-hidden shadow-sm dark:shadow-2xl bg-white dark:bg-slate-900/40">
+    
+    <!-- Board Header & Actions (Integrated) -->
+    <div class="p-5 sm:p-6 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
+                <span class="material-symbols-outlined text-xl">perm_media</span>
+            </div>
+            <div>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                    <h1 class="font-outfit text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Media Library &amp; Assets</h1>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-mono font-bold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 dark:bg-indigo-400 animate-pulse"></span> Cloud Storage
+                    </span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Upload, organize, preview, and manage images, SVGs, documents, and videos.</p>
+            </div>
+        </div>
+
+        <!-- Action Controls -->
+        <div class="flex items-center gap-2.5 flex-wrap shrink-0">
+            <!-- View Mode Switcher (Grid / List) -->
+            <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 shadow-sm">
+                <button 
+                    type="button" 
+                    id="viewGridBtn" 
+                    onclick="setMediaViewMode('grid')" 
+                    title="Grid View"
+                    class="px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all flex items-center gap-1 bg-indigo-600 text-white shadow-sm"
+                >
+                    <span class="material-symbols-outlined text-sm">grid_view</span>
+                    <span class="hidden sm:inline">Grid</span>
+                </button>
+                <button 
+                    type="button" 
+                    id="viewListBtn" 
+                    onclick="setMediaViewMode('list')" 
+                    title="List View"
+                    class="px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all flex items-center gap-1 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white"
+                >
+                    <span class="material-symbols-outlined text-sm">view_list</span>
+                    <span class="hidden sm:inline">List</span>
+                </button>
+            </div>
+
+            <!-- Bulk Action Controls (Visible on selection) -->
+            <button 
+                type="button" 
+                id="bulkDeleteBtn" 
+                onclick="openBatchDeleteModal()" 
+                class="hidden px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-mono font-semibold border border-rose-200 dark:border-rose-500/20 transition-all items-center gap-1.5 shadow-sm animate-fade-in"
+            >
+                <span class="material-symbols-outlined text-sm">delete_sweep</span>
+                <span>Delete Selected (<span id="selectedCount">0</span>)</span>
+            </button>
+
+            <!-- Upload New Media Button -->
+            <button 
+                type="button" 
+                onclick="openUploadMediaModal()" 
+                class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-xs font-mono font-bold shadow-md shadow-indigo-500/25 transition-all inline-flex items-center gap-1.5 cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
+            >
+                <span class="material-symbols-outlined text-sm">cloud_upload</span>
+                <span>Upload Media</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Top Filter & Search Toolbar -->
+    <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50 dark:bg-slate-900/40 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+        
+        <!-- Left: Search Bar -->
+        <div class="relative flex-1 max-w-md">
+            <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-lg">search</span>
+            <input 
+                type="text" 
+                id="mediaSearchInput" 
+                value="{{ current_search }}"
+                placeholder="Search by file name, alt text, or caption..." 
+                class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 dark:placeholder-slate-500 text-xs font-mono focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 transition-all outline-none shadow-sm"
+                onkeypress="if(event.key === 'Enter') filterMedia();"
+            >
+            {% if current_search %}
+            <button onclick="clearMediaSearch()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-900 dark:hover:text-white" title="Clear Search">
+                <span class="material-symbols-outlined text-sm">close</span>
+            </button>
+            {% endif %}
+        </div>
+
+        <!-- Right: Filter by Type, Folder, Sort -->
+        <div class="flex items-center gap-2.5 flex-wrap sm:flex-nowrap">
+            
+            <!-- Type Filter Dropdown -->
+            <select 
+                id="mediaTypeFilter" 
+                onchange="filterMedia()"
+                class="px-3 py-2 rounded-xl bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 text-xs font-mono focus:border-indigo-500 outline-none cursor-pointer shadow-sm"
+            >
+                <option value="all" {% if current_type == 'all' %}selected{% endif %}>All Types</option>
+                <option value="image" {% if current_type == 'image' %}selected{% endif %}>🖼️ Images (PNG, JPG, WebP)</option>
+                <option value="svg" {% if current_type == 'svg' %}selected{% endif %}>✨ Vector SVGs</option>
+                <option value="document" {% if current_type == 'document' %}selected{% endif %}>📄 Documents & PDFs</option>
+                <option value="video" {% if current_type == 'video' %}selected{% endif %}>🎬 Videos (MP4, WebM)</option>
+                <option value="audio" {% if current_type == 'audio' %}selected{% endif %}>🎵 Audio Files</option>
+            </select>
+
+            <!-- Sort By Dropdown -->
+            <select 
+                id="mediaSortFilter" 
+                onchange="filterMedia()"
+                class="px-3 py-2 rounded-xl bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 text-xs font-mono focus:border-indigo-500 outline-none cursor-pointer shadow-sm"
+            >
+                <option value="newest" {% if current_sort == 'newest' %}selected{% endif %}>Newest First</option>
+                <option value="oldest" {% if current_sort == 'oldest' %}selected{% endif %}>Oldest First</option>
+                <option value="name_asc" {% if current_sort == 'name_asc' %}selected{% endif %}>Name (A - Z)</option>
+                <option value="name_desc" {% if current_sort == 'name_desc' %}selected{% endif %}>Name (Z - A)</option>
+                <option value="size_desc" {% if current_sort == 'size_desc' %}selected{% endif %}>Size (Largest)</option>
+                <option value="size_asc" {% if current_sort == 'size_asc' %}selected{% endif %}>Size (Smallest)</option>
+            </select>
+
+            <!-- Reset Filters -->
+            {% if current_search or current_type != 'all' or current_folder != 'all' or current_sort != 'newest' %}
+            <a 
+                href="{{ url_for('admin.media_management') }}" 
+                class="px-3 py-2 rounded-xl bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs font-mono border border-slate-200 dark:border-slate-800 transition-all flex items-center gap-1 shadow-sm"
+                title="Reset All Filters"
+            >
+                <span class="material-symbols-outlined text-sm">restart_alt</span>
+                <span class="hidden sm:inline">Reset</span>
+            </a>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- Multi-Selection Control Bar (Visible when items exist) -->
+    {% if media_items and media_items|length > 0 %}
+    <div class="px-5 py-2.5 bg-slate-50 dark:bg-slate-950/40 border-b border-slate-100 dark:border-slate-800/60 flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400">
+        <label class="flex items-center gap-2 cursor-pointer hover:text-slate-900 dark:hover:text-white select-none">
+            <input type="checkbox" id="selectAllCheckbox" onchange="toggleSelectAllMedia(this)" class="w-4 h-4 rounded bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 text-indigo-600 focus:ring-0 cursor-pointer">
+            <span>Select All Files (<span id="visibleTotalCount">{{ media_items|length }}</span>)</span>
+        </label>
+        <div class="flex items-center gap-3 text-[11px]">
+            <span>Showing {{ media_items|length }} asset(s)</span>
+        </div>
+    </div>
+    {% endif %}
+
+    <!-- ============================================== -->
+    <!-- 1. GRID VIEW MODE (Default)                    -->
+    <!-- ============================================== -->
+    <div id="mediaGridView" class="p-5">
+        {% if media_items and media_items|length > 0 %}
+        <div class="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-4">
+            {% for item in media_items %}
+            <div 
+                class="media-card group relative rounded-2xl bg-slate-50 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 hover:border-indigo-500/50 transition-all duration-200 overflow-hidden flex flex-col justify-between shadow-sm hover:shadow-indigo-500/10"
+                data-id="{{ item.id }}"
+                data-filename="{{ item.filename }}"
+                data-name="{{ item.original_name }}"
+                data-url="{{ item.file_url }}"
+                data-type="{{ item.media_type }}"
+                data-size="{{ item.formatted_size }}"
+                data-dimensions="{{ item.dimensions }}"
+                data-alt="{{ item.alt_text }}"
+                data-caption="{{ item.caption }}"
+                data-folder="{{ item.folder }}"
+                data-created="{{ item.created_at }}"
+            >
+                <!-- Card Selection Checkbox -->
+                <div class="absolute top-2.5 left-2.5 z-20">
+                    <input 
+                        type="checkbox" 
+                        value="{{ item.id }}" 
+                        onchange="handleMediaItemSelect(this)" 
+                        class="media-select-checkbox w-4 h-4 rounded bg-white/90 dark:bg-slate-950/80 border-slate-300 dark:border-slate-700 text-indigo-600 focus:ring-0 cursor-pointer opacity-70 group-hover:opacity-100 transition-opacity"
+                    >
+                </div>
+
+                <!-- Type Badge -->
+                <div class="absolute top-2.5 right-2.5 z-20">
+                    <span class="px-2 py-0.5 rounded-md bg-white/90 dark:bg-slate-950/80 backdrop-blur-md text-[9px] font-mono font-bold uppercase border border-slate-200 dark:border-slate-800 text-indigo-700 dark:text-indigo-300 shadow-sm">
+                        {{ item.media_type }}
+                    </span>
+                </div>
+
+                <!-- Asset Preview Area -->
+                <div 
+                    onclick="openMediaDetailsModal({{ item.id }})" 
+                    class="relative aspect-square w-full bg-slate-100 dark:bg-slate-950/80 flex items-center justify-center overflow-hidden cursor-pointer group-hover:opacity-95 transition-all"
+                >
+                    {% if item.media_type in ['image', 'svg'] %}
+                    <img 
+                        src="{{ item.file_url }}" 
+                        alt="{{ item.alt_text }}" 
+                        loading="lazy"
+                        class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-300"
+                        onerror="this.onerror=null; this.src='/static/images/flat_privacy_speed_vector_1785847310825.png';"
+                    >
+                    {% elif item.media_type == 'video' %}
+                    <div class="flex flex-col items-center justify-center text-purple-600 dark:text-purple-400 gap-1.5">
+                        <span class="material-symbols-outlined text-4xl">movie</span>
+                        <span class="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase">Video Asset</span>
+                    </div>
+                    {% elif item.media_type == 'document' %}
+                    <div class="flex flex-col items-center justify-center text-amber-600 dark:text-amber-400 gap-1.5">
+                        <span class="material-symbols-outlined text-4xl">description</span>
+                        <span class="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase">Doc Asset</span>
+                    </div>
+                    {% else %}
+                    <div class="flex flex-col items-center justify-center text-indigo-600 dark:text-indigo-400 gap-1.5">
+                        <span class="material-symbols-outlined text-4xl">attachment</span>
+                        <span class="text-[10px] font-mono text-slate-500 dark:text-slate-400 uppercase">File</span>
+                    </div>
+                    {% endif %}
+
+                    <!-- Hover Quick Preview Overlay -->
+                    <div class="absolute inset-0 bg-slate-900/60 dark:bg-indigo-950/60 backdrop-blur-xs opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2">
+                        <button 
+                            type="button" 
+                            onclick="event.stopPropagation(); openMediaDetailsModal({{ item.id }})" 
+                            class="p-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white shadow-lg transition-transform hover:scale-110" 
+                            title="Inspect & Edit"
+                        >
+                            <span class="material-symbols-outlined text-sm">visibility</span>
+                        </button>
+                        <button 
+                            type="button" 
+                            onclick="event.stopPropagation(); copyToClipboard('{{ item.file_url }}', 'File URL Copied!')" 
+                            class="p-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-900 dark:text-white border border-slate-200 dark:border-slate-700 shadow-lg transition-transform hover:scale-110" 
+                            title="Copy URL"
+                        >
+                            <span class="material-symbols-outlined text-sm">content_copy</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Asset Card Meta Details -->
+                <div class="p-2.5 border-t border-slate-200 dark:border-slate-800/80 bg-white dark:bg-slate-900/50">
+                    <div class="font-mono text-xs font-bold text-slate-900 dark:text-white truncate" title="{{ item.original_name }}">
+                        {{ item.original_name }}
+                    </div>
+                    <div class="flex items-center justify-between text-[10px] font-mono text-slate-500 dark:text-slate-400 mt-1">
+                        <span class="truncate">{{ item.formatted_size }}</span>
+                        {% if item.dimensions %}
+                        <span class="text-indigo-600 dark:text-indigo-400 truncate">{{ item.dimensions }}</span>
+                        {% else %}
+                        <span class="text-slate-400 dark:text-slate-500 truncate">{{ item.folder }}</span>
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- Empty State in Grid -->
+        <div class="py-16 px-4 text-center">
+            <div class="w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto mb-4">
+                <span class="material-symbols-outlined text-3xl">photo_library</span>
+            </div>
+            <h3 class="font-outfit text-lg font-bold text-slate-900 dark:text-white">No Media Files Found</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto mt-1 mb-6">
+                {% if current_search or current_type != 'all' or current_folder != 'all' %}
+                No files matched your current search filters. Try resetting the filters.
+                {% else %}
+                Your digital media library is currently empty. Upload images, SVGs, documents, or banners to get started.
+                {% endif %}
+            </p>
+            <div class="flex items-center justify-center gap-3">
+                {% if current_search or current_type != 'all' or current_folder != 'all' %}
+                <a href="{{ url_for('admin.media_management') }}" class="px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-white text-xs font-mono font-semibold border border-slate-200 dark:border-slate-700">
+                    Clear Filters
+                </a>
+                {% endif %}
+                <button onclick="openUploadMediaModal()" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-mono font-bold shadow-lg shadow-indigo-500/25">
+                    Upload Your First File
+                </button>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- ============================================== -->
+    <!-- 2. LIST VIEW MODE (Toggleable)                 -->
+    <!-- ============================================== -->
+    <div id="mediaListView" class="hidden overflow-x-auto">
+        {% if media_items and media_items|length > 0 %}
+        <table class="w-full text-left text-xs font-mono">
+            <thead class="bg-slate-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 text-[11px] uppercase tracking-wider">
+                <tr>
+                    <th class="py-3 px-4 w-10 text-center">#</th>
+                    <th class="py-3 px-4">Asset Preview</th>
+                    <th class="py-3 px-4">File Name & Alt</th>
+                    <th class="py-3 px-4">Type</th>
+                    <th class="py-3 px-4">Folder</th>
+                    <th class="py-3 px-4">Size</th>
+                    <th class="py-3 px-4">Dimensions</th>
+                    <th class="py-3 px-4">Uploaded</th>
+                    <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/60">
+                {% for item in media_items %}
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors group">
+                    <td class="py-3 px-4 text-center">
+                        <input 
+                            type="checkbox" 
+                            value="{{ item.id }}" 
+                            onchange="handleMediaItemSelect(this)" 
+                            class="media-select-checkbox w-4 h-4 rounded bg-white dark:bg-slate-950 border-slate-300 dark:border-slate-700 text-indigo-600 focus:ring-0 cursor-pointer"
+                        >
+                    </td>
+                    <td class="py-3 px-4">
+                        <div 
+                            onclick="openMediaDetailsModal({{ item.id }})" 
+                            class="w-12 h-12 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 overflow-hidden flex items-center justify-center cursor-pointer hover:border-indigo-500 transition-all flex-shrink-0"
+                        >
+                            {% if item.media_type in ['image', 'svg'] %}
+                            <img src="{{ item.file_url }}" alt="{{ item.alt_text }}" class="w-full h-full object-cover">
+                            {% elif item.media_type == 'video' %}
+                            <span class="material-symbols-outlined text-purple-600 dark:text-purple-400 text-xl">movie</span>
+                            {% elif item.media_type == 'document' %}
+                            <span class="material-symbols-outlined text-amber-600 dark:text-amber-400 text-xl">description</span>
+                            {% else %}
+                            <span class="material-symbols-outlined text-indigo-600 dark:text-indigo-400 text-xl">attachment</span>
+                            {% endif %}
+                        </div>
+                    </td>
+                    <td class="py-3 px-4">
+                        <div class="font-bold text-slate-900 dark:text-white text-xs truncate max-w-xs cursor-pointer hover:text-indigo-600 dark:hover:text-indigo-400" onclick="openMediaDetailsModal({{ item.id }})">
+                            {{ item.original_name }}
+                        </div>
+                        <div class="text-[10px] text-slate-500 dark:text-slate-400 truncate max-w-xs mt-0.5">
+                            {{ item.alt_text or 'No alt text provided' }}
+                        </div>
+                    </td>
+                    <td class="py-3 px-4">
+                        <span class="px-2 py-0.5 rounded-md bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 text-indigo-700 dark:text-indigo-300 text-[10px] uppercase font-bold">
+                            {{ item.media_type }}
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 text-slate-700 dark:text-slate-300">
+                        <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[10px]">
+                            {{ item.folder }}
+                        </span>
+                    </td>
+                    <td class="py-3 px-4 text-slate-600 dark:text-slate-400">{{ item.formatted_size }}</td>
+                    <td class="py-3 px-4 text-slate-600 dark:text-slate-400">{{ item.dimensions or '&mdash;'|safe }}</td>
+                    <td class="py-3 px-4 text-slate-500 text-[11px]">{{ item.created_at[:10] if item.created_at else 'Recent' }}</td>
+                    <td class="py-3 px-4 text-right">
+                        <div class="flex items-center justify-end gap-1.5">
+                            <button 
+                                onclick="copyToClipboard('{{ item.file_url }}', 'File URL Copied!')" 
+                                class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-900 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 shadow-sm" 
+                                title="Copy URL"
+                            >
+                                <span class="material-symbols-outlined text-sm">content_copy</span>
+                            </button>
+                            <button 
+                                onclick="openMediaDetailsModal({{ item.id }})" 
+                                class="p-1.5 rounded-lg bg-indigo-50 dark:bg-indigo-600/20 hover:bg-indigo-100 dark:hover:bg-indigo-600/40 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30 shadow-sm" 
+                                title="Edit & Inspect"
+                            >
+                                <span class="material-symbols-outlined text-sm">edit</span>
+                            </button>
+                            <button 
+                                onclick="confirmSingleDelete({{ item.id }}, '{{ item.original_name }}')" 
+                                class="p-1.5 rounded-lg bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/20 shadow-sm" 
+                                title="Delete"
+                            >
+                                <span class="material-symbols-outlined text-sm">delete</span>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+        {% endif %}
+    </div>
+
+</div>

@@ -1,0 +1,316 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="/tool/html-viewer/styles.css" rel="stylesheet"/>
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  .glass-card {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: 1.25rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  }
+  .code-textarea {
+    font-family: 'JetBrains Mono', 'Fira Code', monospace;
+    tab-size: 2;
+  }
+</style>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-8 w-full max-w-7xl mx-auto">
+
+  <!-- TOP ACTION BAR: URL PROXY FETCHER & FILE UPLOAD -->
+  <div class="max-w-4xl mx-auto glass-card p-4 sm:p-5 shadow-lg shadow-indigo-500/5 border border-slate-200/80 transition-all">
+  <!-- WORKSPACE CARD HEADING -->
+  <div class="tool-workspace-header">
+    <div class="tool-workspace-title">
+      <div class="tool-workspace-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+      </div>
+      <span>HTML Viewer & Live Sandbox</span>
+    </div>
+    <div class="tool-workspace-pill">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Ready</span>
+    </div>
+  </div>
+
+    <div class="flex flex-col md:flex-row items-center gap-3">
+      <!-- Fetch Web URL Form -->
+      <form id="fetch-url-form" class="w-full flex flex-col sm:flex-row gap-2.5">
+        <div class="relative flex-1">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+            <i data-lucide="globe" class="w-4 h-4 text-indigo-500"></i>
+          </div>
+          <input type="text" id="url-input" class="w-full pl-10 pr-4 py-3 rounded-xl text-xs sm:text-sm text-slate-800 placeholder-slate-400 font-medium border border-slate-200 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition bg-white" placeholder="Paste website URL to inspect HTML (e.g. https://example.com)..." />
+        </div>
+        <button type="submit" id="fetch-url-btn" class="px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all duration-200 shrink-0 shadow-md shadow-indigo-500/20 active:scale-95 cursor-pointer">
+          <i data-lucide="eye" class="w-4 h-4" id="fetch-btn-icon"></i>
+          <span id="fetch-btn-text">View HTML</span>
+        </button>
+      </form>
+      <input type="file" id="file-input" accept=".html,.htm,.txt" class="hidden" />
+    </div>
+
+    <!-- Active File Badge -->
+    <div id="file-indicator" class="hidden items-center justify-between mt-3 text-xs bg-indigo-50 text-indigo-800 p-2.5 rounded-xl border border-indigo-200 animate-fadeIn">
+      <div class="flex items-center gap-2 font-semibold">
+        <i data-lucide="file-check" class="w-4 h-4 text-indigo-600"></i>
+        <span id="active-file-name">Loaded File</span>
+      </div>
+      <button type="button" id="clear-file-btn" class="text-indigo-600 hover:text-red-600 transition font-bold">
+        Clear
+      </button>
+    </div>
+
+    <!-- URL Error Message -->
+    <div id="url-error" class="hidden mt-3 text-xs font-semibold text-red-600 bg-red-50 p-2.5 rounded-xl border border-red-200 flex items-center gap-2 animate-fadeIn">
+      <i data-lucide="alert-circle" class="w-4 h-4 text-red-500 shrink-0"></i>
+      <span id="url-error-text"></span>
+    </div>
+  </div>
+
+  <!-- WORKSPACE MAIN CANVAS (2-COLUMN CODE PLAYGROUND) -->
+  <div id="workspace-container" class="grid grid-cols-1 lg:grid-cols-12 gap-6 relative">
+    
+    <!-- Drag & Drop Visual Overlay -->
+    <div id="drag-drop-overlay" class="hidden absolute inset-0 z-40 bg-indigo-900/60 backdrop-blur-md rounded-2xl flex flex-col items-center justify-center text-white border-2 border-dashed border-white pointer-events-none">
+      <i data-lucide="upload" class="w-12 h-12 mb-2 animate-bounce"></i>
+      <h3 class="text-xl font-extrabold">Drop HTML file to load instantly</h3>
+    </div>
+
+    <!-- LEFT COLUMN: CODE EDITOR -->
+    <div id="editor-column" class="col-span-12 lg:col-span-6 flex flex-col glass-card rounded-2xl border border-slate-200/80 shadow-md overflow-hidden min-h-[580px]">
+      
+      <!-- Editor Header Tabs -->
+      <div class="bg-slate-100/90 border-b border-slate-200/80 px-4 py-2.5 flex items-center justify-between flex-wrap gap-2">
+        <div class="flex items-center gap-1">
+          <button id="tab-html" class="px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition bg-indigo-600 text-white shadow-xs">
+            <i data-lucide="file-code" class="w-3.5 h-3.5"></i>
+            <span>HTML</span>
+            <span id="badge-html" class="text-[10px] opacity-75">(0)</span>
+          </button>
+          <button id="tab-css" class="px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition text-slate-600 hover:bg-slate-200/70">
+            <i data-lucide="palette" class="w-3.5 h-3.5"></i>
+            <span>CSS</span>
+            <span id="badge-css" class="text-[10px] opacity-75">(0)</span>
+          </button>
+          <button id="tab-js" class="px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition text-slate-600 hover:bg-slate-200/70">
+            <i data-lucide="terminal" class="w-3.5 h-3.5"></i>
+            <span>JS</span>
+            <span id="badge-js" class="text-[10px] opacity-75">(0)</span>
+          </button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="editor-upload-btn" class="flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition border border-indigo-200" title="Upload .html File">
+            <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+            <span>Upload</span>
+          </button>
+          <button id="clear-code-btn" class="text-slate-500 hover:text-red-600 p-1.5 rounded-lg hover:bg-slate-200/60 transition" title="Clear Tab Code">
+            <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Code Textarea -->
+      <div class="relative flex-1 bg-slate-900 text-slate-100 p-4 overflow-hidden flex flex-col">
+        <textarea id="code-editor" placeholder="Enter your HTML code here..." class="w-full flex-1 min-h-[460px] bg-transparent text-slate-100 focus:outline-none resize-none leading-relaxed code-textarea text-xs sm:text-sm" spellcheck="false"></textarea>
+      </div>
+
+      <!-- Editor Footer Stats -->
+      <div class="bg-slate-950 text-slate-400 px-4 py-2 text-[11px] font-mono flex items-center justify-between border-t border-slate-800">
+        <div class="flex items-center gap-4">
+          <span>Lines: <strong id="stat-lines" class="text-slate-200">0</strong></span>
+          <span>Chars: <strong id="stat-chars" class="text-slate-200">0</strong></span>
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+          <span>Live Real-Time Sync</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- RIGHT COLUMN: LIVE REAL-TIME PREVIEW CANVAS -->
+    <div id="preview-column" class="col-span-12 lg:col-span-6 flex flex-col glass-card rounded-2xl border border-slate-200/80 shadow-md overflow-hidden min-h-[580px]">
+      
+      <!-- Preview Header & Viewport Controls -->
+      <div class="bg-slate-100/90 border-b border-slate-200/80 px-4 py-2 flex items-center justify-between flex-wrap gap-2">
+        <div class="flex items-center gap-1.5">
+          <span class="text-xs font-bold text-slate-700 flex items-center gap-1.5 mr-2">
+            <i data-lucide="eye" class="w-3.5 h-3.5 text-indigo-600"></i>
+            Preview
+          </span>
+
+          <!-- Viewport Mode Buttons -->
+          <div class="flex items-center bg-slate-200/80 p-0.5 rounded-lg">
+            <button id="viewport-desktop" class="p-1.5 rounded-md transition bg-indigo-100 text-indigo-700 font-bold" title="Desktop Viewport (100%)">
+              <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
+            </button>
+            <button id="viewport-tablet" class="p-1.5 rounded-md transition text-slate-500 hover:text-slate-800" title="Tablet Viewport (768px)">
+              <i data-lucide="tablet" class="w-3.5 h-3.5"></i>
+            </button>
+            <button id="viewport-mobile" class="p-1.5 rounded-md transition text-slate-500 hover:text-slate-800" title="Mobile Viewport (375px)">
+              <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+            </button>
+          </div>
+        </div>
+
+        <!-- Preview Action Buttons -->
+        <div class="flex items-center gap-1">
+          <button id="copy-code-btn" class="p-1.5 rounded-lg text-slate-600 hover:bg-slate-200 transition" title="Copy Full Rendered HTML">
+            <i data-lucide="copy" class="w-4 h-4"></i>
+          </button>
+          <button id="download-btn" class="p-1.5 rounded-lg text-slate-600 hover:bg-slate-200 transition" title="Download .html File">
+            <i data-lucide="download" class="w-4 h-4"></i>
+          </button>
+          <button id="new-tab-btn" class="p-1.5 rounded-lg text-slate-600 hover:bg-slate-200 transition" title="Open in Full New Tab">
+            <i data-lucide="external-link" class="w-4 h-4"></i>
+          </button>
+          <button id="toggle-console-btn" class="p-1.5 rounded-lg text-slate-600 hover:bg-slate-200 transition relative" title="Toggle JS Console Log Drawer">
+            <i data-lucide="terminal" class="w-4 h-4"></i>
+            <span id="console-badge" class="hidden absolute top-0 right-0 w-2 h-2 rounded-full bg-indigo-600 ring-2 ring-white"></span>
+          </button>
+          <button id="fullscreen-btn" class="p-1.5 rounded-lg text-slate-600 hover:bg-slate-200 transition" title="Toggle Fullscreen Preview">
+            <i data-lucide="maximize-2" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Iframe Preview Wrapper -->
+      <div class="flex-1 bg-slate-100 p-3 flex items-center justify-center overflow-auto">
+        <div id="preview-frame-container" class="bg-white shadow-xl transition-all duration-300 rounded-xl overflow-hidden border border-slate-300 w-full h-full min-h-[500px]">
+          <iframe id="preview-iframe" class="w-full h-full border-0 min-h-[500px] bg-white" sandbox="allow-scripts allow-modals allow-same-origin allow-forms allow-popups allow-downloads"></iframe>
+        </div>
+      </div>
+
+      <!-- JS Console Drawer -->
+      <div id="console-drawer" class="hidden bg-slate-900 border-t border-slate-800 text-slate-100 text-xs font-mono max-h-48 overflow-y-auto flex flex-col">
+        <div class="bg-slate-950 px-4 py-1.5 flex items-center justify-between border-b border-slate-800 text-[11px] text-slate-400">
+          <div class="flex items-center gap-2">
+            <i data-lucide="terminal" class="w-3.5 h-3.5 text-indigo-400"></i>
+            <span>Interactive JS Console (<span id="console-count">0</span> logs)</span>
+          </div>
+          <button id="clear-console-btn" class="hover:text-red-400 transition text-[10px] uppercase font-bold">
+            Clear
+          </button>
+        </div>
+        <div id="console-logs-list" class="p-3 space-y-1 overflow-y-auto">
+          <div class="text-slate-600 italic">No console logs intercepted yet.</div>
+        </div>
+      </div>
+
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}
+
+{% block seo_content %}
+<div class="w-full max-w-7xl mx-auto mt-16 space-y-16">
+  
+  <!-- 3 SIMPLE STEPS -->
+  <div>
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+        Simple Workflow
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">
+        How to use HTML Viewer in 3 Simple Steps
+      </h2>
+      <p class="text-slate-600 text-sm mt-2">
+        Instant real-time HTML editing, live rendering, and testing without setting up local dev servers.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      <div class="glass-card rounded-2xl p-6 relative overflow-hidden group hover:-translate-y-1 transition duration-300 shadow-xs hover:shadow-md">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-r from-indigo-500 to-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-md">
+            <i data-lucide="code-2" class="w-6 h-6"></i>
+          </div>
+          <span class="text-4xl font-extrabold text-slate-200 group-hover:text-indigo-200 transition">01</span>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">Enter or Paste HTML Code</h3>
+        <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+          Type or paste your HTML, CSS, and JavaScript code into the multi-tab editor. Alternatively, click "View HTML" to inspect any external web page URL via Python proxy.
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 relative overflow-hidden group hover:-translate-y-1 transition duration-300 shadow-xs hover:shadow-md">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-r from-violet-500 to-violet-600 text-white flex items-center justify-center font-bold text-lg shadow-md">
+            <i data-lucide="eye" class="w-6 h-6"></i>
+          </div>
+          <span class="text-4xl font-extrabold text-slate-200 group-hover:text-indigo-200 transition">02</span>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">Live Real-Time Rendering</h3>
+        <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+          Watch your web layout instantly render in the real-time canvas preview. Switch between Desktop, Tablet (768px), and Mobile (375px) viewports effortlessly.
+        </p>
+      </div>
+
+      <div class="glass-card rounded-2xl p-6 relative overflow-hidden group hover:-translate-y-1 transition duration-300 shadow-xs hover:shadow-md">
+        <div class="flex items-center justify-between mb-4">
+          <div class="w-12 h-12 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 text-white flex items-center justify-center font-bold text-lg shadow-md">
+            <i data-lucide="zap" class="w-6 h-6"></i>
+          </div>
+          <span class="text-4xl font-extrabold text-slate-200 group-hover:text-indigo-200 transition">03</span>
+        </div>
+        <h3 class="text-lg font-bold text-slate-900 mb-2">Copy, Export & Debug</h3>
+        <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">
+          Inspect JS console outputs live, copy the compiled HTML code, or download your standalone `.html` file with zero history saved on servers.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- FAQ SECTION -->
+  <div>
+    <div class="text-center max-w-2xl mx-auto mb-10">
+      <span class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+        Got Questions?
+      </span>
+      <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">
+        Frequently Asked Questions
+      </h2>
+    </div>
+
+    <div class="max-w-3xl mx-auto space-y-4">
+      <div class="glass-card rounded-2xl border border-slate-200/80 overflow-hidden">
+        <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base hover:bg-slate-50/50 transition">
+          <span>Can I inspect live websites through this tool?</span>
+          <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 transition-transform"></i>
+        </button>
+        <div class="faq-answer hidden px-6 pb-4 pt-1 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-100">
+          Yes! Simply paste any public URL into the "Paste website URL" input bar and click "View HTML". Our backend securely fetches the target page HTML source code for inspection and testing.
+        </div>
+      </div>
+
+      <div class="glass-card rounded-2xl border border-slate-200/80 overflow-hidden">
+        <button type="button" class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base hover:bg-slate-50/50 transition">
+          <span>Is my code sent to or saved on a remote server?</span>
+          <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 transition-transform"></i>
+        </button>
+        <div class="faq-answer hidden px-6 pb-4 pt-1 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-100">
+          No! All HTML, CSS, and JS code entered in the editor is evaluated locally in your browser memory via sandboxed iframes. Zero code is logged or stored.
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/html-viewer/app.js"></script>
+<script>
+  // Initialize Lucide Icons after render
+  if (window.lucide) {
+    lucide.createIcons();
+  }
+</script>
+{% endblock %}

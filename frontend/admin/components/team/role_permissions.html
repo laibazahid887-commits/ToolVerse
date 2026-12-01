@@ -1,0 +1,293 @@
+<!-- ROLE PERMISSIONS & SECTION VISIBILITY CONTROL (GENUINE TOOLVERSE ADMIN SECTIONS) -->
+<div class="glass-card rounded-3xl p-6 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800/80 space-y-5 shadow-sm dark:shadow-2xl">
+    
+    <!-- Header with Title & Action Controls -->
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800/80">
+        <div class="space-y-1">
+            <h2 class="font-outfit text-base sm:text-lg font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+                <span class="material-symbols-outlined text-cyan-500 text-xl">shield_person</span>
+                <span>Role Permissions & Section Visibility</span>
+            </h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400">
+                Select a role and tick which admin sections should be visible and accessible for that role.
+            </p>
+        </div>
+
+        <!-- Select All / Deselect All Action Buttons -->
+        <div class="flex items-center gap-2 self-start md:self-auto">
+            <button 
+                type="button" 
+                onclick="selectAllPermissions(true)" 
+                class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700/80 text-slate-700 dark:text-slate-300 text-[11px] font-semibold transition-all cursor-pointer"
+            >
+                Select All
+            </button>
+            <button 
+                type="button" 
+                onclick="selectAllPermissions(false)" 
+                class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-300 dark:border-slate-700/80 text-slate-700 dark:text-slate-300 text-[11px] font-semibold transition-all cursor-pointer"
+            >
+                Deselect All
+            </button>
+        </div>
+    </div>
+
+    <!-- Role Switcher Tabs (Horizontal Pills) -->
+    <div class="flex flex-wrap items-center gap-2 pt-1" id="roleSelectorTabs">
+        <button 
+            type="button" 
+            onclick="switchRoleTab('admin')" 
+            id="tab-role-admin" 
+            class="role-tab-btn active px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer bg-cyan-600 dark:bg-cyan-500 text-white dark:text-slate-950 shadow-md shadow-cyan-500/20"
+        >
+            <span>🛡️</span>
+            <span>Admin</span>
+        </button>
+
+        <button 
+            type="button" 
+            onclick="switchRoleTab('editor')" 
+            id="tab-role-editor" 
+            class="role-tab-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer bg-slate-100 dark:bg-slate-800/70 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300"
+        >
+            <span>✏️</span>
+            <span>Editor</span>
+        </button>
+
+        <button 
+            type="button" 
+            onclick="switchRoleTab('author')" 
+            id="tab-role-author" 
+            class="role-tab-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer bg-slate-100 dark:bg-slate-800/70 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300"
+        >
+            <span>📝</span>
+            <span>Author</span>
+        </button>
+
+        <button 
+            type="button" 
+            onclick="switchRoleTab('social media manager')" 
+            id="tab-role-social media manager" 
+            class="role-tab-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer bg-slate-100 dark:bg-slate-800/70 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300"
+        >
+            <span>📱</span>
+            <span>Social Media Manager</span>
+        </button>
+
+        <button 
+            type="button" 
+            onclick="switchRoleTab('super admin')" 
+            id="tab-role-super admin" 
+            class="role-tab-btn px-4 py-2 rounded-xl text-xs font-semibold transition-all flex items-center gap-1.5 cursor-pointer bg-slate-100 dark:bg-slate-800/70 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-700/60 text-slate-700 dark:text-slate-300"
+        >
+            <span>👑</span>
+            <span>Super Admin</span>
+        </button>
+    </div>
+
+    <!-- ORIGINAL 13 ADMIN SECTIONS RESPONSIVE GRID -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5 pt-2" id="permissionsGrid">
+        
+        <!-- 1. Command Dashboard -->
+        <label class="permission-card flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 hover:border-cyan-500/50 transition-all cursor-pointer select-none group">
+            <input type="checkbox" name="perm_section" value="dashboard" class="mt-0.5 w-4 h-4 rounded text-cyan-600 dark:text-cyan-500 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 focus:ring-cyan-500 cursor-pointer transition-colors"/>
+            <div class="space-y-0.5">
+                <div class="text-xs font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
+                    <span>📊</span>
+                    <span>Command Dashboard</span>
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-sans">
+                    Real-time metrics, overview traffic, tool telemetry & activity launchpad
+                </p>
+            </div>
+        </label>
+
+        <!-- 2. Tools Directory -->
+        <label class="permission-card flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 hover:border-cyan-500/50 transition-all cursor-pointer select-none group">
+            <input type="checkbox" name="perm_section" value="tools" class="mt-0.5 w-4 h-4 rounded text-cyan-600 dark:text-cyan-500 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 focus:ring-cyan-500 cursor-pointer transition-colors"/>
+            <div class="space-y-0.5">
+                <div class="text-xs font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
+                    <span>🛠️</span>
+                    <span>Tools Directory</span>
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-sans">
+                    64 interactive tools, execution stats, speed benchmarks & status toggles
+                </p>
+            </div>
+        </label>
+
+        <!-- 3. Category Hubs -->
+        <label class="permission-card flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 hover:border-cyan-500/50 transition-all cursor-pointer select-none group">
+            <input type="checkbox" name="perm_section" value="categories" class="mt-0.5 w-4 h-4 rounded text-cyan-600 dark:text-cyan-500 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 focus:ring-cyan-500 cursor-pointer transition-colors"/>
+            <div class="space-y-0.5">
+                <div class="text-xs font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
+                    <span>🏷️</span>
+                    <span>Category Hubs</span>
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-sans">
+                    Tool category taxonomies, topic icons, slugs & navigation display
+                </p>
+            </div>
+        </label>
+
+        <!-- 4. Pages & Visual Builder -->
+        <label class="permission-card flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 hover:border-cyan-500/50 transition-all cursor-pointer select-none group">
+            <input type="checkbox" name="perm_section" value="pages" class="mt-0.5 w-4 h-4 rounded text-cyan-600 dark:text-cyan-500 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 focus:ring-cyan-500 cursor-pointer transition-colors"/>
+            <div class="space-y-0.5">
+                <div class="text-xs font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
+                    <span>📄</span>
+                    <span>Main Pages & Builder</span>
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-sans">
+                    Live Visual Page Editor, landing pages, SEO keywords & meta tag updates
+                </p>
+            </div>
+        </label>
+
+        <!-- 5. Navigation Menus -->
+        <label class="permission-card flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 hover:border-cyan-500/50 transition-all cursor-pointer select-none group">
+            <input type="checkbox" name="perm_section" value="menus" class="mt-0.5 w-4 h-4 rounded text-cyan-600 dark:text-cyan-500 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 focus:ring-cyan-500 cursor-pointer transition-colors"/>
+            <div class="space-y-0.5">
+                <div class="text-xs font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
+                    <span>📑</span>
+                    <span>Navigation Menus</span>
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-sans">
+                    Navigation bar and footer menu link hierarchy builder
+                </p>
+            </div>
+        </label>
+
+        <!-- 6. Users & Subscriptions -->
+        <label class="permission-card flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 hover:border-cyan-500/50 transition-all cursor-pointer select-none group">
+            <input type="checkbox" name="perm_section" value="users" class="mt-0.5 w-4 h-4 rounded text-cyan-600 dark:text-cyan-500 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 focus:ring-cyan-500 cursor-pointer transition-colors"/>
+            <div class="space-y-0.5">
+                <div class="text-xs font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
+                    <span>👥</span>
+                    <span>Users & Subscriptions</span>
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-sans">
+                    Registered users, daily usage limits, account plans & user profiles
+                </p>
+            </div>
+        </label>
+
+        <!-- 7. Users & Roles (Access Control) -->
+        <label class="permission-card flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 hover:border-cyan-500/50 transition-all cursor-pointer select-none group">
+            <input type="checkbox" name="perm_section" value="team" class="mt-0.5 w-4 h-4 rounded text-cyan-600 dark:text-cyan-500 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 focus:ring-cyan-500 cursor-pointer transition-colors"/>
+            <div class="space-y-0.5">
+                <div class="text-xs font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
+                    <span>🛡️</span>
+                    <span>Users & Roles</span>
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-sans">
+                    Team user profiles, security invitations, and permission controls
+                </p>
+            </div>
+        </label>
+
+        <!-- 8. Blog Posts -->
+        <label class="permission-card flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 hover:border-cyan-500/50 transition-all cursor-pointer select-none group">
+            <input type="checkbox" name="perm_section" value="blog" class="mt-0.5 w-4 h-4 rounded text-cyan-600 dark:text-cyan-500 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 focus:ring-cyan-500 cursor-pointer transition-colors"/>
+            <div class="space-y-0.5">
+                <div class="text-xs font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
+                    <span>✍️</span>
+                    <span>Blog Posts</span>
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-sans">
+                    Publish articles, AI content generator, and blog posts database
+                </p>
+            </div>
+        </label>
+
+        <!-- 9. Sitemap & SEO -->
+        <label class="permission-card flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 hover:border-cyan-500/50 transition-all cursor-pointer select-none group">
+            <input type="checkbox" name="perm_section" value="sitemap" class="mt-0.5 w-4 h-4 rounded text-cyan-600 dark:text-cyan-500 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 focus:ring-cyan-500 cursor-pointer transition-colors"/>
+            <div class="space-y-0.5">
+                <div class="text-xs font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
+                    <span>🗺️</span>
+                    <span>Sitemap</span>
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-sans">
+                    XML sitemap configuration and Google indexing controls
+                </p>
+            </div>
+        </label>
+
+        <!-- 10. Code Injector -->
+        <label class="permission-card flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 hover:border-cyan-500/50 transition-all cursor-pointer select-none group">
+            <input type="checkbox" name="perm_section" value="code_injector" class="mt-0.5 w-4 h-4 rounded text-cyan-600 dark:text-cyan-500 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 focus:ring-cyan-500 cursor-pointer transition-colors"/>
+            <div class="space-y-0.5">
+                <div class="text-xs font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
+                    <span>💉</span>
+                    <span>Code Injections</span>
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-sans">
+                    Custom header and footer HTML, Google Analytics, and tracking tags
+                </p>
+            </div>
+        </label>
+
+        <!-- 11. Redirects & 301 Rules -->
+        <label class="permission-card flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 hover:border-cyan-500/50 transition-all cursor-pointer select-none group">
+            <input type="checkbox" name="perm_section" value="redirects" class="mt-0.5 w-4 h-4 rounded text-cyan-600 dark:text-cyan-500 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 focus:ring-cyan-500 cursor-pointer transition-colors"/>
+            <div class="space-y-0.5">
+                <div class="text-xs font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
+                    <span>🔀</span>
+                    <span>Redirects</span>
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-sans">
+                    Manage 301 permanent and 302 SEO canonical redirects
+                </p>
+            </div>
+        </label>
+
+        <!-- 12. Media Library -->
+        <label class="permission-card flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 hover:border-cyan-500/50 transition-all cursor-pointer select-none group">
+            <input type="checkbox" name="perm_section" value="media" class="mt-0.5 w-4 h-4 rounded text-cyan-600 dark:text-cyan-500 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 focus:ring-cyan-500 cursor-pointer transition-colors"/>
+            <div class="space-y-0.5">
+                <div class="text-xs font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
+                    <span>🖼️</span>
+                    <span>Media Library</span>
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-sans">
+                    Server asset uploads, blog photos, and platform graphics
+                </p>
+            </div>
+        </label>
+
+        <!-- 13. Global Platform Settings -->
+        <label class="permission-card flex items-start gap-3 p-3.5 rounded-2xl bg-slate-50/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 hover:border-cyan-500/50 transition-all cursor-pointer select-none group">
+            <input type="checkbox" name="perm_section" value="settings" class="mt-0.5 w-4 h-4 rounded text-cyan-600 dark:text-cyan-500 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 focus:ring-cyan-500 cursor-pointer transition-colors"/>
+            <div class="space-y-0.5">
+                <div class="text-xs font-bold text-slate-900 dark:text-slate-100 flex items-center gap-1.5">
+                    <span>⚙️</span>
+                    <span>Global Settings</span>
+                </div>
+                <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-sans">
+                    Site identity, brand logo, contact details, and SEO defaults
+                </p>
+            </div>
+        </label>
+
+    </div>
+
+    <!-- Footer Action Bar with Save Button -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pt-4 border-t border-slate-200 dark:border-slate-800/80">
+        <div class="text-xs text-slate-500 dark:text-slate-400 font-mono">
+            Only ticked sections will be displayed in the sidebar for users with role: 
+            <strong id="activeRoleLabel" class="text-cyan-600 dark:text-cyan-400 font-bold text-sm">Admin</strong>
+        </div>
+
+        <button 
+            type="button" 
+            onclick="saveRolePermissions()" 
+            id="saveRolePermissionsBtn" 
+            class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-cyan-600 via-sky-600 to-blue-600 hover:from-cyan-500 hover:via-sky-500 hover:to-blue-500 text-white font-mono font-bold text-xs shadow-lg shadow-cyan-500/25 transition-all inline-flex items-center justify-center gap-2 cursor-pointer hover:scale-[1.02]"
+        >
+            <span class="material-symbols-outlined text-sm">save</span>
+            <span>Save Role Permissions</span>
+        </button>
+    </div>
+
+</div>

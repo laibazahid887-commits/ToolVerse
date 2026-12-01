@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Content Engine — ToolVerse Admin{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    {% include "admin/components/blog_posts/header_actions.html" %}
+    {% include "admin/components/blog_posts/kpi_metrics.html" %}
+    {% include "admin/components/blog_posts/posts_table.html" %}
+</div>
+
+{% include "admin/components/blog_posts/delete_modal.html" %}
+{% endblock %}
+
+{% block extra_scripts %}
+{% include "admin/components/blog_posts/posts_scripts.html" %}
+{% endblock %}

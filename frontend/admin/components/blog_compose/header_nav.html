@@ -1,0 +1,51 @@
+<!-- Blog Compose Hero Banner & Navigation -->
+<div class="relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-white/5 p-5 sm:p-6 shadow-xl dark:shadow-2xl backdrop-blur-xl">
+    <!-- Ambient Background Glow Orbs -->
+    <div class="absolute -top-12 -right-12 w-64 h-64 rounded-full bg-indigo-500/10 dark:bg-indigo-600/15 blur-3xl pointer-events-none"></div>
+    <div class="absolute -bottom-12 -left-12 w-64 h-64 rounded-full bg-purple-500/10 dark:bg-purple-600/10 blur-3xl pointer-events-none"></div>
+
+    <div class="relative z-10 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        
+        <!-- Left Side: Back Button & Title -->
+        <div class="flex items-center gap-4">
+            <a href="{{ url_for('admin.blog_management') }}" class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-all shadow-sm flex-shrink-0" title="Back to Content Engine">
+                <span class="material-symbols-outlined text-xl">arrow_back</span>
+            </a>
+            
+            <div class="space-y-1">
+                <div class="flex items-center gap-3 flex-wrap">
+                    <h1 class="font-outfit text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                        {% if post %}Edit Intelligence Article{% else %}Compose Intelligence Article{% endif %}
+                    </h1>
+                    <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-purple-50 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/25 text-purple-600 dark:text-purple-300 text-xs font-mono font-semibold backdrop-blur-md shadow-sm">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>Gemini AI Engine Active</span>
+                    </span>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400">
+                    Author, optimize with AI assistance, and deploy high-conversion technical articles for ToolVerse.
+                </p>
+            </div>
+        </div>
+
+        <!-- Right Side: Preview & Actions -->
+        <div class="flex items-center gap-2.5 flex-wrap">
+            <button 
+                type="button" 
+                onclick="openArticlePreviewModal()" 
+                class="px-4 py-2.5 rounded-2xl bg-indigo-50 dark:bg-indigo-950/40 hover:bg-indigo-100 dark:hover:bg-indigo-900/50 border border-indigo-200/80 dark:border-indigo-500/30 text-indigo-700 dark:text-indigo-300 text-xs sm:text-sm font-semibold transition-all inline-flex items-center gap-2 shadow-sm hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+            >
+                <span class="material-symbols-outlined text-base text-indigo-500 dark:text-indigo-400">visibility</span>
+                <span>Preview Draft</span>
+            </button>
+            
+            {% if post %}
+            <a href="{{ url_for('user.blog_detail', slug=post.slug) }}" target="_blank" class="px-4 py-2.5 rounded-2xl bg-white dark:bg-slate-950/70 hover:bg-slate-50 dark:hover:bg-slate-800/90 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white text-xs sm:text-sm font-semibold transition-all inline-flex items-center gap-2 shadow-sm hover:scale-[1.02] active:scale-[0.98]">
+                <span class="material-symbols-outlined text-base text-cyan-500 dark:text-cyan-400">open_in_new</span>
+                <span>Live Web Page</span>
+            </a>
+            {% endif %}
+        </div>
+
+    </div>
+</div>

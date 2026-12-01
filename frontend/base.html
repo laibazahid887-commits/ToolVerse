@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>{% block title %}{{ app_name }}{% endblock %}</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin/>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet"/>
+    <!-- Material Symbols (display=block to prevent ligature text flicker) -->
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=block" rel="stylesheet"/>
+
+    <!-- Tailwind CSS (JIT CDN) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        navy: {
+                            DEFAULT: '#292337',
+                            50: '#F0EBFA',
+                            100: '#EAE4F8',
+                            800: '#292337',
+                            900: '#211D30',
+                            950: '#171522',
+                        },
+                        teal: {
+                            DEFAULT: '#087F8C',
+                            50: '#F0EBFA',
+                            100: '#EAE4F8',
+                            200: '#E0D7F0',
+                            500: '#25B8C4',
+                            600: '#087F8C',
+                            700: '#066772',
+                            800: '#292337',
+                        },
+                        page: '#F5F1FC',
+                        card: '#FFFFFF',
+                        border: '#E0D7F0',
+                        brand: {
+                            50: '#F0EBFA',
+                            100: '#EAE4F8',
+                            400: '#25B8C4',
+                            500: '#087F8C',
+                            600: '#087F8C',
+                            700: '#066772',
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        outfit: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Core Global Custom CSS & Anti-Flicker Architecture -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+    <!-- Dedicated Admin UI System Stylesheet -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/admin.css') }}?v=1.0.0"/>
+
+    <!-- Theme State Anti-Flicker Initializer (Defaults to Modern SaaS Light Theme) -->
+    <script>
+        (function() {
+            try {
+                const savedTheme = localStorage.getItem('toolverse_theme') || localStorage.getItem('tv_admin_theme') || 'light';
+                if (savedTheme === 'dark') {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.classList.remove('light');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    document.documentElement.classList.add('light');
+                }
+            } catch(e) {}
+        })();
+    </script>
+
+    {% block extra_head %}{% endblock %}
+    {% if custom_css_code %}
+    <style id="tv-admin-injected-custom-css">
+    {{ custom_css_code|safe }}
+    </style>
+    {% endif %}
+    {% if head_code %}
+    {{ head_code|safe }}
+    {% endif %}
+</head>
+<body class="preload min-h-screen flex flex-col antialiased bg-[#F5F1FC] text-[#292337] selection:bg-[#087F8C] selection:text-white">
+    {% if body_start_code %}
+    {{ body_start_code|safe }}
+    {% endif %}
+
+    <!-- Backdrop Overlay for Mobile Sidebar Drawer -->
+    <div id="adminSidebarBackdrop" onclick="toggleMobileAdminSidebar(false)" class="fixed inset-0 bg-black/70 backdrop-blur-sm z-30 hidden md:hidden transition-opacity"></div>
+
+    <div class="flex flex-1 min-h-screen">
+        
+        <!-- SIDEBAR -->
+        {% include "components/sidebar.html" %}
+
+        <!-- MAIN CONTENT WORKSPACE (collapsible with icon-only sidebar) -->
+        <main id="adminMainContent" class="flex-1 min-w-0 ml-0 md:ml-60 p-3.5 sm:p-5 lg:p-6 space-y-6 max-w-full transition-all duration-300 w-full overflow-x-hidden">
+            <!-- FLOATING ELEGANT TOP BAR -->
+            {% include "components/header.html" %}
+
+            <!-- PAGE CONTENT INJECTION -->
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+
+    <!-- GLOBAL MODALS & TOAST -->
+    {% include "components/modals.html" %}
+    {% include "components/toast.html" %}
+
+    <!-- GLOBAL MAIN JS -->
+    <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+
+    {% block extra_scripts %}{% endblock %}
+    {% if body_end_code %}
+    {{ body_end_code|safe }}
+    {% endif %}
+</body>
+</html>

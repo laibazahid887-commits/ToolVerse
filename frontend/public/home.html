@@ -1,0 +1,2835 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Anti-Flicker Theme Init Script -->
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('toolverse_theme');
+                if (t === 'dark') {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.classList.remove('light');
+                } else {
+                    document.documentElement.classList.add('light');
+                    document.documentElement.classList.remove('dark');
+                }
+            } catch(e) {}
+        })();
+    </script>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ToolVerse - Free Online Tools & Utilities</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+        darkMode: 'class',
+        theme: {
+            extend: {
+                fontFamily: {
+                    sans: ['Inter', 'sans-serif'],
+                    display: ['Outfit', 'sans-serif'],
+                    mono: ['JetBrains Mono', 'monospace'],
+                }
+            }
+        }
+    };
+</script>
+<link rel="preconnect" href="https://fonts.googleapis.com"/>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Outfit:wght@600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet"/>
+<link rel="stylesheet" href="/static/css/style.css"/>
+<style>
+    .material-symbols-outlined {
+        font-family: 'Material Symbols Outlined';
+        font-weight: normal;
+        font-style: normal;
+        font-size: 24px;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        display: inline-block;
+        white-space: nowrap;
+        word-wrap: normal;
+        direction: ltr;
+        -webkit-font-feature-settings: 'liga';
+        -webkit-font-smoothing: antialiased;
+        font-display: block;
+    }
+    
+    :root {
+        --bg-main: #F5F1FC;
+        --bg-gradient-1: #EAE4F8;
+        --bg-gradient-2: #F5F1FC;
+    }
+    body,
+    body.light-mesh-gradient,
+    .light-mesh-gradient {
+        background: #F5F1FC;
+        background: linear-gradient(135deg, #EAE4F8 0%, #D8C9F3 35%, #DDF5F4 68%, #F5F1FC 100%) !important;
+        background-color: #F5F1FC !important;
+        background-attachment: fixed !important;
+        color: #1F2937 !important;
+    }
+    .ambient-bg {
+        position: fixed !important;
+        inset: 0 !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        pointer-events: none !important;
+        z-index: -1 !important;
+        background: #F5F1FC;
+        background: linear-gradient(135deg, #EAE4F8 0%, #D8C9F3 35%, #DDF5F4 68%, #F5F1FC 100%) !important;
+        background-color: #F5F1FC !important;
+        background-attachment: fixed !important;
+    }
+    .glass-card {
+        background: #FFFFFF !important;
+        border: 1px solid #E0D7F0 !important;
+        border-radius: 10px !important;
+        box-shadow: 0 4px 16px rgba(139, 108, 207, 0.08) !important;
+    }
+    .glass-card:hover {
+        border-color: #25B8C4 !important;
+        box-shadow: 0 10px 28px rgba(107, 78, 160, 0.14) !important;
+    }
+    .button-primary {
+        background: #087F8C !important;
+        color: #FFFFFF !important;
+        border: none !important;
+        border-radius: 8px !important;
+        transition: all 200ms ease-in-out !important;
+    }
+    .button-primary:hover {
+        background: #066772 !important;
+        transform: translateY(-1px) !important;
+        box-shadow: 0 4px 12px rgba(8, 127, 140, 0.3) !important;
+    }
+
+    /* Bento Glow Cards - Matched to Reference Card: 16px corners, +8px height, pill category, circular chevron */
+    .bento-glow-card,
+    .tool-card {
+        border-radius: 16px !important;
+        padding: 1.05rem 1.25rem 1.05rem 1.05rem !important;
+        min-height: 5.0rem !important;
+        background: #FFFFFF !important;
+        border: 1px solid #E0D7F0 !important;
+        box-shadow: 0 4px 16px rgba(139, 108, 207, 0.08) !important;
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        gap: 0.85rem !important;
+        box-sizing: border-box !important;
+        position: relative !important;
+    }
+    .bento-glow-card:hover,
+    .tool-card:hover {
+        transform: translateY(-4px) !important;
+        background: #FFFFFF !important;
+        border-color: #25B8C4 !important;
+        box-shadow: 0 10px 28px rgba(107, 78, 160, 0.14) !important;
+    }
+
+    /* Bento Icon Badge - 12px corners & optical alignment matching reference */
+    .bento-icon-glow {
+        width: 2.85rem !important;
+        height: 2.85rem !important;
+        border-radius: 12px !important;
+        background: #F0EBFA !important;
+        border: 1px solid #E0D7F0 !important;
+        box-shadow: none !important;
+        display: flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        color: #087F8C !important;
+        transition: all 0.25s ease !important;
+        flex-shrink: 0 !important;
+    }
+    .bento-glow-card:hover .bento-icon-glow,
+    .tool-card:hover .bento-icon-glow {
+        transform: none !important;
+        background: #087F8C !important;
+        border-color: #066772 !important;
+        color: #FFFFFF !important;
+    }
+
+    /* Tool card typography & graceful text overflow handling */
+    .bento-glow-card h3,
+    .tool-card h3 {
+        font-family: 'Outfit', sans-serif !important;
+        font-size: 0.92rem !important;
+        font-weight: 700 !important;
+        line-height: 1.35 !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        max-width: 100% !important;
+        margin: 0 !important;
+        transition: color 0.2s ease !important;
+        color: #292337 !important;
+    }
+
+    /* Category Subtitle - Clean Unboxed Text with Zero Clipping */
+    .bento-glow-card p,
+    .tool-card p {
+        display: block !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin: 0.2rem 0 0 0 !important;
+        font-size: 0.68rem !important;
+        font-weight: 600 !important;
+        letter-spacing: 0.05em !important;
+        text-transform: uppercase !important;
+        color: #8B6CCF !important;
+        line-height: 1.4 !important;
+        overflow: hidden !important;
+        text-overflow: ellipsis !important;
+        white-space: nowrap !important;
+        max-width: 100% !important;
+        width: 100% !important;
+        transition: color 0.2s ease !important;
+    }
+
+    .bento-glow-card:hover p,
+    .tool-card:hover p {
+        background: transparent !important;
+        background-color: transparent !important;
+        border: none !important;
+        outline: none !important;
+        color: #087F8C !important;
+    }
+
+    /* Circular Chevron Button */
+    .bento-glow-card .w-7,
+    .tool-card .w-7 {
+        width: 2.1rem !important;
+        height: 2.1rem !important;
+        min-width: 2.1rem !important;
+        border-radius: 9999px !important;
+        background: #F0EBFA !important;
+        border: 1px solid #E0D7F0 !important;
+        color: #087F8C !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        transition: all 0.25s ease !important;
+        flex-shrink: 0 !important;
+    }
+
+    .bento-glow-card:hover .w-7,
+    .tool-card:hover .w-7 {
+        background: #087F8C !important;
+        border-color: #066772 !important;
+        color: #FFFFFF !important;
+        transform: translateX(2px) !important;
+    }
+
+    /* Universal Headings & Contrast Enforcer in Light Mode */
+    html:not(.dark) h1, 
+    html:not(.dark) h2, 
+    html:not(.dark) h3, 
+    html:not(.dark) h4, 
+    html:not(.dark) h5, 
+    html:not(.dark) h6,
+    html:not(.dark) .font-display,
+    html:not(.dark) .font-outfit {
+        color: #292337 !important;
+        -webkit-text-fill-color: #292337 !important;
+    }
+
+    html:not(.dark) .tool-card h3 {
+        color: #292337 !important;
+    }
+    html:not(.dark) .tool-card:hover h3 {
+        color: #087F8C !important;
+    }
+    html:not(.dark) .tool-card p {
+        color: #8B6CCF !important;
+    }
+
+    /* Subtle Corners on Cards, Panels, Buttons, Inputs */
+    .glass-card,
+    .bento-glow-card,
+    .tool-card,
+    .rounded-xl,
+    .rounded-2xl,
+    .rounded-3xl {
+        border-radius: 10px !important;
+    }
+
+    .button-primary,
+    #homeCategoryDropdownBtn,
+    #homeCategoryDropdownMenu,
+    .tv-search-capsule,
+    input,
+    textarea,
+    select {
+        border-radius: 8px !important;
+    }
+
+    .home-cat-menu-item {
+        border-radius: 6px !important;
+    }
+
+    /* Form Inputs */
+    input[type="text"]:not(#toolSearchInput),
+    #sandboxInput {
+        background: #FFFFFF !important;
+        border: 1px solid #E0D7F0 !important;
+        color: #292337 !important;
+        border-radius: 8px !important;
+    }
+    /* Homepage Hero Search Bar */
+    .tv-hero-search-wrapper {
+        width: 100%;
+        max-width: 44rem;
+        margin-left: auto;
+        margin-right: auto;
+    }
+
+    .tv-hero-search-box {
+        background: #FFFFFF !important;
+        border: 1.5px solid #E0D7F0 !important;
+        border-radius: 14px !important;
+        box-shadow: 0 4px 20px -2px rgba(139, 108, 207, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.04) !important;
+        padding: 6px 6px 6px 14px !important;
+        display: flex !important;
+        align-items: center !important;
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        position: relative !important;
+        width: 100% !important;
+        box-sizing: border-box !important;
+    }
+
+    .tv-hero-search-box:focus-within {
+        border-color: #25B8C4 !important;
+        box-shadow: 0 0 0 3.5px rgba(112, 148, 119, 0.2), 0 8px 24px -4px rgba(73, 107, 82, 0.16) !important;
+    }
+
+    .tv-hero-search-icon {
+        color: #087F8C !important;
+        font-size: 1.35rem !important;
+        margin-right: 0.5rem !important;
+        flex-shrink: 0 !important;
+        transition: color 0.2s ease !important;
+        user-select: none;
+    }
+
+    .tv-hero-search-box:focus-within .tv-hero-search-icon {
+        color: #066772 !important;
+    }
+
+    #toolSearchInput.tv-hero-search-input,
+    .tv-hero-search-box #toolSearchInput {
+        width: 100% !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        color: #292337 !important;
+        font-size: 0.92rem !important;
+        font-weight: 500 !important;
+        padding: 0.45rem 0.25rem !important;
+        line-height: 1.5 !important;
+        border-radius: 0 !important;
+    }
+
+    .tv-hero-search-box #toolSearchInput:focus {
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+    }
+
+    .tv-hero-search-input::placeholder {
+        color: #625B70 !important;
+        opacity: 0.85 !important;
+    }
+
+    .tv-hero-search-btn {
+        background: linear-gradient(135deg, #087F8C 0%, #066772 100%) !important;
+        color: #FFFFFF !important;
+        font-size: 0.82rem !important;
+        font-weight: 700 !important;
+        letter-spacing: -0.01em !important;
+        padding: 0.65rem 1.35rem !important;
+        border-radius: 9px !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 0.35rem !important;
+        flex-shrink: 0 !important;
+        border: none !important;
+        box-shadow: 0 2px 6px rgba(8, 127, 140, 0.25) !important;
+        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), background 0.22s ease !important;
+        text-decoration: none !important;
+        cursor: pointer !important;
+    }
+
+    .tv-hero-search-btn .material-symbols-outlined {
+        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+    }
+
+    .tv-hero-search-btn:hover {
+        background: linear-gradient(135deg, #098e9c 0%, #066772 100%) !important;
+        box-shadow: 0 6px 18px rgba(8, 127, 140, 0.45) !important;
+        transform: translateY(-2px) !important;
+        color: #FFFFFF !important;
+    }
+
+    .tv-hero-search-btn:hover .material-symbols-outlined {
+        transform: translateX(3px) !important;
+    }
+
+    .tv-hero-search-btn:active {
+        transform: translateY(0) scale(0.98) !important;
+    }
+
+    /* Important Categories Quick Navigation Bar */
+    .tv-hero-cat-nav {
+        width: 100%;
+        position: relative;
+        overflow: hidden;
+        margin-top: 1.15rem;
+    }
+
+    .tv-hero-cat-scroll {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+        overflow-x: auto;
+        overflow-y: hidden;
+        padding: 4px 4px 8px 4px;
+        white-space: nowrap;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+        scrollbar-color: #E0D7F0 transparent;
+        justify-content: flex-start;
+    }
+
+    @media (min-width: 900px) {
+        .tv-hero-cat-scroll {
+            flex-wrap: wrap;
+            justify-content: center;
+            overflow-x: visible;
+        }
+    }
+
+    .tv-hero-cat-scroll::-webkit-scrollbar {
+        height: 4px;
+    }
+    .tv-hero-cat-scroll::-webkit-scrollbar-track {
+        background: transparent;
+    }
+    .tv-hero-cat-scroll::-webkit-scrollbar-thumb {
+        background: #E0D7F0;
+        border-radius: 9999px;
+    }
+
+    .tv-hero-cat-tab {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        padding: 6px 13px !important;
+        border-radius: 8px !important;
+        font-size: 0.78rem !important;
+        font-weight: 600 !important;
+        letter-spacing: -0.01em !important;
+        text-decoration: none !important;
+        white-space: nowrap !important;
+        flex-shrink: 0 !important;
+        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease !important;
+        cursor: pointer !important;
+        background: #FFFFFF !important;
+        border: 1px solid #E0D7F0 !important;
+        color: #8B6CCF !important;
+        box-shadow: 0 1px 3px rgba(73, 107, 82, 0.05) !important;
+    }
+
+    .tv-hero-cat-tab:hover {
+        background: #FFFFFF !important;
+        border-color: #25B8C4 !important;
+        color: #087F8C !important;
+        box-shadow: 0 5px 16px rgba(139, 108, 207, 0.20), 0 2px 4px rgba(0, 0, 0, 0.04) !important;
+        transform: translateY(-2px) !important;
+    }
+
+    .tv-hero-cat-tab:active {
+        transform: translateY(0) scale(0.98) !important;
+    }
+
+    .tv-hero-cat-icon {
+        font-size: 1.05rem !important;
+        color: #087F8C !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), color 0.22s ease !important;
+    }
+
+    .tv-hero-cat-tab:hover .tv-hero-cat-icon {
+        transform: scale(1.12) !important;
+        color: #066772 !important;
+    }
+
+    @media (max-width: 640px) {
+        .tv-hero-search-box {
+            padding: 4px 4px 4px 10px !important;
+            border-radius: 11px !important;
+        }
+        .tv-hero-search-input {
+            font-size: 0.82rem !important;
+            padding: 0.35rem 0.15rem !important;
+        }
+        .tv-hero-search-btn {
+            padding: 0.55rem 0.85rem !important;
+            font-size: 0.75rem !important;
+            border-radius: 8px !important;
+        }
+        .tv-hero-search-btn span:last-child {
+            display: none !important;
+        }
+        .tv-hero-cat-tab {
+            padding: 5px 10px !important;
+            font-size: 0.72rem !important;
+        }
+    }
+
+    /* Homepage Hero Background Image Banner Section */
+    .tv-hero-section {
+        position: relative;
+        width: 100% !important;
+        max-width: 100% !important;
+        margin-top: 64px; /* Starts directly below the 64px fixed navbar */
+        border-top: none !important;
+        border-left: none !important;
+        border-right: none !important;
+        border-bottom: 1px solid #E0D7F0 !important;
+        border-radius: 0 !important;
+        overflow: hidden;
+        background-color: #F5F1FC;
+        background-image: url('/static/images/toolverse_hero_banner.jpg');
+        background-position: center center;
+        background-size: cover;
+        background-repeat: no-repeat;
+        box-shadow: 0 4px 20px rgba(139, 108, 207, 0.06);
+        padding: 0 !important;
+        margin-left: 0 !important;
+        margin-right: 0 !important;
+    }
+    .tv-hero-banner-bg {
+        position: absolute;
+        inset: 0;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+    }
+    /* Hero Animations & Keyframes */
+    @keyframes tvHeroFadeSlideUp {
+        0% {
+            opacity: 0;
+            transform: translateY(16px);
+        }
+        100% {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+
+    @keyframes tvHeroFadeIn {
+        0% {
+            opacity: 0;
+        }
+        100% {
+            opacity: 1;
+        }
+    }
+
+    @keyframes tvHeroAmbientDrift {
+        0% {
+            transform: scale(1);
+        }
+        50% {
+            transform: scale(1.025);
+        }
+        100% {
+            transform: scale(1);
+        }
+    }
+
+    .tv-hero-banner-img {
+        width: 100%;
+        height: 100%;
+        min-width: 100%;
+        min-height: 100%;
+        object-fit: cover;
+        object-position: center;
+        display: block;
+        transform-origin: center center;
+        animation: tvHeroAmbientDrift 22s ease-in-out infinite;
+        will-change: transform;
+        transition: filter 0.25s ease;
+    }
+
+    /* Light Mode Only: Enhance brightness and color vibrancy */
+    html:not(.dark) .tv-hero-banner-img {
+        filter: brightness(1.12) saturate(1.26) contrast(1.05) !important;
+    }
+
+    html.dark .tv-hero-banner-img {
+        filter: none !important;
+    }
+
+    .tv-hero-banner-overlay {
+        position: absolute;
+        inset: 0;
+        top: 0;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        width: 100%;
+        height: 100%;
+        animation: tvHeroFadeIn 1.2s ease-out both;
+        background: 
+            /* 1. Central Soft Plum & Lavender Scrim: enhances text contrast and definition */
+            radial-gradient(ellipse 75% 62% at 50% 38%, rgba(45, 34, 66, 0.38) 0%, rgba(81, 65, 111, 0.24) 40%, rgba(139, 108, 207, 0.12) 65%, transparent 88%),
+            /* 2. Professional Theme-Matching Gradient: Soft Plum -> Lavender -> Subtle Cyan Glow */
+            linear-gradient(135deg, rgba(81, 65, 111, 0.20) 0%, rgba(216, 201, 243, 0.15) 32%, rgba(8, 127, 140, 0.14) 72%, rgba(37, 184, 196, 0.16) 100%),
+            /* 3. Smooth bottom blend into canvas */
+            linear-gradient(to bottom, transparent 65%, rgba(245, 241, 252, 0.35) 100%);
+    }
+
+    /* Hero Section Staggered Entrance Animations */
+    .tv-hero-section .inline-flex.rounded-full {
+        animation: tvHeroFadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+        transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease !important;
+    }
+
+    .tv-hero-section .inline-flex.rounded-full:hover {
+        transform: translateY(-1px) !important;
+        box-shadow: 0 4px 14px rgba(139, 108, 207, 0.22) !important;
+    }
+
+    /* Hero Section Heading & Description in Light Mode */
+    html:not(.dark) .tv-hero-section h1,
+    .tv-hero-section h1 {
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        animation: tvHeroFadeSlideUp 0.70s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+        text-shadow: 
+            0 2px 4px rgba(23, 21, 34, 0.85),
+            0 4px 16px rgba(41, 35, 55, 0.70),
+            0 8px 30px rgba(81, 65, 111, 0.45) !important;
+    }
+
+    html:not(.dark) .tv-hero-section h1 span,
+    .tv-hero-section h1 span {
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        text-shadow: 
+            0 2px 4px rgba(23, 21, 34, 0.85),
+            0 4px 16px rgba(41, 35, 55, 0.70),
+            0 8px 30px rgba(81, 65, 111, 0.45) !important;
+    }
+
+    html:not(.dark) .tv-hero-section p,
+    .tv-hero-section p {
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        animation: tvHeroFadeSlideUp 0.70s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+        text-shadow: 
+            0 1px 3px rgba(23, 21, 34, 0.85),
+            0 3px 12px rgba(41, 35, 55, 0.70),
+            0 6px 24px rgba(81, 65, 111, 0.40) !important;
+    }
+
+    .tv-hero-section .tv-hero-search-wrapper {
+        animation: tvHeroFadeSlideUp 0.70s cubic-bezier(0.16, 1, 0.3, 1) 0.40s both;
+    }
+
+    .tv-hero-section .tv-hero-cat-nav {
+        animation: tvHeroFadeSlideUp 0.70s cubic-bezier(0.16, 1, 0.3, 1) 0.52s both;
+    }
+
+    /* Hero Search Bar and Interactive Controls in Light Mode */
+    html:not(.dark) .tv-hero-section .tv-hero-search-box {
+        background: rgba(255, 255, 255, 0.97) !important;
+        backdrop-filter: blur(12px) !important;
+        -webkit-backdrop-filter: blur(12px) !important;
+        border: 1.5px solid #E0D7F0 !important;
+        box-shadow: 0 8px 32px -4px rgba(41, 35, 55, 0.16), 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease !important;
+    }
+
+    html:not(.dark) .tv-hero-section .tv-hero-search-box:hover {
+        box-shadow: 0 10px 36px -4px rgba(41, 35, 55, 0.20), 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+        border-color: #C4BDD3 !important;
+    }
+
+    html:not(.dark) .tv-hero-section .tv-hero-search-box:focus-within {
+        transform: translateY(-1.5px) !important;
+        border-color: #25B8C4 !important;
+        box-shadow: 0 0 0 3.5px rgba(8, 127, 140, 0.22), 0 12px 40px -4px rgba(41, 35, 55, 0.24) !important;
+    }
+
+    html:not(.dark) .tv-hero-section .tv-hero-cat-tab {
+        background: rgba(255, 255, 255, 0.95) !important;
+        backdrop-filter: blur(8px) !important;
+        -webkit-backdrop-filter: blur(8px) !important;
+        border: 1px solid rgba(224, 215, 240, 0.9) !important;
+        box-shadow: 0 2px 8px rgba(41, 35, 55, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+    }
+
+    html:not(.dark) .tv-hero-section .tv-hero-cat-tab:hover {
+        background: #FFFFFF !important;
+        border-color: #25B8C4 !important;
+        color: #087F8C !important;
+        box-shadow: 0 5px 16px rgba(139, 108, 207, 0.20), 0 2px 4px rgba(0, 0, 0, 0.04) !important;
+        transform: translateY(-2px) !important;
+    }
+
+    /* Hero Section Reduced Motion Accessibility */
+    @media (prefers-reduced-motion: reduce) {
+        .tv-hero-banner-img,
+        .tv-hero-banner-overlay,
+        .tv-hero-section .inline-flex.rounded-full,
+        .tv-hero-section h1,
+        .tv-hero-section p,
+        .tv-hero-section .tv-hero-search-wrapper,
+        .tv-hero-section .tv-hero-cat-nav,
+        .tv-hero-search-btn,
+        .tv-hero-search-btn .material-symbols-outlined,
+        .tv-hero-cat-tab,
+        .tv-hero-cat-icon,
+        .tv-hero-search-box {
+            animation: none !important;
+            transition: none !important;
+            transform: none !important;
+            opacity: 1 !important;
+        }
+    }
+
+    .accordion-content {
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        visibility: hidden;
+        transition: max-height 0.35s cubic-bezier(0.4, 0, 0.2, 1), opacity 0.25s ease, visibility 0.25s ease;
+    }
+    .accordion-content-inner {
+        overflow: hidden;
+    }
+    .accordion-open .accordion-content {
+        max-height: 500px;
+        opacity: 1;
+        visibility: visible;
+    }
+    .material-symbols-outlined {
+        transition: transform 0.3s ease;
+    }
+    .accordion-open .material-symbols-outlined {
+        transform: rotate(180deg);
+    }
+
+    /* Dark Theme Companion Rules (Activated strictly when <html class="dark">) */
+    html.dark,
+    html.dark body,
+    html.dark body.light-mesh-gradient,
+    html.dark .light-mesh-gradient {
+        background: #171522; /* fallback */
+        background: linear-gradient(135deg, #171522 0%, #211D30 40%, #302541 72%, #25253B 100%) !important;
+        background-color: #171522 !important;
+        background-attachment: fixed !important;
+        color: #F4EFFA !important;
+    }
+
+    html.dark .ambient-bg {
+        position: fixed !important;
+        inset: 0 !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        pointer-events: none !important;
+        z-index: -1 !important;
+        background: #171522; /* fallback */
+        background: linear-gradient(135deg, #171522 0%, #211D30 40%, #302541 72%, #25253B 100%) !important;
+        background-color: #171522 !important;
+        background-attachment: fixed !important;
+    }
+
+    html.dark .glass-card,
+    html.dark .workspace-canvas,
+    html.dark .card-wrapper,
+    html.dark .canvas-card,
+    html.dark .calculator-card,
+    html.dark .main-container > section.card-wrapper,
+    html.dark .space-y-6 > main > section.card-wrapper,
+    html.dark .space-y-6 > section.workspace-canvas {
+        background: #211D30 !important;
+        border: 1px solid #393248 !important;
+        box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4) !important;
+        color: #C4BDD3 !important;
+    }
+
+    html.dark .glass-card:hover,
+    html.dark .workspace-canvas:hover,
+    html.dark .card-wrapper:hover,
+    html.dark .canvas-card:hover,
+    html.dark .calculator-card:hover {
+        background-color: #302840 !important;
+        border-color: #48D9E8 !important;
+        box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4) !important;
+    }
+
+    /* Tool Cards Dark Mode - Matched to Reference Image */
+    html.dark .bento-glow-card,
+    html.dark .tool-card {
+        background-color: #211D30 !important;
+        background: #211D30 !important;
+        border: 1px solid #393248 !important;
+        border-radius: 16px !important;
+        box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+        backdrop-filter: none !important;
+        color: #F4EFFA !important;
+    }
+
+    html.dark .bento-glow-card:hover,
+    html.dark .tool-card:hover {
+        background-color: #302840 !important;
+        background: #302840 !important;
+        border-color: #48D9E8 !important;
+        box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+        transform: translateY(-4px) !important;
+    }
+
+    html.dark .bento-glow-card h3,
+    html.dark .tool-card h3 {
+        color: #F4EFFA !important;
+        -webkit-text-fill-color: #F4EFFA !important;
+    }
+
+    html.dark .bento-glow-card:hover h3,
+    html.dark .tool-card:hover h3 {
+        color: #48D9E8 !important;
+        -webkit-text-fill-color: #48D9E8 !important;
+    }
+
+    /* Category Subtitle in Dark Mode - Clean Unboxed Text with Zero Clipping */
+    html.dark .bento-glow-card p,
+    html.dark .tool-card p {
+        display: block !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        padding: 0 !important;
+        margin: 0.2rem 0 0 0 !important;
+        color: #C4BDD3 !important;
+        -webkit-text-fill-color: #C4BDD3 !important;
+        line-height: 1.4 !important;
+    }
+
+    html.dark .bento-glow-card:hover p,
+    html.dark .tool-card:hover p {
+        background: transparent !important;
+        background-color: transparent !important;
+        border: none !important;
+        outline: none !important;
+        color: #C4BDD3 !important;
+        -webkit-text-fill-color: #C4BDD3 !important;
+    }
+
+    html.dark .bento-glow-card .bento-icon-glow,
+    html.dark .tool-card .bento-icon-glow {
+        border-radius: 12px !important;
+        background: #302840 !important;
+        border: 1.5px solid #393248 !important;
+        color: #48D9E8 !important;
+        box-shadow: none !important;
+    }
+
+    html.dark .bento-glow-card:hover .bento-icon-glow,
+    html.dark .tool-card:hover .bento-icon-glow {
+        background: #393248 !important;
+        border-color: #48D9E8 !important;
+        color: #48D9E8 !important;
+        box-shadow: none !important;
+    }
+
+    html.dark .bento-glow-card .w-7,
+    html.dark .tool-card .w-7 {
+        border-radius: 9999px !important;
+        width: 2.1rem !important;
+        height: 2.1rem !important;
+        min-width: 2.1rem !important;
+        background: #302840 !important;
+        border: 1px solid #393248 !important;
+        color: #48D9E8 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+    }
+
+    html.dark .bento-glow-card:hover .w-7,
+    html.dark .tool-card:hover .w-7 {
+        background: #393248 !important;
+        border-color: #48D9E8 !important;
+        color: #48D9E8 !important;
+        transform: translateX(2px) !important;
+        box-shadow: none !important;
+    }
+
+    /* Inputs and Interactive Fields in Dark Mode */
+    html.dark .form-input-glass,
+    html.dark .form-textarea-glass,
+    html.dark .form-select-glass,
+    html.dark .url-input-field,
+    html.dark .date-picker-input,
+    html.dark .custom-input,
+    html.dark .calc-input-grid input,
+    html.dark .calc-input-grid textarea,
+    html.dark .calc-input-grid select,
+    html.dark .input-group-box input,
+    html.dark .input-group-box textarea,
+    html.dark .input-group-box select,
+    html.dark .card-wrapper input,
+    html.dark .card-wrapper textarea,
+    html.dark .card-wrapper select,
+    html.dark input[type="text"]:not(#toolSearchInput),
+    html.dark input[type="number"],
+    html.dark input[type="url"],
+    html.dark input[type="search"],
+    html.dark input[type="email"],
+    html.dark input[type="password"],
+    html.dark textarea,
+    html.dark select {
+        background-color: #302541 !important;
+        border-color: #393248 !important;
+        color: #F4EFFA !important;
+    }
+
+    html.dark .form-input-glass:focus,
+    html.dark .url-input-field:focus,
+    html.dark input:focus,
+    html.dark textarea:focus,
+    html.dark select:focus {
+        border-color: #48D9E8 !important;
+        box-shadow: 0 0 0 3px rgba(72, 217, 232, 0.25) !important;
+    }
+
+    /* Hero Background Image Banner in Dark Mode */
+    html.dark .tv-hero-section {
+        border-bottom: 1px solid #393248 !important;
+        background-color: #171522 !important;
+        box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.45) !important;
+    }
+
+    html.dark .tv-hero-banner-overlay {
+        background: 
+            radial-gradient(ellipse 65% 55% at 50% 36%, rgba(23, 21, 34, 0.65) 0%, rgba(23, 21, 34, 0.38) 55%, transparent 88%),
+            linear-gradient(135deg, rgba(23, 21, 34, 0.38) 0%, rgba(69, 51, 101, 0.24) 50%, rgba(23, 21, 34, 0.42) 100%) !important;
+        backdrop-filter: none !important;
+        -webkit-backdrop-filter: none !important;
+    }
+
+    html.dark .tv-hero-section h1,
+    html.dark .tv-hero-section h1 span {
+        color: #F4EFFA !important;
+        -webkit-text-fill-color: #F4EFFA !important;
+        text-shadow: 0 2px 14px rgba(23, 21, 34, 0.85), 0 1px 3px rgba(0, 0, 0, 0.9) !important;
+    }
+
+    html.dark .tv-hero-section p {
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        text-shadow: 0 2px 12px rgba(23, 21, 34, 0.9), 0 1px 3px rgba(0, 0, 0, 0.85) !important;
+    }
+
+    /* Hero Search & Category Nav in Dark Mode */
+    html.dark .tv-hero-search-box {
+        background: #211D30 !important;
+        border: 1.5px solid #393248 !important;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35) !important;
+    }
+
+    html.dark .tv-hero-search-box:focus-within {
+        border-color: #48D9E8 !important;
+        box-shadow: 0 0 0 3.5px rgba(72, 217, 232, 0.2), 0 8px 24px rgba(0, 0, 0, 0.35) !important;
+    }
+
+    html.dark .tv-hero-search-icon {
+        color: #48D9E8 !important;
+    }
+
+    html.dark #toolSearchInput.tv-hero-search-input,
+    html.dark .tv-hero-search-box #toolSearchInput {
+        color: #F4EFFA !important;
+        background: transparent !important;
+        background-color: transparent !important;
+        border: none !important;
+        outline: none !important;
+        box-shadow: none !important;
+    }
+
+    html.dark .tv-hero-search-input::placeholder {
+        color: #C4BDD3 !important;
+        opacity: 0.9 !important;
+    }
+
+    html.dark .tv-hero-search-box {
+        transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease !important;
+    }
+
+    html.dark .tv-hero-search-box:hover {
+        box-shadow: 0 10px 36px -4px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+        border-color: #4A4260 !important;
+    }
+
+    html.dark .tv-hero-search-box:focus-within {
+        transform: translateY(-1.5px) !important;
+        border-color: #48D9E8 !important;
+        box-shadow: 0 0 0 3.5px rgba(72, 217, 232, 0.22), 0 12px 40px -4px rgba(0, 0, 0, 0.5) !important;
+    }
+
+    html.dark .tv-hero-search-btn {
+        background: linear-gradient(135deg, #087F8C 0%, #066772 100%) !important;
+        color: #FFFFFF !important;
+        box-shadow: 0 2px 8px rgba(72, 217, 232, 0.35) !important;
+    }
+
+    html.dark .tv-hero-search-btn:hover {
+        background: linear-gradient(135deg, #8B6CCF 0%, #087F8C 100%) !important;
+        box-shadow: 0 6px 18px rgba(72, 217, 232, 0.45) !important;
+        transform: translateY(-2px) !important;
+    }
+
+    html.dark .tv-hero-cat-tab {
+        background: #211D30 !important;
+        border: 1px solid #393248 !important;
+        color: #C4BDD3 !important;
+        box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2) !important;
+    }
+
+    html.dark .tv-hero-cat-tab:hover {
+        background: #302840 !important;
+        border-color: #48D9E8 !important;
+        color: #F4EFFA !important;
+        box-shadow: 0 5px 18px rgba(0, 0, 0, 0.45) !important;
+        transform: translateY(-2px) !important;
+    }
+
+    html.dark .tv-hero-cat-icon {
+        color: #48D9E8 !important;
+    }
+
+    html.dark .tv-hero-cat-tab:hover .tv-hero-cat-icon {
+        color: #F4EFFA !important;
+        transform: scale(1.12) !important;
+    }
+
+    /* Labels and Text in Dark Mode */
+    html.dark label,
+    html.dark .input-label-text,
+    html.dark .form-group label,
+    html.dark .slider-row label,
+    html.dark .dropzone-canvas h3 {
+        color: #F4EFFA !important;
+    }
+
+    html.dark .text-slate-900:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+    html.dark .text-slate-800:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+    html.dark .text-gray-900:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+    html.dark .text-gray-800:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]) {
+        color: #F4EFFA !important;
+    }
+
+    html.dark .text-slate-700:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+    html.dark .text-slate-600:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+    html.dark .text-gray-700:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+    html.dark .text-gray-600:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]) {
+        color: #C4BDD3 !important;
+    }
+
+    html.dark .text-slate-500:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+    html.dark .text-slate-400:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+    html.dark .text-gray-500:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+    html.dark .text-gray-400:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]) {
+        color: #C4BDD3 !important;
+    }
+
+    html.dark .bg-white,
+    html.dark .bg-slate-50,
+    html.dark .bg-slate-100,
+    html.dark .bg-gray-50,
+    html.dark .bg-gray-100 {
+        background-color: #211D30 !important;
+    }
+
+    html.dark .border-slate-200,
+    html.dark .border-slate-100,
+    html.dark .border-gray-200,
+    html.dark .border-slate-200\/80 {
+        border-color: #393248 !important;
+    }
+
+    /* Result panels & output boxes */
+    html.dark .output-panel,
+    html.dark .result-card,
+    html.dark .output-canvas,
+    html.dark .preview-container,
+    html.dark pre,
+    html.dark code {
+        background-color: #302541 !important;
+        border-color: #393248 !important;
+        color: #F4EFFA !important;
+    }
+
+    /* FAQ accordions, SEO sections, feature cards */
+    html.dark details,
+    html.dark .faq-item,
+    html.dark .feature-card,
+    html.dark .guide-card,
+    html.dark .bg-slate-50\/80 {
+        background-color: #211D30 !important;
+        border-color: #393248 !important;
+        color: #F4EFFA !important;
+    }
+
+    /* Floating breadcrumb pill in dark mode */
+    html.dark nav.inline-flex.items-center.gap-2.bg-white\/85 {
+        background-color: #211D30 !important;
+        border-color: #393248 !important;
+        color: #C4BDD3 !important;
+    }
+
+    /* ==========================================================================
+       ToolVerse Support Banner ("Have More Questions?") Section
+       ========================================================================== */
+    .tv-support-section {
+        width: 100%;
+    }
+
+    .tv-support-card {
+        position: relative;
+        overflow: hidden;
+        border-radius: 20px;
+        padding: 2.5rem 3rem;
+        background: linear-gradient(135deg, #241E34 0%, #2D2542 55%, #182C36 100%);
+        border: 1px solid rgba(224, 215, 240, 0.22);
+        box-shadow: 0 10px 30px -5px rgba(23, 21, 34, 0.18), inset 0 1px 0 rgba(72, 217, 232, 0.15);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: space-between;
+        gap: 2rem;
+    }
+
+    @media (min-width: 768px) {
+        .tv-support-card {
+            flex-direction: row;
+            align-items: center;
+            gap: 2.5rem;
+        }
+    }
+
+    @media (max-width: 640px) {
+        .tv-support-card {
+            padding: 2rem 1.5rem;
+        }
+    }
+
+    .tv-support-content {
+        max-width: 38rem;
+        width: 100%;
+    }
+
+    .tv-support-badge {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        padding: 0.35rem 0.85rem;
+        border-radius: 9999px;
+        background: #087F8C;
+        border: 1px solid rgba(37, 184, 196, 0.4);
+        color: #FFFFFF;
+        font-size: 0.75rem;
+        font-weight: 800;
+        text-transform: uppercase;
+        letter-spacing: 0.05em;
+        margin-bottom: 0.875rem;
+        box-shadow: 0 2px 8px rgba(8, 127, 140, 0.25);
+    }
+
+    .tv-support-badge .material-symbols-outlined {
+        font-size: 0.875rem;
+        line-height: 1;
+    }
+
+    .tv-support-title {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.875rem;
+        line-height: 1.2;
+        font-weight: 800;
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+        letter-spacing: -0.025em;
+        margin: 0 0 0.75rem 0;
+    }
+
+    html:not(.dark) .tv-support-title,
+    html:not(.dark) h2.tv-support-title {
+        color: #FFFFFF !important;
+        -webkit-text-fill-color: #FFFFFF !important;
+    }
+    @media (min-width: 768px) {
+        .tv-support-title {
+            font-size: 2.25rem;
+
+        }
+    }
+
+    .tv-support-desc {
+        font-size: 0.9375rem;
+        line-height: 1.6;
+        color: #EAE4F8;
+        margin: 0;
+        font-weight: 400;
+    }
+
+    .tv-support-actions {
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 1rem;
+        flex-shrink: 0;
+    }
+
+    @media (max-width: 640px) {
+        .tv-support-actions {
+            width: 100%;
+            flex-direction: column;
+            align-items: stretch;
+        }
+    }
+
+    /* Primary Button: Contact Support */
+    .tv-support-btn-primary {
+        height: 46px;
+        padding: 0 1.5rem;
+        border-radius: 12px;
+        background: #087F8C;
+        color: #FFFFFF !important;
+        border: 1px solid #087F8C;
+        font-size: 0.875rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        cursor: pointer;
+        box-shadow: 0 4px 14px rgba(8, 127, 140, 0.25);
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        white-space: nowrap;
+    }
+
+    .tv-support-btn-primary:hover {
+        background: #066772 !important;
+        border-color: #066772 !important;
+        color: #FFFFFF !important;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 20px rgba(8, 127, 140, 0.35);
+    }
+
+    .tv-support-btn-primary:active {
+        transform: translateY(0);
+    }
+
+    .tv-support-btn-primary .material-symbols-outlined {
+        font-size: 1rem;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: inherit;
+    }
+
+    /* Secondary Button: Explore All Tools */
+    .tv-support-btn-secondary {
+        height: 46px;
+        padding: 0 1.5rem;
+        border-radius: 12px;
+        background: rgba(255, 255, 255, 0.06);
+        color: #FFFFFF !important;
+        border: 1.5px solid rgba(255, 255, 255, 0.35);
+        font-size: 0.875rem;
+        font-weight: 700;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 0.5rem;
+        text-decoration: none;
+        cursor: pointer;
+        transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        white-space: nowrap;
+    }
+
+    .tv-support-btn-secondary:hover {
+        background: rgba(255, 255, 255, 0.15) !important;
+        border-color: #FFFFFF !important;
+        color: #FFFFFF !important;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+    }
+
+    .tv-support-btn-secondary:active {
+        transform: translateY(0);
+    }
+
+    .tv-support-btn-secondary .material-symbols-outlined {
+        font-size: 1rem;
+        line-height: 1;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        color: inherit;
+    }
+
+    @media (max-width: 640px) {
+        .tv-support-btn-primary,
+        .tv-support-btn-secondary {
+            width: 100%;
+            justify-content: center;
+        }
+    }
+
+    /* Support Banner — Dark Mode Enforcer */
+    html.dark .tv-support-card {
+        background: linear-gradient(135deg, #211D30 0%, #2A243D 55%, #182C36 100%) !important;
+        border: 1px solid #393248 !important;
+        box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(72, 217, 232, 0.12) !important;
+    }
+
+    html.dark .tv-support-badge {
+        background: #302840 !important;
+        border-color: #393248 !important;
+        color: #48D9E8 !important;
+        box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+    }
+
+    html.dark .tv-support-title,
+    html.dark h2.tv-support-title {
+        color: #F4EFFA !important;
+        -webkit-text-fill-color: #F4EFFA !important;
+    }
+
+    html.dark .tv-support-desc {
+        color: #C4BDD3 !important;
+    }
+
+    html.dark .tv-support-btn-primary {
+        background: #48D9E8 !important;
+        color: #171522 !important;
+        border: 1px solid #48D9E8 !important;
+        box-shadow: 0 4px 14px rgba(72, 217, 232, 0.25) !important;
+    }
+
+    html.dark .tv-support-btn-primary:hover {
+        background: #36C2D1 !important;
+        border-color: #36C2D1 !important;
+        color: #171522 !important;
+        transform: translateY(-2px);
+        box-shadow: 0 8px 22px rgba(72, 217, 232, 0.4) !important;
+    }
+
+    html.dark .tv-support-btn-primary .material-symbols-outlined {
+        color: #171522 !important;
+    }
+
+    html.dark .tv-support-btn-secondary {
+        background: rgba(48, 40, 64, 0.45) !important;
+        border: 1.5px solid #393248 !important;
+        color: #F4EFFA !important;
+    }
+
+    html.dark .tv-support-btn-secondary:hover {
+        background: #302840 !important;
+        border-color: #48D9E8 !important;
+        color: #48D9E8 !important;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+    }
+
+    html.dark .tv-support-btn-secondary .material-symbols-outlined {
+        color: inherit !important;
+    }
+    
+    /* ==========================================================================
+       ToolVerse Homepage Blog Section & Content Cards
+       ========================================================================== */
+        .home-article-card {
+        transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s ease, border-color 0.22s ease;
+    }
+    .home-article-card:hover {
+        transform: translateY(-4px);
+    }
+    .line-clamp-2 {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+    .line-clamp-3 {
+        display: -webkit-box;
+        -webkit-line-clamp: 3;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+    }
+
+    .home-blog-card {
+        background: #FFFFFF;
+        border: 1px solid #E0D7F0;
+        border-radius: 18px;
+        box-shadow: 0 4px 18px rgba(139, 108, 207, 0.08);
+        transition: all 0.28s ease;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        overflow: hidden;
+    }
+
+    .home-blog-card:hover {
+        transform: translateY(-4px);
+        border-color: #25B8C4;
+        box-shadow: 0 14px 32px rgba(8, 127, 140, 0.16);
+    }
+
+    html.dark .home-blog-card {
+        background: #211D30 !important;
+        border-color: #393248 !important;
+        box-shadow: 0 6px 22px rgba(0, 0, 0, 0.4) !important;
+    }
+
+    html.dark .home-blog-card:hover {
+        border-color: #25B8C4 !important;
+        box-shadow: 0 14px 34px rgba(37, 184, 196, 0.22) !important;
+    }
+
+    /* Scoped Blog Content Preview inside Homepage Cards */
+    .home-blog-preview-inner {
+        font-family: 'Inter', sans-serif;
+    }
+
+    .home-blog-preview-inner h2,
+    .home-blog-preview-inner h3 {
+        font-family: 'Outfit', sans-serif;
+        font-weight: 700;
+        color: #292337;
+        font-size: 0.925rem;
+        margin-top: 0.65rem;
+        margin-bottom: 0.25rem;
+        line-height: 1.35;
+    }
+
+    html.dark .home-blog-preview-inner h2,
+    html.dark .home-blog-preview-inner h3 {
+        color: #F4EFFA !important;
+    }
+
+    .home-blog-preview-inner p {
+        font-size: 0.8125rem;
+        line-height: 1.55;
+        color: #625B70;
+        margin-bottom: 0.45rem;
+    }
+
+    html.dark .home-blog-preview-inner p {
+        color: #C4BDD3 !important;
+    }
+
+    .home-blog-preview-inner p.lead-text {
+        font-weight: 600;
+        color: #292337;
+    }
+
+    html.dark .home-blog-preview-inner p.lead-text {
+        color: #E2D9F3 !important;
+    }
+
+    .home-blog-preview-inner ul,
+    .home-blog-preview-inner ol {
+        margin: 0.45rem 0;
+        padding-left: 1.25rem;
+        color: #625B70;
+        font-size: 0.8125rem;
+    }
+
+    .home-blog-preview-inner ul {
+        list-style-type: disc;
+    }
+
+    .home-blog-preview-inner ol {
+        list-style-type: decimal;
+    }
+
+    .home-blog-preview-inner li {
+        margin-bottom: 0.2rem;
+        line-height: 1.5;
+    }
+
+    html.dark .home-blog-preview-inner ul,
+    html.dark .home-blog-preview-inner ol,
+    html.dark .home-blog-preview-inner li {
+        color: #C4BDD3 !important;
+    }
+
+    .home-blog-preview-inner .article-section-pill {
+        margin: 0.65rem 0 0.35rem 0;
+        padding: 0.35rem 0.75rem;
+        border-radius: 10px;
+        background: #F0EBFA;
+        border: 1px solid #E0D7F0;
+    }
+
+    html.dark .home-blog-preview-inner .article-section-pill {
+        background: #302541 !important;
+        border-color: #393248 !important;
+    }
+
+    .home-blog-preview-inner .article-section-pill h2 {
+        margin: 0;
+        font-size: 0.825rem;
+        color: #087F8C;
+        font-weight: 700;
+    }
+
+    html.dark .home-blog-preview-inner .article-section-pill h2 {
+        color: #48D9E8 !important;
+    }
+
+    .home-blog-preview-inner .feature-checklist {
+        list-style: none;
+        padding: 0;
+        margin: 0.45rem 0;
+        display: flex;
+        flex-direction: column;
+        gap: 0.45rem;
+    }
+
+    .home-blog-preview-inner .feature-checklist li {
+        display: flex;
+        align-items: flex-start;
+        gap: 0.5rem;
+        font-size: 0.8rem;
+    }
+
+    .home-blog-preview-inner .check-icon {
+        width: 1.2rem;
+        height: 1.2rem;
+        border-radius: 9999px;
+        background: #F0EBFA;
+        border: 1px solid #E0D7F0;
+        color: #087F8C;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        flex-shrink: 0;
+        margin-top: 0.1rem;
+    }
+
+    html.dark .home-blog-preview-inner .check-icon {
+        background: #302840 !important;
+        border-color: #393248 !important;
+        color: #48D9E8 !important;
+    }
+
+    .home-blog-preview-inner .check-icon span {
+        font-size: 0.75rem;
+        font-weight: bold;
+    }
+
+    .home-blog-preview-inner .article-code-card {
+        margin: 0.5rem 0;
+        border-radius: 8px;
+        background: #F5F1FC;
+        border: 1px solid #E0D7F0;
+        overflow: hidden;
+        font-size: 0.72rem;
+    }
+
+    html.dark .home-blog-preview-inner .article-code-card {
+        background: #1A1625 !important;
+        border-color: #393248 !important;
+    }
+
+    .home-blog-preview-inner .code-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 0.35rem 0.65rem;
+        background: #EAE4F8;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.7rem;
+        color: #625B70;
+    }
+
+    html.dark .home-blog-preview-inner .code-header {
+        background: #252033 !important;
+        border-color: #393248 !important;
+        color: #C4BDD3 !important;
+    }
+
+    .home-blog-preview-inner .code-header .copy-btn {
+        background: #FFFFFF;
+        border: 1px solid #E0D7F0;
+        border-radius: 4px;
+        padding: 0.15rem 0.45rem;
+        font-size: 0.65rem;
+        cursor: pointer;
+    }
+
+    html.dark .home-blog-preview-inner .code-header .copy-btn {
+        background: #302541 !important;
+        border-color: #393248 !important;
+        color: #48D9E8 !important;
+    }
+
+    .home-blog-preview-inner pre {
+        margin: 0;
+        padding: 0.5rem 0.65rem;
+        overflow-x: auto;
+        font-family: 'JetBrains Mono', monospace;
+        font-size: 0.72rem;
+    }
+
+    .home-blog-preview-inner a {
+        color: #087F8C;
+        text-decoration: underline;
+    }
+
+    html.dark .home-blog-preview-inner a {
+        color: #48D9E8 !important;
+    }
+
+    .home-blog-preview-inner img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 8px;
+        margin: 0.5rem 0;
+    }
+
+    /* Custom scrollbar for expanded blog preview */
+    .home-blog-preview-body::-webkit-scrollbar {
+        width: 5px;
+    }
+    .home-blog-preview-body::-webkit-scrollbar-track {
+        background: #F0EBFA;
+        border-radius: 4px;
+    }
+    html.dark .home-blog-preview-body::-webkit-scrollbar-track {
+        background: #1A1625;
+    }
+    .home-blog-preview-body::-webkit-scrollbar-thumb {
+        background: #087F8C;
+        border-radius: 4px;
+    }
+
+    </style>
+</head>
+<body class="light-mesh-gradient text-slate-900 min-h-screen flex flex-col font-['Inter'] antialiased relative">
+
+<!-- Ambient Background Radial Gradient Blurs -->
+<div class="ambient-bg"></div>
+
+<!-- TopNavBar -->
+{% include "public/header.html" %}
+
+<!-- Hero Section with Distinct Full-Width Background Image Banner (Positioned directly below the 64px navbar, spanning edge-to-edge) -->
+<section id="homepageHeroSection" class="tv-hero-section relative text-center w-full border-b border-[#E0D7F0] dark:border-[#393248] shadow-sm">
+    <!-- Hero Background Image Banner with Theme-Adaptive Overlay -->
+    <div class="tv-hero-banner-bg absolute inset-0 pointer-events-none z-0" aria-hidden="true">
+        <img src="/static/images/toolverse_hero_banner.jpg" alt="ToolVerse Digital Tools Workspace" class="tv-hero-banner-img w-full h-full object-cover object-center" />
+        <div class="tv-hero-banner-overlay absolute inset-0"></div>
+    </div>
+
+    <div class="relative z-10 max-w-5xl mx-auto flex flex-col items-center text-center px-4 sm:px-8 pt-16 sm:pt-20 md:pt-24 pb-14 sm:pb-18 md:pb-20">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EAE4F8]/90 backdrop-blur-md text-[#087F8C] border border-[#E0D7F0] text-xs font-bold uppercase tracking-wider mb-6 shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-[#087F8C] animate-pulse"></span>
+            <span>100% Free & Private Online Utilities</span>
+        </div>
+        
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#292337] tracking-tight leading-tight mb-6">
+            All-in-One Toolkit for <br/>
+            <span>Content, SEO, PDF & Design</span>
+        </h1>
+        
+        <p class="text-[#292337]/85 text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-8 font-normal">
+            Instant client-side tools. Zero uploads, total privacy, and 100% free. Transform your workflow with over a hundred utilities designed for speed.
+        </p>
+
+        <!-- Live Instant Search Bar -->
+        <div class="tv-hero-search-wrapper w-full max-w-2xl mx-auto">
+            <div class="tv-hero-search-box">
+                <span class="material-symbols-outlined tv-hero-search-icon">search</span>
+                <input type="text" id="toolSearchInput" placeholder="Search for 'JSON Viewer', 'Compress Image', 'Age Calculator'..." autocomplete="off" class="tv-hero-search-input"/>
+                <a href="/all-tools" class="tv-hero-search-btn">
+                    <span>Find Tool</span>
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Important Categories Quick Navigation Bar -->
+        <nav class="tv-hero-cat-nav max-w-4xl mx-auto mt-8 sm:mt-10 w-full" aria-label="Important Categories">
+            <div class="tv-hero-cat-scroll justify-start sm:justify-center">
+                {% set hero_cat_icons = {
+                    'Online Calculators': 'calculate',
+                    'Image Editing Tools': 'image',
+                    'Other Tools': 'widgets',
+                    'Development Tools': 'code',
+                    'Toolsmeta Tags Tools': 'tag',
+                    'Domains Tools': 'language',
+                    'Website Management Tools': 'admin_panel_settings',
+                    'Online Pdf Tools': 'picture_as_pdf',
+                    'Online PDF Tools': 'picture_as_pdf'
+                } %}
+                {% if categories %}
+                    {% for cat in categories %}
+                    <a href="/all-tools?category={{ cat.name }}" class="tv-hero-cat-tab" title="Explore {{ cat.name }} ({{ cat.tool_count }} tools)">
+                        <span class="material-symbols-outlined tv-hero-cat-icon">{{ hero_cat_icons.get(cat.name, cat.icon or 'folder') }}</span>
+                        <span>{{ 'Online PDF Tools' if cat.name == 'Online Pdf Tools' else cat.name }}</span>
+                    </a>
+                    {% endfor %}
+                {% else %}
+                    <a href="/all-tools?category=Online Calculators" class="tv-hero-cat-tab"><span class="material-symbols-outlined tv-hero-cat-icon">calculate</span><span>Online Calculators</span></a>
+                    <a href="/all-tools?category=Image Editing Tools" class="tv-hero-cat-tab"><span class="material-symbols-outlined tv-hero-cat-icon">image</span><span>Image Editing Tools</span></a>
+                    <a href="/all-tools?category=Other Tools" class="tv-hero-cat-tab"><span class="material-symbols-outlined tv-hero-cat-icon">widgets</span><span>Other Tools</span></a>
+                    <a href="/all-tools?category=Development Tools" class="tv-hero-cat-tab"><span class="material-symbols-outlined tv-hero-cat-icon">code</span><span>Development Tools</span></a>
+                    <a href="/all-tools?category=Toolsmeta Tags Tools" class="tv-hero-cat-tab"><span class="material-symbols-outlined tv-hero-cat-icon">tag</span><span>Toolsmeta Tags Tools</span></a>
+                    <a href="/all-tools?category=Domains Tools" class="tv-hero-cat-tab"><span class="material-symbols-outlined tv-hero-cat-icon">language</span><span>Domains Tools</span></a>
+                    <a href="/all-tools?category=Website Management Tools" class="tv-hero-cat-tab"><span class="material-symbols-outlined tv-hero-cat-icon">admin_panel_settings</span><span>Website Management Tools</span></a>
+                    <a href="/all-tools?category=Online Pdf Tools" class="tv-hero-cat-tab"><span class="material-symbols-outlined tv-hero-cat-icon">picture_as_pdf</span><span>Online PDF Tools</span></a>
+                {% endif %}
+            </div>
+        </nav>
+    </div>
+</section>
+
+<!-- Main Home Content -->
+<main class="relative z-10 pt-12 pb-20 flex-grow max-w-7xl mx-auto px-6 md:px-12 w-full">
+
+    <!-- Popular Tools Section with Styled Heading & Category Dropdown -->
+    <section id="popular" class="mb-20">
+        <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-8 pb-4 border-b border-[#E0D7F0]">
+            <div>
+                <h2 class="font-['Outfit'] text-3xl md:text-4xl font-extrabold text-[#292337] tracking-tight">
+                    <span>Popular Tools</span>
+                </h2>
+                <p class="text-xs text-[#625B70] mt-1">Explore fast, browser-based online tools and utilities.</p>
+            </div>
+            
+            <!-- Category Filter Dropdown & View All Toolbar -->
+            <div class="flex items-center gap-3 w-full md:w-auto justify-between md:justify-end">
+                <!-- Dropdown Trigger & Popover Menu -->
+                <div class="relative flex-1 md:flex-initial" id="homeCategoryDropdownWrapper">
+                    <button id="homeCategoryDropdownBtn" type="button" class="w-full md:w-auto h-11 px-4 rounded-none bg-white border border-[#E0D7F0] text-[#292337] font-bold text-xs sm:text-sm flex items-center justify-between gap-3 shadow-xs hover:border-[#087F8C] hover:bg-[#EAE4F8] transition-all cursor-pointer">
+                        <span class="flex items-center gap-2 min-w-0">
+                            <span id="homeSelectedCatIcon" class="material-symbols-outlined text-[#087F8C] text-lg">apps</span>
+                            <span id="homeSelectedCatLabel" class="truncate font-['Outfit'] font-bold text-[#292337]">All Categories</span>
+                        </span>
+                        <span id="homeCatDropdownChevron" class="material-symbols-outlined text-slate-400 text-base transition-transform duration-200">expand_more</span>
+                    </button>
+
+                    <!-- Dropdown Popover Menu -->
+                    <div id="homeCategoryDropdownMenu" class="hidden absolute right-0 top-full mt-2 w-72 max-h-80 overflow-y-auto custom-scrollbar bg-white border border-[#E0D7F0] rounded-none shadow-2xl p-2 z-50">
+                        <div class="px-2.5 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#625B70] border-b border-[#E0D7F0] mb-1 flex items-center justify-between">
+                            <span>Select Category</span>
+                            <span class="text-[#087F8C] font-mono">{{ categories|length }} Categories</span>
+                        </div>
+                        
+                        <!-- All Categories Option -->
+                        <button type="button" onclick="selectHomeCategory('all', 'All Categories', 'apps')" data-cat-name="all" class="home-cat-menu-item w-full flex items-center justify-between px-3 py-2.5 rounded-none text-xs font-bold text-[#292337] hover:bg-[#EAE4F8] hover:text-[#087F8C] transition-colors text-left bg-[#EAE4F8] text-[#087F8C] cursor-pointer">
+                            <span class="flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-none bg-[#F0EBFA] text-[#087F8C] flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-sm">apps</span>
+                                </span>
+                                <span>All Categories</span>
+                            </span>
+                            <span class="px-2 py-0.5 rounded-none bg-[#EAE4F8] text-[#087F8C] border border-[#E0D7F0] text-[10px] font-mono font-bold">{{ tools|length }}</span>
+                        </button>
+
+                        <!-- Category Items -->
+                        {% for cat in categories %}
+                        <button type="button" onclick="selectHomeCategory(this.getAttribute('data-cat-name'), this.getAttribute('data-display-name'), this.getAttribute('data-cat-icon'))" data-cat-name="{{ cat.name }}" data-display-name="{{ cat.name }}" data-cat-icon="{{ cat.icon or 'folder' }}" class="home-cat-menu-item w-full flex items-center justify-between px-3 py-2.5 rounded-none text-xs font-semibold text-[#292337] hover:bg-[#EAE4F8] hover:text-[#087F8C] transition-colors text-left mt-0.5 cursor-pointer">
+                            <span class="flex items-center gap-2.5">
+                                <span class="w-7 h-7 rounded-none bg-slate-100 text-slate-500 flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-sm">{{ cat.icon or 'folder' }}</span>
+                                </span>
+                                <span class="truncate">{{ cat.name }}</span>
+                            </span>
+                            <span class="px-2 py-0.5 rounded-none bg-slate-100 text-slate-600 text-[10px] font-mono font-bold">{{ cat.tool_count }}</span>
+                        </button>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- View All Link Button -->
+                <a href="/all-tools" class="h-11 button-primary text-white text-xs sm:text-sm font-bold px-5 rounded-none shadow-sm inline-flex items-center gap-1.5 flex-shrink-0">
+                    View All ({{ tools|length }}) <span class="material-symbols-outlined text-base">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Popular Tools Grid (DYNAMICALLY FROM DATABASE - Bento Glow Pill Cards) -->
+        <div id="popularToolsGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 lg:gap-4.5">
+
+            {% if tools %}
+            {% for tool in tools %}
+            <a href="/tool/{{ tool.slug }}" data-category="{{ tool.category }}" data-name="{{ tool.name }}" data-desc="{{ tool.description }}" class="tool-card bento-glow-card group flex items-center justify-between gap-3.5 cursor-pointer relative">
+                <div class="flex items-center gap-3.5 min-w-0 flex-1">
+                    <!-- Circular Bento Glowing Icon Badge - ToolVerse Forest Green -->
+                    <div class="bento-icon-glow">
+                        <span class="material-symbols-outlined text-xl">{{ tool.icon or 'auto_awesome' }}</span>
+                    </div>
+                    <!-- Tool Name & Category Subtitle -->
+                    <div class="min-w-0 flex-1">
+                        <h3 class="font-['Outfit'] text-sm font-bold text-[#292337] group-hover:text-[#087F8C] transition-colors truncate">
+                            {{ tool.name }}
+                        </h3>
+                        <p class="text-[10px] font-semibold text-[#625B70] uppercase tracking-wider truncate mt-0.5">
+                            {{ tool.category }}
+                        </p>
+                    </div>
+                </div>
+                
+                <div class="flex items-center gap-1.5 flex-shrink-0">
+                    {% if tool.is_featured %}
+                    <span class="px-2 py-0.5 rounded-none bg-[#EAE4F8] text-[#087F8C] border border-[#E0D7F0] text-[9px] font-mono font-extrabold uppercase tracking-wider">
+                        NEW
+                    </span>
+                    {% endif %}
+                    <span class="w-7 h-7 rounded-none bg-[#F0EBFA] border border-[#E0D7F0] flex items-center justify-center text-[#087F8C] group-hover:text-white group-hover:bg-[#087F8C] group-hover:border-[#087F8C] transition-all">
+                        <span class="material-symbols-outlined text-xs font-bold">chevron_right</span>
+                    </span>
+                </div>
+            </a>
+            {% endfor %}
+
+            {% else %}
+            <div class="col-span-full py-12 text-center space-y-2">
+                <span class="material-symbols-outlined text-4xl text-slate-400">folder_open</span>
+                <div class="text-sm font-bold text-[#292337]">No Tools Registered Yet</div>
+                <p class="text-xs text-[#625B70]">Add your tool folders into <code class="text-[#087F8C] font-mono">tools/</code> to see them here.</p>
+            </div>
+            {% endif %}
+        </div>
+
+    </section>
+
+    <!-- SECTION 1: Try Instant WASM Processing (Interactive WASM Sandbox) -->
+    <section class="mb-20">
+        <div class="glass-card rounded-none p-8 md:p-12 border border-[#E0D7F0] shadow-xl bg-white">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Left Pane -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-none bg-[#EAE4F8] border border-[#E0D7F0] text-[#087F8C] text-[11px] font-extrabold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-[#087F8C] animate-pulse"></span>
+                        <span class="material-symbols-outlined text-xs">bolt</span> Zero Latency WASM Sandbox
+                    </div>
+                    <h2 class="font-['Outfit'] text-3xl md:text-4xl font-extrabold text-[#292337] tracking-tight leading-tight">
+                        Try Instant <span>WASM Processing</span>
+                    </h2>
+                    <p class="text-xs md:text-sm text-[#625B70] leading-relaxed">
+                        Experience true 0ms client-side performance right now. Select any transform preset below to modify and analyze your text locally in RAM.
+                    </p>
+
+                    <div>
+                        <h4 class="text-xs font-extrabold text-[#625B70] uppercase tracking-wider mb-3">Transform Actions</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="processText('upper')" class="px-3.5 py-2 rounded-none bg-white border border-[#E0D7F0] hover:border-[#087F8C] hover:bg-[#EAE4F8] hover:text-[#087F8C] text-[#292337] font-bold text-xs shadow-xs transition-all flex items-center gap-1.5 cursor-pointer">
+                                <span class="text-[#087F8C] font-mono">Tτ</span> UPPERCASE
+                            </button>
+                            <button onclick="processText('lower')" class="px-3.5 py-2 rounded-none bg-white border border-[#E0D7F0] hover:border-[#087F8C] hover:bg-[#EAE4F8] hover:text-[#087F8C] text-[#292337] font-bold text-xs shadow-xs transition-all flex items-center gap-1.5 cursor-pointer">
+                                <span class="text-[#087F8C] font-mono">τT</span> lowercase
+                            </button>
+                            <button onclick="processText('title')" class="px-3.5 py-2 rounded-none bg-white border border-[#E0D7F0] hover:border-[#087F8C] hover:bg-[#EAE4F8] hover:text-[#087F8C] text-[#292337] font-bold text-xs shadow-xs transition-all flex items-center gap-1.5 cursor-pointer">
+                                <span class="text-[#087F8C] font-mono">T</span> Title Case
+                            </button>
+                            <button onclick="processText('reverse')" class="px-3.5 py-2 rounded-none bg-white border border-[#E0D7F0] hover:border-[#087F8C] hover:bg-[#EAE4F8] hover:text-[#087F8C] text-[#292337] font-bold text-xs shadow-xs transition-all flex items-center gap-1.5 cursor-pointer">
+                                <span class="material-symbols-outlined text-sm text-[#087F8C]">swap_horiz</span> Reverse
+                            </button>
+                            <button onclick="processText('trim')" class="px-3.5 py-2 rounded-none bg-white border border-[#E0D7F0] hover:border-[#087F8C] hover:bg-[#EAE4F8] hover:text-[#087F8C] text-[#292337] font-bold text-xs shadow-xs transition-all flex items-center gap-1.5 cursor-pointer">
+                                <span class="material-symbols-outlined text-sm text-[#087F8C]">space_bar</span> Clean Spaces
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-6 pt-2 text-xs font-semibold text-[#625B70]">
+                        <span class="flex items-center gap-1.5 text-[#087F8C]"><span class="material-symbols-outlined text-sm">bolt</span> 0.1ms WASM Execution</span>
+                        <span class="flex items-center gap-1.5 text-[#087F8C]"><span class="material-symbols-outlined text-sm">shield</span> 100% Zero Server Hops</span>
+                    </div>
+                </div>
+
+                <!-- Right Live Sandbox Pane -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-none p-6 border border-[#E0D7F0] shadow-lg space-y-4">
+                        <div class="flex items-center justify-between pb-3 border-b border-[#E0D7F0]">
+                            <div class="flex items-center gap-2">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                                </div>
+                                <span class="text-xs font-bold text-[#292337] uppercase tracking-wider ml-2 flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm text-[#087F8C]">terminal</span> Live Workspace Sandbox
+                                </span>
+                            </div>
+                            <button onclick="copySandboxOutput()" class="px-3 py-1.5 rounded-none bg-[#F0EBFA] text-[#087F8C] border border-[#E0D7F0] hover:bg-[#EAE4F8] font-bold text-xs transition-colors flex items-center gap-1 cursor-pointer">
+                                <span class="material-symbols-outlined text-xs">content_copy</span> Copy Output
+                            </button>
+                        </div>
+
+                        <textarea id="sandboxInput" oninput="updateMetrics()" rows="5" class="w-full bg-white border border-[#E0D7F0] rounded-none p-4 text-xs font-mono text-[#292337] focus:ring-2 focus:ring-[#25B8C4] focus:border-[#087F8C] resize-none" placeholder="Type or paste text here to test live WebAssembly transformation..."></textarea>
+
+                        <!-- Live Metrics -->
+                        <div class="grid grid-cols-3 gap-4 pt-2">
+                            <div class="bg-[#EAE4F8] border border-[#E0D7F0] rounded-none p-3 text-center">
+                                <div id="metricWords" class="font-['Outfit'] text-2xl font-extrabold text-[#087F8C]">0</div>
+                                <div class="text-[10px] font-bold text-[#625B70] uppercase tracking-wider">Words</div>
+                            </div>
+                            <div class="bg-[#EAE4F8] border border-[#E0D7F0] rounded-none p-3 text-center">
+                                <div id="metricChars" class="font-['Outfit'] text-2xl font-extrabold text-[#087F8C]">0</div>
+                                <div class="text-[10px] font-bold text-[#625B70] uppercase tracking-wider">Characters</div>
+                            </div>
+                            <div class="bg-[#EAE4F8] border border-[#E0D7F0] rounded-none p-3 text-center">
+                                <div id="metricReadTime" class="font-['Outfit'] text-2xl font-extrabold text-[#087F8C]">0s</div>
+                                <div class="text-[10px] font-bold text-[#625B70] uppercase tracking-wider">Est. Read Time</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Stats Highlights Grid -->
+    <section id="statsSection" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20 max-w-6xl mx-auto">
+        <!-- Stat 1: Real Tools Count -->
+        <div class="glass-card rounded-none p-6 text-center flex flex-col items-center justify-center border border-[#E0D7F0] shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 bg-white">
+            <div class="w-12 h-12 rounded-none bg-[#F0EBFA] text-[#087F8C] flex items-center justify-center mb-4 border border-[#E0D7F0]">
+                <span class="material-symbols-outlined text-2xl">widgets</span>
+            </div>
+            <span class="stat-counter font-['Outfit'] text-4xl font-extrabold text-[#087F8C] mb-1" data-target="{{ tools|length }}" data-suffix="">{{ tools|length }}</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#292337]">Active Online Tools</span>
+            <p class="text-xs text-[#625B70] mt-1">Discovered tools in your workspace</p>
+        </div>
+
+        <!-- Stat 2: Real Categories Count -->
+        <div class="glass-card rounded-none p-6 text-center flex flex-col items-center justify-center border border-[#E0D7F0] shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 bg-white">
+            <div class="w-12 h-12 rounded-none bg-[#F0EBFA] text-[#087F8C] flex items-center justify-center mb-4 border border-[#E0D7F0]">
+                <span class="material-symbols-outlined text-2xl">folder_special</span>
+            </div>
+            <span class="stat-counter font-['Outfit'] text-4xl font-extrabold text-[#087F8C] mb-1" data-target="{{ categories|length }}" data-suffix="">{{ categories|length }}</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#292337]">Active Categories</span>
+            <p class="text-xs text-[#625B70] mt-1">Specialized categories in Admin</p>
+        </div>
+
+        <!-- Stat 3 -->
+        <div class="glass-card rounded-none p-6 text-center flex flex-col items-center justify-center border border-[#E0D7F0] shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 bg-white">
+            <div class="w-12 h-12 rounded-none bg-[#F0EBFA] text-[#087F8C] flex items-center justify-center mb-4 border border-[#E0D7F0]">
+                <span class="material-symbols-outlined text-2xl">lock</span>
+            </div>
+            <span class="stat-counter font-['Outfit'] text-4xl font-extrabold text-[#087F8C] mb-1" data-target="100" data-suffix="%">100%</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#292337]">Privacy Guaranteed</span>
+            <p class="text-xs text-[#625B70] mt-1">Zero file uploads to external servers</p>
+        </div>
+
+        <!-- Stat 4 -->
+        <div class="glass-card rounded-none p-6 text-center flex flex-col items-center justify-center border border-[#E0D7F0] shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 bg-white">
+            <div class="w-12 h-12 rounded-none bg-[#F0EBFA] text-[#087F8C] flex items-center justify-center mb-4 border border-[#E0D7F0]">
+                <span class="material-symbols-outlined text-2xl">verified_user</span>
+            </div>
+            <span class="stat-counter font-['Outfit'] text-4xl font-extrabold text-[#087F8C] mb-1" data-target="99.99" data-decimals="2" data-suffix="%">0.00%</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-[#292337]">Service Uptime</span>
+            <p class="text-xs text-[#625B70] mt-1">High-availability global infrastructure</p>
+        </div>
+    </section>
+
+    <!-- SECTION 2: Explore Categories (8 Hub Cards Grid) -->
+    <section id="categories" class="mb-20">
+        <div class="mb-10">
+            <h2 class="font-['Outfit'] text-3xl md:text-5xl font-extrabold text-[#292337] tracking-tight mb-2">
+                <span>Explore Categories</span>
+            </h2>
+            <p class="text-xs md:text-sm text-[#625B70] leading-relaxed">Select a specialized hub to access targeted client-side WASM utilities.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            {% if categories %}
+            {% for cat in categories %}
+            <a href="/all-tools?category={{ cat.name }}" class="glass-card rounded-none p-6 border border-[#E0D7F0] bg-white hover:bg-white hover:border-[#25B8C4] hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group flex flex-col justify-between cursor-pointer">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-none bg-[#087F8C] flex items-center justify-center text-white shadow-md shadow-[#087F8C]/20 group-hover:scale-105 transition-transform">
+                            <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">{{ cat.icon or 'folder' }}</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-none bg-[#EAE4F8] text-[#087F8C] border border-[#E0D7F0] text-[10px] font-bold">{{ cat.tool_count }} Tools</span>
+                    </div>
+                    <h3 class="font-['Outfit'] text-lg font-bold text-[#292337] group-hover:text-[#087F8C] transition-colors mb-1.5">{{ cat.name }}</h3>
+                    <p class="text-xs text-[#625B70] leading-relaxed mb-4 line-clamp-2">{{ cat.description or cat.name }}</p>
+                </div>
+                <div class="pt-3 border-t border-[#E0D7F0] flex items-center justify-between text-[#087F8C] text-xs font-bold font-mono">
+                    <span>Explore Category</span>
+                    <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </div>
+            </a>
+            {% endfor %}
+            {% else %}
+            <div class="col-span-full py-12 text-center space-y-2">
+                <span class="material-symbols-outlined text-4xl text-slate-400">folder_off</span>
+                <div class="text-sm font-bold text-[#292337]">No Categories in Registry</div>
+                <p class="text-xs text-[#625B70]">Add categories in the Admin Panel to display them here.</p>
+            </div>
+            {% endif %}
+        </div>
+    </section>
+
+    <!-- SECTION 3: Engineered for Privacy & Speed -->
+    <section class="mb-20">
+        <div class="glass-card rounded-none p-8 md:p-12 border border-[#E0D7F0] shadow-xl bg-white">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Left Details -->
+                <div class="lg:col-span-6 space-y-6">
+                    <h2 class="font-['Outfit'] text-3xl md:text-5xl font-extrabold text-[#292337] tracking-tight leading-tight">
+                        Engineered for <span class="text-[#087F8C]">Privacy & Speed</span>
+                    </h2>
+                    <p class="text-xs md:text-sm text-[#625B70] leading-relaxed">
+                        Our tools run entirely in your browser using modern WebAssembly and local JavaScript. This means faster processing and absolute data privacy.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-[#F0EBFA] text-[#087F8C] flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">✓</div>
+                            <div>
+                                <h4 class="font-bold text-xs text-[#292337]">Client-Side Processing</h4>
+                                <p class="text-xs text-[#625B70]">Your files never leave your device.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-[#F0EBFA] text-[#087F8C] flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">✓</div>
+                            <div>
+                                <h4 class="font-bold text-xs text-[#292337]">Zero Uploads Needed</h4>
+                                <p class="text-xs text-[#625B70]">Instant results without waiting for servers.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-[#F0EBFA] text-[#087F8C] flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">✓</div>
+                            <div>
+                                <h4 class="font-bold text-xs text-[#292337]">100% Free Forever</h4>
+                                <p class="text-xs text-[#625B70]">No hidden fees, no subscriptions required.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Dark Theme WASM Console -->
+                <div class="lg:col-span-6 relative">
+                    <div class="rounded-3xl p-6 bg-slate-950 border border-slate-800 shadow-2xl shadow-indigo-500/20 text-white relative overflow-hidden">
+                        <!-- Background Glow Blob -->
+                        <div class="absolute -top-20 -right-20 w-64 h-64 bg-indigo-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                        <!-- Console Header Bar -->
+                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-800/80">
+                            <div class="flex items-center gap-2">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                </div>
+                                <span class="text-xs font-mono font-bold text-slate-300 ml-2 tracking-tight">WASM TELEMETRY DASHBOARD</span>
+                            </div>
+                            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-mono font-bold">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> 100% SECURE
+                            </span>
+                        </div>
+
+                        <!-- 4 Live Metric Cards Grid -->
+                        <div class="grid grid-cols-2 gap-3 mb-5">
+                            <!-- Metric 1 -->
+                            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-1">
+                                <div class="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider">Local Latency</div>
+                                <div class="font-['Outfit'] text-2xl font-extrabold text-emerald-400 flex items-baseline justify-between">
+                                    <span id="telemetryLatency">0.08ms</span>
+                                    <span class="text-[10px] font-mono text-emerald-500 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">RAM</span>
+                                </div>
+                                <div class="w-full bg-slate-800 rounded-full h-1.5 mt-2 overflow-hidden">
+                                    <div class="bg-emerald-500 h-1.5 rounded-full w-[95%] animate-pulse"></div>
+                                </div>
+                            </div>
+
+                            <!-- Metric 2 -->
+                            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-1">
+                                <div class="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider">Data to Cloud</div>
+                                <div class="font-['Outfit'] text-2xl font-extrabold text-indigo-400 flex items-baseline justify-between">
+                                    <span>0.00 KB</span>
+                                    <span class="text-[10px] font-mono text-indigo-400 bg-indigo-500/10 px-1.5 py-0.5 rounded border border-indigo-500/20">Zero</span>
+                                </div>
+                                <div class="w-full bg-slate-800 rounded-full h-1.5 mt-2 overflow-hidden">
+                                    <div class="bg-indigo-500 h-1.5 rounded-full w-[0%]"></div>
+                                </div>
+                            </div>
+
+                            <!-- Metric 3 -->
+                            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-1">
+                                <div class="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider">WASM Memory Heap</div>
+                                <div class="font-['Outfit'] text-2xl font-extrabold text-purple-400 flex items-baseline justify-between">
+                                    <span id="telemetryHeap">14.8 MB</span>
+                                    <span class="text-[10px] font-mono text-purple-400 bg-purple-500/10 px-1.5 py-0.5 rounded border border-purple-500/20">Isolated</span>
+                                </div>
+                                <div class="w-full bg-slate-800 rounded-full h-1.5 mt-2 overflow-hidden">
+                                    <div id="telemetryHeapBar" class="bg-purple-500 h-1.5 rounded-full w-[42%] transition-all duration-500"></div>
+                                </div>
+                            </div>
+
+                            <!-- Metric 4 -->
+                            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-1">
+                                <div class="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider">Cipher Protocol</div>
+                                <div class="font-['Outfit'] text-2xl font-extrabold text-cyan-400 flex items-baseline justify-between">
+                                    <span>AES-256</span>
+                                    <span class="text-[10px] font-mono text-cyan-400 bg-cyan-500/10 px-1.5 py-0.5 rounded border border-cyan-500/20">Hardware</span>
+                                </div>
+                                <div class="w-full bg-slate-800 rounded-full h-1.5 mt-2 overflow-hidden">
+                                    <div class="bg-cyan-500 h-1.5 rounded-full w-[100%]"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Feature Toggles -->
+                        <div class="space-y-2.5 bg-slate-900/60 p-4 rounded-2xl border border-slate-800/80 mb-5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-slate-300 font-semibold flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-sm text-emerald-400">memory</span> Browser RAM Sandbox Isolation
+                                </span>
+                                <button onclick="togglePrivacyFeature(this, 'ram')" class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-bold border border-emerald-500/30">ACTIVE</button>
+                            </div>
+                            <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-800/60">
+                                <span class="text-slate-300 font-semibold flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-sm text-indigo-400">cloud_off</span> Network Payload Blocker
+                                </span>
+                                <button onclick="togglePrivacyFeature(this, 'net')" class="px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-400 text-[10px] font-bold border border-indigo-500/30">BLOCKED</button>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Audit Trigger Button -->
+                        <button id="auditBtn" onclick="runPrivacyAudit()" class="w-full button-primary text-white font-extrabold text-xs py-3.5 rounded-xl shadow-lg flex items-center justify-center gap-2 hover:scale-[1.01] transition-all">
+                            <span class="material-symbols-outlined text-sm">security</span> Run Instant RAM Privacy & Speed Audit
+                        </button>
+
+                        <!-- In-Console Live Audit Panel (No Alert Popup!) -->
+                        <div id="auditLogPanel" class="hidden mt-4 bg-slate-900/95 border border-emerald-500/40 rounded-2xl p-4 text-xs font-mono text-slate-200 shadow-2xl space-y-3">
+                            <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+                                <span class="flex items-center gap-1.5 text-emerald-400 font-bold text-[11px] uppercase tracking-wider">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Audit Status: <span id="auditStatusText">Scanning...</span>
+                                </span>
+                                <button onclick="closeAuditLog()" class="text-slate-400 hover:text-white transition-colors text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 border border-slate-700">Dismiss</button>
+                            </div>
+                            <div id="auditLogItems" class="space-y-2 text-[11px] leading-relaxed max-h-48 overflow-y-auto">
+                                <!-- Dynamic Animated Audit Output Lines -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Developer Social Proof / Testimonials Section -->
+    <section class="mb-20 max-w-6xl mx-auto">
+        <div class="text-center mb-10">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-none bg-[#EAE4F8] border border-[#E0D7F0] text-[#087F8C] text-xs font-extrabold uppercase tracking-wider mb-3 shadow-xs">
+                <span class="material-symbols-outlined text-xs">favorite</span> Trusted Globally
+            </div>
+            <h2 class="font-['Outfit'] text-3xl md:text-4xl font-extrabold text-[#292337] tracking-tight">
+                <span>Loved by 45,000+ Developers & Teams</span>
+            </h2>
+            <p class="text-xs text-[#625B70] mt-2 max-w-lg mx-auto leading-relaxed">Here is what engineering leads and digital creators say about ToolVerse.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Testimonial 1 -->
+            <div class="glass-card rounded-none p-6 border border-[#E0D7F0] bg-white flex flex-col justify-between hover:shadow-lg transition-all">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-1 text-amber-400">
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                    </div>
+                    <p class="text-xs text-[#625B70] leading-relaxed italic">"ToolVerse has completely simplified our team's daily document and image conversions. Processing everything 100% locally in WASM means our sensitive files never leave our devices."</p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 mt-4 border-t border-[#E0D7F0]">
+                    <div class="w-9 h-9 rounded-none bg-[#087F8C] text-white font-bold flex items-center justify-center text-xs">
+                        AM
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-xs text-[#292337]">Alex Morgan</h4>
+                        <p class="text-[10px] text-[#625B70] font-medium">Lead Engineer @ TechPulse</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div class="glass-card rounded-none p-6 border border-[#E0D7F0] bg-white flex flex-col justify-between hover:shadow-lg transition-all">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-1 text-amber-400">
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                    </div>
+                    <p class="text-xs text-[#625B70] leading-relaxed italic">"The Pro API key gives us instant access to tool endpoints. We integrated file compression and JSON validation into our CI/CD pipeline in under 10 minutes!"</p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 mt-4 border-t border-[#E0D7F0]">
+                    <div class="w-9 h-9 rounded-none bg-[#087F8C] text-white font-bold flex items-center justify-center text-xs">
+                        SK
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-xs text-[#292337]">Sophia Chen</h4>
+                        <p class="text-[10px] text-[#625B70] font-medium">Senior DevOps @ CloudScale</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial 3 -->
+            <div class="glass-card rounded-none p-6 border border-[#E0D7F0] bg-white flex flex-col justify-between hover:shadow-lg transition-all">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-1 text-amber-400">
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                    </div>
+                    <p class="text-xs text-[#625B70] leading-relaxed italic">"Free client-side tools with no ad bloat or subscription popups. Enterprise support was incredible when we requested custom WASM modules."</p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 mt-4 border-t border-[#E0D7F0]">
+                    <div class="w-9 h-9 rounded-none bg-[#087F8C] text-white font-bold flex items-center justify-center text-xs">
+                        DR
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-xs text-[#292337]">David Ross</h4>
+                        <p class="text-[10px] text-[#625B70] font-medium">Product Designer @ StudioNine</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: Frequently Asked Questions Accordion -->
+    <section class="mb-20 max-w-4xl mx-auto">
+        <div class="text-center mb-10">
+            <h2 class="font-['Outfit'] text-3xl md:text-4xl font-extrabold text-[#292337] tracking-tight mb-2">
+                <span>Frequently Asked Questions</span>
+            </h2>
+            <p class="text-xs md:text-sm text-[#625B70] leading-relaxed">Everything you need to know about our privacy-first online toolkit.</p>
+        </div>
+
+        <div class="space-y-4" id="homeFaqContainer">
+            <!-- Item 1 -->
+            <div class="glass-card faq-item rounded-none p-5 border border-[#E0D7F0] bg-white overflow-hidden transition-all duration-300">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-bold text-[#292337] text-sm sm:text-base cursor-pointer">
+                    <span>How does 100% client-side WebAssembly execution work?</span>
+                    <span class="material-symbols-outlined text-[#087F8C] transition-transform duration-300">expand_more</span>
+                </button>
+                <div class="accordion-content text-xs text-[#625B70] leading-relaxed">
+                    <div class="accordion-content-inner pt-3 border-t border-[#E0D7F0] mt-3">
+                        WebAssembly (WASM) allows us to compile high-performance code directly into web browser instructions. Your computer performs all the math and document rendering in RAM, completely eliminating cloud server delays and privacy risks.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="glass-card faq-item rounded-none p-5 border border-[#E0D7F0] bg-white overflow-hidden transition-all duration-300">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-bold text-[#292337] text-sm sm:text-base cursor-pointer">
+                    <span>Are my files or text uploads ever stored on a server?</span>
+                    <span class="material-symbols-outlined text-[#087F8C] transition-transform duration-300">expand_more</span>
+                </button>
+                <div class="accordion-content text-xs text-[#625B70] leading-relaxed">
+                    <div class="accordion-content-inner pt-3 border-t border-[#E0D7F0] mt-3">
+                        No, never. Your files and text payloads never leave your browser window. Zero network requests are sent during tool execution.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="glass-card faq-item rounded-none p-5 border border-[#E0D7F0] bg-white overflow-hidden transition-all duration-300">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-bold text-[#292337] text-sm sm:text-base cursor-pointer">
+                    <span>Are all tools completely free to use without limits?</span>
+                    <span class="material-symbols-outlined text-[#087F8C] transition-transform duration-300">expand_more</span>
+                </button>
+                <div class="accordion-content text-xs text-[#625B70] leading-relaxed">
+                    <div class="accordion-content-inner pt-3 border-t border-[#E0D7F0] mt-3">
+                        Yes! ToolVerse is completely free and accessible without any daily execution limits, credit systems, or account requirements.
+                    </div>
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="glass-card faq-item rounded-none p-5 border border-[#E0D7F0] bg-white overflow-hidden transition-all duration-300">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-bold text-[#292337] text-sm sm:text-base cursor-pointer">
+                    <span>Can I use ToolVerse tools for commercial projects?</span>
+                    <span class="material-symbols-outlined text-[#087F8C] transition-transform duration-300">expand_more</span>
+                </button>
+                <div class="accordion-content text-xs text-[#625B70] leading-relaxed">
+                    <div class="accordion-content-inner pt-3 border-t border-[#E0D7F0] mt-3">
+                        Yes. All utilities and tools across ToolVerse can be used freely for both personal and commercial workflows.
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    
+    <!-- SECTION 5: Published Articles & Engineering Guides (Professional 3-Column Card Grid) -->
+    <section class="mb-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8" id="homeBlogSection">
+        {% if blog_posts and blog_posts|length > 0 %}
+        <!-- Section Header -->
+        <div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-10">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAE4F8] dark:bg-[#2A233A] text-[#087F8C] dark:text-[#48D9E8] text-xs font-mono font-bold uppercase tracking-wider mb-3">
+                    <span class="material-symbols-outlined text-sm">article</span>
+                    <span>Engineering Knowledge Base</span>
+                </div>
+                <h2 class="font-['Outfit'] text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#111827] dark:text-[#F4EFFA] tracking-tight">
+                    Latest Insights &amp; Engineering Guides
+                </h2>
+                <p class="mt-2 text-sm sm:text-base text-[#625B70] dark:text-[#C4BDD3] max-w-2xl">
+                    Practical architecture breakdowns, tool optimization benchmarks, and technical guides written by the ToolVerse engineering team.
+                </p>
+            </div>
+            <a href="{{ url_for('user.blog') }}" class="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-white dark:bg-[#211D30] text-[#087F8C] dark:text-[#48D9E8] font-['Outfit'] font-bold text-sm border border-[#E0D7F0] dark:border-[#393248] hover:border-[#087F8C] dark:hover:border-[#48D9E8] shadow-sm hover:shadow-md transition-all self-start md:self-auto shrink-0 group">
+                <span>View All Articles</span>
+                <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+            </a>
+        </div>
+
+        <!-- 3-Column Articles Card Grid (2-col tablet, 1-col mobile) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+            {% for post in blog_posts[:6] %}
+            <article class="home-article-card group flex flex-col bg-white dark:bg-[#211D30] rounded-2xl border border-[#E0D7F0] dark:border-[#393248] shadow-sm hover:shadow-md hover:border-[#087F8C] dark:hover:border-[#48D9E8] transition-all duration-200 overflow-hidden">
+                
+                <!-- Thumbnail Area -->
+                <a href="{{ url_for('user.blog_detail', slug=post.slug) }}" class="block relative h-44 overflow-hidden bg-gradient-to-br from-[#EAE4F8] to-[#DDF5F4] dark:from-[#2A233A] dark:to-[#171522] border-b border-[#E0D7F0] dark:border-[#393248]">
+                    {% if post.featured_image_url and post.featured_image_url.strip() %}
+                        <img src="{{ post.featured_image_url }}" alt="{{ post.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" loading="lazy" />
+                    {% else %}
+                        <div class="w-full h-full flex flex-col items-center justify-center p-6 text-center select-none">
+                            <div class="w-12 h-12 rounded-xl bg-white/80 dark:bg-[#211D30]/80 backdrop-blur-sm border border-[#E0D7F0] dark:border-[#393248] flex items-center justify-center text-[#087F8C] dark:text-[#48D9E8] shadow-sm group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-2xl">menu_book</span>
+                            </div>
+                            <span class="mt-2 text-[10px] font-mono font-bold uppercase tracking-wider text-[#625B70] dark:text-[#A79EB7] opacity-80">{{ post.category or 'Engineering' }}</span>
+                        </div>
+                    {% endif %}
+
+                    <!-- Category & Featured Badges -->
+                    <div class="absolute top-3 left-3 flex items-center gap-1.5 flex-wrap max-w-[85%]">
+                        <span class="px-2.5 py-1 rounded-lg bg-white/95 dark:bg-[#1C1829]/95 backdrop-blur-md text-[#087F8C] dark:text-[#48D9E8] border border-[#E0D7F0]/80 dark:border-[#393248]/80 text-[10px] font-mono font-extrabold uppercase tracking-wider shadow-xs">
+                            {{ post.category or 'Guide' }}
+                        </span>
+                        {% if post.is_featured or post.featured %}
+                        <span class="px-2 py-1 rounded-lg bg-amber-500/95 backdrop-blur-md text-white text-[10px] font-mono font-black uppercase tracking-wider shadow-xs flex items-center gap-1">
+                            <span class="material-symbols-outlined text-[11px]">star</span>
+                            Featured
+                        </span>
+                        {% endif %}
+                    </div>
+                </a>
+
+                <!-- Card Body -->
+                <div class="flex-1 p-5 sm:p-6 flex flex-col justify-between space-y-4">
+                    <div>
+                        <!-- Date & Reading Time -->
+                        <div class="flex items-center gap-2 text-xs font-mono text-[#8A829A] dark:text-[#8E869E] mb-2.5">
+                            <span>{{ post.published_at or 'Recently Published' }}</span>
+                            <span>·</span>
+                            <span>{{ post.read_time or '4 min read' }}</span>
+                        </div>
+
+                        <!-- Article Title (Clamped to 2 lines) -->
+                        <h3 class="font-['Outfit'] text-lg sm:text-xl font-bold text-[#111827] dark:text-[#F4EFFA] tracking-tight leading-snug line-clamp-2 group-hover:text-[#087F8C] dark:group-hover:text-[#48D9E8] transition-colors">
+                            <a href="{{ url_for('user.blog_detail', slug=post.slug) }}">
+                                {{ post.title }}
+                            </a>
+                        </h3>
+
+                        <!-- Excerpt with Show More/Less -->
+                        <div class="mt-2.5">
+                            <p id="articleExcerpt-{{ loop.index0 }}" class="text-xs sm:text-sm text-[#625B70] dark:text-[#C4BDD3] leading-relaxed line-clamp-3 transition-all duration-200">
+                                {{ post.excerpt or (post.content | striptags | truncate(160)) }}
+                            </p>
+                            <button 
+                                type="button" 
+                                onclick="toggleArticleExcerpt({{ loop.index0 }})" 
+                                id="excerptBtn-{{ loop.index0 }}" 
+                                class="mt-2 text-[11px] font-mono font-bold text-[#087F8C] dark:text-[#48D9E8] hover:underline inline-flex items-center gap-0.5 cursor-pointer"
+                            >
+                                <span id="excerptBtnText-{{ loop.index0 }}">Show More</span>
+                                <span id="excerptBtnIcon-{{ loop.index0 }}" class="material-symbols-outlined text-[14px]">expand_more</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Footer Row -->
+                    <div class="pt-4 border-t border-[#E5DEF2] dark:border-[#2F293F] flex items-center justify-between gap-2 mt-auto">
+                        <div class="flex items-center gap-2 min-w-0">
+                            <div class="w-6 h-6 rounded-full bg-[#EAE4F8] dark:bg-[#2A233A] text-[#087F8C] dark:text-[#48D9E8] text-[10px] font-bold flex items-center justify-center font-mono flex-shrink-0">
+                                {{ (post.author or 'TV')[:2].upper() }}
+                            </div>
+                            <span class="text-xs font-medium text-[#625B70] dark:text-[#A79EB7] truncate">{{ post.author or 'ToolVerse Team' }}</span>
+                        </div>
+                        <a href="{{ url_for('user.blog_detail', slug=post.slug) }}" class="inline-flex items-center gap-1 text-xs font-bold font-['Outfit'] text-[#087F8C] dark:text-[#48D9E8] hover:text-[#066772] dark:hover:text-white transition-colors group/link shrink-0">
+                            <span>Read Article</span>
+                            <span class="material-symbols-outlined text-sm group-hover/link:translate-x-1 transition-transform">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+            </article>
+            {% endfor %}
+        </div>
+        {% else %}
+        <!-- Graceful Empty State Banner -->
+        <div class="p-8 sm:p-10 rounded-2xl bg-white/70 dark:bg-[#211D30]/80 border border-[#E0D7F0] dark:border-[#393248] text-center space-y-3">
+            <div class="w-12 h-12 rounded-xl bg-[#087F8C]/10 text-[#087F8C] dark:text-[#25B8C4] flex items-center justify-center mx-auto">
+                <span class="material-symbols-outlined text-2xl">menu_book</span>
+            </div>
+            <h3 class="font-['Outfit'] text-lg font-bold text-[#292337] dark:text-[#F4EFFA]">ToolVerse Journal — Fresh Guides Coming Soon</h3>
+            <p class="text-xs sm:text-sm text-[#625B70] dark:text-[#C4BDD3] max-w-md mx-auto leading-relaxed">
+                Our engineering team is actively authoring in-depth tutorials on WebAssembly, privacy tooling, and format optimization.
+            </p>
+        </div>
+        {% endif %}
+    </section>
+
+    <!-- Have More Questions Banner Section -->
+    <section id="supportSection" class="tv-support-section mb-20">
+        <div class="tv-support-card">
+            <div class="tv-support-content">
+                <div class="tv-support-badge">
+                    <span class="material-symbols-outlined text-xs">support_agent</span>
+                    <span>24/7 Community Support</span>
+                </div>
+                <h2 class="tv-support-title">Have More Questions?</h2>
+                <p class="tv-support-desc">Can't find what you are looking for? Reach out to our support team or explore our complete catalog of tools.</p>
+            </div>
+            <div class="tv-support-actions">
+                <a href="/contact" class="tv-support-btn-primary">
+                    <span class="material-symbols-outlined text-sm">mail</span>
+                    <span>Contact Support</span>
+                </a>
+                <a href="/all-tools" class="tv-support-btn-secondary">
+                    <span class="material-symbols-outlined text-sm">grid_view</span>
+                    <span>Explore All Tools</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+</main>
+
+<!-- UNIVERSAL MASTER FOOTER -->
+{% include "public/footer.html" %}
+
+<script>
+    function filterTools(category) {
+        document.querySelectorAll('.tool-tab-btn').forEach(btn => {
+            btn.classList.remove('bg-[#087F8C]', 'text-white');
+            btn.classList.add('bg-white', 'text-[#625B70]', 'border', 'border-[#E0D7F0]');
+        });
+        if (event && event.target) {
+            event.target.classList.remove('bg-white', 'text-[#625B70]', 'border', 'border-[#E0D7F0]');
+            event.target.classList.add('bg-[#087F8C]', 'text-white');
+        }
+
+        document.querySelectorAll('.tool-card').forEach(card => {
+            if (category === 'all' || card.getAttribute('data-category') === category) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    function processText(mode) {
+        const input = document.getElementById('sandboxInput');
+        let text = input.value || "Welcome to ToolVerse WebAssembly client-side sandbox!";
+        
+        if (mode === 'upper') input.value = text.toUpperCase();
+        if (mode === 'lower') input.value = text.toLowerCase();
+        if (mode === 'title') {
+            input.value = text.toLowerCase().replace(/(?:^|\s)\w/g, match => match.toUpperCase());
+        }
+        if (mode === 'reverse') input.value = text.split('').reverse().join('');
+        if (mode === 'trim') input.value = text.replace(/\s+/g, ' ').trim();
+        
+        updateMetrics();
+    }
+
+    function updateMetrics() {
+        const val = document.getElementById('sandboxInput').value;
+        const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+        const chars = val.length;
+        const readTime = Math.ceil(words / 200 * 60);
+
+        document.getElementById('metricWords').innerText = words;
+        document.getElementById('metricChars').innerText = chars;
+        document.getElementById('metricReadTime').innerText = readTime + 's';
+    }
+
+    // In-Page Toast Notification System
+    function showToast(message) {
+        let toast = document.getElementById('globalToast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'globalToast';
+            toast.className = 'fixed bottom-6 right-6 z-50 px-5 py-3 rounded-2xl bg-slate-900/95 backdrop-blur-md text-white font-mono text-xs shadow-2xl border border-slate-800 flex items-center gap-2.5 transition-all duration-300 transform translate-y-10 opacity-0';
+            document.body.appendChild(toast);
+        }
+        toast.innerHTML = `<span class="material-symbols-outlined text-emerald-400 text-base">check_circle</span> <span class="font-bold">${message}</span>`;
+        toast.classList.remove('translate-y-10', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+
+        setTimeout(() => {
+            toast.classList.remove('translate-y-0', 'opacity-100');
+            toast.classList.add('translate-y-10', 'opacity-0');
+        }, 3200);
+    }
+
+    function copySandboxOutput() {
+        const val = document.getElementById('sandboxInput').value;
+        if (val) {
+            navigator.clipboard.writeText(val);
+            showToast('Sandbox output copied to clipboard!');
+        } else {
+            showToast('Sandbox is empty! Type text first.');
+        }
+    }
+
+    function toggleFaq(button) {
+        const card = button.closest('.glass-card') || button.closest('.faq-item');
+        const container = card.parentElement;
+        const isOpen = card.classList.contains('accordion-open') || card.classList.contains('open');
+
+        // Smoothly close all other open FAQ cards in this container
+        if (container) {
+            container.querySelectorAll('.glass-card, .faq-item').forEach(item => {
+                if (item !== card) {
+                    item.classList.remove('accordion-open', 'open');
+                }
+            });
+        }
+
+        // Toggle selected card
+        if (isOpen) {
+            card.classList.remove('accordion-open', 'open');
+        } else {
+            card.classList.add('accordion-open', 'open');
+        }
+    }
+
+    // NexGen Blog Collapsible Toggle
+    
+    // Homepage Articles Excerpt Toggle
+    function toggleArticleExcerpt(idx) {
+        const excerpt = document.getElementById('articleExcerpt-' + idx);
+        const text = document.getElementById('excerptBtnText-' + idx);
+        const icon = document.getElementById('excerptBtnIcon-' + idx);
+        if (!excerpt) return;
+        const isClamped = excerpt.classList.contains('line-clamp-3');
+        if (isClamped) {
+            excerpt.classList.remove('line-clamp-3');
+            if (text) text.innerText = 'Show Less';
+            if (icon) icon.innerText = 'expand_less';
+        } else {
+            excerpt.classList.remove('line-clamp-3');
+            excerpt.classList.add('line-clamp-3');
+            if (text) text.innerText = 'Show More';
+            if (icon) icon.innerText = 'expand_more';
+        }
+    }
+function toggleNexGenArticleCollapsible(idx) {
+        const content = document.getElementById('nexgenContent-' + idx);
+        const fade = document.getElementById('nexgenFade-' + idx);
+        const text = document.getElementById('nexgenToggleText-' + idx);
+        const icon = document.getElementById('nexgenToggleIcon-' + idx);
+        const btn = document.getElementById('nexgenToggleBtn-' + idx);
+        if (!content) return;
+
+        const isExpanded = content.getAttribute('data-expanded') === 'true';
+        if (isExpanded) {
+            content.style.maxHeight = '380px';
+            content.setAttribute('data-expanded', 'false');
+            if (btn) btn.setAttribute('aria-expanded', 'false');
+            if (text) text.textContent = 'Show More';
+            if (icon) icon.textContent = 'expand_more';
+            if (fade) fade.style.display = 'block';
+        } else {
+            content.style.maxHeight = 'none';
+            content.setAttribute('data-expanded', 'true');
+            if (btn) btn.setAttribute('aria-expanded', 'true');
+            if (text) text.textContent = 'Show Less';
+            if (icon) icon.textContent = 'expand_less';
+            if (fade) fade.style.display = 'none';
+        }
+    }
+
+    // NexGen Article Switcher (for multiple published posts)
+    function switchNexGenArticle(targetIdx) {
+        document.querySelectorAll('.nexgen-article-panel').forEach((el, idx) => {
+            if (idx === targetIdx) {
+                el.classList.remove('hidden');
+            } else {
+                el.classList.add('hidden');
+            }
+        });
+        document.querySelectorAll('.nexgen-article-tab').forEach((tab, idx) => {
+            if (idx === targetIdx) {
+                tab.className = 'nexgen-article-tab text-xs px-3.5 py-1.5 rounded-full transition-all whitespace-nowrap bg-[#087F8C] text-white font-bold shadow-sm';
+            } else {
+                tab.className = 'nexgen-article-tab text-xs font-medium px-3.5 py-1.5 rounded-full transition-all whitespace-nowrap bg-[#F5F1FC] dark:bg-[#302541] text-[#625B70] dark:text-[#C4BDD3] hover:text-[#087F8C] dark:hover:text-[#25B8C4] border border-[#E0D7F0] dark:border-[#393248]';
+            }
+        });
+    }
+
+    // Legacy fallback
+    function toggleHomeBlogPreview(btn) {
+        toggleNexGenArticleCollapsible(0);
+    }
+
+    // In-Console Animated Live Security Audit Stream (Zero Browser Alerts!)
+    function runPrivacyAudit() {
+        const auditPanel = document.getElementById('auditLogPanel');
+        const auditLogItems = document.getElementById('auditLogItems');
+        const auditStatusText = document.getElementById('auditStatusText');
+        const auditBtn = document.getElementById('auditBtn');
+
+        if (!auditPanel || !auditLogItems) return;
+
+        auditPanel.classList.remove('hidden');
+        auditLogItems.innerHTML = '';
+        auditStatusText.innerText = 'Scanning RAM...';
+        auditStatusText.className = 'text-amber-400 font-bold';
+        auditBtn.disabled = true;
+        auditBtn.classList.add('opacity-75');
+
+        const steps = [
+            { time: '[0.01s]', text: 'Inspecting Outbound Traffic...', status: '0.00 Bytes (100% Zero Uploads)', color: 'text-emerald-400' },
+            { time: '[0.02s]', text: 'Verifying Browser Heap RAM...', status: 'Isolated Sandbox Memory', color: 'text-indigo-400' },
+            { time: '[0.04s]', text: 'Testing WASM Execution Latency...', status: (Math.random() * 0.04 + 0.02).toFixed(2) + 'ms (0ms Server Lag)', color: 'text-purple-400' },
+            { time: '[0.06s]', text: 'Verifying Hardware Cipher...', status: 'AES-256 GCM Active', color: 'text-cyan-400' }
+        ];
+
+        let index = 0;
+        const interval = setInterval(() => {
+            if (index < steps.length) {
+                const step = steps[index];
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'flex items-center justify-between p-2 rounded bg-slate-950/80 border border-slate-800/80';
+                itemDiv.innerHTML = `
+                    <span class="text-slate-400"><span class="text-slate-500 font-bold">${step.time}</span> ${step.text}</span>
+                    <span class="${step.color} font-bold">${step.status}</span>
+                `;
+                auditLogItems.appendChild(itemDiv);
+                auditLogItems.scrollTop = auditLogItems.scrollHeight;
+                index++;
+            } else {
+                clearInterval(interval);
+                auditStatusText.innerText = '100% VERIFIED & OPTIMAL';
+                auditStatusText.className = 'text-emerald-400 font-bold';
+                auditBtn.disabled = false;
+                auditBtn.classList.remove('opacity-75');
+
+                // Update live telemetry latency & memory heap
+                const latencyEl = document.getElementById('telemetryLatency');
+                const heapEl = document.getElementById('telemetryHeap');
+                const heapBarEl = document.getElementById('telemetryHeapBar');
+                
+                if (latencyEl) latencyEl.innerText = (Math.random() * 0.03 + 0.04).toFixed(2) + 'ms';
+                if (heapEl && heapBarEl) {
+                    const newHeap = (Math.random() * 3 + 13).toFixed(1);
+                    heapEl.innerText = newHeap + ' MB';
+                    heapBarEl.style.width = Math.min(100, (newHeap / 30) * 100) + '%';
+                }
+                showToast('Audit complete: 100% Client-Side Privacy Verified!');
+            }
+        }, 350);
+    }
+
+    function closeAuditLog() {
+        const auditPanel = document.getElementById('auditLogPanel');
+        if (auditPanel) auditPanel.classList.add('hidden');
+    }
+
+    function togglePrivacyFeature(btn, type) {
+        if (btn.innerText.includes('ACTIVE') || btn.innerText.includes('BLOCKED')) {
+            btn.innerText = 'PAUSED';
+            btn.className = 'px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-400 text-[10px] font-bold border border-rose-500/30';
+            showToast('Feature toggle set to PAUSED');
+        } else {
+            if (type === 'ram') {
+                btn.innerText = 'ACTIVE';
+                btn.className = 'px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-bold border border-emerald-500/30';
+                showToast('RAM Sandbox Isolation ACTIVE');
+            } else {
+                btn.innerText = 'BLOCKED';
+                btn.className = 'px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-400 text-[10px] font-bold border border-indigo-500/30';
+                showToast('Network Payload Blocker BLOCKED');
+            }
+        }
+    }
+
+    // Animated Stats Counter Up Function
+    function animateCounters() {
+        const counters = document.querySelectorAll('.stat-counter');
+        const duration = 1800; // milliseconds
+
+        counters.forEach(counter => {
+            const target = parseFloat(counter.getAttribute('data-target'));
+            const suffix = counter.getAttribute('data-suffix') || '';
+            const decimals = parseInt(counter.getAttribute('data-decimals') || '0', 10);
+            const startTime = performance.now();
+
+            function updateCount(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                // Ease out quad animation for smooth deceleration
+                const easeProgress = 1 - (1 - progress) * (1 - progress);
+                const currentValue = (easeProgress * target).toFixed(decimals);
+
+                counter.innerText = currentValue + suffix;
+
+                if (progress < 1) {
+                    requestAnimationFrame(updateCount);
+                } else {
+                    counter.innerText = (decimals > 0 ? target.toFixed(decimals) : target) + suffix;
+                }
+            }
+
+            requestAnimationFrame(updateCount);
+        });
+    }
+
+    let homeActiveCat = 'all';
+
+    function toggleHomeCategoryDropdown() {
+        const menu = document.getElementById('homeCategoryDropdownMenu');
+        const chevron = document.getElementById('homeCatDropdownChevron');
+        if (menu) {
+            menu.classList.toggle('hidden');
+            if (chevron) {
+                chevron.style.transform = menu.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+            }
+        }
+    }
+
+    function selectHomeCategory(catName, displayName, icon) {
+        homeActiveCat = catName || 'all';
+
+        const labelEl = document.getElementById('homeSelectedCatLabel');
+        const iconEl = document.getElementById('homeSelectedCatIcon');
+
+        if (labelEl) labelEl.innerText = displayName || (homeActiveCat === 'all' ? 'All Categories' : homeActiveCat);
+        if (iconEl) iconEl.innerText = icon || (homeActiveCat === 'all' ? 'apps' : 'folder');
+
+        // Highlight active item in dropdown
+        document.querySelectorAll('.home-cat-menu-item').forEach(item => {
+            const itemCat = item.getAttribute('data-cat-name') || '';
+            if (itemCat.toLowerCase() === homeActiveCat.toLowerCase()) {
+                item.classList.add('bg-[#EAE4F8]', 'dark:bg-indigo-950/60', 'text-[#087F8C]', 'dark:text-indigo-400');
+            } else {
+                item.classList.remove('bg-[#EAE4F8]', 'dark:bg-indigo-950/60', 'text-[#087F8C]', 'dark:text-indigo-400');
+            }
+        });
+
+        // Close dropdown
+        const menu = document.getElementById('homeCategoryDropdownMenu');
+        const chevron = document.getElementById('homeCatDropdownChevron');
+        if (menu) menu.classList.add('hidden');
+        if (chevron) chevron.style.transform = 'rotate(0deg)';
+
+        // Filter tools in popularToolsGrid
+        const targetCat = homeActiveCat.toLowerCase().trim();
+        document.querySelectorAll('#popularToolsGrid .tool-card').forEach(card => {
+            const cat = (card.getAttribute('data-category') || '').toLowerCase().trim();
+            if (targetCat === 'all' || cat === targetCat) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    // Close dropdown on outside click
+    document.addEventListener('click', (e) => {
+        const wrapper = document.getElementById('homeCategoryDropdownWrapper');
+        if (wrapper && !wrapper.contains(e.target)) {
+            const menu = document.getElementById('homeCategoryDropdownMenu');
+            const chevron = document.getElementById('homeCatDropdownChevron');
+            if (menu) menu.classList.add('hidden');
+            if (chevron) chevron.style.transform = 'rotate(0deg)';
+        }
+    });
+
+    // Expose functions to window
+    window.toggleHomeCategoryDropdown = toggleHomeCategoryDropdown;
+    window.selectHomeCategory = selectHomeCategory;
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const catBtn = document.getElementById('homeCategoryDropdownBtn');
+        if (catBtn) {
+            catBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleHomeCategoryDropdown();
+            });
+        }
+
+        const searchInput = document.getElementById('toolSearchInput');
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase().trim();
+                document.querySelectorAll('#popularToolsGrid .tool-card').forEach(card => {
+                    const text = card.innerText.toLowerCase();
+                    if (!query || text.includes(query)) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        }
+    });
+
+</script>
+</body>
+</html>

@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    {% include "public/components/shared/head_meta.html" %}
+    <title>{{ site_settings.site_name if (site_settings and site_settings.site_name) else 'Tool Shopee' }} — Free Online Tools & Utilities</title>
+</head>
+<body class="light-mesh-gradient text-slate-900 min-h-screen flex flex-col font-['Inter'] antialiased relative">
+
+    <!-- Ambient Glowing Background Effect -->
+    {% include "public/components/shared/ambient_bg.html" %}
+
+    <!-- Top Announcement Banner -->
+    {% include "public/components/shared/announcement_bar.html" %}
+
+    <!-- Master Navigation Header -->
+    {% include "public/header.html" %}
+
+    <!-- 1. Full-Width Edge-to-Edge Hero Showcase (Zero Gap under 64px Navbar) -->
+    <div class="relative z-10 pt-[64px] w-full">
+        {% include "public/components/home/hero.html" %}
+    </div>
+
+    <!-- Main Home Page Content Area (Boxed Grid) -->
+    <main class="relative z-10 pb-20 flex-grow max-w-7xl mx-auto px-3 sm:px-6 md:px-12 w-full space-y-16">
+        <!-- 1. Popular Tools Section (Category Dropdown & Bento Cards Grid) -->
+        {% include "public/components/home/tools_grid.html" %}
+
+        <!-- 2. Explore Categories Hub (Category Hub Cards) -->
+        {% include "public/components/home/categories_hub.html" %}
+
+        <!-- 3. Verified User & Developer Testimonials -->
+        {% include "public/components/home/testimonials.html" %}
+
+        <!-- 4. Frequently Asked Questions Accordion -->
+        {% include "public/components/home/faq.html" %}
+
+        <!-- 5. Have More Questions Support Banner -->
+        {% include "public/components/home/cta_banner.html" %}
+    </main>
+
+    <!-- Master Footer -->
+    {% include "public/footer.html" %}
+
+    <!-- Home Page Interactive Scripts -->
+    {% include "public/components/home/home_scripts.html" %}
+
+</body>
+</html>

@@ -1,0 +1,172 @@
+<script>
+function filterRedirects() {
+    const searchVal = document.getElementById('redirectSearchInput').value.trim();
+    const urlParams = new URLSearchParams(window.location.search);
+    if (searchVal) {
+        urlParams.set('search', searchVal);
+    } else {
+        urlParams.delete('search');
+    }
+    window.location.search = urlParams.toString();
+}
+
+function openCreateRedirectModal() {
+    document.getElementById('redirectRuleId').value = '';
+    document.getElementById('ruleSourcePath').value = '';
+    document.getElementById('ruleTargetPath').value = '';
+    document.getElementById('ruleRedirectCode').value = '301';
+    document.getElementById('ruleMatchType').value = 'exact';
+    document.getElementById('ruleDescription').value = '';
+    document.getElementById('ruleIsActive').checked = true;
+    document.getElementById('modalRuleTitle').innerText = 'New URL Redirect Rule';
+    document.getElementById('redirectModal').classList.remove('hidden');
+}
+
+function openCreateRedirectWithTarget(targetUrl) {
+    openCreateRedirectModal();
+    document.getElementById('ruleTargetPath').value = targetUrl;
+    document.getElementById('ruleDescription').value = `Redirect old route to ${targetUrl}`;
+}
+
+function closeRedirectModal() {
+    document.getElementById('redirectModal').classList.add('hidden');
+}
+
+function editRedirectRule(btn) {
+    const d = btn.dataset;
+    document.getElementById('redirectRuleId').value = d.id;
+    document.getElementById('ruleSourcePath').value = d.source;
+    document.getElementById('ruleTargetPath').value = d.target;
+    document.getElementById('ruleRedirectCode').value = d.code;
+    document.getElementById('ruleMatchType').value = d.match;
+    document.getElementById('ruleDescription').value = d.description || '';
+    document.getElementById('ruleIsActive').checked = d.active === '1';
+    document.getElementById('modalRuleTitle').innerText = 'Edit Redirect Rule';
+    document.getElementById('redirectModal').classList.remove('hidden');
+}
+
+async function submitRedirectForm(e) {
+    e.preventDefault();
+    const id = document.getElementById('redirectRuleId').value;
+    const source_path = document.getElementById('ruleSourcePath').value.trim();
+    const target_path = document.getElementById('ruleTargetPath').value.trim();
+    const redirect_code = document.getElementById('ruleRedirectCode').value;
+    const match_type = document.getElementById('ruleMatchType').value;
+    const description = document.getElementById('ruleDescription').value.trim();
+    const is_active = document.getElementById('ruleIsActive').checked ? 1 : 0;
+
+    try {
+        const res = await fetch('/admin/api/redirects/save', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id, source_path, target_path, redirect_code, match_type, description, is_active })
+        });
+        const data = await res.json();
+        if (data.success) {
+            showToast('Redirect rule saved successfully!', 'success');
+            closeRedirectModal();
+            setTimeout(() => window.location.reload(), 400);
+        } else {
+            showToast(data.error || 'Failed to save redirect rule', 'error');
+        }
+    } catch(err) {
+        showToast('Network error while saving redirect', 'error');
+    }
+}
+
+async function toggleRedirectStatus(redirectId) {
+    try {
+        const res = await fetch(`/admin/api/redirects/${redirectId}/toggle`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' }
+        });
+        const data = await res.json();
+        if (data.success) {
+            showToast('Redirect state updated!', 'success');
+            setTimeout(() => window.location.reload(), 300);
+        } else {
+            showToast(data.error || 'Failed to toggle status', 'error');
+        }
+    } catch(err) {
+        showToast('Error toggling redirect state', 'error');
+    }
+}
+
+async function deleteRedirectRule(redirectId, sourceName) {
+    if (!confirm(`Are you sure you want to permanently delete redirect rule for "${sourceName}"?`)) return;
+    try {
+        const res = await fetch(`/admin/api/redirects/${redirectId}`, {
+            method: 'DELETE'
+        });
+        const data = await res.json();
+        if (data.success) {
+            showToast('Redirect rule deleted successfully!', 'success');
+            setTimeout(() => window.location.reload(), 300);
+        }
+    } catch(err) {
+        showToast('Error deleting redirect rule', 'error');
+    }
+}
+
+function openTestRedirectModal() {
+    document.getElementById('testPathInput').value = '';
+    document.getElementById('testOutputContainer').classList.add('hidden');
+    document.getElementById('testRedirectModal').classList.remove('hidden');
+}
+
+function closeTestRedirectModal() {
+    document.getElementById('testRedirectModal').classList.add('hidden');
+}
+
+function quickTestRule(sourcePath) {
+    openTestRedirectModal();
+    document.getElementById('testPathInput').value = sourcePath;
+    executeUrlTest();
+}
+
+async function executeUrlTest() {
+    const url = document.getElementById('testPathInput').value.trim();
+    if (!url) return;
+    const outBox = document.getElementById('testOutputContainer');
+    outBox.classList.remove('hidden');
+    outBox.innerHTML = '<span class="text-slate-400">Evaluating redirect rules...</span>';
+
+    try {
+        const res = await fetch('/admin/api/redirects/test', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url })
+        });
+        const data = await res.json();
+        if (data.success && data.result.matched) {
+            const r = data.result;
+            outBox.innerHTML = `
+                <div class="space-y-2 text-xs">
+                    <div class="flex items-center gap-1.5 text-emerald-400 font-bold font-sans">
+                        <span class="material-symbols-outlined text-sm">check_circle</span>
+                        <span>Redirect Rule Triggered!</span>
+                    </div>
+                    <div class="divide-y divide-slate-800 pt-1 text-[11px] font-mono">
+                        <div class="py-1 flex justify-between"><span class="text-slate-500">Input:</span><span class="text-rose-300 font-bold">${r.input_url}</span></div>
+                        <div class="py-1 flex justify-between"><span class="text-slate-500">Destination:</span><span class="text-emerald-400 font-bold">${r.target_url}</span></div>
+                        <div class="py-1 flex justify-between"><span class="text-slate-500">Status Code:</span><span class="text-indigo-400 font-bold">${r.status_code}</span></div>
+                        <div class="py-1 flex justify-between"><span class="text-slate-500">Match Mode:</span><span class="text-slate-300">${r.match_type}</span></div>
+                    </div>
+                </div>
+            `;
+        } else {
+            outBox.innerHTML = `
+                <div class="space-y-1 text-xs">
+                    <div class="flex items-center gap-1.5 text-amber-400 font-bold font-sans">
+                        <span class="material-symbols-outlined text-sm">info</span>
+                        <span>No Active Redirect Rule</span>
+                    </div>
+                    <p class="text-[11px] text-slate-400 font-sans">${data.result.message || 'This URL will be served as standard route or return 404.'}</p>
+                </div>
+            `;
+        }
+    } catch(err) {
+        outBox.innerHTML = '<span class="text-rose-400">Test failed due to network error.</span>';
+    }
+}
+</script>

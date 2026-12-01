@@ -1,0 +1,147 @@
+<!-- Home Page Interactive Client-side Scripts -->
+<script>
+    function filterTools(category) {
+        document.querySelectorAll('.tool-tab-btn').forEach(btn => {
+            btn.classList.remove('bg-indigo-600', 'text-white');
+            btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+        });
+        if (event && event.target) {
+            event.target.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+            event.target.classList.add('bg-indigo-600', 'text-white');
+        }
+
+        document.querySelectorAll('.tool-card').forEach(card => {
+            if (category === 'all' || card.getAttribute('data-category') === category) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    // In-Page Toast Notification System
+    function showToast(message) {
+        let toast = document.getElementById('globalToast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'globalToast';
+            toast.className = 'fixed bottom-6 right-6 z-50 px-5 py-3 rounded-2xl bg-slate-900/95 backdrop-blur-md text-white font-mono text-xs shadow-2xl border border-slate-800 flex items-center gap-2.5 transition-all duration-300 transform translate-y-10 opacity-0';
+            document.body.appendChild(toast);
+        }
+        toast.innerHTML = `<span class="material-symbols-outlined text-emerald-400 text-base">check_circle</span> <span class="font-bold">${message}</span>`;
+        toast.classList.remove('translate-y-10', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+
+        setTimeout(() => {
+            toast.classList.remove('translate-y-0', 'opacity-100');
+            toast.classList.add('translate-y-10', 'opacity-0');
+        }, 3200);
+    }
+
+    function toggleFaq(button) {
+        const card = button.closest('.glass-card') || button.closest('.faq-item');
+        const container = card.parentElement;
+        const isOpen = card.classList.contains('accordion-open') || card.classList.contains('open');
+
+        // Smoothly close all other open FAQ cards in this container
+        if (container) {
+            container.querySelectorAll('.glass-card, .faq-item').forEach(item => {
+                if (item !== card) {
+                    item.classList.remove('accordion-open', 'open');
+                }
+            });
+        }
+
+        // Toggle selected card
+        if (isOpen) {
+            card.classList.remove('accordion-open', 'open');
+        } else {
+            card.classList.add('accordion-open', 'open');
+        }
+    }
+
+    let homeActiveCat = 'all';
+
+    function toggleHomeCategoryDropdown() {
+        const menu = document.getElementById('homeCategoryDropdownMenu');
+        const chevron = document.getElementById('homeCatDropdownChevron');
+        if (menu) {
+            menu.classList.toggle('hidden');
+            if (chevron) {
+                chevron.style.transform = menu.classList.contains('hidden') ? 'rotate(0deg)' : 'rotate(180deg)';
+            }
+        }
+    }
+
+    function selectHomeCategory(catName, displayName, icon) {
+        homeActiveCat = catName || 'all';
+
+        const labelEl = document.getElementById('homeSelectedCatLabel');
+        const iconEl = document.getElementById('homeSelectedCatIcon');
+
+        if (labelEl) labelEl.innerText = displayName || (homeActiveCat === 'all' ? 'All Categories' : homeActiveCat);
+        if (iconEl) iconEl.innerText = icon || (homeActiveCat === 'all' ? 'apps' : 'folder');
+
+        document.querySelectorAll('.home-cat-menu-item').forEach(item => {
+            const itemCat = item.getAttribute('data-cat-name') || '';
+            if (itemCat.toLowerCase() === homeActiveCat.toLowerCase()) {
+                item.classList.add('bg-indigo-50/90', 'dark:bg-indigo-950/60', 'text-indigo-600', 'dark:text-indigo-400');
+            } else {
+                item.classList.remove('bg-indigo-50/90', 'dark:bg-indigo-950/60', 'text-indigo-600', 'dark:text-indigo-400');
+            }
+        });
+
+        const menu = document.getElementById('homeCategoryDropdownMenu');
+        const chevron = document.getElementById('homeCatDropdownChevron');
+        if (menu) menu.classList.add('hidden');
+        if (chevron) chevron.style.transform = 'rotate(0deg)';
+
+        const targetCat = homeActiveCat.toLowerCase().trim();
+        document.querySelectorAll('#popularToolsGrid .tool-card').forEach(card => {
+            const cat = (card.getAttribute('data-category') || '').toLowerCase().trim();
+            if (targetCat === 'all' || cat === targetCat) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    document.addEventListener('click', (e) => {
+        const wrapper = document.getElementById('homeCategoryDropdownWrapper');
+        if (wrapper && !wrapper.contains(e.target)) {
+            const menu = document.getElementById('homeCategoryDropdownMenu');
+            const chevron = document.getElementById('homeCatDropdownChevron');
+            if (menu) menu.classList.add('hidden');
+            if (chevron) chevron.style.transform = 'rotate(0deg)';
+        }
+    });
+
+    window.toggleHomeCategoryDropdown = toggleHomeCategoryDropdown;
+    window.selectHomeCategory = selectHomeCategory;
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const catBtn = document.getElementById('homeCategoryDropdownBtn');
+        if (catBtn) {
+            catBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleHomeCategoryDropdown();
+            });
+        }
+
+        const searchInput = document.getElementById('toolSearchInput');
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                const query = e.target.value.toLowerCase().trim();
+                document.querySelectorAll('#popularToolsGrid .tool-card').forEach(card => {
+                    const text = card.innerText.toLowerCase();
+                    if (!query || text.includes(query)) {
+                        card.style.display = 'flex';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        }
+    });
+</script>

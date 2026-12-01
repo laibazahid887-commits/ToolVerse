@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+    <!-- Anti-Flicker Theme Init Script -->
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('toolverse_theme');
+                if (t === 'dark') {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.classList.remove('light');
+                } else {
+                    document.documentElement.classList.add('light');
+                    document.documentElement.classList.remove('dark');
+                }
+            } catch(e) {}
+        })();
+    </script>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>ToolVerse Blog — Guides, Tutorials & Engineering Insights</title>
+    <meta name="description" content="Explore in-depth technical guides, WebAssembly breakthroughs, SEO optimization tactics, and file processing tips from the ToolVerse engineering team." />
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+    
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            DEFAULT: '#292337',
+                            50: '#F0EBFA',
+                            100: '#EAE4F8',
+                            800: '#292337',
+                            900: '#211D30',
+                            950: '#171522',
+                        },
+                        teal: {
+                            DEFAULT: '#087F8C',
+                            50: '#F0EBFA',
+                            100: '#EAE4F8',
+                            200: '#E0D7F0',
+                            500: '#25B8C4',
+                            600: '#087F8C',
+                            700: '#066772',
+                            800: '#292337',
+                        },
+                        page: '#F5F1FC',
+                        card: '#FFFFFF',
+                        border: '#E0D7F0',
+                        brand: {
+                            50: '#F0EBFA',
+                            100: '#EAE4F8',
+                            500: '#25B8C4',
+                            600: '#087F8C',
+                            700: '#066772',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg-main: #F5F1FC;
+            --bg-gradient-1: #EAE4F8;
+            --bg-gradient-2: #F5F1FC;
+            --navy: #292337;
+            --teal: #087F8C;
+            --border: #E0D7F0;
+        }
+        body,
+        body.light-mesh-gradient,
+        .light-mesh-gradient {
+            background: linear-gradient(135deg, #EAE4F8 0%, #D8C9F3 35%, #DDF5F4 68%, #F5F1FC 100%) !important;
+            background-color: #F5F1FC !important;
+            background-attachment: fixed !important;
+            color: #292337 !important;
+        }
+        .ambient-bg {
+            position: fixed !important;
+            inset: 0 !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            pointer-events: none !important;
+            z-index: -1 !important;
+            background: linear-gradient(135deg, #EAE4F8 0%, #D8C9F3 35%, #DDF5F4 68%, #F5F1FC 100%) !important;
+            background-color: #F5F1FC !important;
+            background-attachment: fixed !important;
+        }
+        .glass-card {
+            background: #FFFFFF !important;
+            border: 1px solid #E0D7F0 !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            transition: all 0.25s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px -10px rgba(139, 108, 207, 0.14);
+            border-color: #25B8C4 !important;
+        }
+        .btn-gradient {
+            background: #087F8C !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 4px 14px rgba(8, 127, 140, 0.25);
+            transition: all 0.2s ease;
+        }
+        .btn-gradient:hover {
+            background: #066772 !important;
+            box-shadow: 0 6px 20px rgba(72, 217, 232, 0.35);
+            transform: translateY(-1px);
+        }
+
+        /* ==========================================================================
+           UNIVERSAL DARK THEME COMPANION ENFORCER
+           Active strictly when <html class="dark">. Light theme is 100% untouched.
+           ========================================================================== */
+        html.dark,
+        html.dark body,
+        html.dark body.light-mesh-gradient,
+        html.dark .light-mesh-gradient {
+            background: #171522; /* fallback */
+            background: linear-gradient(135deg, #171522 0%, #211D30 40%, #302541 72%, #25253B 100%) !important;
+            background-color: #171522 !important;
+            background-attachment: fixed !important;
+            color: #F4EFFA !important;
+        }
+
+        html.dark .ambient-bg {
+            position: fixed !important;
+            inset: 0 !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            pointer-events: none !important;
+            z-index: -1 !important;
+            background: #171522; /* fallback */
+            background: linear-gradient(135deg, #171522 0%, #211D30 40%, #302541 72%, #25253B 100%) !important;
+            background-color: #171522 !important;
+            background-attachment: fixed !important;
+        }
+
+        html.dark .glass-card {
+            background: #211D30 !important;
+            border: 1px solid #393248 !important;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4) !important;
+            backdrop-filter: blur(20px) !important;
+            color: #C4BDD3 !important;
+        }
+
+        html.dark .glass-card:hover {
+            border-color: #48D9E8 !important;
+            box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.45) !important;
+        }
+
+        html.dark h1:not([class*="bg-"]), html.dark h2:not([class*="bg-"]), html.dark h3:not([class*="bg-"]),
+        html.dark .text-slate-900:not([class*="bg-"]):not([class*="badge"]),
+        html.dark .text-slate-800:not([class*="bg-"]):not([class*="badge"]) {
+            color: #F4EFFA !important;
+            -webkit-text-fill-color: #F4EFFA !important;
+        }
+
+        html.dark .text-slate-700:not([class*="bg-"]):not([class*="badge"]),
+        html.dark .text-slate-600:not([class*="bg-"]):not([class*="badge"]) {
+            color: #C4BDD3 !important;
+        }
+
+        html.dark .text-slate-500:not([class*="bg-"]):not([class*="badge"]),
+        html.dark .text-slate-400:not([class*="bg-"]):not([class*="badge"]) {
+            color: #C4BDD3 !important;
+        }
+
+        html.dark .bg-white,
+        html.dark .bg-slate-50,
+        html.dark .bg-slate-100 {
+            background-color: #211D30 !important;
+        }
+
+        html.dark .border-slate-200,
+        html.dark .border-slate-100 {
+            border-color: #393248 !important;
+        }
+
+        html.dark a:not(.btn-primary):not(.btn-gradient):not(.button-primary):not(.btn-teal):not(.tv-brand-link):not([class*="bg-"]) {
+            color: #48D9E8 !important;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col antialiased selection:bg-[#087F8C] selection:text-white">
+    <div class="ambient-bg"></div>
+
+    <!-- Universal Header Navbar -->
+    {% include "public/header.html" %}
+
+    <main class="flex-grow pt-24 pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+            
+            <!-- HERO SECTION -->
+            <section class="text-center space-y-5 max-w-3xl mx-auto pt-6 pb-2">
+                <!-- Small Grid Pill Badge -->
+                <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAE4F8] dark:bg-emerald-950/60 border border-[#E0D7F0] dark:border-emerald-800/80 shadow-sm">
+                    <span class="w-2 h-2 rounded-full bg-[#087F8C] dark:bg-emerald-400 animate-pulse"></span>
+                    <span class="text-xs font-mono font-bold text-[#087F8C] dark:text-emerald-300 uppercase tracking-wider">ToolVerse Insights & Knowledge</span>
+                </div>
+
+                <!-- Main Hero Heading -->
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-black text-[#292337] dark:text-white tracking-tight leading-[1.1]">
+                    Guides, Tutorials & <br/>
+                    <span class="text-[#087F8C]">Engineering Pulse</span>
+                </h1>
+
+                <p class="text-base sm:text-lg text-[#625B70] dark:text-slate-300 leading-relaxed max-w-2xl mx-auto">
+                    Deep dives on on-device WebAssembly security, next-gen image conversions, web performance, and developer utility workflows.
+                </p>
+
+                <!-- Search & Filter Bar -->
+                <div class="pt-3 max-w-xl mx-auto tv-hero-search-wrapper">
+                    <form method="GET" action="/blog" class="tv-hero-search-box">
+                        <span class="material-symbols-outlined tv-hero-search-icon">search</span>
+                        <input 
+                            type="text" 
+                            name="search" 
+                            value="{{ current_search or '' }}" 
+                            placeholder="Search articles, guides, keywords..." 
+                            class="tv-hero-search-input flex-1"
+                        />
+                        <button type="submit" class="tv-hero-search-btn">
+                            <span>Search</span>
+                        </button>
+                    </form>
+                </div>
+            </section>
+
+            <!-- FEATURED HERO POST (IF ANY) -->
+            {% if featured_post and not current_search and (not current_category or current_category|lower == 'all') %}
+            <section class="bg-white dark:bg-[#211D30] rounded-3xl p-6 sm:p-10 border border-[#E0D7F0] dark:border-[#393248] shadow-sm">
+                <div class="grid grid-cols-1 {% if featured_post.featured_image_url and featured_post.featured_image_url.strip() %}lg:grid-cols-12{% endif %} gap-8 items-center">
+                    
+                    {% if featured_post.featured_image_url and featured_post.featured_image_url.strip() %}
+                    <!-- Image if present -->
+                    <div class="lg:col-span-5 rounded-2xl overflow-hidden border border-[#E0D7F0] dark:border-[#393248]">
+                        <img src="{{ featured_post.featured_image_url }}" alt="{{ featured_post.title }}" class="w-full h-64 lg:h-80 object-cover" />
+                    </div>
+                    {% endif %}
+
+                    <!-- Article Content & Metadata -->
+                    <div class="{% if featured_post.featured_image_url and featured_post.featured_image_url.strip() %}lg:col-span-7{% endif %} space-y-4">
+                        <div class="flex items-center gap-3">
+                            <span class="px-3 py-1 rounded-full bg-[#EAE4F8] dark:bg-[#302541] text-[#087F8C] dark:text-[#25B8C4] font-mono text-xs font-bold border border-[#E0D7F0] dark:border-[#393248]">
+                                {{ featured_post.category or 'INSIGHT' }}
+                            </span>
+                            <span class="text-xs font-mono text-[#625B70] dark:text-[#C4BDD3]">{{ featured_post.published_at }}</span>
+                            <span class="text-[#E0D7F0] dark:text-[#393248]">•</span>
+                            <span class="text-xs font-mono text-[#625B70] dark:text-[#C4BDD3]">{{ featured_post.read_time or '5 min read' }}</span>
+                        </div>
+
+                        <h2 class="font-['Outfit'] text-2xl sm:text-3xl font-extrabold text-[#111827] dark:text-[#F4EFFA] leading-tight">
+                            <a href="/blog/{{ featured_post.slug }}" class="hover:text-[#087F8C] dark:hover:text-[#25B8C4] transition-colors">
+                                {{ featured_post.title }}
+                            </a>
+                        </h2>
+
+                        <p class="text-sm sm:text-base text-[#374151] dark:text-[#C4BDD3] leading-relaxed">
+                            {{ featured_post.excerpt }}
+                        </p>
+
+                        <!-- Author & CTA Button -->
+                        <div class="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[#E0D7F0] dark:border-[#393248]">
+                            <div class="flex items-center gap-3">
+                                <div class="w-9 h-9 rounded-full bg-[#087F8C] text-white font-bold text-xs flex items-center justify-center font-['Outfit'] shadow-sm">
+                                    {{ featured_post.author_avatar or (featured_post.author or 'AD')[:2].upper() }}
+                                </div>
+                                <div>
+                                    <div class="text-xs font-bold text-[#111827] dark:text-[#F4EFFA]">{{ featured_post.author }}</div>
+                                    <div class="text-[11px] text-[#625B70] dark:text-[#C4BDD3] font-mono">{{ featured_post.author_role or 'Staff Contributor' }}</div>
+                                </div>
+                            </div>
+
+                            <a href="/blog/{{ featured_post.slug }}" class="px-5 py-2.5 rounded-full bg-[#087F8C] hover:bg-[#066772] text-white text-xs font-bold inline-flex items-center gap-2 shadow-sm transition-all">
+                                <span>Read Full Article</span>
+                                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            {% endif %}
+
+            <!-- BLOG POSTS GRID (3 COLUMNS) -->
+            <section class="space-y-6">
+                <div class="flex items-center justify-between pb-2 border-b border-[#E0D7F0] dark:border-[#393248]">
+                    <h2 class="font-['Outfit'] text-xl sm:text-2xl font-bold text-[#111827] dark:text-[#F4EFFA] flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[#087F8C] dark:text-[#25B8C4]">menu_book</span>
+                        <span>Latest Articles & Guides</span>
+                    </h2>
+                    <span class="text-xs font-mono text-[#625B70] dark:text-[#C4BDD3]">Showing {{ posts|length }} Stories</span>
+                </div>
+
+                {% if posts %}
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    {% for p in posts %}
+                    <article class="bg-white dark:bg-[#211D30] rounded-3xl border border-[#E0D7F0] dark:border-[#393248] shadow-sm hover:shadow transition-all overflow-hidden flex flex-col justify-between group">
+                        
+                        <div>
+                            {% if p.featured_image_url and p.featured_image_url.strip() %}
+                            <div class="h-44 w-full overflow-hidden border-b border-[#E0D7F0] dark:border-[#393248]">
+                                <img src="{{ p.featured_image_url }}" alt="{{ p.title }}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300" />
+                            </div>
+                            {% endif %}
+
+                            <!-- Body Content -->
+                            <div class="p-6 space-y-3">
+                                <div class="flex items-center justify-between text-[11px] font-mono">
+                                    <span class="px-2.5 py-0.5 rounded-full bg-[#EAE4F8] dark:bg-[#302541] text-[#087F8C] dark:text-[#25B8C4] font-bold border border-[#E0D7F0] dark:border-[#393248] uppercase">
+                                        {{ p.category or 'INSIGHT' }}
+                                    </span>
+                                    <span class="text-[#625B70] dark:text-[#C4BDD3]">{{ p.published_at }}</span>
+                                </div>
+                                
+                                <h3 class="font-['Outfit'] text-lg font-bold text-[#111827] dark:text-[#F4EFFA] leading-snug group-hover:text-[#087F8C] dark:group-hover:text-[#25B8C4] transition-colors">
+                                    <a href="/blog/{{ p.slug }}">
+                                        {{ p.title }}
+                                    </a>
+                                </h3>
+
+                                <p class="text-xs text-[#625B70] dark:text-[#C4BDD3] line-clamp-3 leading-relaxed">
+                                    {{ p.excerpt }}
+                                </p>
+
+                                <!-- Tag Pills -->
+                                {% if p.tags_list %}
+                                <div class="flex flex-wrap gap-1.5 pt-2">
+                                    {% for tag in p.tags_list[:3] %}
+                                    <span class="px-2 py-0.5 rounded-md bg-[#F5F1FC] dark:bg-[#302541] text-[10px] font-mono text-[#8B6CCF] dark:text-[#A78BFA] border border-[#E0D7F0] dark:border-[#393248]">#{{ tag }}</span>
+                                    {% endfor %}
+                                </div>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Card Footer -->
+                        <div class="px-6 py-4 border-t border-[#E0D7F0] dark:border-[#393248] bg-[#F5F1FC]/40 dark:bg-[#302541]/40 flex items-center justify-between">
+                            <div class="flex items-center gap-2">
+                                <div class="w-7 h-7 rounded-full bg-[#087F8C] text-white font-bold text-[11px] flex items-center justify-center font-['Outfit']">
+                                    {{ p.author_avatar or (p.author or 'AD')[:2].upper() }}
+                                </div>
+                                <span class="text-xs font-semibold text-[#111827] dark:text-[#F4EFFA] truncate max-w-[120px]">{{ p.author }}</span>
+                            </div>
+
+                            <a href="/blog/{{ p.slug }}" class="text-xs font-mono font-bold text-[#087F8C] dark:text-[#25B8C4] hover:underline inline-flex items-center gap-1">
+                                <span>Read</span>
+                                <span class="material-symbols-outlined text-xs">arrow_forward</span>
+                            </a>
+                        </div>
+
+                    </article>
+                    {% endfor %}
+                </div>
+                {% else %}
+                <div class="text-center py-16 bg-white dark:bg-[#211D30] rounded-3xl border border-[#E0D7F0] dark:border-[#393248] space-y-3">
+                    <span class="material-symbols-outlined text-4xl text-[#625B70] dark:text-[#C4BDD3]">search_off</span>
+                    <h3 class="font-['Outfit'] text-lg font-bold text-[#111827] dark:text-[#F4EFFA]">No Articles Found</h3>
+                    <p class="text-xs text-[#625B70] dark:text-[#C4BDD3]">Try changing your search term or clearing filters.</p>
+                    <a href="/blog" class="inline-block mt-2 px-4 py-2 rounded-xl bg-[#087F8C] text-white text-xs font-bold">Clear Filters</a>
+                </div>
+                {% endif %}
+            </section>
+
+            <!-- NEWSLETTER / DIGEST SUBSCRIPTION BANNER -->
+            <section class="glass-card rounded-3xl p-8 sm:p-12 relative overflow-hidden bg-gradient-to-br from-[#292337] via-[#211D30] to-[#171522] border border-[#087F8C]/30 text-center space-y-4">
+                <div class="w-12 h-12 rounded-2xl bg-[#087F8C]/20 text-[#25B8C4] flex items-center justify-center mx-auto">
+                    <span class="material-symbols-outlined text-2xl">mark_email_read</span>
+                </div>
+                <h2 class="font-display text-2xl sm:text-3xl font-black text-white tracking-tight">Stay Ahead with the ToolVerse Digest</h2>
+                <p class="text-xs sm:text-sm text-slate-300 max-w-xl mx-auto">
+                    Get weekly developer hacks, WebAssembly releases, and SEO optimization teardowns directly in your inbox. Zero spam.
+                </p>
+                <div class="max-w-md mx-auto flex gap-2">
+                    <input type="email" placeholder="Enter your email address..." class="flex-1 px-4 py-3 rounded-xl bg-slate-950/80 border border-slate-700 text-white text-xs focus:outline-none focus:border-[#087F8C] font-mono" />
+                    <button type="button" onclick="alert('Thank you for subscribing to ToolVerse Insights!')" class="px-5 py-3 rounded-xl btn-gradient text-white text-xs font-bold whitespace-nowrap shadow-md shadow-[#087F8C]/20">
+                        Subscribe
+                    </button>
+                </div>
+            </section>
+
+        </div>
+    </main>
+
+    <!-- Universal Footer -->
+    {% include "public/footer.html" %}
+</body>
+
+</html>

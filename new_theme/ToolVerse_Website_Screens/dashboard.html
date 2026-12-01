@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Enterprise Account &amp; API Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;700&amp;family=JetBrains+Mono:wght@500&amp;family=Inter:wght@400;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container": "#eceef0",
+                      "surface-tint": "#4d44e3",
+                      "on-secondary": "#ffffff",
+                      "text-primary": "#0F172A",
+                      "outline": "#777587",
+                      "primary-fixed-dim": "#c3c0ff",
+                      "glass-surface": "rgba(255, 255, 255, 0.85)",
+                      "on-primary-fixed": "#0f0069",
+                      "on-tertiary-container": "#93e8ff",
+                      "error-container": "#ffdad6",
+                      "primary-container": "#4f46e5",
+                      "surface-dim": "#d8dadc",
+                      "tertiary": "#00505f",
+                      "secondary-fixed-dim": "#d2bbff",
+                      "outline-variant": "#c7c4d8",
+                      "text-muted": "#64748B",
+                      "on-secondary-container": "#fffbff",
+                      "secondary": "#712ae2",
+                      "on-secondary-fixed-variant": "#5a00c6",
+                      "inverse-surface": "#2d3133",
+                      "error": "#ba1a1a",
+                      "surface-container-highest": "#e0e3e5",
+                      "gradient-end": "#F3E8FF",
+                      "tertiary-fixed": "#acedff",
+                      "success": "#10B981",
+                      "secondary-fixed": "#eaddff",
+                      "on-primary-container": "#dad7ff",
+                      "glass-border": "rgba(226, 232, 240, 0.8)",
+                      "tertiary-container": "#006a7c",
+                      "indigo-glow": "rgba(99, 102, 241, 0.25)",
+                      "surface-container-low": "#f2f4f6",
+                      "on-error": "#ffffff",
+                      "on-surface-variant": "#464555",
+                      "on-error-container": "#93000a",
+                      "on-surface": "#191c1e",
+                      "primary": "#3525cd",
+                      "surface-bright": "#f7f9fb",
+                      "inverse-primary": "#c3c0ff",
+                      "surface-container-lowest": "#ffffff",
+                      "tertiary-fixed-dim": "#4cd7f6",
+                      "gradient-start": "#EEF2FF",
+                      "secondary-container": "#8a4cfc",
+                      "on-secondary-fixed": "#25005a",
+                      "surface-container-high": "#e6e8ea",
+                      "on-tertiary-fixed-variant": "#004e5c",
+                      "on-background": "#191c1e",
+                      "background": "#f7f9fb",
+                      "primary-fixed": "#e2dfff",
+                      "surface-variant": "#e0e3e5",
+                      "on-tertiary": "#ffffff",
+                      "on-primary": "#ffffff",
+                      "on-primary-fixed-variant": "#3323cc",
+                      "text-body": "#334155",
+                      "on-tertiary-fixed": "#001f26",
+                      "surface": "#f7f9fb",
+                      "inverse-on-surface": "#eff1f3"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "base": "4px",
+                      "2xl": "64px",
+                      "lg": "32px",
+                      "margin-desktop": "40px",
+                      "margin-mobile": "16px",
+                      "xs": "8px",
+                      "xl": "48px",
+                      "sm": "16px",
+                      "md": "24px",
+                      "gutter": "24px"
+              },
+              "fontFamily": {
+                      "headline-lg": [
+                              "Outfit"
+                      ],
+                      "headline-lg-mobile": [
+                              "Outfit"
+                      ],
+                      "label-code": [
+                              "JetBrains Mono"
+                      ],
+                      "display-hero": [
+                              "Outfit"
+                      ],
+                      "label-caps": [
+                              "Inter"
+                      ],
+                      "body-md": [
+                              "Inter"
+                      ],
+                      "body-lg": [
+                              "Inter"
+                      ],
+                      "body-sm": [
+                              "Inter"
+                      ],
+                      "headline-md": [
+                              "Outfit"
+                      ]
+              },
+              "fontSize": {
+                      "headline-lg": [
+                              "32px",
+                              {
+                                      "lineHeight": "40px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "headline-lg-mobile": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-code": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "500"
+                              }
+                      ],
+                      "display-hero": [
+                              "48px",
+                              {
+                                      "lineHeight": "1.2",
+                                      "letterSpacing": "-0.02em",
+                                      "fontWeight": "600"
+                              }
+                      ],
+                      "label-caps": [
+                              "12px",
+                              {
+                                      "lineHeight": "16px",
+                                      "letterSpacing": "0.05em",
+                                      "fontWeight": "700"
+                              }
+                      ],
+                      "body-md": [
+                              "16px",
+                              {
+                                      "lineHeight": "24px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-lg": [
+                              "18px",
+                              {
+                                      "lineHeight": "28px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "body-sm": [
+                              "14px",
+                              {
+                                      "lineHeight": "20px",
+                                      "fontWeight": "400"
+                              }
+                      ],
+                      "headline-md": [
+                              "24px",
+                              {
+                                      "lineHeight": "32px",
+                                      "fontWeight": "600"
+                              }
+                      ]
+              }
+      },
+          },
+        }
+      </script>
+<style>
+        .glass-card {
+            background-color: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+            border-radius: 1rem;
+        }
+        .btn-primary {
+            background: linear-gradient(to right, #4f46e5, #712ae2);
+            color: white;
+            transition: all 300ms ease-in-out;
+        }
+        .btn-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.25);
+        }
+        .bg-radial-gradient {
+            background: radial-gradient(circle at top left, #EEF2FF, transparent 60%),
+                        radial-gradient(circle at bottom right, #F3E8FF, transparent 60%);
+            background-color: #f7f9fb;
+        }
+    </style>
+</head>
+<body class="bg-radial-gradient min-h-screen text-text-primary font-body-md flex overflow-hidden">
+<!-- Sidebar -->
+<aside class="w-64 glass-card border-r-0 border-y-0 rounded-l-none rounded-r-xl flex-shrink-0 hidden md:flex flex-col m-4 h-[calc(100vh-2rem)] z-10 shadow-sm">
+<div class="p-lg">
+<span class="font-headline-md text-headline-md font-bold text-primary">ToolVerse</span>
+</div>
+<nav class="flex-1 px-md py-sm space-y-sm">
+<a class="flex items-center px-4 py-2 rounded-lg text-primary bg-indigo-glow/10 font-bold transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">dashboard</span>
+                Overview
+            </a>
+<a class="flex items-center px-4 py-2 rounded-lg text-text-muted hover:bg-surface-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">folder</span>
+                Saved Files
+            </a>
+<a class="flex items-center px-4 py-2 rounded-lg text-text-muted hover:bg-surface-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">api</span>
+                API Manager
+            </a>
+<a class="flex items-center px-4 py-2 rounded-lg text-text-muted hover:bg-surface-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">bar_chart</span>
+                Quota
+            </a>
+<a class="flex items-center px-4 py-2 rounded-lg text-text-muted hover:bg-surface-container hover:text-primary transition-colors" href="#">
+<span class="material-symbols-outlined mr-3">settings</span>
+                Settings
+            </a>
+</nav>
+<div class="p-md border-t border-glass-border">
+<div class="flex items-center">
+<div class="w-10 h-10 rounded-full bg-cover bg-center mr-3 border border-glass-border" data-alt="A close up, well-lit professional headshot of an individual in a modern tech environment, wearing business casual attire. Soft natural light on face, shallow depth of field, minimalist office background." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuAOE9KebyMuzrhm8GET-2HOrzVft2V_RpAx5ECIv_WcZ3uDnKAgwVprgEbbLIZ2kLy0SFmRwDWNrNdxglmUKj5Cc7RrdqtVxNhFKHn9i7ul7unMpyKc1xpBzgoT1XHcQlmX6r67rXDY8M6_mKB4PrV6PTaqV2-xRY8wEWuZbDCtE30Xka_X2XBmhlv9-U5shuQYYNE2eNkdkB9xtNQhahLyslO_4VKqbeSzsg3NXy8fnSYFitUUHeCIaw')"></div>
+<div>
+<div class="font-body-sm text-body-sm font-bold text-text-primary">Admin User</div>
+<div class="font-label-caps text-label-caps text-text-muted">Pro Plan</div>
+</div>
+</div>
+</div>
+</aside>
+<!-- Main Content -->
+<main class="flex-1 flex flex-col h-screen overflow-y-auto">
+<!-- Top Bar -->
+<!-- TopNavBar -->
+<header class="bg-white/80 backdrop-blur-lg fixed top-0 w-full z-50 shadow-xs border-b border-slate-200/80">
+<div class="flex justify-between items-center px-6 md:px-12 h-16 w-full max-w-7xl mx-auto">
+<!-- Brand -->
+<a class="flex items-center gap-2.5 group hover:scale-105 transition-all duration-300" href="home.html">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">build</span>
+</div>
+<span class="font-['Outfit'] text-xl font-bold text-slate-900 tracking-tight">ToolVerse</span>
+</a>
+<!-- Navigation Links (Desktop) -->
+<nav class="hidden md:flex items-center space-x-8">
+<a class="text-slate-600 hover:text-indigo-600 transition-colors duration-300 font-medium text-sm" href="home.html#categories">Categories</a>
+<a class="text-slate-600 hover:text-indigo-600 transition-colors duration-300 font-medium text-sm" href="pricing.html">Pricing</a>
+<a class="text-slate-600 hover:text-indigo-600 transition-colors duration-300 font-medium text-sm" href="api-docs.html">API Docs</a>
+<a class="text-slate-600 hover:text-indigo-600 transition-colors duration-300 font-medium text-sm" href="about.html">About Us</a>
+<a class="text-slate-600 hover:text-indigo-600 transition-colors duration-300 font-medium text-sm" href="contact.html">Contact</a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center space-x-4">
+<a class="hidden sm:block text-slate-600 hover:text-indigo-600 font-medium text-sm px-3 py-2 transition-colors duration-300" href="login.html">Sign In</a>
+<a class="bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-semibold text-sm px-5 py-2.5 rounded-xl hover:scale-105 transition-all duration-300 shadow-md shadow-indigo-500/25 inline-flex items-center justify-center" href="register.html">Sign Up Free</a>
+</div>
+</div>
+</header>
+<div class="p-margin-desktop space-y-lg flex-1">
+<!-- Metric Cards Bento -->
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-md">
+<!-- Executions -->
+<div class="glass-card p-md flex flex-col justify-between hover:shadow-[0_4px_20px_rgba(99,102,241,0.15)] transition-shadow duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-full bg-primary-container/10 flex items-center justify-center text-primary">
+<span class="material-symbols-outlined">bolt</span>
+</div>
+<span class="font-label-caps text-label-caps text-success flex items-center bg-success/10 px-2 py-1 rounded-full">+12%</span>
+</div>
+<div>
+<div class="font-label-caps text-label-caps text-text-muted mb-1">Total Executions</div>
+<div class="font-headline-lg text-headline-lg text-text-primary">24,592</div>
+</div>
+</div>
+<!-- Files -->
+<div class="glass-card p-md flex flex-col justify-between hover:shadow-[0_4px_20px_rgba(99,102,241,0.15)] transition-shadow duration-300">
+<div class="flex justify-between items-start mb-4">
+<div class="w-10 h-10 rounded-full bg-secondary-container/10 flex items-center justify-center text-secondary">
+<span class="material-symbols-outlined">description</span>
+</div>
+</div>
+<div>
+<div class="font-label-caps text-label-caps text-text-muted mb-1">Saved Files</div>
+<div class="font-headline-lg text-headline-lg text-text-primary">1,204</div>
+</div>
+</div>
+<!-- API Quota -->
+<div class="glass-card p-md flex flex-col justify-between md:col-span-2 hover:shadow-[0_4px_20px_rgba(99,102,241,0.15)] transition-shadow duration-300">
+<div class="flex justify-between items-start mb-2">
+<div class="flex items-center">
+<div class="w-10 h-10 rounded-full bg-tertiary-container/10 flex items-center justify-center text-tertiary mr-3">
+<span class="material-symbols-outlined">api</span>
+</div>
+<div class="font-label-caps text-label-caps text-text-muted">API Quota Usage</div>
+</div>
+<span class="font-label-caps text-label-caps text-text-muted">75% Used</span>
+</div>
+<div class="font-headline-md text-headline-md text-text-primary mb-2">75,000 / 100,000</div>
+<div class="w-full bg-surface-container-high rounded-full h-2">
+<div class="bg-primary h-2 rounded-full" style="width: 75%"></div>
+</div>
+</div>
+</div>
+<!-- Complex Layout: Main Table & Side Panel -->
+<div class="grid grid-cols-1 lg:grid-cols-3 gap-md">
+<!-- History Table (Spans 2 columns on lg) -->
+<div class="glass-card lg:col-span-2 overflow-hidden flex flex-col">
+<div class="p-md border-b border-glass-border flex justify-between items-center">
+<h2 class="font-headline-md text-headline-md font-bold">Recent Files</h2>
+<button class="font-body-sm text-body-sm text-primary hover:underline">View All</button>
+</div>
+<div class="overflow-x-auto flex-1 p-xs">
+<table class="w-full text-left border-collapse">
+<thead>
+<tr class="border-b border-glass-border font-label-caps text-label-caps text-text-muted">
+<th class="p-sm font-bold">File Name</th>
+<th class="p-sm font-bold">Format</th>
+<th class="p-sm font-bold">Date</th>
+<th class="p-sm font-bold">Size</th>
+<th class="p-sm font-bold text-right">Action</th>
+</tr>
+</thead>
+<tbody class="font-body-sm text-body-sm">
+<tr class="border-b border-glass-border/50 hover:bg-surface-container-low transition-colors">
+<td class="p-sm flex items-center">
+<span class="material-symbols-outlined text-outline mr-2 text-sm">insert_drive_file</span>
+                                        report_q3_final
+                                    </td>
+<td class="p-sm"><span class="px-2 py-1 bg-surface-container rounded-full text-xs font-label-code">PDF</span></td>
+<td class="p-sm text-text-muted">Oct 24, 2024</td>
+<td class="p-sm text-text-muted">2.4 MB</td>
+<td class="p-sm text-right">
+<button class="text-text-muted hover:text-primary"><span class="material-symbols-outlined text-sm">download</span></button>
+</td>
+</tr>
+<tr class="border-b border-glass-border/50 hover:bg-surface-container-low transition-colors">
+<td class="p-sm flex items-center">
+<span class="material-symbols-outlined text-outline mr-2 text-sm">image</span>
+                                        hero_banner_v2
+                                    </td>
+<td class="p-sm"><span class="px-2 py-1 bg-surface-container rounded-full text-xs font-label-code">PNG</span></td>
+<td class="p-sm text-text-muted">Oct 23, 2024</td>
+<td class="p-sm text-text-muted">4.1 MB</td>
+<td class="p-sm text-right">
+<button class="text-text-muted hover:text-primary"><span class="material-symbols-outlined text-sm">download</span></button>
+</td>
+</tr>
+<tr class="border-b border-glass-border/50 hover:bg-surface-container-low transition-colors">
+<td class="p-sm flex items-center">
+<span class="material-symbols-outlined text-outline mr-2 text-sm">code</span>
+                                        data_export
+                                    </td>
+<td class="p-sm"><span class="px-2 py-1 bg-surface-container rounded-full text-xs font-label-code">JSON</span></td>
+<td class="p-sm text-text-muted">Oct 22, 2024</td>
+<td class="p-sm text-text-muted">856 KB</td>
+<td class="p-sm text-right">
+<button class="text-text-muted hover:text-primary"><span class="material-symbols-outlined text-sm">download</span></button>
+</td>
+</tr>
+</tbody>
+</table>
+</div>
+</div>
+<!-- API Key Management -->
+<div class="glass-card p-md flex flex-col gap-sm">
+<h2 class="font-headline-md text-headline-md font-bold mb-2">Production API Key</h2>
+<div class="p-sm bg-surface-container-low border border-glass-border rounded-xl flex items-center justify-between group">
+<div class="font-label-code text-label-code text-text-primary tracking-wider">
+                            sk_prod_••••••••••••8a9f
+                        </div>
+<button class="text-text-muted hover:text-primary opacity-0 group-hover:opacity-100 transition-opacity p-1">
+<span class="material-symbols-outlined text-sm">content_copy</span>
+</button>
+</div>
+<button class="w-full py-2 px-4 rounded-xl border border-glass-border font-body-sm text-body-sm font-bold text-text-primary hover:bg-surface-container transition-colors mt-2">
+                        Regenerate Key
+                    </button>
+<div class="mt-auto pt-sm border-t border-glass-border">
+<div class="flex justify-between items-center mb-2">
+<span class="font-label-caps text-label-caps text-text-muted">Usage Trend (7d)</span>
+</div>
+<!-- Mini Chart Placeholder (CSS styled) -->
+<div class="h-16 w-full flex items-end space-x-1 opacity-70">
+<div class="w-1/7 bg-primary-fixed-dim rounded-t-sm" style="height: 40%"></div>
+<div class="w-1/7 bg-primary-fixed-dim rounded-t-sm" style="height: 60%"></div>
+<div class="w-1/7 bg-primary-fixed-dim rounded-t-sm" style="height: 45%"></div>
+<div class="w-1/7 bg-primary-fixed-dim rounded-t-sm" style="height: 80%"></div>
+<div class="w-1/7 bg-primary-fixed-dim rounded-t-sm" style="height: 65%"></div>
+<div class="w-1/7 bg-primary-fixed-dim rounded-t-sm" style="height: 90%"></div>
+<div class="w-1/7 bg-primary rounded-t-sm" style="height: 100%"></div>
+</div>
+</div>
+</div>
+</div>
+<div class="h-8"></div> <!-- spacer -->
+</div>
+</main>
+<!-- Footer -->
+<footer class="bg-white w-full py-12 border-t border-slate-200/80">
+<div class="grid grid-cols-1 md:grid-cols-5 gap-8 px-6 md:px-12 max-w-7xl mx-auto">
+<div class="md:col-span-2 space-y-4">
+<a class="flex items-center gap-2 font-['Outfit'] text-2xl font-extrabold text-slate-900" href="home.html">
+<div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20">
+<span class="material-symbols-outlined text-xl">build</span>
+</div>
+    ToolVerse
+</a>
+<p class="text-xs text-slate-500 max-w-sm leading-relaxed">
+    Building the open toolkit for the modern web. 136+ WASM tools running fast, private, and 100% free inside your browser.
+</p>
+<div class="flex items-center gap-3 text-xs text-slate-400 font-mono">
+<span class="flex items-center gap-1 text-emerald-600 font-semibold"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> 100% Operational</span>
+<span>•</span>
+<span>v2.4 Release</span>
+</div>
+</div>
+
+<div class="flex flex-col space-y-3">
+<h4 class="font-['Outfit'] text-xs font-bold text-slate-900 uppercase tracking-wider mb-1">Product</h4>
+<a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="all-tools.html">All 136+ Tools</a>
+<a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="category-text-analysis.html">Text Analysis</a>
+<a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="category-image-editing.html">Image Editing</a>
+<a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="category-development.html">Developer Utilities</a>
+</div>
+
+<div class="flex flex-col space-y-3">
+<h4 class="font-['Outfit'] text-xs font-bold text-slate-900 uppercase tracking-wider mb-1">Resources</h4>
+<a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="api-docs.html">API Documentation</a>
+<a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="pricing.html">Pricing Plans</a>
+<a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="about.html">About Us</a>
+<a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="contact.html">Contact Support</a>
+</div>
+
+<div class="flex flex-col space-y-3">
+<h4 class="font-['Outfit'] text-xs font-bold text-slate-900 uppercase tracking-wider mb-1">Legal</h4>
+<a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="privacy.html">Privacy Policy</a>
+<a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="terms.html">Terms of Service</a>
+<a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="security.html">Security Shield</a>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-6 md:px-12 mt-8 pt-6 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+<div>© 2026 ToolVerse. Engineered for privacy & speed. All rights reserved.</div>
+<div class="flex items-center gap-4">
+<span class="hover:text-indigo-600 cursor-pointer">Privacy</span>
+<span>•</span>
+<span class="hover:text-indigo-600 cursor-pointer">Terms</span>
+<span>•</span>
+<span class="hover:text-indigo-600 cursor-pointer">Cookies</span>
+</div>
+</div>
+</footer>
+</body></html>

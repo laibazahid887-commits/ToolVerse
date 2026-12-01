@@ -1,0 +1,52 @@
+<!-- Media Library Clean 1-Line Header -->
+<div class="flex items-center justify-between gap-4 pb-1">
+    <h1 class="text-xl sm:text-2xl font-black font-outfit text-slate-900 dark:text-white tracking-tight">
+        Media Library
+    </h1>
+    <div class="flex items-center gap-2.5">
+        <!-- View Mode Switcher (Grid / List) -->
+        <div class="inline-flex p-1 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 shadow-xs">
+            <button 
+                type="button" 
+                id="viewGridBtn" 
+                onclick="setMediaViewMode('grid')" 
+                title="Grid View"
+                class="px-2.5 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 bg-indigo-600 text-white shadow-xs cursor-pointer"
+            >
+                <span class="material-symbols-outlined text-sm">grid_view</span>
+                <span>Grid</span>
+            </button>
+            <button 
+                type="button" 
+                id="viewListBtn" 
+                onclick="setMediaViewMode('list')" 
+                title="List View"
+                class="px-2.5 py-1 rounded-lg text-xs font-bold transition flex items-center gap-1 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white cursor-pointer"
+            >
+                <span class="material-symbols-outlined text-sm">view_list</span>
+                <span>List</span>
+            </button>
+        </div>
+
+        <!-- Bulk Action Controls (Visible on selection) -->
+        <button 
+            type="button" 
+            id="bulkDeleteBtn" 
+            onclick="openBatchDeleteModal()" 
+            class="hidden px-3.5 py-2 rounded-xl bg-rose-50 dark:bg-rose-500/10 hover:bg-rose-100 dark:hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs font-bold border border-rose-200 dark:border-rose-500/20 transition items-center gap-1.5 shadow-xs cursor-pointer"
+        >
+            <span class="material-symbols-outlined text-sm">delete_sweep</span>
+            <span>Delete (<span id="selectedCount">0</span>)</span>
+        </button>
+
+        <!-- Upload Trigger -->
+        <button 
+            type="button" 
+            onclick="openUploadModal()" 
+            class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-xs font-bold shadow-md shadow-indigo-500/20 transition flex items-center gap-1.5 cursor-pointer"
+        >
+            <span class="material-symbols-outlined text-sm">cloud_upload</span>
+            <span>Upload Media</span>
+        </button>
+    </div>
+</div>

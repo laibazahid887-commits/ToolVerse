@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}Media Library & Digital Assets — ToolVerse Control Center{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    {% include "admin/components/media/header_actions.html" %}
+    <!-- 4 KPI Metrics Cards & Folder Quick Filter Pills -->
+    {% include "admin/components/media/kpi_cards.html" %}
+
+    <!-- Main Media Board (Search/Filter Toolbar, Grid View & List View) -->
+    {% include "admin/components/media/media_board.html" %}
+</div>
+
+<!-- Upload Modal, Media Details/Inspector Modal & Batch Delete Modal -->
+{% include "admin/components/media/media_modals.html" %}
+{% endblock %}
+
+{% block extra_scripts %}
+{% include "admin/components/media/media_scripts.html" %}
+{% endblock %}

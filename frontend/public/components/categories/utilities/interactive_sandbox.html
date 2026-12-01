@@ -1,0 +1,72 @@
+<!-- Interactive WASM QR & Password Generator Sandbox -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+
+    <!-- QR Code Generator Sandbox -->
+    <div class="glass-card rounded-3xl p-6 sm:p-8 border border-indigo-200 bg-white/95 shadow-xl flex flex-col justify-between">
+        <div>
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-lg">qr_code_2</span>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-slate-900">WASM QR Code Generator</h3>
+                </div>
+                <span class="text-xs font-mono text-emerald-600 font-semibold">Instant Vector</span>
+            </div>
+
+            <div class="space-y-3">
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Target Text or URL</label>
+                    <input id="qrTextInput" oninput="generateWasmQR()" type="text" value="https://toolverse.dev" placeholder="Enter URL or text..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-sans text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all">
+                </div>
+
+                <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100 flex items-center justify-center min-h-[120px]">
+                    <div class="text-center space-y-2">
+                        <div class="w-24 h-24 mx-auto bg-white p-2 rounded-xl border border-slate-200 shadow-xs flex items-center justify-center">
+                            <span class="material-symbols-outlined text-5xl text-indigo-600">qr_code_2</span>
+                        </div>
+                        <span id="qrStatusLabel" class="text-[11px] font-bold text-indigo-700 font-mono">https://toolverse.dev</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <button onclick="downloadQrCode()" class="btn-gradient w-full py-2.5 rounded-xl text-white font-bold text-xs shadow-md transition-all mt-4 flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-sm">download</span> Download QR Code (PNG)
+        </button>
+    </div>
+
+    <!-- Secure Password Generator Sandbox -->
+    <div class="glass-card rounded-3xl p-6 sm:p-8 border border-purple-200 bg-white/95 shadow-xl flex flex-col justify-between">
+        <div>
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-lg">lock</span>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-slate-900">Secure Password Builder</h3>
+                </div>
+                <span id="entropyScore" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[10px] uppercase">Very Strong (128 Bit)</span>
+            </div>
+
+            <div class="space-y-4">
+                <div class="p-3.5 rounded-xl bg-slate-900 text-emerald-400 font-mono text-base font-bold flex items-center justify-between shadow-inner">
+                    <span id="passOutput">k9#M2$pX8@vN7!qL</span>
+                    <button onclick="copyGeneratedPass()" class="text-slate-400 hover:text-white transition-colors">
+                        <span class="material-symbols-outlined text-lg">content_copy</span>
+                    </button>
+                </div>
+
+                <div class="flex items-center justify-between text-xs text-slate-600 font-medium">
+                    <span>Password Length: <strong id="passLenVal">16</strong></span>
+                    <input id="passLenRange" oninput="generateRandomPass()" type="range" min="8" max="32" value="16" class="w-1/2 accent-purple-600">
+                </div>
+            </div>
+        </div>
+
+        <button onclick="generateRandomPass()" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all mt-4 flex items-center justify-center gap-1.5">
+            <span class="material-symbols-outlined text-sm">refresh</span> Generate New Password
+        </button>
+    </div>
+
+</section>

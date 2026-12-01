@@ -1,0 +1,53 @@
+<!-- Hero Section (Full-Width Banner or Dynamic Typography + Live Instant Search Bar) -->
+<section class="w-full mx-auto mb-12 sm:mb-16 pt-0 mt-0">
+    {% if page_data and (page_data.hero_image or page_data.hero_image_mobile) %}
+    <!-- 100% Full-Width Deep Hero Banner (Zero Top Gap & Full Height Extension) -->
+    <div class="w-full mt-0 mb-0 overflow-hidden bg-slate-950 border-b border-slate-800/80 shadow-2xl relative">
+        <a href="{{ page_data.cta_link if (page_data and page_data.cta_link) else '/all-tools' }}" class="block w-full">
+            <picture class="block w-full">
+                {% if page_data.hero_image_mobile %}
+                <source media="(max-width: 768px)" srcset="{{ page_data.hero_image_mobile }}?v=4k">
+                {% endif %}
+                <img src="{{ page_data.hero_image or page_data.hero_image_mobile }}?v=4k" alt="{{ page_data.title if (page_data and page_data.title) else 'Muse AI SEO Tools' }}" class="w-full h-auto min-h-[260px] sm:min-h-[520px] lg:min-h-[720px] object-cover block shadow-2xl"/>
+            </picture>
+        </a>
+    </div>
+    {% else %}
+    <!-- Typography-based Hero Section when no custom image is set -->
+    <div class="text-center max-w-4xl mx-auto mb-8 pt-6">
+        {% if page_data and page_data.hero_badge %}
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAE4F8] dark:bg-[#302840] text-[#087F8C] dark:text-[#48D9E8] border border-[#E0D7F0] dark:border-[#393248] text-xs font-extrabold uppercase tracking-wider mb-4 shadow-xs" id="publicHeroBadge">
+            <span class="material-symbols-outlined text-sm text-[#087F8C] dark:text-[#48D9E8]">verified_user</span>
+            <span>{{ page_data.hero_badge }}</span>
+        </div>
+        {% endif %}
+        
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#292337] dark:text-[#F4EFFA] tracking-tight leading-tight mb-6" id="publicHeroHeading">
+            {% if page_data and page_data.hero_heading %}
+                {{ page_data.hero_heading | safe }}
+            {% else %}
+                All-in-One Toolkit for <br/>
+                <span class="text-[#087F8C] dark:text-[#48D9E8]">Content, SEO, PDF & Design</span>
+            {% endif %}
+        </h1>
+        
+        <p class="text-slate-600 dark:text-slate-400 text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-8 font-normal" id="publicHeroSubheading">
+            {{ page_data.hero_subheading if (page_data and page_data.hero_subheading) else 'Instant client-side tools. Zero uploads, total privacy, and 100% free. Transform your workflow with over 64 utilities designed for speed.' }}
+        </p>
+    </div>
+    {% endif %}
+
+    <!-- Live Instant Search Bar (Seamless Floating Overlay right on bottom of banner) -->
+    <div class="max-w-2xl mx-auto px-2 sm:px-4 relative {% if page_data and (page_data.hero_image or page_data.hero_image_mobile) %}-mt-8 sm:-mt-10 z-20{% endif %}">
+        <div class="tv-search-capsule p-1.5 sm:p-2 sm:pl-6 flex items-center gap-2 sm:gap-3 relative z-20">
+            <div class="flex-1 flex items-center min-w-0 pl-1">
+                <span class="material-symbols-outlined text-slate-400 mr-2.5 text-lg sm:text-xl shrink-0">search</span>
+                <input type="text" id="toolSearchInput" placeholder="{{ page_data.search_placeholder if (page_data and page_data.search_placeholder) else 'Search for \'JSON Viewer\', \'Compress Image\', \'Age Calculator\'...' }}" class="w-full bg-transparent border-0 focus:outline-none text-xs md:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 dark:placeholder-slate-500 font-medium py-1.5 min-w-0"/>
+            </div>
+            <a href="{{ page_data.cta_link if (page_data and page_data.cta_link) else '/all-tools' }}" class="px-5 py-2.5 rounded-full btn-gradient text-white text-xs font-bold whitespace-nowrap shadow-md hover:shadow-lg flex items-center gap-1.5 shrink-0 transition-all cursor-pointer">
+                <span>{{ page_data.cta_text if (page_data and page_data.cta_text) else 'Find Tool' }}</span>
+                <span class="material-symbols-outlined text-sm hidden sm:inline">arrow_forward</span>
+            </a>
+        </div>
+    </div>
+</section>

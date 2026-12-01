@@ -1,0 +1,39 @@
+<!-- Dedicated Paid Tools Financial Breakdown Grid -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 p-5 rounded-3xl bg-white dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800/80 shadow-sm">
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 space-y-1.5">
+        <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-mono">
+            <span class="font-semibold">Net Earnings</span>
+            <span class="text-emerald-600 dark:text-emerald-400 font-bold" id="gridNetGrowth">Live</span>
+        </div>
+        <div class="text-xl font-bold font-outfit text-slate-900 dark:text-white" id="gridNetRevenue">{{ stats.paid_earnings }}</div>
+        <div class="text-xs text-slate-500 font-mono">Real recorded earnings</div>
+    </div>
+
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 space-y-1.5">
+        <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-mono">
+            <span class="font-semibold">Paid Customers</span>
+            <span class="text-indigo-600 dark:text-indigo-400 font-bold" id="gridCustGrowth">Real</span>
+        </div>
+        <div class="text-xl font-bold font-outfit text-slate-900 dark:text-white" id="gridPaidUsers">{{ stats.paid_users }}</div>
+        <div class="text-xs text-slate-500 font-mono">Active user accounts</div>
+    </div>
+
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 space-y-1.5">
+        <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-mono">
+            <span class="font-semibold">Avg Revenue / Tool</span>
+            <span class="text-purple-600 dark:text-purple-400 font-bold">ARPU</span>
+        </div>
+        <div class="text-xl font-bold font-outfit text-slate-900 dark:text-white" id="gridArpu">{{ stats.arpu }}</div>
+        <div class="text-xs text-slate-500 font-mono">Per active paid tool</div>
+    </div>
+
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 space-y-1.5">
+        <div class="flex items-center justify-between text-slate-500 dark:text-slate-400 text-xs font-mono">
+            <span class="font-semibold">Profit Margin</span>
+            <span class="text-emerald-600 dark:text-emerald-400 font-bold">Zero-Cloud</span>
+        </div>
+        <div class="text-xl font-bold font-outfit text-emerald-600 dark:text-emerald-400">{{ stats.profit_margin }}</div>
+        <div class="text-xs text-slate-500 font-mono">100% client-side WASM</div>
+    </div>
+</div>
+

@@ -1,0 +1,1363 @@
+/* ==========================================================================
+   ToolVerse Admin Panel - Complete Unified Theme Stylesheet
+   Matches customer-facing ToolVerse Design Tokens:
+   Light Mode: Teal (#087F8C) + Cyan (#25B8C4) + Lavender (#EAE4F8) + Plum (#292337)
+   Dark Mode:  Midnight Plum (#171522) + Surface (#211D30) + Cyan (#48D9E8) + Accent (#A78BFA)
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. GLOBAL CANVAS & LAYOUT SURFACES
+   -------------------------------------------------------------------------- */
+html,
+body {
+    background-color: #F5F1FC !important;
+    color: #292337;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+    min-height: 100vh;
+}
+
+html.dark,
+html.dark body {
+    background-color: #171522 !important;
+    color: #F4EFFA !important;
+}
+
+#adminMainContent {
+    background-color: transparent;
+}
+
+/* --------------------------------------------------------------------------
+   2. CARDS, PANELS & SURFACES
+   -------------------------------------------------------------------------- */
+.admin-card,
+#adminMainContent .glass-card,
+#adminMainContent .glass-panel,
+#adminMainContent div[class*="rounded-3xl"]:not([class*="bg-gradient-to"]):not([class*="bg-emerald-"]):not([class*="bg-indigo-"]):not([class*="bg-purple-"]):not([class*="bg-amber-"]):not([class*="bg-rose-"]),
+#adminMainContent div[class*="rounded-2xl"]:not([class*="bg-gradient-to"]):not([class*="bg-emerald-"]):not([class*="bg-indigo-"]):not([class*="bg-purple-"]):not([class*="bg-amber-"]):not([class*="bg-rose-"]):not([class*="kpi-icon"]):not([class*="sidebar-header-box"]) {
+    background-color: #FFFFFF;
+    border: 1px solid #E0D7F0;
+    box-shadow: 0 4px 16px rgba(139, 108, 207, 0.06);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html.dark .admin-card,
+html.dark #adminMainContent .glass-card,
+html.dark #adminMainContent .glass-panel,
+html.dark #adminMainContent div[class*="rounded-3xl"]:not([class*="bg-gradient-to"]):not([class*="bg-emerald-"]):not([class*="bg-indigo-"]):not([class*="bg-purple-"]):not([class*="bg-amber-"]):not([class*="bg-rose-"]),
+html.dark #adminMainContent div[class*="rounded-2xl"]:not([class*="bg-gradient-to"]):not([class*="bg-emerald-"]):not([class*="bg-indigo-"]):not([class*="bg-purple-"]):not([class*="bg-amber-"]):not([class*="bg-rose-"]):not([class*="kpi-icon"]):not([class*="sidebar-header-box"]) {
+    background-color: #211D30 !important;
+    border-color: #393248 !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35) !important;
+}
+
+.admin-card:hover,
+#adminMainContent .glass-card:hover {
+    border-color: #25B8C4;
+    box-shadow: 0 8px 24px rgba(8, 127, 140, 0.12);
+}
+
+html.dark .admin-card:hover,
+html.dark #adminMainContent .glass-card:hover {
+    border-color: rgba(72, 217, 232, 0.4) !important;
+    box-shadow: 0 8px 24px rgba(72, 217, 232, 0.1) !important;
+}
+
+/* Inset containers / section panels */
+.admin-panel-inset,
+#adminMainContent .bg-slate-50,
+#adminMainContent .bg-slate-100 {
+    background-color: #F5F1FC;
+    border-color: #E0D7F0;
+}
+
+html.dark .admin-panel-inset,
+html.dark #adminMainContent .bg-slate-50,
+html.dark #adminMainContent .bg-slate-100,
+html.dark #adminMainContent .dark\:bg-slate-950,
+html.dark #adminMainContent .dark\:bg-slate-900 {
+    background-color: #171522 !important;
+    border-color: #393248 !important;
+}
+
+/* --------------------------------------------------------------------------
+   3. SEARCH BARS & FORM INPUTS (UNIVERSAL STYLING)
+   -------------------------------------------------------------------------- */
+.admin-input,
+.admin-select,
+.admin-textarea,
+#adminMainContent input[type="text"]:not([class*="bg-transparent"]),
+#adminMainContent input[type="search"]:not([class*="bg-transparent"]),
+#adminMainContent input[type="email"]:not([class*="bg-transparent"]),
+#adminMainContent input[type="password"]:not([class*="bg-transparent"]),
+#adminMainContent input[type="number"]:not([class*="bg-transparent"]),
+#adminMainContent input[type="url"]:not([class*="bg-transparent"]),
+#adminMainContent select,
+#adminMainContent textarea {
+    background-color: #F5F1FC !important;
+    border: 1px solid #E0D7F0 !important;
+    color: #292337 !important;
+    border-radius: 0.75rem;
+    padding: 0.625rem 0.875rem;
+    font-size: 0.75rem;
+    transition: all 0.2s ease;
+    box-shadow: inset 0 1px 2px rgba(139, 108, 207, 0.05);
+}
+
+html.dark .admin-input,
+html.dark .admin-select,
+html.dark .admin-textarea,
+html.dark #adminMainContent input[type="text"]:not([class*="bg-transparent"]),
+html.dark #adminMainContent input[type="search"]:not([class*="bg-transparent"]),
+html.dark #adminMainContent input[type="email"]:not([class*="bg-transparent"]),
+html.dark #adminMainContent input[type="password"]:not([class*="bg-transparent"]),
+html.dark #adminMainContent input[type="number"]:not([class*="bg-transparent"]),
+html.dark #adminMainContent input[type="url"]:not([class*="bg-transparent"]),
+html.dark #adminMainContent select,
+html.dark #adminMainContent textarea {
+    background-color: #171522 !important;
+    border-color: #393248 !important;
+    color: #F4EFFA !important;
+    box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.4);
+}
+
+/* Form controls on focus */
+.admin-input:focus,
+.admin-select:focus,
+.admin-textarea:focus,
+#adminMainContent input:focus,
+#adminMainContent select:focus,
+#adminMainContent textarea:focus {
+    outline: none !important;
+    border-color: #087F8C !important;
+    box-shadow: 0 0 0 2px rgba(37, 184, 196, 0.25) !important;
+    background-color: #FFFFFF !important;
+}
+
+html.dark .admin-input:focus,
+html.dark .admin-select:focus,
+html.dark .admin-textarea:focus,
+html.dark #adminMainContent input:focus,
+html.dark #adminMainContent select:focus,
+html.dark #adminMainContent textarea:focus {
+    border-color: #48D9E8 !important;
+    box-shadow: 0 0 0 2px rgba(72, 217, 232, 0.3) !important;
+    background-color: #1B1728 !important;
+}
+
+/* Placeholders */
+.admin-input::placeholder,
+.admin-textarea::placeholder,
+#adminMainContent input::placeholder,
+#adminMainContent textarea::placeholder {
+    color: #625B70 !important;
+    opacity: 0.75;
+}
+
+html.dark .admin-input::placeholder,
+html.dark .admin-textarea::placeholder,
+html.dark #adminMainContent input::placeholder,
+html.dark #adminMainContent textarea::placeholder {
+    color: #C4BDD3 !important;
+    opacity: 0.6;
+}
+
+/* Select options */
+#adminMainContent select option {
+    background-color: #FFFFFF;
+    color: #292337;
+}
+
+html.dark #adminMainContent select option {
+    background-color: #211D30;
+    color: #F4EFFA;
+}
+
+/* Checkboxes and radio switches */
+#adminMainContent input[type="checkbox"],
+#adminMainContent input[type="radio"] {
+    accent-color: #087F8C;
+    cursor: pointer;
+}
+
+/* --------------------------------------------------------------------------
+   4. TYPOGRAPHY & TEXT CONTRAST (LIGHT & DARK MODES)
+   -------------------------------------------------------------------------- */
+h1, h2, h3, h4, h5, h6,
+.font-outfit,
+#adminMainContent h1,
+#adminMainContent h2,
+#adminMainContent h3 {
+    color: #292337;
+    font-family: 'Outfit', sans-serif;
+    font-weight: 700;
+}
+
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark h5,
+html.dark h6,
+html.dark #adminMainContent h1,
+html.dark #adminMainContent h2,
+html.dark #adminMainContent h3 {
+    color: #F4EFFA !important;
+}
+
+/* Secondary & helper descriptions */
+#adminMainContent p,
+#adminMainContent .text-slate-500,
+#adminMainContent .text-slate-600,
+#adminMainContent .text-slate-400 {
+    color: #625B70;
+}
+
+html.dark #adminMainContent p,
+html.dark #adminMainContent .text-slate-500,
+html.dark #adminMainContent .text-slate-600,
+html.dark #adminMainContent .text-slate-400,
+html.dark #adminMainContent .dark\:text-slate-400,
+html.dark #adminMainContent .dark\:text-slate-300 {
+    color: #C4BDD3 !important;
+}
+
+/* Form labels */
+#adminMainContent label {
+    color: #292337;
+    font-weight: 600;
+}
+
+html.dark #adminMainContent label {
+    color: #F4EFFA !important;
+}
+
+/* Code and mono tags */
+code,
+kbd,
+.font-mono {
+    font-family: 'JetBrains Mono', monospace;
+}
+
+/* --------------------------------------------------------------------------
+   5. BUTTONS & INTERACTIVE ELEMENTS
+   -------------------------------------------------------------------------- */
+/* Primary Brand Button (Teal to Cyan Gradient) */
+.btn-admin-primary,
+#adminMainContent .btn-primary,
+#adminMainContent a[class*="from-indigo-600"],
+#adminMainContent button[class*="from-indigo-600"],
+#adminMainContent button[class*="from-cyan-600"],
+#adminMainContent a[class*="from-cyan-600"],
+#adminMainContent button[type="submit"]:not([class*="bg-transparent"]):not([class*="btn-admin-secondary"]) {
+    background: linear-gradient(135deg, #087F8C 0%, #25B8C4 100%) !important;
+    color: #FFFFFF !important;
+    font-weight: 700;
+    font-size: 0.75rem;
+    border-radius: 0.75rem;
+    padding: 0.5rem 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    border: 1px solid transparent !important;
+    box-shadow: 0 4px 14px rgba(8, 127, 140, 0.25) !important;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.btn-admin-primary:hover,
+#adminMainContent .btn-primary:hover,
+#adminMainContent a[class*="from-indigo-600"]:hover,
+#adminMainContent button[class*="from-indigo-600"]:hover,
+#adminMainContent button[class*="from-cyan-600"]:hover,
+#adminMainContent a[class*="from-cyan-600"]:hover,
+#adminMainContent button[type="submit"]:hover {
+    background: linear-gradient(135deg, #066772 0%, #087F8C 100%) !important;
+    transform: translateY(-1px);
+    box-shadow: 0 6px 18px rgba(8, 127, 140, 0.35) !important;
+}
+
+/* Secondary Button */
+.btn-admin-secondary,
+#adminMainContent .btn-secondary,
+#adminMainContent .bg-slate-100,
+#adminMainContent button[class*="bg-slate-100"] {
+    background-color: #F0EBFA !important;
+    color: #292337 !important;
+    border: 1px solid #E0D7F0 !important;
+    font-weight: 600;
+    font-size: 0.75rem;
+    border-radius: 0.75rem;
+    padding: 0.5rem 1rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+html.dark .btn-admin-secondary,
+html.dark #adminMainContent .btn-secondary,
+html.dark #adminMainContent .bg-slate-100,
+html.dark #adminMainContent button[class*="bg-slate-100"],
+html.dark #adminMainContent .dark\:bg-slate-800 {
+    background-color: #211D30 !important;
+    border-color: #393248 !important;
+    color: #F4EFFA !important;
+}
+
+.btn-admin-secondary:hover,
+#adminMainContent .btn-secondary:hover,
+#adminMainContent button[class*="bg-slate-100"]:hover {
+    background-color: #EAE4F8 !important;
+    color: #087F8C !important;
+    border-color: #087F8C !important;
+}
+
+html.dark .btn-admin-secondary:hover,
+html.dark #adminMainContent .btn-secondary:hover,
+html.dark #adminMainContent button[class*="bg-slate-100"]:hover,
+html.dark #adminMainContent .dark\:hover\:bg-slate-700 {
+    background-color: #302541 !important;
+    color: #48D9E8 !important;
+    border-color: #48D9E8 !important;
+}
+
+/* Danger Button */
+.btn-admin-danger,
+#adminMainContent .btn-danger {
+    background-color: #FEE2E2;
+    color: #DC2626 !important;
+    border: 1px solid #FCA5A5;
+    font-weight: 600;
+    font-size: 0.75rem;
+    border-radius: 0.75rem;
+    padding: 0.5rem 1rem;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+html.dark .btn-admin-danger,
+html.dark #adminMainContent .btn-danger {
+    background-color: rgba(239, 68, 68, 0.15);
+    border-color: rgba(239, 68, 68, 0.3);
+    color: #F87171 !important;
+}
+
+.btn-admin-danger:hover,
+#adminMainContent .btn-danger:hover {
+    background-color: #DC2626;
+    color: #FFFFFF !important;
+    border-color: #DC2626;
+}
+
+/* Icon Action Buttons */
+.btn-icon-action {
+    width: 2rem;
+    height: 2rem;
+    border-radius: 0.5rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #625B70;
+    background-color: #F5F1FC;
+    border: 1px solid #E0D7F0;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+html.dark .btn-icon-action {
+    color: #C4BDD3;
+    background-color: #171522;
+    border-color: #393248;
+}
+
+.btn-icon-action:hover {
+    color: #087F8C;
+    background-color: #EAE4F8;
+    border-color: #087F8C;
+}
+
+html.dark .btn-icon-action:hover {
+    color: #48D9E8;
+    background-color: #302541;
+    border-color: #48D9E8;
+}
+
+/* --------------------------------------------------------------------------
+   6. TABLES & LIST DIRECTORIES (UNIVERSAL)
+   -------------------------------------------------------------------------- */
+.admin-table,
+#adminMainContent table {
+    width: 100%;
+    max-width: 100%;
+    text-align: left;
+    font-size: 0.75rem;
+    border-collapse: collapse;
+    table-layout: auto;
+}
+
+.admin-table thead,
+#adminMainContent table thead {
+    background-color: #F5F1FC;
+    color: #625B70;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid #E0D7F0;
+}
+
+html.dark .admin-table thead,
+html.dark #adminMainContent table thead,
+html.dark #adminMainContent table tr[class*="bg-slate-"] {
+    background-color: #171522 !important;
+    color: #C4BDD3 !important;
+    border-color: #393248 !important;
+}
+
+.admin-table th,
+#adminMainContent table th {
+    padding: 0.625rem 0.75rem !important;
+    font-weight: 700;
+    vertical-align: middle;
+}
+
+.admin-table tbody tr,
+#adminMainContent table tbody tr {
+    border-bottom: 1px solid #E0D7F0;
+    transition: background-color 0.15s ease;
+}
+
+html.dark .admin-table tbody tr,
+html.dark #adminMainContent table tbody tr {
+    border-color: #393248 !important;
+}
+
+.admin-table tbody tr:hover,
+#adminMainContent table tbody tr:hover {
+    background-color: rgba(240, 235, 250, 0.6);
+}
+
+html.dark .admin-table tbody tr:hover,
+html.dark #adminMainContent table tbody tr:hover {
+    background-color: rgba(48, 37, 65, 0.4) !important;
+}
+
+.admin-table td,
+#adminMainContent table td {
+    padding: 0.625rem 0.75rem !important;
+    vertical-align: middle;
+    word-break: normal;
+    overflow-wrap: break-word;
+}
+
+/* Compact padding on smaller screens to prevent horizontal overflow */
+@media (max-width: 768px) {
+    .admin-table th,
+    #adminMainContent table th,
+    .admin-table td,
+    #adminMainContent table td {
+        padding: 0.5rem 0.5rem !important;
+        font-size: 0.7rem;
+    }
+}
+
+/* Table Containers */
+.table-responsive-wrapper,
+#adminMainContent .overflow-x-auto {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: auto;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+}
+
+/* --------------------------------------------------------------------------
+   7. FILTER PILLS, TABS & NAVIGATION CONTROLS
+   -------------------------------------------------------------------------- */
+.admin-filter-pill,
+#adminMainContent .filter-pill {
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    background-color: #F5F1FC;
+    color: #625B70;
+    border: 1px solid #E0D7F0;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+    white-space: nowrap;
+}
+
+html.dark .admin-filter-pill,
+html.dark #adminMainContent .filter-pill {
+    background-color: #171522;
+    color: #C4BDD3;
+    border-color: #393248;
+}
+
+.admin-filter-pill:hover,
+#adminMainContent .filter-pill:hover {
+    color: #292337;
+    background-color: #F0EBFA;
+    border-color: #087F8C;
+}
+
+html.dark .admin-filter-pill:hover,
+html.dark #adminMainContent .filter-pill:hover {
+    color: #F4EFFA;
+    background-color: #302541;
+    border-color: #48D9E8;
+}
+
+.admin-filter-pill.active,
+#adminMainContent .filter-pill.active {
+    background-color: #087F8C !important;
+    color: #FFFFFF !important;
+    border-color: #087F8C !important;
+    box-shadow: 0 2px 8px rgba(8, 127, 140, 0.25);
+}
+
+html.dark .admin-filter-pill.active,
+html.dark #adminMainContent .filter-pill.active {
+    background-color: #087F8C !important;
+    color: #FFFFFF !important;
+    border-color: #25B8C4 !important;
+    box-shadow: 0 0 12px rgba(72, 217, 232, 0.3);
+}
+
+/* Horizontal Tab Headers */
+.admin-nav-tabs {
+    display: flex;
+    gap: 0.5rem;
+    border-bottom: 1px solid #E0D7F0;
+    padding-bottom: 0.5rem;
+    overflow-x: auto;
+}
+
+html.dark .admin-nav-tabs {
+    border-color: #393248;
+}
+
+.admin-nav-tab {
+    padding: 0.5rem 1rem;
+    border-radius: 0.75rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #625B70;
+    transition: all 0.2s ease;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    border: 1px solid transparent;
+}
+
+html.dark .admin-nav-tab {
+    color: #C4BDD3;
+}
+
+.admin-nav-tab:hover {
+    color: #087F8C;
+    background-color: #F0EBFA;
+}
+
+html.dark .admin-nav-tab:hover {
+    color: #48D9E8;
+    background-color: #302541;
+}
+
+.admin-nav-tab.active {
+    color: #087F8C;
+    background-color: #EAE4F8;
+    border-color: #E0D7F0;
+    font-weight: 700;
+}
+
+html.dark .admin-nav-tab.active {
+    color: #48D9E8;
+    background-color: #302541;
+    border-color: #48D9E8;
+}
+
+/* --------------------------------------------------------------------------
+   8. BADGES, TAGS & STATUS INDICATORS
+   -------------------------------------------------------------------------- */
+.badge-active,
+.badge-success {
+    background-color: rgba(16, 185, 129, 0.12);
+    color: #059669;
+    border: 1px solid rgba(16, 185, 129, 0.25);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+html.dark .badge-active,
+html.dark .badge-success {
+    background-color: rgba(16, 185, 129, 0.18);
+    color: #34D399;
+    border-color: rgba(16, 185, 129, 0.35);
+}
+
+.badge-inactive,
+.badge-danger {
+    background-color: rgba(239, 68, 68, 0.12);
+    color: #DC2626;
+    border: 1px solid rgba(239, 68, 68, 0.25);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+html.dark .badge-inactive,
+html.dark .badge-danger {
+    background-color: rgba(239, 68, 68, 0.18);
+    color: #F87171;
+    border-color: rgba(239, 68, 68, 0.35);
+}
+
+.badge-draft,
+.badge-warning {
+    background-color: rgba(245, 158, 11, 0.12);
+    color: #D97706;
+    border: 1px solid rgba(245, 158, 11, 0.25);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 700;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+html.dark .badge-draft,
+html.dark .badge-warning {
+    background-color: rgba(245, 158, 11, 0.18);
+    color: #FBBF24;
+    border-color: rgba(245, 158, 11, 0.35);
+}
+
+.badge-pro {
+    background: linear-gradient(135deg, rgba(8, 127, 140, 0.15) 0%, rgba(139, 108, 207, 0.15) 100%);
+    color: #087F8C;
+    border: 1px solid rgba(8, 127, 140, 0.3);
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.65rem;
+    font-weight: 800;
+    padding: 0.25rem 0.625rem;
+    border-radius: 9999px;
+    display: inline-flex;
+    align-items: center;
+    gap: 0.375rem;
+}
+
+html.dark .badge-pro {
+    background: linear-gradient(135deg, rgba(72, 217, 232, 0.2) 0%, rgba(167, 139, 250, 0.2) 100%);
+    color: #48D9E8;
+    border-color: rgba(72, 217, 232, 0.4);
+}
+
+/* --------------------------------------------------------------------------
+   9. MODALS, DIALOGS & OVERLAYS (PROFESSIONAL RESPONSIVE ARCHITECTURE)
+   -------------------------------------------------------------------------- */
+.admin-modal-backdrop,
+div[id$="Modal"]:not(.hidden):not(.seo-article-dialog-overlay),
+div[id$="Modal"][style*="display: block"]:not(.seo-article-dialog-overlay),
+div[id$="Modal"][style*="display: flex"]:not(.seo-article-dialog-overlay) {
+    position: fixed;
+    inset: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100vw;
+    height: 100vh;
+    background-color: rgba(15, 12, 24, 0.75);
+    backdrop-filter: blur(8px);
+    -webkit-backdrop-filter: blur(8px);
+    z-index: 9999;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 1rem;
+    box-sizing: border-box;
+    overflow-y: auto;
+}
+
+/* Default Modal Card Box */
+.admin-modal-box {
+    background-color: #FFFFFF;
+    color: #292337;
+    border: 1px solid #E0D7F0;
+    border-radius: 1.25rem;
+    box-shadow: 0 25px 50px -12px rgba(15, 12, 24, 0.28);
+    max-height: calc(100vh - 2.5rem);
+    width: 100%;
+    max-width: 32rem; /* Clean default: 512px if no specific tier class is set */
+    padding: 1.5rem;
+    margin: auto;
+    box-sizing: border-box;
+    overflow-y: auto;
+    transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+html.dark .admin-modal-box {
+    background-color: #1E192B !important;
+    border-color: #393248 !important;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.65) !important;
+    color: #F4EFFA !important;
+}
+
+/* Modal Size Tiers */
+.modal-sm, .admin-modal-sm { max-width: 24rem !important; } /* 384px - Confirmations & Small Alerts */
+.modal-md, .admin-modal-md { max-width: 28rem !important; } /* 448px - Compact Forms (Pricing, Status) */
+.modal-lg, .admin-modal-lg { max-width: 34rem !important; } /* 544px - Standard Forms (Categories, Redirects) */
+.modal-xl, .admin-modal-xl { max-width: 44rem !important; } /* 704px - Multi-field / Code Snippets */
+.modal-2xl, .admin-modal-2xl { max-width: 58rem !important; } /* 928px - Studios & Public Simulation */
+
+/* Modal Headers */
+.admin-modal-box header,
+div[id$="Modal"] header,
+.admin-modal-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding-bottom: 0.875rem;
+    border-bottom: 1px solid #E0D7F0;
+    margin-bottom: 1.25rem;
+}
+
+html.dark .admin-modal-box header,
+html.dark div[id$="Modal"] header,
+html.dark .admin-modal-header {
+    border-bottom-color: #393248 !important;
+}
+
+/* Modal Footers */
+.admin-modal-box footer,
+.admin-modal-footer {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 0.75rem;
+    padding-top: 1rem;
+    border-top: 1px solid #E0D7F0;
+    margin-top: 1.25rem;
+}
+
+html.dark .admin-modal-box footer,
+html.dark .admin-modal-footer {
+    border-top-color: #393248 !important;
+}
+
+/* --------------------------------------------------------------------------
+   10. ICON BADGES & STATS WIDGETS
+   -------------------------------------------------------------------------- */
+.admin-icon-badge {
+    width: 2.25rem;
+    height: 2.25rem;
+    border-radius: 0.75rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    background-color: #F0EBFA;
+    border: 1px solid #E0D7F0;
+    color: #087F8C;
+    transition: all 0.2s ease;
+}
+
+html.dark .admin-icon-badge {
+    background-color: #302840;
+    border-color: #393248;
+    color: #48D9E8;
+}
+
+/* KPI numbers */
+.kpi-metric-number,
+#adminMainContent .font-black.text-3xl,
+#adminMainContent .font-black.text-2xl {
+    color: #292337;
+    font-family: 'Outfit', sans-serif;
+}
+
+html.dark .kpi-metric-number,
+html.dark #adminMainContent .font-black.text-3xl,
+html.dark #adminMainContent .font-black.text-2xl {
+    color: #F4EFFA !important;
+}
+
+/* Progress bars */
+.admin-progress-bar {
+    height: 0.5rem;
+    background-color: #EAE4F8;
+    border-radius: 9999px;
+    overflow: hidden;
+}
+
+html.dark .admin-progress-bar {
+    background-color: #302541;
+}
+
+.admin-progress-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #087F8C 0%, #25B8C4 100%);
+    border-radius: 9999px;
+    transition: width 0.3s ease;
+}
+
+/* --------------------------------------------------------------------------
+   11. CUSTOM SCROLLBARS
+   -------------------------------------------------------------------------- */
+.custom-scrollbar::-webkit-scrollbar {
+    width: 5px;
+    height: 5px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(139, 108, 207, 0.05);
+    border-radius: 9999px;
+}
+
+html.dark .custom-scrollbar::-webkit-scrollbar-track {
+    background: rgba(23, 21, 34, 0.6);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(8, 127, 140, 0.25);
+    border-radius: 9999px;
+}
+
+html.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+    background: rgba(72, 217, 232, 0.25);
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(8, 127, 140, 0.5);
+}
+
+html.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: rgba(72, 217, 232, 0.5);
+}
+
+
+/* --------------------------------------------------------------------------
+   12. UNIFIED BRAND UTILITY OVERRIDES (INDIGO/PURPLE/BLUE MAPPING)
+   -------------------------------------------------------------------------- */
+/* Map legacy indigo and purple primary buttons to ToolVerse Brand Teal/Cyan */
+#adminMainContent .bg-indigo-600,
+#adminMainContent .bg-indigo-500,
+#adminMainContent .bg-purple-600,
+#adminMainContent .bg-purple-500,
+#adminMainContent .bg-blue-600,
+#adminMainContent button.bg-indigo-600,
+#adminMainContent a.bg-indigo-600,
+#adminMainContent button.bg-purple-600,
+#adminMainContent a.bg-purple-600 {
+    background: linear-gradient(135deg, #087F8C 0%, #25B8C4 100%) !important;
+    color: #FFFFFF !important;
+    border-color: transparent !important;
+}
+
+#adminMainContent .hover\:bg-indigo-700:hover,
+#adminMainContent .hover\:bg-indigo-600:hover,
+#adminMainContent .hover\:bg-purple-700:hover,
+#adminMainContent .hover\:bg-purple-600:hover,
+#adminMainContent .hover\:bg-blue-700:hover,
+#adminMainContent button.bg-indigo-600:hover,
+#adminMainContent a.bg-indigo-600:hover {
+    background: linear-gradient(135deg, #066772 0%, #087F8C 100%) !important;
+    color: #FFFFFF !important;
+}
+
+/* Secondary light lavender pill backgrounds */
+#adminMainContent .bg-indigo-50,
+#adminMainContent .bg-purple-50,
+#adminMainContent .bg-blue-50 {
+    background-color: #F0EBFA !important;
+    border-color: #E0D7F0 !important;
+    color: #087F8C !important;
+}
+
+html.dark #adminMainContent .bg-indigo-50,
+html.dark #adminMainContent .bg-purple-50,
+html.dark #adminMainContent .bg-blue-50,
+html.dark #adminMainContent .dark\:bg-indigo-950\/30,
+html.dark #adminMainContent .dark\:bg-purple-950\/30 {
+    background-color: #302541 !important;
+    border-color: #393248 !important;
+    color: #48D9E8 !important;
+}
+
+/* Text color utilities */
+#adminMainContent .text-indigo-600,
+#adminMainContent .text-indigo-500,
+#adminMainContent .text-blue-600,
+#adminMainContent .text-purple-600 {
+    color: #087F8C !important;
+}
+
+html.dark #adminMainContent .text-indigo-600,
+html.dark #adminMainContent .text-indigo-500,
+html.dark #adminMainContent .text-blue-600,
+html.dark #adminMainContent .text-purple-600,
+html.dark #adminMainContent .dark\:text-indigo-400,
+html.dark #adminMainContent .dark\:text-purple-400 {
+    color: #48D9E8 !important;
+}
+
+#adminMainContent .text-indigo-400,
+#adminMainContent .text-purple-400,
+#adminMainContent .text-indigo-300 {
+    color: #8B6CCF !important;
+}
+
+html.dark #adminMainContent .text-indigo-400,
+html.dark #adminMainContent .text-purple-400,
+html.dark #adminMainContent .text-indigo-300 {
+    color: #A78BFA !important;
+}
+
+/* Border color utilities */
+#adminMainContent .border-indigo-500,
+#adminMainContent .border-indigo-600,
+#adminMainContent .border-purple-500,
+#adminMainContent .border-purple-600 {
+    border-color: #087F8C !important;
+}
+
+html.dark #adminMainContent .border-indigo-500,
+html.dark #adminMainContent .border-indigo-600,
+html.dark #adminMainContent .border-purple-500,
+html.dark #adminMainContent .border-purple-600,
+html.dark #adminMainContent .dark\:border-indigo-500,
+html.dark #adminMainContent .dark\:border-purple-500 {
+    border-color: #48D9E8 !important;
+}
+
+#adminMainContent .border-indigo-200,
+#adminMainContent .border-purple-200 {
+    border-color: #E0D7F0 !important;
+}
+
+html.dark #adminMainContent .border-indigo-200,
+html.dark #adminMainContent .border-purple-200,
+html.dark #adminMainContent .dark\:border-indigo-900,
+html.dark #adminMainContent .dark\:border-purple-900 {
+    border-color: #393248 !important;
+}
+
+/* Ring & Focus Highlights */
+#adminMainContent .ring-indigo-500,
+#adminMainContent .focus\:ring-indigo-500:focus,
+#adminMainContent .focus\:ring-purple-500:focus {
+    --tw-ring-color: rgba(8, 127, 140, 0.4) !important;
+    border-color: #087F8C !important;
+}
+
+html.dark #adminMainContent .ring-indigo-500,
+html.dark #adminMainContent .focus\:ring-indigo-500:focus,
+html.dark #adminMainContent .focus\:ring-purple-500:focus {
+    --tw-ring-color: rgba(72, 217, 232, 0.4) !important;
+    border-color: #48D9E8 !important;
+}
+
+/* --------------------------------------------------------------------------
+   13. SLATE CONTAINER HARMONIZATION (LIGHT & DARK CONSISTENCY)
+   -------------------------------------------------------------------------- */
+#adminMainContent .border-slate-200,
+#adminMainContent .border-slate-100,
+#adminMainContent .border-slate-300 {
+    border-color: #E0D7F0;
+}
+
+html.dark #adminMainContent .border-slate-800,
+html.dark #adminMainContent .border-slate-700,
+html.dark #adminMainContent .dark\:border-slate-800,
+html.dark #adminMainContent .dark\:border-slate-700 {
+    border-color: #393248 !important;
+}
+
+#adminMainContent .text-slate-900,
+#adminMainContent .text-slate-800,
+#adminMainContent .text-slate-700 {
+    color: #292337;
+}
+
+html.dark #adminMainContent .dark\:text-white,
+html.dark #adminMainContent .dark\:text-slate-100,
+html.dark #adminMainContent .dark\:text-slate-200 {
+    color: #F4EFFA !important;
+}
+
+html.dark #adminMainContent .dark\:bg-slate-900,
+html.dark #adminMainContent .dark\:bg-slate-950,
+html.dark #adminMainContent .dark\:bg-slate-800 {
+    background-color: #211D30 !important;
+    border-color: #393248 !important;
+}
+
+/* --------------------------------------------------------------------------
+   14. CODE EDITORS, PREVIEW TERMINALS & SCRIPT INJECTION BOXES
+   -------------------------------------------------------------------------- */
+.code-editor-box,
+#adminMainContent pre:not(.bg-white),
+#adminMainContent textarea.font-mono {
+    background-color: #13111C !important;
+    border: 1px solid #393248 !important;
+    color: #48D9E8 !important;
+    font-family: 'JetBrains Mono', monospace !important;
+    border-radius: 0.75rem;
+}
+
+html.dark .code-editor-box,
+html.dark #adminMainContent pre:not(.bg-white),
+html.dark #adminMainContent textarea.font-mono {
+    background-color: #110E1A !important;
+    border-color: #393248 !important;
+    color: #48D9E8 !important;
+}
+
+/* --------------------------------------------------------------------------
+   15. PAGINATION, TOOLTIPS & COMMAND PALETTE
+   -------------------------------------------------------------------------- */
+.admin-pagination-btn {
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.625rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    transition: all 0.2s ease;
+    background-color: #F5F1FC;
+    color: #625B70;
+    border: 1px solid #E0D7F0;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+}
+
+html.dark .admin-pagination-btn {
+    background-color: #211D30;
+    color: #C4BDD3;
+    border-color: #393248;
+}
+
+.admin-pagination-btn:hover {
+    background-color: #EAE4F8;
+    color: #087F8C;
+    border-color: #087F8C;
+}
+
+html.dark .admin-pagination-btn:hover {
+    background-color: #302541;
+    color: #48D9E8;
+    border-color: #48D9E8;
+}
+
+.admin-pagination-btn.active {
+    background: linear-gradient(135deg, #087F8C 0%, #25B8C4 100%) !important;
+    color: #FFFFFF !important;
+    border-color: transparent !important;
+}
+
+/* Command Palette Backdrop and Container */
+#commandPaletteModal {
+    background-color: rgba(17, 15, 26, 0.75);
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+}
+
+#commandPaletteModal .command-palette-card {
+    background-color: #FFFFFF;
+    border: 1px solid #E0D7F0;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.25);
+}
+
+html.dark #commandPaletteModal .command-palette-card {
+    background-color: #211D30;
+    border-color: #393248;
+    box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7);
+}
+
+/* Command Palette Item Hover */
+#commandPaletteResults li:hover,
+#commandPaletteResults .command-item:hover,
+#commandPaletteResults .command-item.active {
+    background-color: #F0EBFA;
+    border-color: #087F8C;
+}
+
+html.dark #commandPaletteResults li:hover,
+html.dark #commandPaletteResults .command-item:hover,
+html.dark #commandPaletteResults .command-item.active {
+    background-color: #302541;
+    border-color: #48D9E8;
+}
+
+/* --------------------------------------------------------------------------
+   16. ACCESSIBILITY & PREFERS-REDUCED-MOTION
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+    }
+}
+
+
+/* --------------------------------------------------------------------------
+   17. ADMIN SIDEBAR DESIGN & COLLAPSIBLE NAVIGATION
+   -------------------------------------------------------------------------- */
+#adminSidebar {
+    background-color: #FFFFFF !important;
+    border-right: 1px solid #E5DEF2 !important;
+    box-shadow: 0 4px 24px rgba(41, 35, 55, 0.04) !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+html.dark #adminSidebar {
+    background-color: #1C1829 !important;
+    border-color: #2F293F !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* Sidebar Section Headers */
+.sidebar-section-title {
+    color: #8A829A !important;
+    letter-spacing: 0.08em;
+    font-size: 0.625rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-weight: 700;
+}
+
+html.dark .sidebar-section-title {
+    color: #8E869E !important;
+}
+
+/* Active navigation item styling */
+#adminSidebar a.nav-item-link.bg-\[\#F0EBFA\],
+#adminSidebar a.nav-item-link[class*="bg-[#F0EBFA]"] {
+    background-color: #F0EBFA !important;
+    color: #087F8C !important;
+    font-weight: 700 !important;
+}
+
+html.dark #adminSidebar a.nav-item-link.dark\:bg-\[\#2A233A\],
+html.dark #adminSidebar a.nav-item-link[class*="dark:bg-[#2A233A]"] {
+    background-color: #2A233A !important;
+    color: #48D9E8 !important;
+    font-weight: 700 !important;
+}
+
+/* Indicator Accent Bar */
+.active-indicator-bar {
+    background-color: #087F8C !important;
+}
+
+html.dark .active-indicator-bar {
+    background-color: #48D9E8 !important;
+    box-shadow: 0 0 10px rgba(72, 217, 232, 0.5) !important;
+}
+
+/* Nav Item Hover State */
+#adminSidebar a.nav-item-link:hover {
+    background-color: #F8F5FD;
+    color: #292337;
+}
+
+html.dark #adminSidebar a.nav-item-link:hover {
+    background-color: #241F32;
+    color: #F4EFFA;
+}
+
+/* Sidebar Count Badges */
+.sidebar-badge {
+    background-color: #F0EBFA !important;
+    color: #087F8C !important;
+    border: 1px solid #E0D7F0 !important;
+}
+
+html.dark .sidebar-badge {
+    background-color: #241F32 !important;
+    color: #48D9E8 !important;
+    border-color: #2F293F !important;
+}
+
+/* Tooltip in Collapsed Mode */
+.sidebar-tooltip {
+    background-color: #292337 !important;
+    color: #FFFFFF !important;
+    border: 1px solid #393248 !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.5) !important;
+}
+
+html.dark .sidebar-tooltip {
+    background-color: #110E1A !important;
+    border-color: #393248 !important;
+    color: #F4EFFA !important;
+}
+
+
+/* --------------------------------------------------------------------------
+   16. ENHANCED DUAL-THEME HIGH-CONTRAST & AUDIT REFINEMENTS
+   -------------------------------------------------------------------------- */
+/* Universal Dark Mode Text Contrast Protection */
+html.dark #adminMainContent .text-slate-900:not([class*="dark:text-"]),
+html.dark #adminMainContent .text-slate-800:not([class*="dark:text-"]),
+html.dark #adminMainContent .text-slate-700:not([class*="dark:text-"]),
+html.dark #adminMainContent .text-gray-900:not([class*="dark:text-"]),
+html.dark #adminMainContent .text-gray-800:not([class*="dark:text-"]),
+html.dark #adminMainContent .text-black:not([class*="dark:text-"]) {
+    color: #F4EFFA !important;
+}
+
+/* Universal Dark Mode Hover Contrast Protection */
+html.dark #adminMainContent .hover\:text-slate-900:hover,
+html.dark #adminMainContent .hover\:text-slate-800:hover,
+html.dark #adminMainContent .hover\:text-gray-900:hover,
+html.dark #adminMainContent .hover\:text-black:hover,
+html.dark #adminMainContent a.hover\:text-slate-900:hover,
+html.dark #adminMainContent button.hover\:text-slate-900:hover {
+    color: #48D9E8 !important;
+}
+
+/* Universal Dark Mode Container & Surface Protection */
+html.dark #adminMainContent .bg-slate-50:not([class*="dark:bg-"]),
+html.dark #adminMainContent .bg-slate-100:not([class*="dark:bg-"]),
+html.dark #adminMainContent .bg-gray-50:not([class*="dark:bg-"]),
+html.dark #adminMainContent .bg-gray-100:not([class*="dark:bg-"]) {
+    background-color: #171522 !important;
+    border-color: #393248 !important;
+}
+
+html.dark #adminMainContent .bg-white:not([class*="dark:bg-"]):not(.btn-admin-primary):not([class*="bg-gradient-"]) {
+    background-color: #211D30 !important;
+    border-color: #393248 !important;
+    color: #F4EFFA !important;
+}
+
+/* Drawer Slide-over Panels (Order Drawer, Customer 360 Drawer, Side Drawers) */
+div[id*="DrawerPanel"],
+div[id*="drawer-panel"],
+.admin-drawer-panel {
+    background-color: #FFFFFF;
+    border-color: #E0D7F0;
+    color: #292337;
+}
+
+html.dark div[id*="DrawerPanel"],
+html.dark div[id*="drawer-panel"],
+html.dark .admin-drawer-panel {
+    background-color: #1E192B !important;
+    border-color: #393248 !important;
+    color: #F4EFFA !important;
+}
+
+/* Table Header and Row Contrast in Both Modes */
+.admin-table thead th,
+#adminMainContent table thead th {
+    color: #625B70;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.6875rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    border-bottom: 1px solid #E0D7F0;
+    padding: 0.75rem 0.625rem;
+}
+
+html.dark .admin-table thead th,
+html.dark #adminMainContent table thead th {
+    color: #C4BDD3 !important;
+    border-color: #393248 !important;
+    background-color: #211D30;
+}
+
+#adminMainContent table tbody tr:hover {
+    background-color: rgba(240, 235, 250, 0.6);
+}
+
+html.dark #adminMainContent table tbody tr:hover {
+    background-color: rgba(48, 37, 65, 0.4) !important;
+}
+
+/* Dual-Theme Filter Pills & Segmented Controls */
+.admin-filter-pill,
+.timeframe-btn,
+.cat-pill {
+    padding: 0.375rem 0.75rem;
+    border-radius: 0.5rem;
+    font-family: 'JetBrains Mono', monospace;
+    font-size: 0.75rem;
+    font-weight: 600;
+    color: #625B70;
+    background-color: #F0EBFA;
+    border: 1px solid #E0D7F0;
+    transition: all 0.2s ease;
+    cursor: pointer;
+}
+
+.admin-filter-pill:hover,
+.timeframe-btn:hover,
+.cat-pill:hover {
+    color: #087F8C;
+    border-color: #087F8C;
+    background-color: #EAE4F8;
+}
+
+.admin-filter-pill.active,
+.timeframe-btn.active,
+.cat-pill.active {
+    background-color: #087F8C !important;
+    color: #FFFFFF !important;
+    border-color: #087F8C !important;
+    box-shadow: 0 2px 8px rgba(8, 127, 140, 0.3);
+}
+
+html.dark .admin-filter-pill,
+html.dark .timeframe-btn,
+html.dark .cat-pill {
+    background-color: #211D30;
+    border-color: #393248;
+    color: #C4BDD3;
+}
+
+html.dark .admin-filter-pill:hover,
+html.dark .timeframe-btn:hover,
+html.dark .cat-pill:hover {
+    color: #48D9E8;
+    border-color: #48D9E8;
+    background-color: #302541;
+}
+
+html.dark .admin-filter-pill.active,
+html.dark .timeframe-btn.active,
+html.dark .cat-pill.active {
+    background: linear-gradient(135deg, #087F8C 0%, #25B8C4 100%) !important;
+    color: #FFFFFF !important;
+    border-color: transparent !important;
+    box-shadow: 0 2px 10px rgba(37, 184, 196, 0.35);
+}

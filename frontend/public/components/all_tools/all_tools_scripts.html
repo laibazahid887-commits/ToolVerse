@@ -1,0 +1,195 @@
+<!-- Floating Back to Top Button -->
+<button id="backToTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Back to top" class="fixed bottom-6 right-6 w-11 h-11 rounded-2xl glass-card bg-white/90 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 text-indigo-600 dark:text-indigo-400 shadow-xl flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 z-50 hover:-translate-y-1 hover:border-indigo-400 cursor-pointer">
+    <span class="material-symbols-outlined text-xl">arrow_upward</span>
+</button>
+
+<script>
+    let activeCat = 'all';
+
+    function toggleCategoryDropdown() {
+        const menu = document.getElementById('categoryDropdownMenu');
+        const chevron = document.getElementById('catDropdownChevron');
+        if (!menu) return;
+        const isHidden = menu.classList.contains('hidden');
+        if (isHidden) {
+            menu.classList.remove('hidden');
+            if (chevron) chevron.style.transform = 'rotate(180deg)';
+        } else {
+            menu.classList.add('hidden');
+            if (chevron) chevron.style.transform = 'rotate(0deg)';
+        }
+    }
+
+    function selectCategory(catName, displayName, icon) {
+        activeCat = catName || 'all';
+        
+        // Update Trigger Button UI
+        const labelEl = document.getElementById('selectedCatLabel');
+        const iconEl = document.getElementById('selectedCatIcon');
+        
+        if (labelEl) labelEl.innerText = displayName || (activeCat === 'all' ? 'All Categories' : activeCat);
+        if (iconEl) iconEl.innerText = icon || (activeCat === 'all' ? 'apps' : 'folder');
+
+        // Highlight active item in dropdown menu
+        document.querySelectorAll('.cat-menu-item').forEach(item => {
+            const itemCat = item.getAttribute('data-cat-name') || '';
+            if (itemCat.toLowerCase() === activeCat.toLowerCase()) {
+                item.classList.add('bg-indigo-50/90', 'dark:bg-indigo-950/60', 'text-indigo-600', 'dark:text-indigo-400');
+            } else {
+                item.classList.remove('bg-indigo-50/90', 'dark:bg-indigo-950/60', 'text-indigo-600', 'dark:text-indigo-400');
+            }
+        });
+
+        // Close dropdown popover
+        const menu = document.getElementById('categoryDropdownMenu');
+        const chevron = document.getElementById('catDropdownChevron');
+        if (menu) menu.classList.add('hidden');
+        if (chevron) chevron.style.transform = 'rotate(0deg)';
+
+        // Update URL query string without reloading
+        if (window.history && window.history.replaceState) {
+            const newUrl = activeCat === 'all' 
+                ? window.location.pathname 
+                : window.location.pathname + '?category=' + encodeURIComponent(activeCat);
+            window.history.replaceState(null, '', newUrl);
+        }
+
+        applyFilters();
+    }
+
+    function setCategory(cat) {
+        if (!cat || cat.toLowerCase() === 'all') {
+            selectCategory('all', 'All Categories', 'apps');
+            return;
+        }
+
+        // Find matching menu item to extract display info
+        let matched = false;
+        document.querySelectorAll('.cat-menu-item').forEach(item => {
+            const itemCat = item.getAttribute('data-cat-name') || '';
+            if (itemCat.toLowerCase() === cat.toLowerCase()) {
+                item.click();
+                matched = true;
+            }
+        });
+
+        if (!matched) {
+            selectCategory(cat, cat, 'folder');
+        }
+    }
+
+    // Close dropdown on outside click
+    document.addEventListener('click', (e) => {
+        const wrapper = document.getElementById('categoryDropdownWrapper');
+        if (wrapper && !wrapper.contains(e.target)) {
+            const menu = document.getElementById('categoryDropdownMenu');
+            const chevron = document.getElementById('catDropdownChevron');
+            if (menu) menu.classList.add('hidden');
+            if (chevron) chevron.style.transform = 'rotate(0deg)';
+        }
+    });
+
+    function applyFilters() {
+        const query = (document.getElementById('dirSearch').value || '').toLowerCase().trim();
+        const shelves = document.querySelectorAll('.category-shelf');
+        let totalVisible = 0;
+        const targetCat = activeCat.toLowerCase().trim();
+
+        shelves.forEach(shelf => {
+            const shelfCat = (shelf.getAttribute('data-shelf-category') || '').toLowerCase().trim();
+            const cards = shelf.querySelectorAll('.dir-tool-card');
+            let shelfVisibleCount = 0;
+
+            const matchesCategoryFilter = (targetCat === 'all' || shelfCat === targetCat);
+
+            cards.forEach(card => {
+                const cardName = (card.getAttribute('data-name') || '').toLowerCase();
+                const cardDesc = (card.getAttribute('data-desc') || '').toLowerCase();
+                const matchesQuery = (!query || cardName.includes(query) || cardDesc.includes(query));
+
+                if (matchesCategoryFilter && matchesQuery) {
+                    card.style.display = 'flex';
+                    shelfVisibleCount++;
+                    totalVisible++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Show or hide shelf based on whether it has visible cards
+            if (shelfVisibleCount > 0 && matchesCategoryFilter) {
+                shelf.style.display = 'block';
+                const countBadge = shelf.querySelector('.shelf-tool-count');
+                if (countBadge) {
+                    countBadge.innerText = shelfVisibleCount + ' Tool' + (shelfVisibleCount !== 1 ? 's' : '');
+                }
+            } else {
+                shelf.style.display = 'none';
+            }
+        });
+
+        const noResults = document.getElementById('noResultsState');
+
+        if (totalVisible === 0) {
+            if (noResults) noResults.classList.remove('hidden');
+        } else {
+            if (noResults) noResults.classList.add('hidden');
+        }
+    }
+
+    function syncSearch(val) {
+        applyFilters();
+    }
+
+    function clearSearch() {
+        const topSearch = document.getElementById('dirSearch');
+        if (topSearch) topSearch.value = '';
+        selectCategory('all', 'All Categories', 'apps');
+    }
+
+    // Expose all functions to window to guarantee zero ReferenceErrors
+    window.toggleCategoryDropdown = toggleCategoryDropdown;
+    window.selectCategory = selectCategory;
+    window.setCategory = setCategory;
+    window.applyFilters = applyFilters;
+    window.clearSearch = clearSearch;
+    window.syncSearch = syncSearch;
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const catBtn = document.getElementById('categoryDropdownBtn');
+        if (catBtn) {
+            catBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleCategoryDropdown();
+            });
+        }
+
+        const searchInput = document.getElementById('dirSearch');
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                syncSearch(e.target.value);
+            });
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const catParam = urlParams.get('category') || document.body.getAttribute('data-current-category') || 'all';
+        if (catParam && catParam !== 'all') {
+            setCategory(catParam);
+        } else {
+            applyFilters();
+        }
+
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('backToTopBtn');
+            if (btn) {
+                if (window.scrollY > 300) {
+                    btn.classList.remove('opacity-0', 'pointer-events-none');
+                    btn.classList.add('opacity-100', 'pointer-events-auto');
+                } else {
+                    btn.classList.add('opacity-0', 'pointer-events-none');
+                    btn.classList.remove('opacity-100', 'pointer-events-auto');
+                }
+            }
+        });
+    });
+</script>

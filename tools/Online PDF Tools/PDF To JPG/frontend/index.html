@@ -1,0 +1,405 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Convert PDF to JPG Online - Free, High-Resolution Image Extractor</title>
+    <meta name="description" content="Convert PDF documents into high-resolution JPG images with unmatched clarity. Free, ultra-fast, and completely secure page rasterization.">
+    
+    <!-- Google Fonts & Material Symbols -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600&family=Outfit:wght@600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+
+    <!-- Anti-flicker Theme Script -->
+    <script>
+        (function() {
+            var saved = localStorage.getItem('toolverse_theme') || localStorage.getItem('tv_theme');
+            var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (saved === 'dark' || (!saved && dark)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+    </script>
+
+    <!-- Universal Master Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="light-mesh-gradient">
+
+    <!-- Fixed Atmospheric Ambient Radial Mists -->
+    <div class="ambient-bg" aria-hidden="true"></div>
+
+<!-- Main Content Container -->
+    <main class="container-max" style="padding-top: 2.5rem;">
+
+        <!-- ==========================================================================
+             BLOCK 2: STANDARDIZED HERO HEADER (max-w-4xl centered)
+             ========================================================================== -->
+        <header class="tool-hero" style="max-width: 896px; margin: 0 auto 2.5rem auto;">
+            <!-- Floating Glass Breadcrumb Pill -->
+            <nav class="breadcrumb-pill">
+                <a href="/" style="display: inline-flex; align-items: center; gap: 0.25rem;">
+                    <span class="material-symbols-outlined" style="font-size: 1rem;">home</span>
+                    <span>Home</span>
+                </a>
+                <span>/</span>
+                <span>Online PDF Tools</span>
+                <span>/</span>
+                <span style="color: var(--accent-indigo); font-weight: 700; display: inline-flex; align-items: center; gap: 0.35rem;">
+                    <span class="pulse-dot"></span>
+                    <span>PDF to JPG</span>
+                </span>
+            </nav>
+
+            <!-- Interactive Tool Icon & Master Title -->
+            <div class="hero-title-wrap">
+                <div class="hero-icon-box">
+                    <span class="material-symbols-outlined">picture_as_pdf</span>
+                </div>
+                <h1 class="hero-heading">Convert PDF to JPG</h1>
+            </div>
+
+            <!-- Clean Subtitle -->
+            <p class="hero-subtitle">
+                Extract high-resolution JPG images from your PDF pages with pixel precision. Ultra-fast, completely secure, and optimized for presentations and sharing.
+            </p>
+        </header>
+
+        <!-- ==========================================================================
+             BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS
+             ========================================================================== -->
+        <section class="workspace-wrapper" id="workspace" style="max-width: 1000px; margin-left: auto; margin-right: auto; margin-bottom: 3.5rem;">
+            <div class="glass-card workspace-canvas">
+
+                <!-- File Upload Dropzone (Image 1 Layout & Exact Sizing) -->
+                <div class="dropzone-container" id="dropzone">
+                    <div class="dropzone-content">
+                        <div class="dropzone-icon">
+                            <span class="material-symbols-outlined">cloud_upload</span>
+                        </div>
+                        <h2 class="dropzone-title">Select or Drop PDF File Here</h2>
+                        <p class="dropzone-desc">Drag and drop your document or click to browse from device</p>
+                        <div class="dropzone-badges-row">
+                            <span class="dropzone-badge-pill">
+                                <span>📄</span>
+                                <span>PDF Only</span>
+                            </span>
+                            <span class="dropzone-badge-pill">
+                                <span>⚖️</span>
+                                <span>Max 100MB</span>
+                            </span>
+                            <button type="button" class="dropzone-badge-pill sample-btn" id="samplePdfBtn">
+                                <span>🚀</span>
+                                <span>Try Sample PDF</span>
+                            </button>
+                        </div>
+                    </div>
+                    <input type="file" id="fileInput" accept=".pdf,application/pdf">
+                </div>
+
+                <!-- Interactive Conversion Studio -->
+                <div class="conversion-studio" id="conversionStudio">
+
+                    <!-- Document Information Status Card -->
+                    <div class="doc-status-card">
+                        <div class="doc-info-group">
+                            <div class="doc-icon-box">
+                                <span class="material-symbols-outlined">description</span>
+                            </div>
+                            <div class="doc-details">
+                                <h3 class="doc-title" id="docTitle">document.pdf</h3>
+                                <div class="doc-meta mono-font" id="docMeta">0 KB • High-Res JPG</div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <span class="status-badge">
+                                <span class="material-symbols-outlined" style="font-size: 1rem;">check_circle</span>
+                                <span>Ready to Convert</span>
+                            </span>
+                            <button type="button" class="btn-secondary" id="clearDocBtn" style="padding: 0.45rem 0.85rem; font-size: 0.825rem; color: #EF4444;" title="Upload Different File">
+                                <span class="material-symbols-outlined" style="font-size: 1.1rem;">close</span>
+                                <span>Clear</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Action Trigger & Progress Bar -->
+                    <div class="action-trigger-bar" style="padding-top: 1.25rem; text-align: center;">
+                        <button type="button" class="btn-primary-cta" id="convertBtn" style="width: 100%; max-width: 360px; font-size: 1.05rem;">
+                            <span class="material-symbols-outlined">picture_as_pdf</span>
+                            <span>Convert to JPG Images</span>
+                        </button>
+
+                        <div class="progress-container" id="progressContainer" style="display: none; margin-top: 1.5rem;">
+                            <div class="progress-bar-bg" style="width: 100%; max-width: 480px; height: 8px; background: rgba(99, 102, 241, 0.15); border-radius: 9999px; margin: 0 auto; overflow: hidden;">
+                                <div class="progress-bar-fill" id="progressBarFill" style="width: 0%; height: 100%; background: var(--accent-gradient); transition: width 0.3s ease;"></div>
+                            </div>
+                            <div class="progress-status-text" id="progressStatusText" style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 0.75rem;">
+                                Rasterizing pages into high-resolution JPG...
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Result Success Output Panel -->
+                <div class="output-panel" id="outputPanel" style="display: none; padding-top: 1.5rem;">
+                    <div class="result-card" style="background: var(--bg-surface-elevated); border: 1px solid var(--border-color); border-radius: 20px; padding: 2.25rem 2rem; text-align: center;">
+                        <div class="result-icon-badge" style="width: 64px; height: 64px; border-radius: 20px; background: #ECFDF5; color: #059669; display: inline-flex; align-items: center; justify-content: center; margin-bottom: 1.25rem;">
+                            <span class="material-symbols-outlined" style="font-size: 2.2rem;">task_alt</span>
+                        </div>
+                        <div>
+                            <h3 class="result-title" style="font-size: 1.45rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.35rem;">Document Converted Successfully!</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.95rem; max-width: 520px; margin: 0 auto 1.75rem auto;">
+                                Your clean, presentation-ready PDF document is ready with all headings, tables, styles, and alignments intact.
+                            </p>
+                        </div>
+
+                        <div class="result-summary-row" style="display: flex; justify-content: center; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 2rem;">
+                            <div class="result-metric-box" style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 14px; padding: 0.85rem 1.5rem; min-width: 140px;">
+                                <span class="result-metric-label" style="display: block; font-size: 0.75rem; font-weight: 600; color: #64748B; text-transform: uppercase;">Pages Converted</span>
+                                <span class="result-metric-value mono-font" id="resultTotalPages" style="font-size: 1.35rem; font-weight: 700; color: var(--text-primary);">1</span>
+                            </div>
+                            <div class="result-metric-box" style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 14px; padding: 0.85rem 1.5rem; min-width: 140px;">
+                                <span class="result-metric-label" style="display: block; font-size: 0.75rem; font-weight: 600; color: #64748B; text-transform: uppercase;">Output Format</span>
+                                <span class="result-metric-value" id="resultFormat" style="font-size: 1.35rem; font-weight: 700; color: var(--accent-indigo);">PDF (.pdf)</span>
+                            </div>
+                            <div class="result-metric-box" style="background: var(--bg-surface); border: 1px solid var(--border-color); border-radius: 14px; padding: 0.85rem 1.5rem; min-width: 140px;">
+                                <span class="result-metric-label" style="display: block; font-size: 0.75rem; font-weight: 600; color: #64748B; text-transform: uppercase;">Converted Size</span>
+                                <span class="result-metric-value mono-font" id="resultOutputSize" style="font-size: 1.35rem; font-weight: 700; color: var(--text-primary);">0 KB</span>
+                            </div>
+                        </div>
+
+                        <div class="pages-preview-grid" id="pagesPreviewGrid"></div>
+
+                        <div class="result-buttons" style="display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                            <a class="btn-primary-cta" id="downloadPrimaryBtn" href="#" style="padding: 0.85rem 2.2rem; font-size: 1.05rem; text-decoration: none; display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;">
+                                <span class="material-symbols-outlined">folder_zip</span>
+                                <span id="downloadBtnText">Download All Images (ZIP)</span>
+                            </a>
+                            <button type="button" class="btn-secondary" id="resetStudioBtn" style="padding: 0.85rem 1.75rem; font-size: 0.95rem; border-radius: 16px; border: 1px solid var(--border-color); background: var(--bg-surface); color: var(--text-primary); font-weight: 600; cursor: pointer; display: inline-flex; align-items: center; gap: 0.5rem;">
+                                <span class="material-symbols-outlined">restart_alt</span>
+                                <span>Convert Another File</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION
+             ========================================================================== -->
+        <section class="educational-section" id="how-to">
+            <div class="section-header">
+                <h2 class="section-title">How to Convert PDF to JPG in 3 Simple Steps</h2>
+                <p class="section-subtitle">Effortless extraction workflow engineered for high performance.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="glass-card step-card">
+                    <div class="step-number-badge">1</div>
+                    <h3 class="step-card-title">Upload PDF Document</h3>
+                    <p class="step-card-desc">
+                        Drag and drop your PDF document into the designated dropzone or select it directly from your computer or phone.
+                    </p>
+                </div>
+
+                <div class="glass-card step-card">
+                    <div class="step-number-badge">2</div>
+                    <h3 class="step-card-title">High-Resolution Rasterization</h3>
+                    <p class="step-card-desc">
+                        Click the primary convert button to rasterize every page with crisp clarity and vibrant color accuracy.
+                    </p>
+                </div>
+
+                <div class="glass-card step-card">
+                    <div class="step-number-badge">3</div>
+                    <h3 class="step-card-title">Instant JPG Download</h3>
+                    <p class="step-card-desc">
+                        Download individual page JPGs or save the complete document package as an organized ZIP archive.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             BLOCK 5: KEY FEATURES SECTION (Image 2 Exact Div Arrangement & Dimensions)
+             ========================================================================== -->
+        <section class="educational-section" id="features">
+            <div class="section-header" style="text-align: center; margin-bottom: 2rem;">
+                <div class="enterprise-badge">ENTERPRISE GRADE</div>
+                <h2 class="section-title">Key Features & Benefits of PDF to JPG</h2>
+                <p class="section-subtitle">Engineered for high accuracy, lightning speed, and effortless usability.</p>
+            </div>
+
+            <div class="features-grid">
+                <!-- Card 1: Privacy Shield -->
+                <div class="feature-card-v2">
+                    <div class="feature-card-header">
+                        <div class="feature-icon-box-v2 icon-purple">
+                            <span class="material-symbols-outlined">lock</span>
+                        </div>
+                        <span class="feature-badge badge-blue">Privacy Shield</span>
+                    </div>
+                    <h3 class="feature-card-title">100% Private & Secure</h3>
+                    <p class="feature-card-desc">
+                        Data is processed securely with zero persistent server storage, safeguarding your proprietary information.
+                    </p>
+                </div>
+
+                <!-- Card 2: Instant Speed -->
+                <div class="feature-card-v2">
+                    <div class="feature-card-header">
+                        <div class="feature-icon-box-v2 icon-indigo">
+                            <span class="material-symbols-outlined">bolt</span>
+                        </div>
+                        <span class="feature-badge badge-purple">Instant</span>
+                    </div>
+                    <h3 class="feature-card-title">Lightning Fast Performance</h3>
+                    <p class="feature-card-desc">
+                        Optimized computation engine delivers sub-second response times for maximum productivity.
+                    </p>
+                </div>
+
+                <!-- Card 3: Cross-Platform / Responsive -->
+                <div class="feature-card-v2">
+                    <div class="feature-card-header">
+                        <div class="feature-icon-box-v2 icon-emerald">
+                            <span class="material-symbols-outlined">smartphone</span>
+                        </div>
+                        <span class="feature-badge badge-green">Cross-Platform</span>
+                    </div>
+                    <h3 class="feature-card-title">Fully Responsive UI</h3>
+                    <p class="feature-card-desc">
+                        Seamless experience across all devices including mobile phones, tablets, laptops, and 4K desktop screens.
+                    </p>
+                </div>
+
+                <!-- Card 4: Unlimited Free -->
+                <div class="feature-card-v2">
+                    <div class="feature-card-header">
+                        <div class="feature-icon-box-v2 icon-amber">
+                            <span class="material-symbols-outlined">check_circle</span>
+                        </div>
+                        <span class="feature-badge badge-amber">Unlimited</span>
+                    </div>
+                    <h3 class="feature-card-title">100% Free Forever</h3>
+                    <p class="feature-card-desc">
+                        Unlimited daily usage with zero hidden paywalls, subscriptions, or credit card requirements.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             BLOCK 6: FREQUENTLY ASKED QUESTIONS (All closed on initial load)
+             ========================================================================== -->
+        <section class="educational-section" id="faqs">
+            <div class="section-header">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle">Quick answers to common questions about converting PDF to JPG.</p>
+            </div>
+
+            <div class="faq-list">
+                <div class="glass-card faq-item">
+                    <button type="button" class="faq-question-btn">
+                        <span>Will my converted images maintain text sharpness and clear formatting?</span>
+                        <span class="material-symbols-outlined faq-chevron">expand_more</span>
+                    </button>
+                    <div class="faq-answer">
+                        Yes! Our engine renders pages at high DPI with full anti-aliasing. Text, charts, and embedded graphics retain crisp edges and authentic contrast without blurriness.
+                    </div>
+                </div>
+
+                <div class="glass-card faq-item">
+                    <button type="button" class="faq-question-btn">
+                        <span>How are multi-page PDF documents handled?</span>
+                        <span class="material-symbols-outlined faq-chevron">expand_more</span>
+                    </button>
+                    <div class="faq-answer">
+                        Each page of your PDF is converted into an individual high-resolution JPG image. You can download individual pages directly or download all pages bundled in a single organized ZIP archive.
+                    </div>
+                </div>
+
+                <div class="glass-card faq-item">
+                    <button type="button" class="faq-question-btn">
+                        <span>Is there a file size limit for uploaded PDF documents?</span>
+                        <span class="material-symbols-outlined faq-chevron">expand_more</span>
+                    </button>
+                    <div class="faq-answer">
+                        You can upload PDF files up to 100MB completely free of charge. Larger files are processed rapidly using optimized stream processing.
+                    </div>
+                </div>
+
+                <div class="glass-card faq-item">
+                    <button type="button" class="faq-question-btn">
+                        <span>Are my uploaded PDF files kept secure and private?</span>
+                        <span class="material-symbols-outlined faq-chevron">expand_more</span>
+                    </button>
+                    <div class="faq-answer">
+                        Absolutely. Files are processed in memory and deleted immediately after conversion. We do not store, view, or share your documents with any third parties.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             BLOCK 7: RELATED TOOLS CAROUSEL
+             ========================================================================== -->
+        <section class="related-tools-section" id="related">
+            <div class="section-header">
+                <h2 class="section-title">Explore Related Document Tools</h2>
+                <p class="section-subtitle">Complementary utilities to organize, convert, and secure your files.</p>
+            </div>
+
+            <div class="related-grid">
+                <a href="/all-tools" class="glass-card related-card">
+                    <div class="related-icon">
+                        <span class="material-symbols-outlined">picture_as_pdf</span>
+                    </div>
+                    <div class="related-title">Word to PDF</div>
+                    <div class="related-desc">Convert DOCX documents into clean, standardized PDFs.</div>
+                </a>
+
+                <a href="/all-tools" class="glass-card related-card">
+                    <div class="related-icon">
+                        <span class="material-symbols-outlined">description</span>
+                    </div>
+                    <div class="related-title">PDF to Word</div>
+                    <div class="related-desc">Transform PDFs into fully editable Word documents.</div>
+                </a>
+
+                <a href="/all-tools" class="glass-card related-card">
+                    <div class="related-icon">
+                        <span class="material-symbols-outlined">call_merge</span>
+                    </div>
+                    <div class="related-title">Merge PDF</div>
+                    <div class="related-desc">Combine multiple documents into one continuous file.</div>
+                </a>
+
+                <a href="/all-tools" class="glass-card related-card">
+                    <div class="related-icon">
+                        <span class="material-symbols-outlined">lock</span>
+                    </div>
+                    <div class="related-title">Lock PDF</div>
+                    <div class="related-desc">Protect confidential records with AES password encryption.</div>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+<!-- Toast Notification Anchor -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Client-side Interactive Logic -->
+    <script src="js/app.js"></script>
+</body>
+</html>

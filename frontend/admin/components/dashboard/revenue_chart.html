@@ -1,0 +1,96 @@
+<!-- Live Interactive Telemetry Canvas (Full Width) -->
+<div class="rounded-3xl p-6 flex flex-col justify-between space-y-6 relative overflow-hidden bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm">
+    
+    <!-- Top Controls & Mini Metrics -->
+    <div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800/80">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
+                    <span class="material-symbols-outlined text-xl">ssid_chart</span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h2 class="font-outfit text-lg font-bold text-slate-900 dark:text-white tracking-tight" id="chartHeadingTitle">Live Execution Telemetry</h2>
+                        <span class="px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 text-xs font-mono font-bold border border-indigo-200 dark:border-indigo-500/20" id="chartBadge">60 FPS</span>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5" id="chartHeadingSub">Real-time throughput, latency waveform, and sandbox heap monitor</p>
+                </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-2 shrink-0">
+                <button onclick="refreshTelemetryData()" id="refreshBtn" class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white text-xs font-mono font-semibold transition-all inline-flex items-center gap-1.5 shadow-xs cursor-pointer" title="Refresh Telemetry">
+                    <span class="material-symbols-outlined text-sm text-indigo-500 dark:text-indigo-400">refresh</span>
+                    <span>Sync</span>
+                </button>
+                <button onclick="exportMetricsCSV()" class="px-3 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-600/20 hover:bg-indigo-100 dark:hover:bg-indigo-600/30 border border-indigo-200 dark:border-indigo-500/30 text-indigo-600 dark:text-indigo-300 hover:text-indigo-700 dark:hover:text-white text-xs font-mono font-bold transition-all inline-flex items-center gap-1.5 shadow-xs cursor-pointer" title="Export CSV">
+                    <span class="material-symbols-outlined text-sm">download</span>
+                    <span>CSV</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Controls Toolbar: Tabs & Timeframe Perfectly Aligned -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-4">
+            <!-- Filter Tabs: Calls, Revenue, Latency, Memory -->
+            <div class="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-xs font-mono">
+                <button id="mode-calls" onclick="switchGraphMode('calls')" class="px-3 py-1.5 rounded-lg bg-indigo-600 text-white font-bold transition-all shadow-sm">Calls</button>
+                <button id="mode-revenue" onclick="switchGraphMode('revenue')" class="px-3 py-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all flex items-center gap-1">
+                    <span class="text-emerald-600 dark:text-emerald-400 font-bold">$</span> Revenue
+                </button>
+                <button id="mode-latency" onclick="switchGraphMode('latency')" class="px-3 py-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">Latency</button>
+                <button id="mode-bandwidth" onclick="switchGraphMode('bandwidth')" class="px-3 py-1.5 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">Memory</button>
+            </div>
+
+            <!-- Global Timeframe Filter Pills -->
+            <div class="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-xs font-mono self-start sm:self-auto" id="timeframeFilterBar">
+                <button type="button" onclick="setDashboardTimeframe('today', this)" class="timeframe-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">Today</button>
+                <button type="button" onclick="setDashboardTimeframe('week', this)" class="timeframe-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">Week</button>
+                <button type="button" onclick="setDashboardTimeframe('month', this)" class="timeframe-btn px-2.5 py-1 rounded-lg bg-indigo-600 text-white font-bold transition-all shadow-sm">Month</button>
+                <button type="button" onclick="setDashboardTimeframe('year', this)" class="timeframe-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">Year</button>
+                <button type="button" onclick="setDashboardTimeframe('all', this)" class="timeframe-btn px-2.5 py-1 rounded-lg text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all">All</button>
+            </div>
+        </div>
+        </div>
+
+        <!-- 4 Real-time Sub-metrics Strip -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80">
+                <div class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Peak Load</div>
+                <div class="text-sm font-bold text-indigo-600 dark:text-indigo-300 font-mono mt-0.5" id="subPeakLoad">{{ stats.peak_load or '4 runs/min' }}</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80">
+                <div class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Active Pipeline</div>
+                <div class="text-sm font-bold text-emerald-600 dark:text-emerald-400 font-mono mt-0.5" id="subActivePipeline">{{ stats.active_tools }} Active Tools</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80">
+                <div class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Avg Response</div>
+                <div class="text-sm font-bold text-amber-600 dark:text-amber-300 font-mono mt-0.5" id="subAvgSpeed">{{ stats.avg_speed_ms }}</div>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80">
+                <div class="text-xs font-mono uppercase tracking-wider text-slate-500 dark:text-slate-400 font-semibold">Success Rate</div>
+                <div class="text-sm font-bold text-emerald-600 dark:text-emerald-400 font-mono mt-0.5" id="subSuccessRate">{{ stats.success_rate or '100.0%' }}</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Canvas Chart Container -->
+    <div class="relative w-full h-[280px] sm:h-[320px]">
+        <canvas id="telemetryCanvasChart"></canvas>
+    </div>
+
+    <!-- Bottom Live Stream Ticker -->
+    <div class="bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800/90 rounded-2xl p-3.5 flex flex-col sm:flex-row sm:items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400 gap-3">
+        <div class="flex items-center gap-2.5">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-ping"></span>
+            <span class="text-slate-700 dark:text-slate-300 font-semibold">Live Event Stream:</span>
+            <span class="text-emerald-600 dark:text-emerald-400 font-bold" id="liveTicker">Telemetry stream active across SQLite runtime</span>
+        </div>
+        <div class="flex items-center gap-3 text-slate-500 dark:text-slate-400 text-xs">
+            <span>Memory: <strong class="text-indigo-600 dark:text-indigo-400">12.4 MB</strong></span>
+            <span>•</span>
+            <span>Status: <strong class="text-emerald-600 dark:text-emerald-400">Healthy</strong></span>
+        </div>
+    </div>
+</div>
+

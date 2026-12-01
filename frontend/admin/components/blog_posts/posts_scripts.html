@@ -1,0 +1,122 @@
+<script>
+    let pendingDeletePostId = null;
+
+    // Toggle Post Status (Published <-> Draft)
+    async function toggleStatus(postId, currentStatus) {
+        const newStatus = (currentStatus || '').toLowerCase() === 'published' ? 'Draft' : 'Published';
+        try {
+            const res = await fetch(`/admin/api/blog/${postId}/status`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: newStatus })
+            });
+            const data = await res.json();
+            if (data.success) {
+                showToast(`Status updated to ${newStatus}`, 'success');
+                setTimeout(() => window.location.reload(), 450);
+            } else {
+                showToast('Failed to toggle status', 'error');
+            }
+        } catch (err) {
+            showToast('Error: ' + err.message, 'error');
+        }
+    }
+
+    // Toggle Featured Pin
+    async function toggleFeatured(postId, currentFeatured) {
+        const isFeatured = currentFeatured === '1' || currentFeatured === 1 || currentFeatured === true;
+        const newFeatured = !isFeatured;
+        try {
+            const res = await fetch(`/admin/api/blog/${postId}/featured`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ featured: newFeatured })
+            });
+            const data = await res.json();
+            if (data.success) {
+                showToast(newFeatured ? 'Article set as Featured Hero' : 'Article unpinned from Featured', 'success');
+                setTimeout(() => window.location.reload(), 450);
+            } else {
+                showToast('Failed to update featured setting', 'error');
+            }
+        } catch (err) {
+            showToast('Error: ' + err.message, 'error');
+        }
+    }
+
+    // Copy Article Link
+    function copyArticleLink(slug) {
+        const fullUrl = `${window.location.origin}/blog/${slug}`;
+        navigator.clipboard.writeText(fullUrl).then(() => {
+            showToast('Article URL copied to clipboard!', 'success');
+        }).catch(() => {
+            showToast(`URL: /blog/${slug}`, 'info');
+        });
+    }
+
+    // Confirm Delete Modal Trigger
+    function confirmDeletePost(postId, postTitle) {
+        pendingDeletePostId = postId;
+        document.getElementById('deletePostTitleTarget').textContent = `"${postTitle}"`;
+        document.getElementById('deleteConfirmModal').classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+        pendingDeletePostId = null;
+        document.getElementById('deleteConfirmModal').classList.add('hidden');
+    }
+
+    // Execute Delete
+    async function executeDeletePost() {
+        if (!pendingDeletePostId) return;
+        try {
+            const res = await fetch(`/admin/api/blog/${pendingDeletePostId}/delete`, {
+                method: 'POST'
+            });
+            const data = await res.json();
+            if (data.success) {
+                showToast('Article deleted permanently', 'success');
+                closeDeleteModal();
+                setTimeout(() => window.location.reload(), 500);
+            } else {
+                showToast('Failed to delete article', 'error');
+            }
+        } catch (err) {
+            showToast('Error: ' + err.message, 'error');
+        }
+    }
+
+    // Toast Notification Dispatcher
+    function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        
+        let bgClass = 'bg-slate-900 border-slate-700 text-slate-200';
+        let icon = 'info';
+        
+        if (type === 'success') {
+            bgClass = 'bg-slate-900/95 border-emerald-500/40 text-emerald-300 shadow-emerald-500/10';
+            icon = 'check_circle';
+        } else if (type === 'error') {
+            bgClass = 'bg-slate-900/95 border-rose-500/40 text-rose-300 shadow-rose-500/10';
+            icon = 'error';
+        }
+
+        toast.className = `flex items-center gap-2.5 px-4 py-3 rounded-2xl border text-xs font-mono shadow-2xl transition-all duration-300 transform translate-y-2 opacity-0 pointer-events-auto ${bgClass}`;
+        toast.innerHTML = `
+            <span class="material-symbols-outlined text-base flex-shrink-0">${icon}</span>
+            <span class="font-medium">${message}</span>
+        `;
+        
+        container.appendChild(toast);
+        
+        requestAnimationFrame(() => {
+            toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+
+        setTimeout(() => {
+            toast.classList.add('translate-y-2', 'opacity-0');
+            setTimeout(() => toast.remove(), 300);
+        }, 3500);
+    }
+</script>

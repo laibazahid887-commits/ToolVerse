@@ -1,0 +1,281 @@
+<script>
+// --- IN-APP FLOATING TOAST NOTIFICATION (NO BROWSER ALERT) ---
+function showSitemapToast(message, type = 'success') {
+    let container = document.getElementById('inAppToastContainer');
+    if (!container) {
+        container = document.createElement('div');
+        container.id = 'inAppToastContainer';
+        container.className = 'fixed top-5 right-5 z-[9999] flex flex-col gap-2 pointer-events-none max-w-sm w-full';
+        document.body.appendChild(container);
+    }
+
+    const toast = document.createElement('div');
+    toast.className = `pointer-events-auto transform translate-y-2 opacity-0 transition-all duration-300 flex items-center gap-3 p-4 rounded-2xl shadow-2xl border backdrop-blur-xl text-xs font-mono font-semibold ${
+        type === 'success' 
+            ? 'bg-emerald-950/90 dark:bg-emerald-950/95 text-emerald-200 border-emerald-500/40 shadow-emerald-950/50' 
+            : type === 'error'
+            ? 'bg-rose-950/90 dark:bg-rose-950/95 text-rose-200 border-rose-500/40 shadow-rose-950/50'
+            : 'bg-slate-900/90 text-cyan-200 border-cyan-500/40 shadow-cyan-950/50'
+    }`;
+
+    const icon = type === 'success' ? 'check_circle' : type === 'error' ? 'error' : 'bolt';
+    const iconColor = type === 'success' ? 'text-emerald-400' : type === 'error' ? 'text-rose-400' : 'text-cyan-400';
+
+    toast.innerHTML = `
+        <span class="material-symbols-outlined text-lg ${iconColor} flex-shrink-0">${icon}</span>
+        <div class="flex-1 font-sans text-xs">${message}</div>
+        <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-white transition-colors cursor-pointer p-0.5">
+            <span class="material-symbols-outlined text-sm">close</span>
+        </button>
+    `;
+
+    container.appendChild(toast);
+
+    requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+    });
+
+    setTimeout(() => {
+        toast.classList.add('opacity-0', 'translate-y-2');
+        setTimeout(() => toast.remove(), 300);
+    }, 4000);
+}
+
+// --- COMPILE XML & EXECUTE MATRIX ACTION ---
+async function compileSitemapMatrix() {
+    const btn = document.getElementById('compileMatrixBtn');
+    const includeTools = document.getElementById('optIncludeTools')?.checked ?? true;
+    const autoPing = document.getElementById('optAutoPing')?.checked ?? true;
+    const customNodes = document.getElementById('customNodesInput')?.value ?? '';
+
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span class="material-symbols-outlined text-base animate-spin">sync</span><span>Compiling Matrix & Pinging...</span>';
+    }
+
+    try {
+        const res = await fetch('/admin/api/sitemap/compile', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                include_tools: includeTools,
+                auto_ping: autoPing,
+                custom_nodes: customNodes
+            })
+        });
+
+        const data = await res.json();
+        if (data.success) {
+            showSitemapToast(data.message || 'Sitemap XML compiled and search engines pinged successfully!', 'success');
+            if (data.metrics && data.metrics.total_urls) {
+                const countEl = document.getElementById('liveNodesCount');
+                if (countEl) countEl.innerText = `${data.metrics.total_urls} URLs`;
+            }
+            setTimeout(() => window.location.reload(), 1200);
+        } else {
+            showSitemapToast(data.error || 'Compilation error occurred.', 'error');
+        }
+    } catch (err) {
+        showSitemapToast('Connection error while compiling sitemap.', 'error');
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = '<span class="material-symbols-outlined text-base">bolt</span><span>Compile XML & Execute Matrix</span>';
+        }
+    }
+}
+
+// --- SWITCH SITEMAP VIEW (TABLE VS XML) ---
+function switchSitemapView(view) {
+    const tableView = document.getElementById('sitemapView-table');
+    const xmlView = document.getElementById('sitemapView-xml');
+    const tableBtn = document.getElementById('sitemapTabBtn-table');
+    const xmlBtn = document.getElementById('sitemapTabBtn-xml');
+
+    if (view === 'table') {
+        if (tableView) tableView.classList.remove('hidden');
+        if (xmlView) xmlView.classList.add('hidden');
+        if (tableBtn) tableBtn.className = 'px-3 py-1.5 rounded-xl bg-blue-600 dark:bg-blue-500 text-white font-bold transition-all shadow-sm inline-flex items-center gap-1.5 cursor-pointer';
+        if (xmlBtn) xmlBtn.className = 'px-3 py-1.5 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all inline-flex items-center gap-1.5 cursor-pointer';
+    } else {
+        if (tableView) tableView.classList.add('hidden');
+        if (xmlView) xmlView.classList.remove('hidden');
+        if (xmlBtn) xmlBtn.className = 'px-3 py-1.5 rounded-xl bg-blue-600 dark:bg-blue-500 text-white font-bold transition-all shadow-sm inline-flex items-center gap-1.5 cursor-pointer';
+        if (tableBtn) tableBtn.className = 'px-3 py-1.5 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white transition-all inline-flex items-center gap-1.5 cursor-pointer';
+    }
+}
+
+// --- FILTER SITEMAP ---
+function filterSitemap() {
+    const searchVal = document.getElementById('sitemapSearchInput')?.value.trim();
+    const urlParams = new URLSearchParams(window.location.search);
+    if (searchVal) {
+        urlParams.set('search', searchVal);
+    } else {
+        urlParams.delete('search');
+    }
+    window.location.search = urlParams.toString();
+}
+
+// --- IN-APP DELETE CUSTOM SITEMAP URL ---
+let pendingDeleteCustomId = null;
+
+function openDeleteCustomSitemapModal(customId, urlName) {
+    pendingDeleteCustomId = customId;
+    const modal = document.getElementById('deleteSitemapModal');
+    const label = document.getElementById('deleteSitemapTargetLabel');
+    if (label) label.innerText = `"${urlName}"`;
+    if (modal) modal.classList.remove('hidden');
+}
+
+function closeDeleteCustomSitemapModal() {
+    pendingDeleteCustomId = null;
+    const modal = document.getElementById('deleteSitemapModal');
+    if (modal) modal.classList.add('hidden');
+}
+
+async function confirmDeleteCustomSitemapUrl() {
+    if (!pendingDeleteCustomId) return;
+    try {
+        const res = await fetch(`/admin/api/sitemap/custom/${pendingDeleteCustomId}`, {
+            method: 'DELETE'
+        });
+        const data = await res.json();
+        if (data.success) {
+            showSitemapToast('Custom URL removed from sitemap!', 'success');
+            closeDeleteCustomSitemapModal();
+            setTimeout(() => window.location.reload(), 500);
+        } else {
+            showSitemapToast('Failed to delete URL.', 'error');
+        }
+    } catch(err) {
+        showSitemapToast('Connection error deleting URL', 'error');
+    }
+}
+
+// --- COPY XML ---
+function copyXmlToClipboard() {
+    const textarea = document.getElementById('sitemapRawXml');
+    if (!textarea) return;
+    navigator.clipboard.writeText(textarea.value).then(() => {
+        showSitemapToast('Sitemap XML copied to clipboard!', 'success');
+    });
+}
+
+// --- DOWNLOAD SITEMAP XML ---
+function downloadSitemapXml() {
+    const textarea = document.getElementById('sitemapRawXml');
+    const content = textarea ? textarea.value : '';
+    const blob = new Blob([content], { type: 'application/xml' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'sitemap.xml';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+    showSitemapToast('Downloading sitemap.xml', 'info');
+}
+
+// --- TOGGLE CUSTOM SITEMAP URL STATUS ---
+async function toggleCustomSitemapUrl(customId) {
+    try {
+        const res = await fetch(`/admin/api/sitemap/custom/${customId}/toggle`, { method: 'POST' });
+        const data = await res.json();
+        if (data.success) {
+            showSitemapToast(data.message || 'URL status toggled', 'success');
+            setTimeout(() => window.location.reload(), 500);
+        } else {
+            showSitemapToast(data.error || 'Failed to toggle status', 'error');
+        }
+    } catch(e) {
+        showSitemapToast('Error updating URL status', 'error');
+    }
+}
+
+// --- DELETE CUSTOM SITEMAP URL ALIAS ---
+function deleteCustomSitemapUrl(customId, loc) {
+    openDeleteCustomSitemapModal(customId, loc);
+}
+
+// --- CUSTOM URL MODAL ---
+function openAddCustomUrlModal() {
+    const modal = document.getElementById('addCustomUrlModal');
+    if (modal) modal.classList.remove('hidden');
+}
+
+function closeAddCustomUrlModal() {
+    const modal = document.getElementById('addCustomUrlModal');
+    if (modal) modal.classList.add('hidden');
+}
+
+async function submitAddCustomUrl(e) {
+    e.preventDefault();
+    const loc = document.getElementById('newCustomUrlLoc')?.value.trim();
+    const title = document.getElementById('newCustomUrlTitle')?.value.trim() || 'Custom Page';
+    const changefreq = document.getElementById('newCustomUrlFreq')?.value || 'weekly';
+    const priority = document.getElementById('newCustomUrlPriority')?.value || '0.8';
+
+    if (!loc) {
+        showSitemapToast('URL path is required', 'error');
+        return;
+    }
+
+    try {
+        const res = await fetch('/admin/api/sitemap/add-custom', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ url: loc, title, changefreq, priority })
+        });
+        const data = await res.json();
+        if (data.success) {
+            showSitemapToast('Custom URL node added to sitemap!', 'success');
+            closeAddCustomUrlModal();
+            setTimeout(() => window.location.reload(), 500);
+        } else {
+            showSitemapToast(data.error || 'Failed to add custom URL', 'error');
+        }
+    } catch(err) {
+        showSitemapToast('Connection error adding URL', 'error');
+    }
+}
+
+// --- ENGINE PING MODAL & BROADCAST ---
+function openPingModal() {
+    const modal = document.getElementById('pingModal');
+    if (modal) modal.classList.remove('hidden');
+}
+
+function closePingModal() {
+    const modal = document.getElementById('pingModal');
+    if (modal) modal.classList.add('hidden');
+}
+
+async function triggerEnginePing() {
+    const btn = document.getElementById('confirmPingBtn');
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span class="material-symbols-outlined text-base animate-spin">sync</span> Pinging...';
+    }
+    try {
+        const res = await fetch('/admin/api/sitemap/ping', { method: 'POST' });
+        const data = await res.json();
+        if (data.success) {
+            showSitemapToast(data.message || 'Google, Bing, & Yandex pinged with sitemap!', 'success');
+            closePingModal();
+        } else {
+            showSitemapToast(data.error || 'Ping broadcast dispatched', 'info');
+            closePingModal();
+        }
+    } catch (err) {
+        showSitemapToast('Error broadcasting sitemap ping', 'error');
+    } finally {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = '<span class="material-symbols-outlined text-base">send</span> Execute Engine Ping';
+        }
+    }
+}
+</script>

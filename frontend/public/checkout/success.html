@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    {% include "public/components/shared/head_meta.html" %}
+    <title>Payment Successful & Subscription Confirmed — ToolVerse</title>
+</head>
+<body class="min-h-screen bg-slate-50 dark:bg-[#0B0F19] font-sans flex flex-col justify-between selection:bg-indigo-500 selection:text-white antialiased">
+    {% include "public/components/shared/announcement_bar.html" %}
+    {% include "public/components/shared/ambient_bg.html" %}
+    {% include "public/header.html" %}
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 pt-28 pb-20 text-center">
+        <div class="glass-card rounded-3xl p-8 sm:p-12 border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 shadow-2xl space-y-6">
+            <div class="w-16 h-16 rounded-full bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 mx-auto flex items-center justify-center shadow-lg shadow-emerald-500/10">
+                <span class="material-symbols-outlined text-3xl font-bold">verified</span>
+            </div>
+
+            <div class="space-y-2">
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Payment Processed</span>
+                <h1 class="font-outfit text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
+                    Thank You for Your Subscription!
+                </h1>
+                <p class="text-sm text-slate-600 dark:text-slate-400 font-sans max-w-lg mx-auto">
+                    Your automated checkout transaction has been received. Your subscription tier and high-quota benefits are active on your account.
+                </p>
+            </div>
+
+            {% if order %}
+            <div class="p-5 rounded-2xl bg-slate-100 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-left space-y-2.5 font-mono text-xs max-w-md mx-auto">
+                <div class="flex justify-between text-slate-500">
+                    <span>Order Reference:</span>
+                    <span class="font-bold text-slate-900 dark:text-white">{{ order.order_code }}</span>
+                </div>
+                <div class="flex justify-between text-slate-500">
+                    <span>Plan Subscribed:</span>
+                    <span class="font-bold text-indigo-600 dark:text-indigo-400">{{ order.plan }}</span>
+                </div>
+                <div class="flex justify-between text-slate-500">
+                    <span>Amount Paid:</span>
+                    <span class="font-bold text-emerald-600 dark:text-emerald-400">${{ '%.2f'|format(order.amount) }} USD</span>
+                </div>
+                <div class="flex justify-between text-slate-500">
+                    <span>Status:</span>
+                    <span class="font-bold uppercase text-emerald-500">{{ order.status }}</span>
+                </div>
+            </div>
+            {% endif %}
+
+            <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <a href="/all-tools" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-outfit font-bold text-sm shadow-md shadow-indigo-500/25 transition-all">
+                    Explore All 64+ Tools Unlocked
+                </a>
+                <a href="/profile" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-mono text-xs font-bold transition-all">
+                    Manage My Subscription
+                </a>
+            </div>
+        </div>
+    </main>
+
+    {% include "public/footer.html" %}
+</body>
+</html>

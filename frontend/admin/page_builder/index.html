@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}ToolVerse Admin - Public Pages & CMS Manager{% endblock %}
+
+{% block content %}
+<div class="space-y-6 max-w-[1600px] mx-auto">
+    <!-- Horizontal Page Selector Pills Bar -->
+    {% include "admin/components/page_builder/page_selector_pills.html" %}
+
+    <!-- Full-Width Main Workspace Canvas -->
+    <div class="glass-card rounded-3xl p-6 space-y-6 border border-slate-800/80 bg-slate-900/60">
+        <!-- Workspace Top Bar & Tabs -->
+        {% include "admin/components/page_builder/workspace_header.html" %}
+
+        <!-- Tab 1: Live Interactive Browser Simulator -->
+        {% include "admin/components/page_builder/tab_live_preview.html" %}
+
+        <!-- Tab 2: Content & Headings Editor -->
+        {% include "admin/components/page_builder/tab_content_headings.html" %}
+
+        <!-- Tab 3: SEO & Meta Tags Editor -->
+        {% include "admin/components/page_builder/tab_seo_metadata.html" %}
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+{% include "admin/components/page_builder/builder_scripts.html" %}
+{% endblock %}

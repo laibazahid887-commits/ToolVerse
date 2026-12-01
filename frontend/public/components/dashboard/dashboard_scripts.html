@@ -1,0 +1,260 @@
+<!-- Dashboard Page Scripts & Dynamic Logic -->
+<script>
+    function openDashboardUpgradeModal() {
+        window.location.href = '/subscription/checkout?plan=Pro';
+    }
+
+    function closeDashboardUpgradeModal() {
+        const modal = document.getElementById('dashUpgradeModal');
+        if (modal) modal.classList.add('hidden');
+    }
+
+    function confirmDashboardUpgrade() {
+        window.location.href = '/subscription/checkout?plan=Pro';
+    }
+
+    async function cancelUserSubscription() {
+        let confirmed = false;
+        if (window.showPopupConfirm) {
+            confirmed = await window.showPopupConfirm('Are you sure you want to downgrade back to Free tier (5 tool runs per day)?', 'Cancel Subscription', 'warning');
+        } else {
+            confirmed = confirm('Are you sure you want to downgrade back to Free tier (5 runs/day)?');
+        }
+        if (!confirmed) return;
+
+        try {
+            const res = await fetch('/api/subscription/cancel', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'}
+            });
+            const data = await res.json();
+            if (data.success) {
+                if (window.showPopupAlert) {
+                    await window.showPopupAlert('Subscription cancelled. Your account has been reset to Free tier.', 'Subscription Updated', 'info');
+                } else {
+                    alert('Subscription cancelled. Plan reset to Free.');
+                }
+                location.reload();
+            } else {
+                if (window.showPopupAlert) {
+                    await window.showPopupAlert(data.error || 'Failed to cancel subscription', 'Error', 'error');
+                } else {
+                    alert(data.error || 'Failed to cancel');
+                }
+            }
+        } catch(e) {
+            if (window.showPopupAlert) {
+                await window.showPopupAlert('Connection error occurred.', 'Error', 'error');
+            } else {
+                alert('Connection error');
+            }
+        }
+    }
+
+    async function handleProfileUpdate(e) {
+        e.preventDefault();
+        const btn = document.getElementById('saveProfBtn');
+        const alertBox = document.getElementById('profileAlert');
+        const name = document.getElementById('profName').value.trim();
+
+        if (btn) {
+            btn.disabled = true;
+            btn.innerText = "Saving...";
+        }
+
+        try {
+            const res = await fetch('/api/user/profile', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({name: name})
+            });
+            const data = await res.json();
+            if (data.success) {
+                if (alertBox) {
+                    alertBox.className = "p-3 rounded-xl text-xs font-semibold bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 block";
+                    alertBox.innerText = "Profile updated successfully!";
+                }
+                setTimeout(() => location.reload(), 800);
+            } else {
+                if (alertBox) {
+                    alertBox.className = "p-3 rounded-xl text-xs font-semibold bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 block";
+                    alertBox.innerText = data.error || "Failed to update profile";
+                }
+            }
+        } catch(err) {
+            if (alertBox) {
+                alertBox.className = "p-3 rounded-xl text-xs font-semibold bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 block";
+                alertBox.innerText = "Connection error";
+            }
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerText = "Save Changes";
+            }
+        }
+    }
+
+    async function submitWorkerTaskProgress(e, taskId) {
+        e.preventDefault();
+        const notes = document.getElementById(`workerTaskNotes-${taskId}`)?.value || '';
+        const status = document.getElementById(`workerTaskStatus-${taskId}`)?.value || 'Pending';
+        const btn = document.getElementById(`workerTaskBtn-${taskId}`);
+
+        if (btn) {
+            btn.disabled = true;
+            btn.innerText = 'Updating...';
+        }
+
+        try {
+            const res = await fetch(`/api/user/tasks/${encodeURIComponent(taskId)}/update`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({status: status, completion_notes: notes})
+            });
+            const data = await res.json();
+            if (data.success) {
+                if (window.showPopupAlert) {
+                    await window.showPopupAlert('Task progress has been updated successfully!', 'Task Updated', 'success');
+                } else {
+                    alert('Task progress updated successfully!');
+                }
+                location.reload();
+            } else {
+                if (window.showPopupAlert) {
+                    await window.showPopupAlert(data.error || 'Failed to update task', 'Task Update Failed', 'error');
+                } else {
+                    alert(data.error || 'Failed to update task');
+                }
+            }
+        } catch (err) {
+            if (window.showPopupAlert) {
+                await window.showPopupAlert('Connection error occurred.', 'Error', 'error');
+            } else {
+                alert('Connection error');
+            }
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerText = 'Update';
+            }
+        }
+    }
+
+    function selectPlanUpgrade(plan, amount) {
+        window.location.href = `/subscription/checkout?plan=${encodeURIComponent(plan)}`;
+    }
+
+    async function handlePasswordUpdate(e) {
+        e.preventDefault();
+        const btn = document.getElementById('savePassBtn');
+        const alertBox = document.getElementById('passwordAlert');
+        const currentPass = document.getElementById('currentPassword').value;
+        const newPass = document.getElementById('newPassword').value;
+
+        if (!newPass || newPass.length < 6) {
+            if (alertBox) {
+                alertBox.className = "p-3 rounded-xl text-xs font-semibold bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 block";
+                alertBox.innerText = "New password must be at least 6 characters long.";
+            }
+            return;
+        }
+
+        if (btn) {
+            btn.disabled = true;
+            btn.innerText = "Updating...";
+        }
+
+        try {
+            const res = await fetch('/api/user/password', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    current_password: currentPass,
+                    new_password: newPass
+                })
+            });
+            const data = await res.json();
+            if (data.success) {
+                if (alertBox) {
+                    alertBox.className = "p-3 rounded-xl text-xs font-semibold bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 block";
+                    alertBox.innerText = "Password updated successfully!";
+                }
+                document.getElementById('currentPassword').value = '';
+                document.getElementById('newPassword').value = '';
+            } else {
+                if (alertBox) {
+                    alertBox.className = "p-3 rounded-xl text-xs font-semibold bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 block";
+                    alertBox.innerText = data.error || "Failed to update password.";
+                }
+            }
+        } catch(err) {
+            if (alertBox) {
+                alertBox.className = "p-3 rounded-xl text-xs font-semibold bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 block";
+                alertBox.innerText = "Connection error";
+            }
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerText = "Update Password";
+            }
+        }
+    }
+
+    function switchUserTab(tabName) {
+        // Remove active class from all tabs
+        document.querySelectorAll('.user-sidebar-tab').forEach(btn => {
+            btn.className = "user-sidebar-tab w-full flex items-center justify-between px-3.5 py-3 rounded-2xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/60 font-medium transition-all cursor-pointer group";
+            const icon = btn.querySelector('.tab-icon');
+            if (icon) {
+                icon.className = "tab-icon material-symbols-outlined text-lg text-slate-400 group-hover:text-indigo-500 transition-colors";
+            }
+        });
+
+        // Set active style for selected tab
+        const activeBtn = document.getElementById(`userTabBtn-${tabName}`);
+        if (activeBtn) {
+            activeBtn.className = "user-sidebar-tab w-full flex items-center justify-between px-3.5 py-3 rounded-2xl bg-indigo-600 text-white font-bold shadow-lg shadow-indigo-600/25 transition-all cursor-pointer group";
+            const icon = activeBtn.querySelector('.tab-icon');
+            if (icon) {
+                icon.className = "tab-icon material-symbols-outlined text-lg text-white transition-colors";
+            }
+        }
+
+        // Hide all panels
+        document.querySelectorAll('.user-tab-panel').forEach(panel => {
+            panel.classList.add('hidden');
+        });
+
+        // Show target panel
+        const targetPanel = document.getElementById(`userPanel-${tabName}`);
+        if (targetPanel) {
+            targetPanel.classList.remove('hidden');
+        }
+
+        // Update URL hash without reload
+        if (history.replaceState) {
+            history.replaceState(null, null, `#${tabName}`);
+        }
+    }
+
+    // On page load, check if hash or param specifies a tab
+    document.addEventListener('DOMContentLoaded', () => {
+        const hash = window.location.hash.replace('#', '');
+        const params = new URLSearchParams(window.location.search);
+        const tabParam = params.get('tab') || hash;
+        if (tabParam && document.getElementById(`userPanel-${tabParam}`)) {
+            switchUserTab(tabParam);
+        }
+    });
+
+    // Expose to window
+    window.switchUserTab = switchUserTab;
+    window.openDashboardUpgradeModal = openDashboardUpgradeModal;
+    window.closeDashboardUpgradeModal = closeDashboardUpgradeModal;
+    window.confirmDashboardUpgrade = confirmDashboardUpgrade;
+    window.selectPlanUpgrade = selectPlanUpgrade;
+    window.cancelUserSubscription = cancelUserSubscription;
+    window.handleProfileUpdate = handleProfileUpdate;
+    window.handlePasswordUpdate = handlePasswordUpdate;
+    window.submitWorkerTaskProgress = submitWorkerTaskProgress;
+</script>

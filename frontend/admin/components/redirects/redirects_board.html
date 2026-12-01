@@ -1,0 +1,239 @@
+<!-- Redirects Main Table Board -->
+<div class="rounded-3xl p-6 sm:p-7 space-y-6 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm dark:shadow-2xl">
+    
+    <!-- Board Header & Actions (Integrated) -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-emerald-600 to-indigo-600 text-white flex items-center justify-center shadow-md shadow-emerald-500/20 shrink-0">
+                <span class="material-symbols-outlined text-xl">alt_route</span>
+            </div>
+            <div>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                    <h1 class="font-outfit text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">URL Redirects &amp; 301 Rules</h1>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-mono font-bold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse"></span> Zero-Latency Router
+                    </span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Manage permanent 301 SEO redirects, temporary 302 links, prefix routing, and preserve inbound link equity.</p>
+            </div>
+        </div>
+
+        <!-- Action Controls -->
+        <div class="flex items-center gap-2 flex-wrap shrink-0">
+            <button 
+                type="button" 
+                onclick="openTestRedirectModal()" 
+                class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-mono font-bold border border-slate-200 dark:border-slate-700 transition-all inline-flex items-center gap-1.5 shadow-sm cursor-pointer"
+            >
+                <span class="material-symbols-outlined text-sm text-indigo-500 dark:text-indigo-400">play_circle</span>
+                <span>Test URL Rule</span>
+            </button>
+
+            <button 
+                type="button" 
+                onclick="openCreateRedirectModal()" 
+                class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-xs font-mono font-bold shadow-md shadow-indigo-500/25 transition-all inline-flex items-center gap-1.5 cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
+            >
+                <span class="material-symbols-outlined text-sm">add_link</span>
+                <span>New Redirect Rule</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Filter Toolbar -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-1">
+        
+        <!-- Search Bar -->
+        <div class="relative flex-1 min-w-[240px] max-w-sm">
+            <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 text-sm">search</span>
+            <input 
+                type="text" 
+                id="redirectSearchInput" 
+                value="{{ current_search }}" 
+                placeholder="Search by source, target or note..." 
+                class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700/80 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 font-mono focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/30 transition-all shadow-inner"
+                onkeydown="if(event.key === 'Enter') filterRedirects()"
+            />
+        </div>
+
+        <!-- HTTP Code Filter Pills -->
+        <div class="flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs font-mono">
+            <a href="{{ url_for('admin.redirects_management', code='all', search=current_search) }}" class="px-3 py-1.5 rounded-lg {% if current_code in ['all', '', None] %}bg-indigo-600 text-white font-bold shadow-md shadow-indigo-600/30{% else %}text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/80{% endif %} transition-all">All Rules ({{ metrics.total_rules }})</a>
+            <a href="{{ url_for('admin.redirects_management', code='301', search=current_search) }}" class="px-3 py-1.5 rounded-lg {% if current_code == '301' %}bg-indigo-600 text-white font-bold shadow-md shadow-indigo-600/30{% else %}text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/80{% endif %} transition-all">301 Permanent ({{ metrics.count_301 }})</a>
+            <a href="{{ url_for('admin.redirects_management', code='302', search=current_search) }}" class="px-3 py-1.5 rounded-lg {% if current_code == '302' %}bg-indigo-600 text-white font-bold shadow-md shadow-indigo-600/30{% else %}text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/80{% endif %} transition-all">302 Temporary ({{ metrics.count_302 }})</a>
+        </div>
+    </div>
+
+    <!-- Quick Site URLs Bar for Fast Selection -->
+    {% if site_urls %}
+    <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 flex flex-col md:flex-row md:items-center justify-between gap-3 text-xs shadow-inner">
+        <div class="flex items-center gap-2 font-mono text-slate-800 dark:text-slate-200 shrink-0">
+            <span class="material-symbols-outlined text-base text-indigo-500 dark:text-indigo-400">link</span>
+            <span class="font-bold">Active Website Routes ({{ site_urls|length }} URLs detected):</span>
+        </div>
+        <div class="flex items-center gap-2 flex-wrap">
+            {% for u in site_urls[:8] %}
+            <button 
+                type="button" 
+                onclick="openCreateRedirectWithTarget('{{ u.path }}')" 
+                class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-900 hover:bg-indigo-600 hover:border-indigo-600 dark:hover:bg-indigo-600 hover:text-white dark:hover:text-white text-slate-700 dark:text-slate-300 font-mono text-[11px] font-semibold border border-slate-200 dark:border-slate-700 transition-all shadow-sm cursor-pointer flex items-center gap-1.5 group"
+                title="Create redirect to {{ u.path }}"
+            >
+                <span class="font-bold">{{ u.path }}</span>
+                <span class="text-[9px] px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 group-hover:bg-indigo-700 group-hover:text-white transition-colors">({{ u.type }})</span>
+            </button>
+            {% endfor %}
+            <button 
+                type="button" 
+                onclick="openCreateRedirectModal()" 
+                class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-mono text-[11px] font-bold shadow-md shadow-indigo-600/30 transition-all cursor-pointer inline-flex items-center gap-1"
+            >
+                <span>+ Custom URL</span>
+            </button>
+        </div>
+    </div>
+    {% endif %}
+
+
+    <!-- Redirects Table -->
+    <div class="overflow-x-auto custom-scrollbar rounded-2xl border border-slate-200 dark:border-slate-800">
+        <table class="w-full text-left text-xs">
+            <thead>
+                <tr class="text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-bold tracking-wider bg-slate-100/80 dark:bg-slate-950 border-b border-slate-200 dark:border-slate-800">
+                    <th class="py-2.5 px-3 font-bold">Source Path</th>
+                    <th class="py-2.5 px-3 font-bold">Target Destination</th>
+                    <th class="py-2.5 px-3 font-bold text-center">HTTP Status</th>
+                    <th class="py-2.5 px-3 font-bold text-center hidden md:table-cell">Match Mode</th>
+                    <th class="py-2.5 px-3 font-bold text-center hidden lg:table-cell">Hits</th>
+                    <th class="py-2.5 px-3 font-bold text-center">Rule State</th>
+                    <th class="py-2.5 px-3 font-bold text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-200 dark:divide-slate-800 font-mono bg-white dark:bg-slate-900">
+                {% if rules %}
+                {% for r in rules %}
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-colors group">
+                    
+                    <!-- Source Path -->
+                    <td class="py-2.5 px-3">
+                        <div class="font-bold text-rose-600 dark:text-rose-400 flex items-center gap-1.5 break-all max-w-[200px] sm:max-w-xs">
+                            <span class="material-symbols-outlined text-xs text-rose-500 dark:text-rose-400 flex-shrink-0">subdirectory_arrow_right</span>
+                            <span class="truncate">{{ r.source_path }}</span>
+                        </div>
+                        {% if r.description %}
+                        <div class="text-[11px] text-slate-500 dark:text-slate-400 font-sans truncate mt-0.5">{{ r.description }}</div>
+                        {% endif %}
+                    </td>
+
+                    <!-- Target Destination -->
+                    <td class="py-2.5 px-3">
+                        <div class="font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1.5 break-all max-w-[200px] sm:max-w-xs">
+                            <span class="material-symbols-outlined text-xs text-emerald-500 dark:text-emerald-400 flex-shrink-0">trending_flat</span>
+                            <a href="{{ r.target_path }}" target="_blank" class="hover:underline truncate">{{ r.target_path }}</a>
+                        </div>
+                        <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">Updated: {{ (r.updated_at or '')[:10] }}</div>
+                    </td>
+
+                    <!-- HTTP Code -->
+                    <td class="py-2.5 px-3 text-center">
+                        {% if r.redirect_code == 301 %}
+                        <span class="px-2.5 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30 text-[11px] font-bold">301 Perm</span>
+                        {% elif r.redirect_code == 302 %}
+                        <span class="px-2.5 py-1 rounded-lg bg-amber-100 dark:bg-amber-500/20 text-amber-800 dark:text-amber-300 border border-amber-300 dark:border-amber-500/30 text-[11px] font-bold">302 Temp</span>
+                        {% else %}
+                        <span class="px-2.5 py-1 rounded-lg bg-blue-100 dark:bg-blue-500/20 text-blue-800 dark:text-blue-300 border border-blue-300 dark:border-blue-500/30 text-[11px] font-bold">{{ r.redirect_code }}</span>
+                        {% endif %}
+                    </td>
+
+                    <!-- Match Mode -->
+                    <td class="py-2.5 px-3 text-center hidden md:table-cell">
+                        <span class="px-2.5 py-1 rounded-md bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 text-[10px] uppercase font-bold">
+                            {{ r.match_type }}
+                        </span>
+                    </td>
+
+                    <!-- Hits Traffic -->
+                    <td class="py-2.5 px-3 text-center">
+                        <span class="px-3 py-1 rounded-full bg-purple-100 dark:bg-purple-500/20 text-purple-800 dark:text-purple-300 border border-purple-200 dark:border-purple-500/30 text-[11px] font-bold">
+                            {{ r.hit_count }} hits
+                        </span>
+                    </td>
+
+                    <!-- Status Toggle -->
+                    <td class="py-2.5 px-3 text-center">
+                        <button 
+                            type="button" 
+                            onclick="toggleRedirectStatus({{ r.id }})" 
+                            class="px-2.5 py-1 rounded-xl {% if r.is_active %}bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/40 hover:bg-emerald-200 dark:hover:bg-emerald-500/30{% else %}bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:bg-slate-300 dark:hover:bg-slate-700{% endif %} text-[11px] font-mono font-bold transition-all inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
+                        >
+                            <span class="w-2 h-2 rounded-full {% if r.is_active %}bg-emerald-500 dark:bg-emerald-400 animate-pulse{% else %}bg-slate-400{% endif %}"></span>
+                            <span>{% if r.is_active %}Active{% else %}Disabled{% endif %}</span>
+                        </button>
+                    </td>
+
+                    <!-- Actions -->
+                    <td class="py-2.5 px-3 text-right">
+                        <div class="flex items-center justify-end gap-1.5">
+                            <!-- Test Rule -->
+                            <button 
+                                type="button" 
+                                onclick="quickTestRule('{{ r.source_path }}')" 
+                                class="p-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-indigo-600 dark:text-indigo-400 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer shadow-sm"
+                                title="Test Redirect"
+                            >
+                                <span class="material-symbols-outlined text-sm">play_arrow</span>
+                            </button>
+
+                            <!-- Edit Rule -->
+                            <button 
+                                type="button" 
+                                data-id="{{ r.id }}"
+                                data-source="{{ r.source_path }}"
+                                data-target="{{ r.target_path }}"
+                                data-code="{{ r.redirect_code }}"
+                                data-match="{{ r.match_type }}"
+                                data-description="{{ r.description or '' }}"
+                                data-active="{{ r.is_active }}"
+                                onclick="editRedirectRule(this)"
+                                class="p-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 transition-all cursor-pointer shadow-sm"
+                                title="Edit Rule"
+                            >
+                                <span class="material-symbols-outlined text-sm">edit</span>
+                            </button>
+
+                            <!-- Delete Rule -->
+                            <button 
+                                type="button" 
+                                onclick="deleteRedirectRule({{ r.id }}, '{{ r.source_path }}')" 
+                                class="p-1.5 rounded-xl bg-rose-50 dark:bg-rose-500/15 hover:bg-rose-100 dark:hover:bg-rose-500/25 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 transition-all cursor-pointer shadow-sm"
+                                title="Delete Rule"
+                            >
+                                <span class="material-symbols-outlined text-sm">delete</span>
+                            </button>
+                        </div>
+                    </td>
+
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="7" class="py-16 text-center text-slate-500 dark:text-slate-400 font-mono">
+                        <div class="flex flex-col items-center justify-center space-y-3">
+                            <div class="w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center border border-indigo-200 dark:border-indigo-500/20 shadow-sm">
+                                <span class="material-symbols-outlined text-3xl">alt_route</span>
+                            </div>
+                            <div class="text-slate-800 dark:text-slate-200 font-bold text-sm font-outfit">No redirect rules found matching your criteria.</div>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 font-sans max-w-sm">Create your first 301 or 302 rule to redirect broken links and protect search rankings.</p>
+                            <button type="button" onclick="openCreateRedirectModal()" class="mt-2 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-mono text-xs font-bold shadow-md shadow-indigo-600/25 transition-all inline-flex items-center gap-1.5 cursor-pointer">
+                                <span class="material-symbols-outlined text-sm">add_link</span>
+                                <span>Create First Rule</span>
+                            </button>
+                        </div>
+                    </td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+</div>

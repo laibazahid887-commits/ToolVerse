@@ -1,0 +1,52 @@
+<!-- Contact: Left Column Form Component -->
+<div class="lg:col-span-7 glass-card rounded-3xl p-8 sm:p-10 border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 shadow-xl">
+    <h2 class="font-display text-2xl font-bold text-slate-900 dark:text-white mb-2">Send Us a Message</h2>
+    <p class="text-xs text-slate-500 dark:text-slate-400 mb-8">Fill out the details below and our team will respond within 2 hours.</p>
+
+    <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+            <!-- Full Name -->
+            <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">Your Name</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3.5 top-3 text-slate-400 text-lg">person</span>
+                    <input type="text" id="senderName" required placeholder="John Doe" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white dark:focus:bg-slate-900 transition-all"/>
+                </div>
+            </div>
+
+            <!-- Email Address -->
+            <div>
+                <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">Email Address</label>
+                <div class="relative">
+                    <span class="material-symbols-outlined absolute left-3.5 top-3 text-slate-400 text-lg">mail</span>
+                    <input type="email" id="senderEmail" required placeholder="john@example.com" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white dark:focus:bg-slate-900 transition-all"/>
+                </div>
+            </div>
+        </div>
+
+        <!-- Topic Dropdown -->
+        <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">Topic / Category</label>
+            <div class="relative">
+                <span class="material-symbols-outlined absolute left-3.5 top-3 text-slate-400 text-lg">category</span>
+                <select id="supportTopic" class="w-full pl-10 pr-4 py-3 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white dark:focus:bg-slate-900 transition-all cursor-pointer">
+                    <option value="General Support">General Support & Feedback</option>
+                    <option value="WASM Bug Report">Tool Bug Report</option>
+                    <option value="API Integration">Developer API Integration</option>
+                    <option value="Enterprise Request">Enterprise Custom Request</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Message Body -->
+        <div>
+            <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider mb-2">Your Message</label>
+            <textarea id="senderMessage" required rows="5" placeholder="Tell us how we can help you..." class="w-full p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/50 dark:bg-slate-800 text-slate-800 dark:text-slate-100 text-sm focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:bg-white dark:focus:bg-slate-900 transition-all resize-none"></textarea>
+        </div>
+
+        <button type="submit" id="submitBtn" class="btn-gradient w-full py-4 rounded-xl text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition-all cursor-pointer">
+            <span class="material-symbols-outlined text-lg">send</span>
+            <span>Send Message</span>
+        </button>
+    </form>
+</div>

@@ -1,0 +1,70 @@
+<!-- Category Scripts: Meta Tags -->
+<script>
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMsg');
+        if (!toast) return;
+        toastMsg.innerText = msg;
+        toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+            toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+        }, 3000);
+    }
+
+    function updateMetaPreview() {
+        const title = document.getElementById('metaTitle').value || "Your Page Title Here";
+        const desc = document.getElementById('metaDesc').value || "Your meta description snippet will appear here...";
+        const url = document.getElementById('metaUrl').value || "https://example.com";
+
+        document.getElementById('prevTitle').innerText = title;
+        document.getElementById('prevDesc').innerText = desc;
+        try {
+            const parsed = new URL(url);
+            document.getElementById('prevDomain').innerText = parsed.hostname;
+        } catch(e) {
+            document.getElementById('prevDomain').innerText = url;
+        }
+    }
+
+    function copyGeneratedMetaCode() {
+        const title = document.getElementById('metaTitle').value;
+        const desc = document.getElementById('metaDesc').value;
+        const url = document.getElementById('metaUrl').value;
+
+        const code = `<!-- Primary Meta Tags -->\n<title>${title}</title>\n<meta name="title" content="${title}">\n<meta name="description" content="${desc}">\n\n<!-- Open Graph / Facebook -->\n<meta property="og:type" content="website">\n<meta property="og:url" content="${url}">\n<meta property="og:title" content="${title}">\n<meta property="og:description" content="${desc}">`;
+
+        navigator.clipboard.writeText(code);
+        showToast("Copied Meta HTML tags to clipboard!");
+    }
+
+    function filterTools(cat) {
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.className = "filter-btn px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-medium text-xs transition-all";
+        });
+        document.getElementById(`filter-${cat}`).className = "filter-btn px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs shadow-md transition-all";
+
+        document.querySelectorAll('.tool-card').forEach(card => {
+            if (cat === 'all' || card.dataset.category === cat) {
+                card.classList.remove('hidden');
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+    }
+
+    function searchTools() {
+        const query = document.getElementById('toolSearch').value.toLowerCase().trim();
+        document.querySelectorAll('.tool-card').forEach(card => {
+            const title = card.dataset.title.toLowerCase();
+            if (title.includes(query)) {
+                card.classList.remove('hidden');
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+    }
+
+    function launchToolModal(name) {
+        showToast(`Launching ${name} in WASM Sandbox...`);
+    }
+</script>

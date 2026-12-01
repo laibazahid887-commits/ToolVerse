@@ -1,0 +1,93 @@
+# ==============================================================================
+# ToolVerse Platform - Production Git Ignore Configuration
+# ==============================================================================
+
+# 1. Environment & Secret Credentials (STRICTLY EXCLUDED)
+.env
+.env.local
+.env.*.local
+.env.production
+.env.development
+!.env.example
+*.pem
+*.key
+*.cert
+*.crt
+
+# 2. Python Byte-code & Build Caches
+__pycache__/
+**/__pycache__/
+*.py[cod]
+*$py.class
+*.pyd
+.Python
+build/
+dist/
+*.egg-info/
+.eggs/
+
+# 3. Virtual Environments (Root and Nested Tool Packages)
+venv/
+.venv/
+env/
+**/venv/
+**/.venv/
+**/env/
+
+# 4. Node.js & Web Build Artifacts (Nested inside tool packages)
+node_modules/
+**/node_modules/
+.next/
+**/.next/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# 5. Database Files, Backups & Lock Files (STRICTLY EXCLUDED)
+*.db
+*.sqlite
+*.sqlite3
+*.db.*
+*.sqlite.*
+*.sqlite3.*
+*.db-journal
+*.db-wal
+*.db-shm
+*.bak
+*.bak_*
+*.backup
+backend/database/backups/
+**/backups/
+_FULL_PROJECT_BACKUP/
+**/_FULL_PROJECT_BACKUP/
+
+# 6. Temporary Scratch Scripts & Deployment Archives
+scratch/
+**/scratch/
+staging/
+**/staging/
+*scratch_*
+deploy_code.tar.gz
+*.tar.gz
+*.zip
+*.log
+logs/
+**/logs/
+.pytest_cache/
+.coverage
+htmlcov/
+all_tools_wide.png
+
+# 7. OS Binaries & Media Executables (Install ffmpeg on host OS)
+*.exe
+*.dll
+*.so
+*.dylib
+**/bin/ffmpeg*
+
+# 8. OS & IDE Metadata
+.DS_Store
+Thumbs.db
+Desktop.ini
+.vscode/
+.idea/

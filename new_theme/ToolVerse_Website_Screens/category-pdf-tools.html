@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Online PDF Tools Studio — ToolVerse</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .light-mesh-gradient {
+            background-color: #f8fafc;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(239, 68, 68, 0.10) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.10) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(99, 102, 241, 0.08) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(254, 242, 242, 0.8) 0px, transparent 50%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px -5px rgba(239, 68, 68, 0.15);
+            border-color: rgba(239, 68, 68, 0.4);
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #dc2626 0%, #7c3aed 100%);
+            box-shadow: 0 4px 20px rgba(220, 38, 38, 0.35);
+        }
+        .btn-gradient:hover {
+            box-shadow: 0 6px 25px rgba(220, 38, 38, 0.5);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body class="light-mesh-gradient min-h-screen font-sans text-slate-900 flex flex-col antialiased">
+
+    <!-- Header Navigation -->
+    <header class="bg-white/80 backdrop-blur-lg fixed top-0 w-full z-50 border-b border-slate-200/80">
+        <div class="flex justify-between items-center px-6 md:px-12 h-16 w-full max-w-7xl mx-auto">
+            <a class="flex items-center gap-2.5 group hover:scale-105 transition-transform" href="home.html">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-rose-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-rose-500/20">
+                    <span class="material-symbols-outlined text-xl">build</span>
+                </div>
+                <span class="font-display text-xl font-bold text-slate-900 tracking-tight">ToolVerse</span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-8">
+                <a class="text-rose-600 font-bold text-sm transition-colors" href="home.html#categories">Categories</a>
+                <a class="text-slate-600 hover:text-indigo-600 font-medium text-sm transition-colors" href="pricing.html">Pricing</a>
+                <a class="text-slate-600 hover:text-indigo-600 font-medium text-sm transition-colors" href="api-docs.html">API Docs</a>
+                <a class="text-slate-600 hover:text-indigo-600 font-medium text-sm transition-colors" href="about.html">About Us</a>
+                <a class="text-slate-600 hover:text-indigo-600 font-medium text-sm transition-colors" href="contact.html">Contact</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <a class="hidden sm:block text-slate-600 hover:text-indigo-600 font-medium text-sm px-3 py-2 transition-colors" href="login.html">Sign In</a>
+                <a class="btn-gradient text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition-all shadow-md inline-flex items-center justify-center" href="register.html">Sign Up Free</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Canvas -->
+    <main class="pt-24 pb-20 flex-grow max-w-7xl mx-auto px-6 md:px-12 w-full">
+
+        <!-- Breadcrumb Bar -->
+        <nav class="flex items-center gap-2 text-xs text-slate-500 mb-6">
+            <a href="home.html" class="hover:text-rose-600 transition-colors flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm">home</span> Home
+            </a>
+            <span>/</span>
+            <a href="home.html#categories" class="hover:text-rose-600 transition-colors">Categories</a>
+            <span>/</span>
+            <span class="text-slate-800 font-semibold">Online PDF Tools Studio</span>
+        </nav>
+
+        <!-- Hero Title Banner -->
+        <section class="text-center max-w-3xl mx-auto mb-10">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-100 text-rose-700 border border-rose-200 text-xs font-bold uppercase tracking-wider mb-4 shadow-xs">
+                <span class="material-symbols-outlined text-sm text-rose-600">picture_as_pdf</span>
+                21 Active WASM PDF Tools
+            </div>
+            <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-3">
+                Online <span class="text-transparent bg-clip-text bg-gradient-to-r from-rose-600 via-purple-600 to-indigo-600">PDF Tools</span> Studio
+            </h1>
+            <p class="text-slate-600 text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
+                A highly secure, WASM-powered suite for all your document needs. Edit, compress, merge, and convert entirely within your browser—no uploads required.
+            </p>
+        </section>
+
+        <!-- Interactive WASM PDF Sandbox Card -->
+        <section class="mb-12">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-rose-200 bg-white/95 shadow-xl">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-rose-100 text-rose-600 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-lg">picture_as_pdf</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-slate-900">Instant WASM PDF Quick Compressor</h3>
+                    </div>
+                    <span class="text-xs font-mono text-emerald-600 font-semibold flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> 100% Client-Side Privacy
+                    </span>
+                </div>
+
+                <!-- Dropzone Area -->
+                <div onclick="runPdfTestCompression()" class="border-2 border-dashed border-rose-300 hover:border-rose-500 rounded-2xl p-8 text-center bg-rose-50/40 hover:bg-rose-50 cursor-pointer transition-all mb-4 group">
+                    <div class="w-12 h-12 rounded-2xl bg-white text-rose-600 flex items-center justify-center mx-auto mb-3 shadow-md group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined text-2xl">upload_file</span>
+                    </div>
+                    <h4 class="font-display text-sm font-bold text-slate-900 mb-1">Click to Simulate PDF WASM Compression</h4>
+                    <p class="text-xs text-slate-500 max-w-md mx-auto">Or drag & drop any PDF file to test local in-memory compression ratio.</p>
+                </div>
+
+                <!-- Live Compression Results Box -->
+                <div id="pdfResultDrawer" class="hidden p-4 rounded-2xl bg-slate-900 text-white font-mono text-xs space-y-2 animate-fadeIn">
+                    <div class="flex items-center justify-between text-emerald-400 font-bold">
+                        <span>[WASM COMPRESSION SUCCESS]</span>
+                        <span>Saved 68% Size</span>
+                    </div>
+                    <div class="text-slate-300">Original Size: 4.82 MB ➔ Compressed Size: 1.54 MB</div>
+                    <div class="text-slate-400 text-[10px]">Processing time: 82ms • Memory Heap purged.</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search & Filter Controls -->
+        <section class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
+            <div class="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0">
+                <button onclick="filterTools('all')" id="filter-all" class="filter-btn px-4 py-2 rounded-xl bg-rose-600 text-white font-bold text-xs shadow-md transition-all">All Tools (21)</button>
+                <button onclick="filterTools('converter')" id="filter-converter" class="filter-btn px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-medium text-xs transition-all">Converters</button>
+                <button onclick="filterTools('compressor')" id="filter-compressor" class="filter-btn px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-medium text-xs transition-all">Compressors</button>
+                <button onclick="filterTools('security')" id="filter-security" class="filter-btn px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-medium text-xs transition-all">Edit & Security</button>
+            </div>
+
+            <div class="relative w-full sm:w-72">
+                <input id="toolSearch" oninput="searchTools()" type="text" placeholder="Search 21 PDF tools..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-rose-500/20 focus:border-rose-500 shadow-sm transition-all">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-base">search</span>
+            </div>
+        </section>
+
+        <!-- 21 Tools Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-16" id="toolsGrid">
+
+            <!-- Tool 1 -->
+            <div class="tool-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="security" data-title="merge pdf combine pdfs">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-xl">call_merge</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 font-bold text-[10px] uppercase">WASM Fast</span>
+                    </div>
+                    <h3 class="font-display text-base font-bold text-slate-900 mb-1">Merge PDF</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Combine multiple PDFs and images into a single document seamlessly.</p>
+                </div>
+                <button onclick="launchToolModal('Merge PDF')" class="btn-gradient w-full py-2.5 rounded-xl text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1.5">
+                    <span>Launch Tool</span> <span class="material-symbols-outlined text-sm">open_in_new</span>
+                </button>
+            </div>
+
+            <!-- Tool 2 -->
+            <div class="tool-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="security" data-title="split pdf extract pages">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-xl">call_split</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-700 font-bold text-[10px] uppercase">Local Privacy</span>
+                    </div>
+                    <h3 class="font-display text-base font-bold text-slate-900 mb-1">Split PDF</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Separate individual pages or custom ranges into independent PDF files.</p>
+                </div>
+                <button onclick="launchToolModal('Split PDF')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                    <span>Launch Tool</span> <span class="material-symbols-outlined text-sm">open_in_new</span>
+                </button>
+            </div>
+
+            <!-- Tool 3 -->
+            <div class="tool-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="compressor" data-title="compress pdf shrink size">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-xl">compress</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[10px] uppercase">68% Smaller</span>
+                    </div>
+                    <h3 class="font-display text-base font-bold text-slate-900 mb-1">Compress PDF</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Reduce PDF file sizes dramatically while optimizing DPI for web and email attachments.</p>
+                </div>
+                <button onclick="launchToolModal('Compress PDF')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                    <span>Launch Tool</span> <span class="material-symbols-outlined text-sm">open_in_new</span>
+                </button>
+            </div>
+
+            <!-- Tool 4 -->
+            <div class="tool-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="converter" data-title="pdf to word docx converter">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-xl">description</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 font-bold text-[10px] uppercase">Converter</span>
+                    </div>
+                    <h3 class="font-display text-base font-bold text-slate-900 mb-1">PDF to Word</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Convert PDF files to editable Microsoft Word (.docx) documents with original layout.</p>
+                </div>
+                <button onclick="launchToolModal('PDF to Word')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                    <span>Launch Tool</span> <span class="material-symbols-outlined text-sm">open_in_new</span>
+                </button>
+            </div>
+
+            <!-- Tool 5 -->
+            <div class="tool-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="converter" data-title="pdf to excel xlsx converter">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-teal-100 text-teal-600 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-xl">table_view</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-teal-100 text-teal-700 font-bold text-[10px] uppercase">Converter</span>
+                    </div>
+                    <h3 class="font-display text-base font-bold text-slate-900 mb-1">PDF to Excel</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Extract PDF tables directly into structured Microsoft Excel spreadsheets (.xlsx).</p>
+                </div>
+                <button onclick="launchToolModal('PDF to Excel')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                    <span>Launch Tool</span> <span class="material-symbols-outlined text-sm">open_in_new</span>
+                </button>
+            </div>
+
+            <!-- Tool 6 -->
+            <div class="tool-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="security" data-title="protect pdf encrypt password">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-xl">lock</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 font-bold text-[10px] uppercase">AES-256</span>
+                    </div>
+                    <h3 class="font-display text-base font-bold text-slate-900 mb-1">Protect PDF</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Encrypt your sensitive PDF files with password protection and permissions control.</p>
+                </div>
+                <button onclick="launchToolModal('Protect PDF')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                    <span>Launch Tool</span> <span class="material-symbols-outlined text-sm">open_in_new</span>
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white w-full py-12 border-t border-slate-200/80">
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-8 px-6 md:px-12 max-w-7xl mx-auto">
+            <div class="md:col-span-2 space-y-4">
+                <a class="flex items-center gap-2 font-display text-2xl font-extrabold text-slate-900" href="home.html">
+                    <div class="w-9 h-9 rounded-xl bg-rose-600 text-white flex items-center justify-center shadow-md shadow-rose-500/20">
+                        <span class="material-symbols-outlined text-xl">build</span>
+                    </div>
+                    ToolVerse
+                </a>
+                <p class="text-xs text-slate-500 max-w-sm leading-relaxed">
+                    Building the open toolkit for the modern web. 136+ WASM tools running fast, private, and 100% free inside your browser.
+                </p>
+                <div class="flex items-center gap-3 text-xs text-slate-400 font-mono">
+                    <span class="flex items-center gap-1 text-emerald-600 font-semibold"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> 100% Operational</span>
+                    <span>•</span>
+                    <span>v2.4 Release</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col space-y-3">
+                <h4 class="font-display text-xs font-bold text-slate-900 uppercase tracking-wider mb-1">Product</h4>
+                <a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="all-tools.html">All 136+ Tools</a>
+                <a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="category-text-analysis.html">Text Analysis</a>
+                <a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="category-image-editing.html">Image Editing</a>
+                <a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="category-development.html">Developer Utilities</a>
+            </div>
+
+            <div class="flex flex-col space-y-3">
+                <h4 class="font-display text-xs font-bold text-slate-900 uppercase tracking-wider mb-1">Resources</h4>
+                <a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="api-docs.html">API Documentation</a>
+                <a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="pricing.html">Pricing Plans</a>
+                <a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="about.html">About Us</a>
+                <a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="contact.html">Contact Support</a>
+            </div>
+
+            <div class="flex flex-col space-y-3">
+                <h4 class="font-display text-xs font-bold text-slate-900 uppercase tracking-wider mb-1">Legal</h4>
+                <a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="privacy.html">Privacy Policy</a>
+                <a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="terms.html">Terms of Service</a>
+                <a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="security.html">Security Shield</a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 md:px-12 mt-8 pt-6 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+            <div>© 2026 ToolVerse. Engineered for privacy & speed. All rights reserved.</div>
+            <div class="flex items-center gap-4">
+                <span class="hover:text-indigo-600 cursor-pointer">Privacy</span>
+                <span>•</span>
+                <span class="hover:text-indigo-600 cursor-pointer">Terms</span>
+                <span>•</span>
+                <span class="hover:text-indigo-600 cursor-pointer">Cookies</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-2">
+        <span class="material-symbols-outlined text-base text-emerald-400">check_circle</span>
+        <span id="toastMsg">Tool Loaded</span>
+    </div>
+
+    <script>
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            if (!toast) return;
+            toastMsg.innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        function runPdfTestCompression() {
+            const drawer = document.getElementById('pdfResultDrawer');
+            drawer.classList.remove('hidden');
+            showToast("WASM PDF Compression completed! (Saved 68% Size)");
+        }
+
+        function filterTools(cat) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = "filter-btn px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-medium text-xs transition-all";
+            });
+            document.getElementById(`filter-${cat}`).className = "filter-btn px-4 py-2 rounded-xl bg-rose-600 text-white font-bold text-xs shadow-md transition-all";
+
+            document.querySelectorAll('.tool-card').forEach(card => {
+                if (cat === 'all' || card.dataset.category === cat) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        function searchTools() {
+            const query = document.getElementById('toolSearch').value.toLowerCase().trim();
+            document.querySelectorAll('.tool-card').forEach(card => {
+                const title = card.dataset.title.toLowerCase();
+                if (title.includes(query)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        function launchToolModal(name) {
+            showToast(`Launching ${name} in WASM Sandbox...`);
+        }
+    </script>
+
+</body>
+</html>

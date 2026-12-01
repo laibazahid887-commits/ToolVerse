@@ -1,0 +1,719 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>HTML Viewer & Real-Time Code Playground | ToolVerse</title>
+  <meta name="description"
+    content="Instantly view, test, and render HTML, CSS, and JavaScript code in real-time. Features live URL proxy inspection, responsive viewport testing, and 100% client-side privacy." />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+
+  <!-- Custom Styles -->
+  <link rel="stylesheet" href="styles.css" />
+</head>
+
+<body class="min-h-screen flex flex-col bg-[#F8FAFC] relative selection:bg-indigo-500 selection:text-white">
+
+  <!-- Ambient Background Radial Gradient Blurs -->
+  <div class="ambient-bg"></div>
+
+  <!-- BLOCK 1: GLOBAL NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 glass-nav transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between">
+
+      <!-- Logo -->
+      <div class="flex items-center">
+        <a href="/" class="flex items-center gap-2 group">
+          <div
+            class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 group-hover:scale-105 transition">
+            <i data-lucide="code" class="w-5 h-5"></i>
+          </div>
+          <div>
+            <span
+              class="font-extrabold text-xl tracking-tight bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-800 bg-clip-text text-transparent">
+              ToolVerse
+            </span>
+            <span class="text-[10px] font-bold block text-indigo-600 tracking-wider -mt-1">
+              TIER C DEVELOPER SUITE
+            </span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Global Search Bar (Centered) -->
+      <div class="flex-1 max-w-sm mx-auto hidden sm:flex justify-center">
+        <button id="search-trigger-btn"
+          class="w-full flex items-center justify-between px-4 py-2 rounded-xl glass-input text-slate-400 hover:text-slate-600 hover:border-indigo-300 transition text-sm group">
+          <div class="flex items-center gap-2">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400 group-hover:text-indigo-600 transition"></i>
+            <span>Search 136+ SaaS tools...</span>
+          </div>
+          <kbd
+            class="hidden lg:inline-block px-2 py-0.5 text-xs font-semibold text-slate-500 bg-slate-100 border border-slate-200 rounded-md">
+            Ctrl + K
+          </kbd>
+        </button>
+      </div>
+
+      <!-- Controls, Categories & Auth (Right) -->
+      <div class="flex items-center gap-3">
+        <button id="mobile-search-btn" class="sm:hidden p-2 text-slate-600 hover:bg-slate-100 rounded-lg">
+          <i data-lucide="search" class="w-5 h-5"></i>
+        </button>
+
+        <!-- Category Dropdown -->
+        <div class="relative hidden md:block">
+          <button id="category-dropdown-btn"
+            class="flex items-center gap-2 text-sm font-medium text-slate-700 hover:text-indigo-600 px-3 py-2 rounded-lg hover:bg-slate-100/70 transition">
+            <i data-lucide="layers" class="w-4 h-4 text-indigo-600"></i>
+            <span>Categories</span>
+            <i data-lucide="chevron-down" id="category-chevron" class="w-3.5 h-3.5 transition-transform"></i>
+          </button>
+
+          <div id="category-dropdown-menu"
+            class="hidden absolute right-0 mt-2 w-56 glass-card rounded-xl shadow-xl py-2 border border-slate-200/80 z-50 animate-fadeIn">
+            <a href="#dev"
+              class="block px-4 py-2 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 font-medium transition">Development
+              Tools</a>
+            <a href="#text"
+              class="block px-4 py-2 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 font-medium transition">Text
+              Analysis</a>
+            <a href="#design"
+              class="block px-4 py-2 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 font-medium transition">Design
+              Studio</a>
+            <a href="#images"
+              class="block px-4 py-2 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 font-medium transition">Image
+              Editing</a>
+            <a href="#keywords"
+              class="block px-4 py-2 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 font-medium transition">Keywords
+              Tools</a>
+            <a href="#website"
+              class="block px-4 py-2 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 font-medium transition">Website
+              Mgmt</a>
+            <a href="#domains"
+              class="block px-4 py-2 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 font-medium transition">Domains
+              Tools</a>
+            <a href="#utilities"
+              class="block px-4 py-2 text-sm text-slate-700 hover:bg-indigo-50 hover:text-indigo-600 font-medium transition">Utilities</a>
+          </div>
+        </div>
+
+        <div class="p-2 text-indigo-600 bg-indigo-50/80 rounded-xl border border-indigo-100"
+          title="Active Theme: Glassmorphism Light">
+          <i data-lucide="sun" class="w-4 h-4"></i>
+        </div>
+
+        <div class="flex items-center gap-2 pl-2 border-l border-slate-200">
+          <button
+            class="flex items-center gap-2 px-4 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-semibold text-sm shadow-md shadow-indigo-500/20 hover:opacity-95 transition">
+            <i data-lucide="user-plus" class="w-4 h-4"></i>
+            <span>Sign Up</span>
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN CONTENT -->
+  <main class="flex-1">
+
+    <!-- BLOCK 2: HERO HEADER -->
+    <div class="relative pt-10 pb-8 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center flex flex-col items-center">
+
+      <!-- Breadcrumb Navigation -->
+      <nav class="flex items-center justify-center gap-2 text-xs font-semibold text-slate-500 mb-5">
+        <a href="/" class="hover:text-indigo-600 transition">Home</a>
+        <i data-lucide="chevron-right" class="w-3 h-3 text-slate-400"></i>
+        <a href="#development" class="hover:text-indigo-600 transition">Development</a>
+        <i data-lucide="chevron-right" class="w-3 h-3 text-slate-400"></i>
+        <span class="text-indigo-600 font-bold bg-indigo-50 px-2.5 py-1 rounded-md border border-indigo-100/80">
+          HTML Viewer
+        </span>
+      </nav>
+
+      <!-- Main Title Block -->
+      <div class="flex flex-col items-center gap-3 mb-3">
+        <div
+          class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-600 via-indigo-700 to-violet-700 text-white flex items-center justify-center shadow-xl shadow-indigo-500/25 ring-4 ring-indigo-50">
+          <i data-lucide="code" class="w-7 h-7"></i>
+        </div>
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-extrabold text-slate-900 tracking-tight text-center">
+          HTML Viewer & Real-Time Code Playground
+        </h1>
+        <div class="flex items-center justify-center gap-2 text-xs font-medium text-slate-500 mt-1 flex-wrap">
+          <span class="flex items-center gap-1.5 text-emerald-600 font-bold bg-emerald-50 px-2.5 py-1 rounded-full border border-emerald-200/80">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+            Client WASM Engine v2.4 Active
+          </span>
+          <span class="text-slate-300">•</span>
+          <span class="text-slate-600 font-semibold">Sub-millisecond DOM Sync</span>
+        </div>
+      </div>
+
+      <!-- Description -->
+      <p class="text-slate-600 max-w-2xl text-sm sm:text-base leading-relaxed mt-2 text-center">
+        Instantly view, test, and render HTML code in real-time. Features live URL proxy inspection, responsive viewport testing, and <strong class="text-slate-800">100% zero-history client-side privacy</strong>.
+      </p>
+
+    </div>
+
+    <!-- BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 mb-12">
+
+      <!-- ACTION & INPUT CONTROL BAR (URL FETCH + FILE UPLOAD BUTTON) -->
+      <div class="max-w-4xl mx-auto glass-card rounded-2xl p-4 sm:p-5 mb-8 shadow-lg shadow-indigo-500/5 border border-slate-200/80 transition-all">
+        <div class="flex flex-col md:flex-row items-center gap-3">
+
+          <!-- Fetch Web URL Input -->
+          <form id="fetch-url-form" class="w-full flex flex-col sm:flex-row gap-2.5">
+            <div class="relative flex-1">
+              <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+                <i data-lucide="globe" class="w-4 h-4 text-indigo-500"></i>
+              </div>
+              <input type="text" id="url-input"
+                placeholder="Paste website URL to inspect HTML (e.g. https://example.com)..."
+                class="w-full pl-10 pr-4 py-3 rounded-xl glass-input text-xs sm:text-sm text-slate-800 placeholder-slate-400 font-medium border border-slate-200 focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition bg-white/90" />
+            </div>
+            <button type="submit" id="fetch-url-btn"
+              class="px-6 py-3 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs sm:text-sm flex items-center justify-center gap-2 transition-all duration-200 shrink-0 shadow-md active:scale-95 cursor-pointer">
+              <i data-lucide="eye" id="fetch-btn-icon" class="w-4 h-4"></i>
+              <span id="fetch-btn-text">View HTML</span>
+            </button>
+          </form>
+          <input id="file-input" type="file" accept=".html,.htm,.txt" class="hidden" />
+
+        </div>
+
+        <!-- URL Error Message -->
+        <div id="url-error"
+          class="hidden mt-3 text-xs font-semibold text-red-600 bg-red-50 p-2.5 rounded-xl border border-red-200 flex items-center gap-2 animate-fadeIn">
+          <i data-lucide="alert-circle" class="w-4 h-4 text-red-500 shrink-0"></i>
+          <span id="url-error-text"></span>
+        </div>
+      </div>
+
+      <!-- WORKSPACE MAIN CANVAS -->
+      <div id="workspace-container" class="max-w-4xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-6 relative">
+        <!-- Drag & Drop Visual Overlay -->
+        <div id="drag-drop-overlay"
+          class="hidden absolute inset-0 z-40 bg-indigo-900/60 backdrop-blur-md rounded-2xl flex flex-col items-center justify-center text-white border-2 border-dashed border-white pointer-events-none">
+          <i data-lucide="upload" class="w-12 h-12 mb-2 animate-bounce"></i>
+          <h3 class="text-xl font-extrabold">Drop HTML file to load instantly</h3>
+        </div>
+
+        <!-- FULL-WIDTH CODE EDITOR INPUT PANEL -->
+        <div id="editor-column"
+          class="col-span-12 flex flex-col glass-card rounded-2xl border border-slate-200/80 shadow-md overflow-hidden min-h-[550px]">
+
+          <!-- Editor Header Tabs -->
+          <div
+            class="bg-slate-100/90 border-b border-slate-200/80 px-4 py-2.5 flex items-center justify-between flex-wrap gap-2">
+
+            <div class="flex items-center gap-1">
+              <button id="tab-html"
+                class="px-3 py-1.5 rounded-lg text-xs font-bold flex items-center gap-1.5 transition bg-indigo-600 text-white shadow-xs">
+                <i data-lucide="file-code" class="w-3.5 h-3.5"></i>
+                <span>HTML Code Editor</span>
+                <span id="badge-html" class="text-[10px] opacity-75">(0)</span>
+              </button>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button id="editor-upload-btn"
+                class="flex items-center gap-1 text-xs font-semibold px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 transition border border-indigo-200"
+                title="Upload .html File">
+                <i data-lucide="upload" class="w-3.5 h-3.5"></i>
+                <span>Upload File</span>
+              </button>
+
+              <button id="clear-code-btn"
+                class="text-slate-500 hover:text-red-600 p-1.5 rounded-lg hover:bg-slate-200/60 transition"
+                title="Clear Tab Code">
+                <i data-lucide="rotate-ccw" class="w-4 h-4"></i>
+              </button>
+            </div>
+
+          </div>
+
+          <!-- Code Textarea -->
+          <div class="relative flex-1 bg-slate-900 text-slate-100 font-mono text-xs sm:text-sm p-4 overflow-hidden">
+            <textarea id="code-editor" placeholder="Enter your HTML code here..."
+              class="w-full h-full min-h-[440px] bg-transparent text-slate-100 focus:outline-none resize-none leading-relaxed font-mono"
+              spellcheck="false"></textarea>
+          </div>
+
+          <!-- Editor Footer Stats -->
+          <div
+            class="bg-slate-950 text-slate-400 px-4 py-2 text-[11px] font-mono flex items-center justify-between border-t border-slate-800">
+            <div class="flex items-center gap-4">
+              <span>Lines: <strong id="stat-lines" class="text-slate-200">0</strong></span>
+              <span>Chars: <strong id="stat-chars" class="text-slate-200">0</strong></span>
+            </div>
+            <div class="flex items-center gap-2">
+              <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+              <span>Client Ephemeral Sandbox</span>
+            </div>
+          </div>
+
+        </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+
+      <!-- SECTION 1: 3-STEP ILLUSTRATED GUIDE -->
+      <div class="mb-16">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span
+            class="text-xs font-bold uppercase tracking-wider text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full border border-indigo-100">
+            Simple Workflow
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">
+            How to use HTML Viewer in 3 Simple Steps
+          </h2>
+          <p class="text-slate-600 text-sm mt-2">
+            Instant real-time HTML editing, live rendering, and testing without setting up local dev servers.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div
+            class="glass-card rounded-2xl p-6 relative overflow-hidden group hover:-translate-y-1 transition duration-300 shadow-xs hover:shadow-md">
+            <div class="flex items-center justify-between mb-4">
+              <div
+                class="w-12 h-12 rounded-2xl bg-gradient-to-r from-indigo-500 to-indigo-600 text-white flex items-center justify-center font-bold text-lg shadow-md">
+                <i data-lucide="code-2" class="w-6 h-6"></i>
+              </div>
+              <span class="text-4xl font-extrabold text-slate-200 group-hover:text-indigo-200 transition">01</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Enter or Paste HTML Code</h3>
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">Type or paste your HTML, CSS, and JavaScript
+              code into the multi-tab editor. Alternatively, click "Fetch Live Site HTML" to inspect any external web
+              page URL.</p>
+          </div>
+
+          <div
+            class="glass-card rounded-2xl p-6 relative overflow-hidden group hover:-translate-y-1 transition duration-300 shadow-xs hover:shadow-md">
+            <div class="flex items-center justify-between mb-4">
+              <div
+                class="w-12 h-12 rounded-2xl bg-gradient-to-r from-violet-500 to-violet-600 text-white flex items-center justify-center font-bold text-lg shadow-md">
+                <i data-lucide="eye" class="w-6 h-6"></i>
+              </div>
+              <span class="text-4xl font-extrabold text-slate-200 group-hover:text-indigo-200 transition">02</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Live Real-Time Rendering</h3>
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">Watch your web layout instantly render in the
+              real-time canvas preview. Switch between Desktop, Tablet (768px), and Mobile (375px) viewports
+              effortlessly.</p>
+          </div>
+
+          <div
+            class="glass-card rounded-2xl p-6 relative overflow-hidden group hover:-translate-y-1 transition duration-300 shadow-xs hover:shadow-md">
+            <div class="flex items-center justify-between mb-4">
+              <div
+                class="w-12 h-12 rounded-2xl bg-gradient-to-r from-emerald-500 to-emerald-600 text-white flex items-center justify-center font-bold text-lg shadow-md">
+                <i data-lucide="zap" class="w-6 h-6"></i>
+              </div>
+              <span class="text-4xl font-extrabold text-slate-200 group-hover:text-indigo-200 transition">03</span>
+            </div>
+            <h3 class="text-lg font-bold text-slate-900 mb-2">Copy, Export & Debug</h3>
+            <p class="text-slate-600 text-xs sm:text-sm leading-relaxed">Inspect JS console outputs live, copy the
+              compiled HTML code, or download your standalone `.html` file with zero history saved on servers.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 2: KEY FEATURES & BENEFITS GRID -->
+      <div class="mb-16">
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <span
+            class="text-xs font-bold uppercase tracking-wider text-violet-600 bg-violet-50 px-3 py-1 rounded-full border border-violet-100">
+            Enterprise Grade
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">
+            Key Features & Benefits of HTML Viewer
+          </h2>
+          <p class="text-slate-600 text-sm mt-2">
+            Built for developers, UI designers, and QA testers requiring zero-latency code inspection.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div
+            class="glass-card rounded-2xl p-5 border border-slate-200/80 hover:border-indigo-300 transition shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <div class="p-2.5 rounded-xl bg-indigo-50 text-indigo-600 font-semibold">
+                <i data-lucide="lock" class="w-5 h-5"></i>
+              </div>
+              <span
+                class="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-100">Privacy
+                Shield</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">100% Zero-History Privacy</h3>
+            <p class="text-slate-600 text-xs leading-relaxed">Your code remains completely in local browser memory. No
+              source code, URLs, or files are ever saved, tracked, or sent to server databases.</p>
+          </div>
+
+          <div
+            class="glass-card rounded-2xl p-5 border border-slate-200/80 hover:border-indigo-300 transition shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <div class="p-2.5 rounded-xl bg-indigo-50 text-indigo-600 font-semibold">
+                <i data-lucide="cpu" class="w-5 h-5"></i>
+              </div>
+              <span
+                class="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-100">High
+                Speed</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">Sub-Millisecond WASM Execution</h3>
+            <p class="text-slate-600 text-xs leading-relaxed">Powered by an instant DOM sync engine that updates live
+              results immediately as you type each keystroke.</p>
+          </div>
+
+          <div
+            class="glass-card rounded-2xl p-5 border border-slate-200/80 hover:border-indigo-300 transition shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <div class="p-2.5 rounded-xl bg-indigo-50 text-indigo-600 font-semibold">
+                <i data-lucide="layers" class="w-5 h-5"></i>
+              </div>
+              <span
+                class="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-100">CORS
+                Proxy</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">Web URL Live Fetcher Proxy</h3>
+            <p class="text-slate-600 text-xs leading-relaxed">Safely fetch and inspect live website HTML source code
+              bypassing CORS restrictions via our high-speed Python backend proxy.</p>
+          </div>
+
+          <div
+            class="glass-card rounded-2xl p-5 border border-slate-200/80 hover:border-indigo-300 transition shadow-xs">
+            <div class="flex items-center justify-between mb-3">
+              <div class="p-2.5 rounded-xl bg-indigo-50 text-indigo-600 font-semibold">
+                <i data-lucide="eye" class="w-5 h-5"></i>
+              </div>
+              <span
+                class="text-[10px] font-bold text-indigo-700 bg-indigo-50 px-2 py-0.5 rounded-md border border-indigo-100">Responsive</span>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">Multi-Device Responsive Canvas</h3>
+            <p class="text-slate-600 text-xs leading-relaxed">Simulate mobile (375px), tablet (768px), and desktop
+              (100%) display sizes to ensure your UI works across all devices.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: FREQUENTLY ASKED QUESTIONS ACCORDION -->
+      <div class="max-w-4xl mx-auto">
+        <div class="text-center mb-8">
+          <span
+            class="text-xs font-bold uppercase tracking-wider text-emerald-600 bg-emerald-50 px-3 py-1 rounded-full border border-emerald-100">
+            Got Questions?
+          </span>
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 mt-3">
+            Frequently Asked Questions
+          </h2>
+        </div>
+
+        <div class="space-y-4">
+          <div class="faq-item glass-card rounded-2xl border border-slate-200/80 overflow-hidden transition">
+            <button
+              class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base hover:bg-slate-50/50 transition">
+              <div class="flex items-center gap-3">
+                <i data-lucide="help-circle" class="w-5 h-5 text-indigo-600 shrink-0"></i>
+                <span>Does this HTML Viewer store my source code or history on any server?</span>
+              </div>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 transition-transform"></i>
+            </button>
+            <div
+              class="faq-answer px-6 pb-4 pt-1 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-100">
+              No! Absolutely 0% of your code, input data, or fetched URLs are saved. The HTML Viewer operates strictly
+              in ephemeral browser memory. Once you close or refresh the tab, all local workspace state is completely
+              wiped.
+            </div>
+          </div>
+
+          <div class="faq-item glass-card rounded-2xl border border-slate-200/80 overflow-hidden transition">
+            <button
+              class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base hover:bg-slate-50/50 transition">
+              <div class="flex items-center gap-3">
+                <i data-lucide="help-circle" class="w-5 h-5 text-indigo-600 shrink-0"></i>
+                <span>Can I test custom CSS styles and JavaScript scripts?</span>
+              </div>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 transition-transform"></i>
+            </button>
+            <div
+              class="faq-answer hidden px-6 pb-4 pt-1 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-100">
+              Yes, full CSS and JavaScript execution are supported! You can use the CSS tab to write custom styles and
+              the JavaScript tab to test interactive scripts. The console drawer intercepts and displays all
+              `console.log()` messages in real time.
+            </div>
+          </div>
+
+          <div class="faq-item glass-card rounded-2xl border border-slate-200/80 overflow-hidden transition">
+            <button
+              class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base hover:bg-slate-50/50 transition">
+              <div class="flex items-center gap-3">
+                <i data-lucide="help-circle" class="w-5 h-5 text-indigo-600 shrink-0"></i>
+                <span>How does the Web URL Fetcher work?</span>
+              </div>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 transition-transform"></i>
+            </button>
+            <div
+              class="faq-answer hidden px-6 pb-4 pt-1 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-100">
+              When you enter a website link (e.g., example.com), our Python backend proxy fetches the raw HTML markup
+              without CORS limitations and loads it cleanly into the HTML editor canvas for live inspection.
+            </div>
+          </div>
+
+          <div class="faq-item glass-card rounded-2xl border border-slate-200/80 overflow-hidden transition">
+            <button
+              class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between font-bold text-slate-900 text-sm sm:text-base hover:bg-slate-50/50 transition">
+              <div class="flex items-center gap-3">
+                <i data-lucide="help-circle" class="w-5 h-5 text-indigo-600 shrink-0"></i>
+                <span>Can I download the rendered HTML page to my computer?</span>
+              </div>
+              <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-slate-400 transition-transform"></i>
+            </button>
+            <div
+              class="faq-answer hidden px-6 pb-4 pt-1 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-100">
+              Yes! Click the Download icon on the preview action bar to instantly save your combined HTML, CSS, and
+              JavaScript as a single standalone `.html` file.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- BLOCK 5: RELATED DEVELOPER TOOLS SECTION -->
+    <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+      <div class="flex items-center justify-between mb-8">
+        <div>
+          <span class="text-xs font-bold uppercase tracking-wider text-indigo-600">
+            Explore Developer Suite
+          </span>
+          <h3 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-1">
+            Related Developer Tools
+          </h3>
+        </div>
+        <a href="#all-tools"
+          class="text-xs font-bold text-indigo-600 hover:text-indigo-700 flex items-center gap-1">
+          <span>View All 136 Tools</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </a>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <div
+          class="glass-card rounded-2xl p-5 border border-slate-200/80 hover:border-indigo-300 transition duration-300 group cursor-pointer flex flex-col justify-between shadow-xs hover:shadow-md">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div
+                class="w-10 h-10 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 text-white flex items-center justify-center shadow-md">
+                <i data-lucide="terminal" class="w-5 h-5"></i>
+              </div>
+              <span
+                class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded border border-slate-200/60">Development</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base group-hover:text-indigo-600 transition mb-1">JSON Viewer &
+              Formatter</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">Beautify, validate, and convert raw JSON data into
+              clean interactive tree structures.</p>
+          </div>
+          <div
+            class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600 group-hover:translate-x-1 transition">
+            <span>Try Tool</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+
+        <div
+          class="glass-card rounded-2xl p-5 border border-slate-200/80 hover:border-indigo-300 transition duration-300 group cursor-pointer flex flex-col justify-between shadow-xs hover:shadow-md">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div
+                class="w-10 h-10 rounded-xl bg-gradient-to-r from-violet-500 to-indigo-600 text-white flex items-center justify-center shadow-md">
+                <i data-lucide="code" class="w-5 h-5"></i>
+              </div>
+              <span
+                class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded border border-slate-200/60">Development</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base group-hover:text-indigo-600 transition mb-1">CSS Minifier &
+              Beautifier</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">Compress CSS stylesheets by 60% or reformat messy
+              selectors with 1-click.</p>
+          </div>
+          <div
+            class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600 group-hover:translate-x-1 transition">
+            <span>Try Tool</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+
+        <div
+          class="glass-card rounded-2xl p-5 border border-slate-200/80 hover:border-indigo-300 transition duration-300 group cursor-pointer flex flex-col justify-between shadow-xs hover:shadow-md">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div
+                class="w-10 h-10 rounded-xl bg-gradient-to-r from-blue-500 to-cyan-600 text-white flex items-center justify-center shadow-md">
+                <i data-lucide="file-text" class="w-5 h-5"></i>
+              </div>
+              <span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded border border-slate-200/60">Text
+                Analysis</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base group-hover:text-indigo-600 transition mb-1">Markdown Live
+              Previewer</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">Write GitHub-flavored markdown with real-time HTML
+              side-by-side preview.</p>
+          </div>
+          <div
+            class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600 group-hover:translate-x-1 transition">
+            <span>Try Tool</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+
+        <div
+          class="glass-card rounded-2xl p-5 border border-slate-200/80 hover:border-indigo-300 transition duration-300 group cursor-pointer flex flex-col justify-between shadow-xs hover:shadow-md">
+          <div>
+            <div class="flex items-center justify-between mb-3">
+              <div
+                class="w-10 h-10 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 text-white flex items-center justify-center shadow-md">
+                <i data-lucide="image" class="w-5 h-5"></i>
+              </div>
+              <span class="text-[10px] font-bold text-slate-500 bg-slate-100 px-2 py-0.5 rounded border border-slate-200/60">Design
+                Studio</span>
+            </div>
+            <h4 class="font-bold text-slate-900 text-base group-hover:text-indigo-600 transition mb-1">SVG Optimizer &
+              Cleaner</h4>
+            <p class="text-xs text-slate-500 leading-relaxed">Remove unnecessary SVG metadata, minify paths, and
+              view vector illustrations.</p>
+          </div>
+          <div
+            class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600 group-hover:translate-x-1 transition">
+            <span>Try Tool</span>
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 6: GLOBAL FOOTER -->
+    <footer class="bg-transparent text-slate-600 pt-10 pb-8 border-t border-slate-200/80">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+
+        <!-- MULTI-COLUMN GLOBAL FOOTER -->
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-8 pb-12 border-b border-slate-200/80 text-sm">
+          <div class="md:col-span-2 space-y-4">
+            <div class="flex items-center gap-2">
+              <div
+                class="w-8 h-8 rounded-lg bg-gradient-to-r from-indigo-500 to-violet-600 flex items-center justify-center text-white font-bold">
+                <i data-lucide="code" class="w-4 h-4"></i>
+              </div>
+              <span class="font-extrabold text-lg text-slate-900">ToolVerse</span>
+            </div>
+            <p class="text-xs text-slate-500 leading-relaxed max-w-sm">
+              Universal Tier C Developer Suite providing fast, privacy-focused, 100% client-side web tools. Zero server
+              history or tracking.
+            </p>
+            <div
+              class="flex items-center gap-2 text-xs text-emerald-700 font-semibold bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200/80 w-fit">
+              <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+              <span>100% Client Memory Privacy Policy</span>
+            </div>
+          </div>
+
+          <div>
+            <h5 class="font-bold text-slate-900 mb-3 text-xs uppercase tracking-wider">Categories</h5>
+            <ul class="space-y-2 text-xs text-slate-500">
+              <li><a href="#dev" class="hover:text-indigo-600 transition">Development Tools</a></li>
+              <li><a href="#text" class="hover:text-indigo-600 transition">Text Analysis</a></li>
+              <li><a href="#design" class="hover:text-indigo-600 transition">Design Studio</a></li>
+              <li><a href="#images" class="hover:text-indigo-600 transition">Image Editing</a></li>
+              <li><a href="#utilities" class="hover:text-indigo-600 transition">Utilities</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h5 class="font-bold text-slate-900 mb-3 text-xs uppercase tracking-wider">Popular Tools</h5>
+            <ul class="space-y-2 text-xs text-slate-500">
+              <li><a href="#html" class="text-indigo-600 font-bold">HTML Viewer</a></li>
+              <li><a href="#json" class="hover:text-indigo-600 transition">JSON Formatter</a></li>
+              <li><a href="#css" class="hover:text-indigo-600 transition">CSS Minifier</a></li>
+              <li><a href="#markdown" class="hover:text-indigo-600 transition">Markdown Editor</a></li>
+              <li><a href="#meta" class="hover:text-indigo-600 transition">Meta Tag Generator</a></li>
+            </ul>
+          </div>
+
+          <div>
+            <h5 class="font-bold text-slate-900 mb-3 text-xs uppercase tracking-wider">Privacy & Legal</h5>
+            <ul class="space-y-2 text-xs text-slate-500">
+              <li><a href="#privacy" class="hover:text-indigo-600 transition">Zero Storage Policy</a></li>
+              <li><a href="#terms" class="hover:text-indigo-600 transition">Terms of Service</a></li>
+              <li><a href="#security" class="hover:text-indigo-600 transition">WASM Security</a></li>
+              <li><a href="#api" class="hover:text-indigo-600 transition">Python Proxy API</a></li>
+            </ul>
+          </div>
+        </div>
+
+        <!-- Bottom Copyright -->
+        <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+          <p>© 2026 ToolVerse Tier C Suite. All rights reserved.</p>
+          <div class="flex items-center gap-1">
+            <span>Crafted with</span>
+            <i data-lucide="heart" class="w-3.5 h-3.5 text-red-500 fill-current"></i>
+            <span>for Developers & Creators worldwide</span>
+          </div>
+        </div>
+
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- SEARCH MODAL -->
+  <div id="search-modal"
+    class="hidden fixed inset-0 z-50 flex items-start justify-center pt-20 px-4 bg-slate-900/40 backdrop-blur-md animate-fadeIn">
+    <div class="w-full max-w-2xl glass-card rounded-2xl shadow-2xl border border-slate-200/80 overflow-hidden">
+      <!-- Search Header -->
+      <div class="flex items-center px-4 py-3 border-b border-slate-200/80">
+        <i data-lucide="search" class="w-5 h-5 text-indigo-600 mr-3"></i>
+        <input type="text" id="search-input" placeholder="Search 136+ SaaS tools... (e.g. HTML, JSON, CSS)"
+          class="w-full bg-transparent text-slate-800 placeholder-slate-400 font-medium focus:outline-none text-lg" />
+        <button id="close-search-btn"
+          class="p-1 text-slate-400 hover:text-slate-600 rounded-lg hover:bg-slate-100 transition">
+          <i data-lucide="x" class="w-5 h-5"></i>
+        </button>
+      </div>
+
+      <!-- Results List -->
+      <div id="search-results-list" class="max-h-96 overflow-y-auto p-3 space-y-1">
+        <!-- Dynamically rendered -->
+      </div>
+
+      <!-- Footer Hint -->
+      <div
+        class="bg-slate-50/80 px-4 py-2 text-xs text-slate-500 border-t border-slate-200/60 flex justify-between items-center">
+        <span>Press <kbd class="px-1.5 py-0.5 bg-white border rounded shadow-xs text-slate-600">Esc</kbd> to
+          close</span>
+        <span>Tip: Use <kbd class="px-1.5 py-0.5 bg-white border rounded shadow-xs text-slate-600">Ctrl+K</kbd> anywhere
+          to trigger</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Application Logic -->
+  <script src="app.js"></script>
+</body>
+
+</html>

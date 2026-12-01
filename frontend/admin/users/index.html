@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Website Users & Subscribers — ToolVerse Admin{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    {% include "admin/components/users/header_actions.html" %}
+    {% include "admin/components/users/kpi_cards.html" %}
+    {% include "admin/components/users/users_table.html" %}
+</div>
+
+{% include "admin/components/users/user_modals.html" %}
+{% endblock %}
+
+{% block extra_scripts %}
+{% include "admin/components/users/users_scripts.html" %}
+{% endblock %}

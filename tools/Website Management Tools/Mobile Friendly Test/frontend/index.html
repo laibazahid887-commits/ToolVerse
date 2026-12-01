@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en" class="h-full bg-[#F8FAFC]">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mobile Friendly Test - ToolVerse</title>
+  <meta name="description" content="Deep-scan your web page responsiveness and live mobile viewport performance. 100% Free real-time mobile friendliness audit engine.">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Plus Jakarta Sans, Inter, JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Lucide Icons CDN -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  <!-- Custom Glassmorphism & Typography Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body class="min-h-full font-sans antialiased text-slate-800 bg-[#F8FAFC] flex flex-col relative overflow-x-hidden selection:bg-indigo-500 selection:text-white">
+
+  <!-- Ambient Radial Gradient Background Blurs -->
+  <div class="fixed top-0 left-1/4 w-[600px] h-[600px] bg-indigo-200/40 rounded-full blur-[140px] pointer-events-none -z-10"></div>
+  <div class="fixed top-1/3 right-10 w-[500px] h-[500px] bg-violet-200/35 rounded-full blur-[140px] pointer-events-none -z-10"></div>
+  <div class="fixed bottom-10 left-10 w-[500px] h-[500px] bg-purple-200/30 rounded-full blur-[140px] pointer-events-none -z-10"></div>
+
+  <!-- BLOCK 1: GLOBAL NAVIGATION HEADER -->
+  <header class="sticky top-0 z-40 bg-white/85 backdrop-blur-md border-b border-slate-200/80 shadow-xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      
+      <!-- Left: Logo -->
+      <a href="#" class="flex items-center gap-3 group">
+        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-indigo-700 to-violet-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/25 group-hover:scale-105 transition-transform duration-200">
+          <i data-lucide="code-2" class="w-5.5 h-5.5"></i>
+        </div>
+        <div>
+          <span class="font-black text-lg text-slate-900 tracking-tight block leading-none font-heading">ToolVerse</span>
+          <span class="text-[9px] font-extrabold text-indigo-600 tracking-widest uppercase font-mono mt-1 block">TIER C DEVELOPER SUITE</span>
+        </div>
+      </a>
+
+      <!-- Center: Pill Search Bar (ctrl + k) -->
+      <div class="hidden sm:flex items-center flex-1 max-w-md mx-4">
+        <button id="search-modal-trigger" class="w-full flex items-center justify-between px-4 py-2 bg-slate-50/90 hover:bg-slate-100 border border-slate-200/90 rounded-full text-xs text-slate-500 transition shadow-inner">
+          <span class="flex items-center gap-2">
+            <i data-lucide="search" class="w-4 h-4 text-slate-400"></i>
+            <span>Search 136+ SaaS tools...</span>
+          </span>
+          <kbd class="px-2 py-0.5 text-[10px] font-bold bg-slate-100 text-slate-500 border border-slate-200 rounded-md font-mono">ctrl + k</kbd>
+        </button>
+      </div>
+
+      <!-- Right: Controls -->
+      <div class="flex items-center gap-2.5">
+        <!-- Categories dropdown -->
+        <button class="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold text-slate-700 hover:text-slate-900 hover:bg-slate-100/80 transition">
+          <i data-lucide="layers" class="w-4 h-4 text-indigo-600"></i>
+          <span>Categories</span>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400"></i>
+        </button>
+
+        <!-- Theme Switcher (Sun icon) -->
+        <button class="w-9 h-9 rounded-xl bg-indigo-50/80 hover:bg-indigo-100 border border-indigo-100 text-indigo-600 flex items-center justify-center transition cursor-pointer">
+          <i data-lucide="sun" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Vertical Divider -->
+        <div class="h-5 w-px bg-slate-200 mx-0.5"></div>
+
+        <!-- Sign Up CTA Button -->
+        <a href="#" class="flex items-center gap-1.5 px-5 py-2 bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 text-white text-xs font-bold rounded-full shadow-md shadow-indigo-500/25 transition duration-200 hover:scale-[1.02]">
+          <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+          <span>Sign Up</span>
+        </a>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- MAIN WRAPPER -->
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 space-y-12">
+
+    <!-- BLOCK 2: TOOL HERO HEADER -->
+    <section class="text-center max-w-3xl mx-auto space-y-4 pt-2">
+      <!-- Breadcrumb -->
+      <nav class="flex items-center justify-center gap-2 text-xs font-semibold text-slate-400">
+        <a href="#" class="hover:text-indigo-600 transition">Home</a>
+        <i data-lucide="chevron-right" class="w-3 h-3 text-slate-300"></i>
+        <a href="#" class="hover:text-indigo-600 transition">Website Audit</a>
+        <i data-lucide="chevron-right" class="w-3 h-3 text-slate-300"></i>
+        <span class="text-slate-700 font-bold">Mobile Friendly Test</span>
+      </nav>
+
+      <!-- Tool Title & Subtitle -->
+      <div class="space-y-2">
+        <h1 class="text-3xl sm:text-5xl font-black text-slate-900 tracking-tight flex items-center justify-center gap-3 font-heading">
+          <div class="w-11 h-11 rounded-2xl bg-gradient-to-br from-indigo-500 to-violet-600 text-white flex items-center justify-center shadow-lg shadow-indigo-500/30">
+            <i data-lucide="smartphone" class="w-6 h-6"></i>
+          </div>
+          <span>Mobile Friendly <span class="gradient-text">Test</span></span>
+        </h1>
+        <p class="text-sm sm:text-base text-slate-600 font-medium max-w-xl mx-auto leading-relaxed">
+          Deep-scan your web page responsiveness, mobile viewport tags, and live smartphone performance in seconds.
+        </p>
+      </div>
+    </section>
+
+    <!-- BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS (PRIMARY ACTION AREA) -->
+    <section class="space-y-8">
+
+      <!-- INPUT PANEL CARD -->
+      <div class="bg-white/85 backdrop-blur-md rounded-2xl border border-slate-200/80 shadow-xl shadow-slate-200/50 p-6 sm:p-8 space-y-6">
+        
+        <div class="border-b border-slate-100 pb-4">
+          <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2 font-heading">
+            <i data-lucide="globe" class="w-5 h-5 text-indigo-600"></i>
+            <span>Target Website URL</span>
+          </h2>
+          <p class="text-xs text-slate-500 font-medium">Enter any public website URL to run live responsiveness audit</p>
+        </div>
+
+        <!-- Audit Form -->
+        <form id="audit-form" class="space-y-4">
+          <div class="relative flex-1 w-full">
+            <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"></i>
+            <input
+              type="text"
+              id="url-input"
+              placeholder="https://example.com"
+              class="w-full pl-12 pr-10 py-3.5 bg-slate-50/80 hover:bg-white focus:bg-white border border-slate-300 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-600/10 rounded-xl text-sm sm:text-base text-slate-900 font-medium transition duration-200 outline-none shadow-inner font-mono"
+              required
+            />
+            <button
+              type="button"
+              id="clear-input-btn"
+              class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/80 transition hidden cursor-pointer"
+              title="Clear input"
+            >
+              <i data-lucide="x" class="w-4 h-4"></i>
+            </button>
+          </div>
+
+          <!-- ACTION TRIGGER BAR -->
+          <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+            <button
+              type="submit"
+              id="submit-btn"
+              class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-indigo-600 via-indigo-700 to-violet-600 hover:from-indigo-700 hover:to-violet-700 active:scale-[0.99] text-white font-black text-sm sm:text-base rounded-xl shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition duration-200 flex items-center justify-center gap-2.5 cursor-pointer font-heading tracking-wide"
+            >
+              <span id="btn-text">Process Audit Engine</span>
+              <i data-lucide="arrow-right" id="btn-icon" class="w-5 h-5"></i>
+            </button>
+            <button
+              type="button"
+              id="clear-btn"
+              class="w-full sm:w-auto px-6 py-4 bg-slate-100 hover:bg-slate-200 active:scale-[0.99] text-slate-700 font-bold text-sm sm:text-base rounded-xl border border-slate-200 transition duration-200 flex items-center justify-center gap-2 cursor-pointer font-heading"
+            >
+              <i data-lucide="rotate-ccw" class="w-4 h-4 text-slate-500"></i>
+              <span>Clear</span>
+            </button>
+          </div>
+        </form>
+
+      </div>
+
+      <!-- OUTPUT PANEL (DYNAMIC RESULTS) -->
+      <div id="results-container" class="space-y-8 hidden animate-in fade-in duration-300">
+
+        <!-- Instant Result Action Header -->
+        <div class="bg-white/85 backdrop-blur-md rounded-2xl border border-slate-200/80 p-4 sm:p-6 flex items-center justify-between gap-4 shadow-sm">
+          <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center shrink-0">
+              <i data-lucide="sparkles" class="w-5 h-5"></i>
+            </div>
+            <div>
+              <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block font-mono">Audit Complete</span>
+              <span id="analyzed-url-text" class="text-sm font-black text-slate-900 truncate max-w-md block font-mono"></span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Scores & Status Cards -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+
+          <!-- Page Speed Circular Gauge -->
+          <div class="bg-white/85 backdrop-blur-md rounded-2xl border border-slate-200/80 shadow-md p-6 flex flex-col items-center justify-center text-center">
+            <div class="relative flex items-center justify-center">
+              <svg class="w-36 h-36 transform -rotate-90">
+                <circle cx="72" cy="72" r="56" stroke="currentColor" stroke-width="12" class="text-slate-100" fill="transparent" />
+                <circle id="speed-gauge-circle" cx="72" cy="72" r="56" stroke="currentColor" stroke-width="12" class="text-indigo-600 transition-all duration-1000 ease-out" stroke-dasharray="351.8" stroke-dashoffset="351.8" stroke-linecap="round" fill="transparent" />
+              </svg>
+              <div class="absolute inset-0 flex flex-col items-center justify-center">
+                <span id="speed-score-val" class="text-3xl font-black text-slate-900 tracking-tight font-heading">0</span>
+                <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest font-mono">/ 100</span>
+              </div>
+            </div>
+            <span class="text-sm font-extrabold text-slate-900 mt-3 font-heading">Page Speed Score</span>
+            <span id="speed-sublabel" class="text-xs font-semibold text-slate-500 mt-0.5">Moderate Load</span>
+          </div>
+
+          <!-- Mobile Friendliness Status & Mobile Score -->
+          <div class="md:col-span-2 bg-white/85 backdrop-blur-md rounded-2xl border border-slate-200/80 shadow-md p-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+            
+            <div class="flex items-center gap-4">
+              <div id="status-icon-box" class="w-16 h-16 rounded-2xl flex items-center justify-center shrink-0 border bg-emerald-50 text-emerald-600 border-emerald-200">
+                <i data-lucide="smartphone" class="w-8 h-8"></i>
+              </div>
+
+              <div>
+                <h3 class="text-lg font-black text-slate-900 font-heading">
+                  Is your page mobile friendly?
+                </h3>
+                <div class="mt-1 flex items-center gap-2">
+                  <span id="status-badge" class="inline-flex items-center gap-1 text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+                    <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                    <span>YES! Page is mobile friendly</span>
+                  </span>
+                </div>
+                <p class="mt-2 text-xs text-slate-500 leading-relaxed max-w-sm">
+                  Passed mobile viewport & responsive grid checks.
+                </p>
+              </div>
+            </div>
+
+            <!-- Mobile Score Circular Meter -->
+            <div class="shrink-0 flex flex-col items-center justify-center text-center">
+              <div class="relative flex items-center justify-center">
+                <svg class="w-36 h-36 transform -rotate-90">
+                  <circle cx="72" cy="72" r="56" stroke="currentColor" stroke-width="12" class="text-slate-100" fill="transparent" />
+                  <circle id="mobile-gauge-circle" cx="72" cy="72" r="56" stroke="currentColor" stroke-width="12" class="text-emerald-500 transition-all duration-1000 ease-out" stroke-dasharray="351.8" stroke-dashoffset="351.8" stroke-linecap="round" fill="transparent" />
+                </svg>
+                <div class="absolute inset-0 flex flex-col items-center justify-center">
+                  <span id="mobile-score-val" class="text-3xl font-black text-slate-900 tracking-tight font-heading">0</span>
+                  <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest font-mono">/ 100</span>
+                </div>
+              </div>
+              <span class="text-sm font-extrabold text-slate-900 mt-3 font-heading">Mobile Score</span>
+              <span id="mobile-sublabel" class="text-xs font-semibold text-slate-500 mt-0.5">Passed Audit</span>
+            </div>
+
+          </div>
+
+        </div>
+
+        <!-- Mobile Smartphone Viewport Simulator -->
+        <div class="bg-white/85 backdrop-blur-md rounded-2xl border border-slate-200/80 shadow-md p-6 space-y-6">
+          <div class="border-b border-slate-200 pb-4 text-center">
+            <h3 class="text-lg font-extrabold text-slate-900 tracking-tight font-heading">
+              Interactive Smartphone Preview
+            </h3>
+            <p class="text-xs text-slate-500 mt-0.5">Live viewport rendering simulator</p>
+          </div>
+
+          <div class="flex flex-col items-center w-full">
+            <!-- Device Switcher Bar -->
+            <div class="flex flex-wrap items-center justify-between w-full max-w-2xl mb-4 px-4 py-2 bg-slate-100/80 rounded-xl border border-slate-200 gap-2">
+              <div class="flex items-center gap-2">
+                <span class="text-xs font-bold text-slate-600 uppercase tracking-wider font-mono">Device Mode:</span>
+                <div class="flex items-center bg-white p-1 rounded-lg border border-slate-200 shadow-2xs">
+                  <button id="btn-iphone" class="device-btn flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-md active bg-slate-900 text-white cursor-default">
+                    <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                    <span>Mobile (375px)</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="flex items-center gap-1">
+                <button id="refresh-frame-btn" class="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-200 rounded-lg transition" title="Reload Preview">
+                  <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+                </button>
+                <a id="external-preview-link" href="#" target="_blank" rel="noopener noreferrer" class="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-200 rounded-lg transition" title="Open in new tab">
+                  <i data-lucide="external-link" class="w-4 h-4"></i>
+                </a>
+              </div>
+            </div>
+
+            <!-- Smartphone Shell Mockup -->
+            <div id="device-frame-shell" class="relative bg-slate-900 p-3 sm:p-4 rounded-[40px] shadow-2xl border-4 border-slate-300 w-[375px] h-[640px] max-w-full transition-all duration-300">
+              <!-- Top Speaker & Notch -->
+              <div class="absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center gap-2 w-28 h-3.5 bg-slate-900 rounded-b-xl border-t-0">
+                <div class="w-8 h-1 bg-slate-800 rounded-full"></div>
+                <div class="w-2 h-2 bg-slate-800 rounded-full"></div>
+              </div>
+
+              <!-- Screen Container -->
+              <div class="relative w-full h-full bg-white rounded-[28px] overflow-hidden border border-slate-800 flex flex-col">
+                <div class="bg-slate-100 border-b border-slate-200 px-3 py-2 flex items-center justify-between text-xs text-slate-600">
+                  <div class="flex items-center gap-1.5 truncate max-w-[85%] bg-white px-2 py-0.5 rounded border border-slate-200 font-mono">
+                    <i data-lucide="lock" class="w-3 h-3 text-emerald-600 shrink-0"></i>
+                    <span id="frame-address-url" class="truncate text-[11px] text-slate-800 font-medium"></span>
+                  </div>
+                  <span id="frame-width-indicator" class="text-[10px] font-bold text-slate-400 uppercase font-mono">375px</span>
+                </div>
+
+                <div class="relative flex-1 bg-slate-50">
+                  <iframe id="mobile-iframe" src="about:blank" class="w-full h-full border-0" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+                </div>
+
+                <!-- Bottom Home Indicator Bar -->
+                <div class="bg-slate-100 py-1.5 flex justify-center">
+                  <div class="w-24 h-1 bg-slate-400 rounded-full"></div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Diagnostic Audit Checks -->
+        <div class="bg-white/85 backdrop-blur-md rounded-2xl border border-slate-200/80 shadow-md p-6 space-y-4">
+          <h3 class="text-base font-extrabold text-slate-900 tracking-tight flex items-center gap-2 border-b border-slate-100 pb-3 font-heading">
+            <i data-lucide="shield-check" class="w-5 h-5 text-indigo-600"></i>
+            <span>Detailed Audit Diagnostic Checks</span>
+          </h3>
+
+          <div id="diagnostics-list" class="divide-y divide-slate-100">
+            <!-- Rendered via JS -->
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION (BELOW THE FOLD) -->
+    <section class="space-y-12 pt-8 border-t border-slate-200/80">
+      
+      <!-- Section 1: How to use in 3 Simple Steps -->
+      <div class="space-y-6">
+        <div class="text-center max-w-xl mx-auto">
+          <h2 class="text-2xl font-black text-slate-900 tracking-tight font-heading">How to use Mobile Friendly Test in 3 Simple Steps</h2>
+          <p class="text-xs text-slate-500 mt-1">Get instant mobile scores and interactive previews in under 3 seconds</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="bg-white/85 backdrop-blur-md rounded-2xl border border-slate-200/80 p-6 space-y-3 relative overflow-hidden group hover:shadow-md transition">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 font-black text-base flex items-center justify-center font-heading">1</div>
+            <h3 class="font-extrabold text-slate-900 text-base font-heading">Paste Target URL</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">Enter any website address into the search input box above and click process.</p>
+          </div>
+
+          <div class="bg-white/85 backdrop-blur-md rounded-2xl border border-slate-200/80 p-6 space-y-3 relative overflow-hidden group hover:shadow-md transition">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 font-black text-base flex items-center justify-center font-heading">2</div>
+            <h3 class="font-extrabold text-slate-900 text-base font-heading">Run Real-Time Audit</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">Our Python engine inspects viewport meta tags, HTTPS encryption, and touch spacing.</p>
+          </div>
+
+          <div class="bg-white/85 backdrop-blur-md rounded-2xl border border-slate-200/80 p-6 space-y-3 relative overflow-hidden group hover:shadow-md transition">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 font-black text-base flex items-center justify-center font-heading">3</div>
+            <h3 class="font-extrabold text-slate-900 text-base font-heading">Inspect Scores & Frame</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">View circular scores and test your site directly inside iPhone, Android & Tablet mockups.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 2: Key Features Grid -->
+      <div class="space-y-6">
+        <div class="text-center max-w-xl mx-auto">
+          <h2 class="text-2xl font-black text-slate-900 tracking-tight font-heading">Key Features & Benefits</h2>
+          <p class="text-xs text-slate-500 mt-1">Built for SEO specialists, web developers, and site owners</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white/85 backdrop-blur-md rounded-2xl border border-slate-200/80 p-5 space-y-2">
+            <div class="w-9 h-9 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center">
+              <i data-lucide="smartphone" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-extrabold text-slate-900 text-sm font-heading">Viewport Tag Analysis</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">Validates <code class="bg-slate-100 px-1 rounded text-indigo-700 font-mono">width=device-width</code> tags.</p>
+          </div>
+
+          <div class="bg-white/85 backdrop-blur-md rounded-2xl border border-slate-200/80 p-5 space-y-2">
+            <div class="w-9 h-9 rounded-lg bg-violet-50 text-violet-600 flex items-center justify-center">
+              <i data-lucide="zap" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-extrabold text-slate-900 text-sm font-heading">Fast Python Engine</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">Executes audits in 200ms using async HTTPX & BeautifulSoup.</p>
+          </div>
+
+          <div class="bg-white/85 backdrop-blur-md rounded-2xl border border-slate-200/80 p-5 space-y-2">
+            <div class="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+              <i data-lucide="shield-check" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-extrabold text-slate-900 text-sm font-heading">HTTPS Security Check</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">Checks SSL encryption to prevent mobile browser warnings.</p>
+          </div>
+
+          <div class="bg-white/85 backdrop-blur-md rounded-2xl border border-slate-200/80 p-5 space-y-2">
+            <div class="w-9 h-9 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+              <i data-lucide="devices" class="w-5 h-5"></i>
+            </div>
+            <h3 class="font-extrabold text-slate-900 text-sm font-heading">Multi-Device Preview</h3>
+            <p class="text-xs text-slate-500 leading-relaxed">Switch between 375px, 412px, and 640px live viewports.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Section 3: Frequently Asked Questions (Accordion View) -->
+      <div class="space-y-6 max-w-3xl mx-auto">
+        <div class="text-center">
+          <h2 class="text-2xl font-black text-slate-900 tracking-tight font-heading">Frequently Asked Questions</h2>
+          <p class="text-xs text-slate-500 mt-1">Everything you need to know about mobile audit scores</p>
+        </div>
+
+        <div class="space-y-3">
+          <div class="bg-white/85 backdrop-blur-md rounded-2xl border border-slate-200/80 overflow-hidden">
+            <button class="faq-toggle w-full p-4 text-left font-extrabold text-sm text-slate-900 flex items-center justify-between gap-2 hover:bg-slate-50 transition cursor-pointer font-heading">
+              <span>Why is mobile friendliness critical for SEO?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-answer px-4 pb-4 text-xs text-slate-500 leading-relaxed hidden">
+              Google uses mobile-first indexing. If your website is not responsive or lacks proper mobile viewport tags, your search ranking positions will decrease significantly.
+            </div>
+          </div>
+
+          <div class="bg-white/85 backdrop-blur-md rounded-2xl border border-slate-200/80 overflow-hidden">
+            <button class="faq-toggle w-full p-4 text-left font-extrabold text-sm text-slate-900 flex items-center justify-between gap-2 hover:bg-slate-50 transition cursor-pointer font-heading">
+              <span>What score should my website achieve?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-answer px-4 pb-4 text-xs text-slate-500 leading-relaxed hidden">
+              A score of 70% or higher is considered Mobile Friendly. Scores above 85% mean optimal tap target spacing, fast load speeds, and fluid grid layouts.
+            </div>
+          </div>
+
+          <div class="bg-white/85 backdrop-blur-md rounded-2xl border border-slate-200/80 overflow-hidden">
+            <button class="faq-toggle w-full p-4 text-left font-extrabold text-sm text-slate-900 flex items-center justify-between gap-2 hover:bg-slate-50 transition cursor-pointer font-heading">
+              <span>Is my input URL or data stored on servers?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-answer px-4 pb-4 text-xs text-slate-500 leading-relaxed hidden">
+              No. We follow a strict zero-storage privacy policy. Audit calculations are processed in memory and results are stored locally in your browser.
+            </div>
+          </div>
+
+          <div class="bg-white/85 backdrop-blur-md rounded-2xl border border-slate-200/80 overflow-hidden">
+            <button class="faq-toggle w-full p-4 text-left font-extrabold text-sm text-slate-900 flex items-center justify-between gap-2 hover:bg-slate-50 transition cursor-pointer font-heading">
+              <span>Can I test localhost or staging websites?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-answer px-4 pb-4 text-xs text-slate-500 leading-relaxed hidden">
+              Yes, our Python backend can reach public URLs as well as local network endpoints accessible from your environment.
+            </div>
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- BLOCK 5: RELATED TOOLS CAROUSEL & FOOTER -->
+    <section class="space-y-8 pt-8 border-t border-slate-200/80">
+      
+      <!-- Related Tools Header -->
+      <div class="flex items-center justify-between">
+        <div>
+          <h2 class="text-xl font-black text-slate-900 tracking-tight font-heading">Related Audit & SEO Tools</h2>
+          <p class="text-xs text-slate-500">More tools from the Website Audit Category</p>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <button id="carousel-prev" class="p-2 bg-white border border-slate-200 rounded-xl text-slate-600 hover:bg-slate-100 transition shadow-2xs cursor-pointer">
+            <i data-lucide="arrow-left" class="w-4 h-4"></i>
+          </button>
+          <button id="carousel-next" class="p-2 bg-white border border-slate-200 rounded-xl text-slate-600 hover:bg-slate-100 transition shadow-2xs cursor-pointer">
+            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Horizontal Scrolling Tool Cards Carousel -->
+      <div id="tools-carousel" class="flex gap-6 overflow-x-auto pb-4 scroll-smooth snap-x">
+        
+        <!-- Card 1 -->
+        <div class="min-w-[280px] bg-white/85 backdrop-blur-md rounded-2xl border border-slate-200/80 p-5 space-y-3 snap-start hover:shadow-md transition">
+          <div class="w-9 h-9 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center">
+            <i data-lucide="gauge" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-extrabold text-slate-900 text-sm font-heading">Page Speed Test</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">Measure Core Web Vitals, LCP, CLS, and TTFB scores.</p>
+          <a href="#" class="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 hover:text-indigo-700">Open Tool <i data-lucide="arrow-right" class="w-3 h-3"></i></a>
+        </div>
+
+        <!-- Card 2 -->
+        <div class="min-w-[280px] bg-white/85 backdrop-blur-md rounded-2xl border border-slate-200/80 p-5 space-y-3 snap-start hover:shadow-md transition">
+          <div class="w-9 h-9 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center">
+            <i data-lucide="lock" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-extrabold text-slate-900 text-sm font-heading">SSL Certificate Checker</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">Verify HTTPS certificate validity, issuer, and expiration date.</p>
+          <a href="#" class="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 hover:text-indigo-700">Open Tool <i data-lucide="arrow-right" class="w-3 h-3"></i></a>
+        </div>
+
+        <!-- Card 3 -->
+        <div class="min-w-[280px] bg-white/85 backdrop-blur-md rounded-2xl border border-slate-200/80 p-5 space-y-3 snap-start hover:shadow-md transition">
+          <div class="w-9 h-9 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center">
+            <i data-lucide="search" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-extrabold text-slate-900 text-sm font-heading">SERP Preview Tool</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">Preview your Google search title & meta description snippet.</p>
+          <a href="#" class="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 hover:text-indigo-700">Open Tool <i data-lucide="arrow-right" class="w-3 h-3"></i></a>
+        </div>
+
+        <!-- Card 4 -->
+        <div class="min-w-[280px] bg-white/85 backdrop-blur-md rounded-2xl border border-slate-200/80 p-5 space-y-3 snap-start hover:shadow-md transition">
+          <div class="w-9 h-9 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <i data-lucide="code" class="w-5 h-5"></i>
+          </div>
+          <h3 class="font-extrabold text-slate-900 text-sm font-heading">Meta Tags Generator</h3>
+          <p class="text-xs text-slate-500 leading-relaxed">Generate Open Graph and Twitter Card head meta tags.</p>
+          <a href="#" class="inline-flex items-center gap-1 text-xs font-bold text-indigo-600 hover:text-indigo-700">Open Tool <i data-lucide="arrow-right" class="w-3 h-3"></i></a>
+        </div>
+
+      </div>
+
+    </section>
+
+  </main>
+
+  <!-- Global Footer -->
+  <footer class="bg-white/80 backdrop-blur-md border-t border-slate-200/80 py-10 text-xs text-slate-500 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid grid-cols-1 md:grid-cols-4 gap-8">
+      
+      <div class="space-y-3">
+        <div class="flex items-center gap-2">
+          <div class="w-8 h-8 rounded-lg bg-indigo-600 text-white flex items-center justify-center">
+            <i data-lucide="layers" class="w-4 h-4"></i>
+          </div>
+          <span class="font-black text-base text-slate-900 font-heading">ToolVerse</span>
+        </div>
+        <p class="text-slate-500 leading-relaxed">Universal 136 SaaS Tools Platform powered by WASM & Python API Engine.</p>
+      </div>
+
+      <div>
+        <h4 class="font-extrabold text-slate-900 mb-3 uppercase tracking-wider text-[11px] font-mono">Audit Tools</h4>
+        <ul class="space-y-2">
+          <li><a href="#" class="hover:text-indigo-600 transition">Mobile Friendly Test</a></li>
+          <li><a href="#" class="hover:text-indigo-600 transition">Page Speed Test</a></li>
+          <li><a href="#" class="hover:text-indigo-600 transition">SSL Inspector</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-extrabold text-slate-900 mb-3 uppercase tracking-wider text-[11px] font-mono">Developer API</h4>
+        <ul class="space-y-2">
+          <li><a href="#" class="hover:text-indigo-600 transition">Python FastAPI Docs</a></li>
+          <li><a href="#" class="hover:text-indigo-600 transition">API Key Access</a></li>
+          <li><a href="#" class="hover:text-indigo-600 transition">Rate Limits</a></li>
+        </ul>
+      </div>
+
+      <div>
+        <h4 class="font-extrabold text-slate-900 mb-3 uppercase tracking-wider text-[11px] font-mono">Legal & Privacy</h4>
+        <ul class="space-y-2">
+          <li><a href="#" class="hover:text-indigo-600 transition">Privacy Policy</a></li>
+          <li><a href="#" class="hover:text-indigo-600 transition">Terms of Service</a></li>
+          <li><a href="#" class="hover:text-indigo-600 transition">Security Audit</a></li>
+        </ul>
+      </div>
+
+    </div>
+    
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-8 mt-8 border-t border-slate-100 flex flex-col sm:flex-row items-center justify-between gap-4">
+      <span class="text-slate-400">© 2026 ToolVerse SaaS. All rights reserved.</span>
+      <span class="text-slate-400 font-mono text-[11px]">Light Glassmorphic Blueprint</span>
+    </div>
+  </footer>
+
+  <!-- Global Ctrl+K Search Modal -->
+  <div id="search-modal-overlay" class="fixed inset-0 bg-slate-900/50 z-50 backdrop-blur-xs hidden items-center justify-center p-4">
+    <div class="bg-white rounded-2xl border border-slate-200 max-w-lg w-full p-4 space-y-4 shadow-2xl">
+      <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+        <div class="flex items-center gap-2">
+          <i data-lucide="search" class="w-4 h-4 text-indigo-600"></i>
+          <span class="font-extrabold text-slate-900 text-sm font-heading">ToolVerse Quick Search</span>
+        </div>
+        <button id="close-search-btn" class="p-1 text-slate-400 hover:text-slate-900 rounded-lg">
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+      <input type="text" placeholder="Type tool name (e.g. Plagiarism, Merge PDF, Speed)..." class="w-full px-3 py-2 bg-slate-50 border border-slate-200 rounded-xl text-xs outline-none focus:border-indigo-600 font-mono">
+      <div class="text-[11px] text-slate-400 text-center font-mono">Press ESC to close</div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

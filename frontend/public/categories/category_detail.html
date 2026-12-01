@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>{{ category.seo_title or (category.name ~ ' — Free Online Tools & Utilities | Tool Shopee') }}</title>
+    <meta name="description" content="{{ category.meta_description or ('Explore free online ' ~ category.name ~ '. Fast, privacy-first web utilities running directly in your browser with zero server latency.') }}" />
+    {% if category.meta_keywords %}
+    <meta name="keywords" content="{{ category.meta_keywords }}" />
+    {% endif %}
+    {% include "public/components/shared/head_meta.html" %}
+    <style>
+        .tv-tool-card {
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .tv-tool-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 30px -10px rgba(99, 102, 241, 0.18);
+            border-color: rgba(129, 140, 248, 0.5);
+        }
+        html.dark .tv-tool-card:hover {
+            box-shadow: 0 20px 30px -10px rgba(99, 102, 241, 0.25);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+    </style>
+</head>
+<body class="light-mesh-gradient min-h-screen text-slate-900 flex flex-col font-['Inter'] antialiased relative">
+
+    <!-- Ambient Glowing Radial Background -->
+    {% include "public/components/shared/ambient_bg.html" %}
+
+    <!-- Global Navigation Header -->
+    {% include "public/header.html" %}
+
+    <!-- Main Canvas -->
+    <main class="relative z-10 pt-28 pb-20 flex-grow max-w-7xl mx-auto px-3 sm:px-6 lg:px-8 w-full">
+
+
+        <!-- Category Hero Showcase -->
+        <section class="text-center max-w-4xl mx-auto mb-12 sm:mb-16">
+            
+            {% if category.banner_image %}
+            <div class="w-full max-h-56 rounded-3xl overflow-hidden mb-8 border border-slate-200/80 dark:border-slate-800 shadow-lg">
+                <img src="{{ category.banner_image }}" alt="{{ category.name }}" class="w-full h-full object-cover" />
+            </div>
+            {% endif %}
+
+            <div class="flex items-center justify-center gap-3 mb-4">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-600 text-white flex items-center justify-center shadow-lg shadow-indigo-500/25">
+                    <span class="material-symbols-outlined text-2xl">{{ category.icon or 'folder' }}</span>
+                </div>
+                <h1 class="font-['Outfit'] text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                    {{ category.hero_heading or category.name }}
+                </h1>
+            </div>
+
+            <p class="text-slate-600 dark:text-slate-400 text-sm sm:text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-8">
+                {{ category.hero_subheading or category.description or ('High-performance, privacy-first online tools for ' ~ category.name ~ '. Discover fast on-device utilities designed for real growth and instant execution.') }}
+            </p>
+
+            <!-- Category-Scoped Instant Filter Search Bar -->
+            <div class="max-w-xl mx-auto tv-search-capsule p-1.5 sm:p-2 sm:pl-5 flex items-center gap-2 sm:gap-3 relative z-20">
+                <span class="material-symbols-outlined text-slate-400 text-lg shrink-0">search</span>
+                <input type="text" id="catSearchInput" oninput="filterCategoryTools()" placeholder="Search in {{ category.name }}..." class="w-full bg-transparent border-0 focus:outline-none text-xs sm:text-sm text-slate-800 dark:text-slate-100 placeholder-slate-400 font-medium py-1.5 min-w-0" />
+                <span id="toolCountBadge" class="hidden sm:inline-block px-3 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-[11px] font-mono font-semibold text-slate-500 dark:text-slate-400 shrink-0">
+                    {{ tools|length }} tools
+                </span>
+            </div>
+        </section>
+
+        <!-- Tools Grid Section -->
+        <section class="mb-20">
+            {% if tools and tools|length > 0 %}
+            <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-4.5" id="categoryToolsGrid">
+                {% for tool in tools %}
+                <a href="/tool/{{ tool.slug }}" data-tool-name="{{ tool.name|lower }}" data-tool-desc="{{ (tool.description or '')|lower }}" data-category="{{ tool.category or category.name }}" class="tv-tool-card bento-glow-card group flex items-center justify-between gap-3.5 cursor-pointer relative">
+                    <div class="flex items-center gap-3.5 min-w-0 flex-1">
+                        <!-- Circular Bento Glowing Icon Badge -->
+                        <div class="bento-icon-glow">
+                            <span class="material-symbols-outlined text-xl">{{ tool.icon or 'auto_awesome' }}</span>
+                        </div>
+                        <!-- Tool Name & Category Subtitle -->
+                        <div class="min-w-0 flex-1">
+                            <h3 class="font-['Outfit'] text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors truncate">
+                                {{ tool.name }}
+                            </h3>
+                            <p class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate mt-0.5">
+                                {{ tool.category or category.name }}
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-1.5 flex-shrink-0">
+                        {% if tool.is_featured %}
+                        <span class="px-2 py-0.5 rounded-full bg-rose-500/15 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/30 text-[9px] font-mono font-extrabold uppercase tracking-wider">
+                            HOT
+                        </span>
+                        {% endif %}
+                        <span class="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800/90 flex items-center justify-center text-slate-500 dark:text-slate-400 group-hover:text-white group-hover:bg-indigo-600 dark:group-hover:bg-indigo-500 group-hover:shadow-xs group-hover:translate-x-0.5 transition-all">
+                            <span class="material-symbols-outlined text-xs font-bold">chevron_right</span>
+                        </span>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+
+            <!-- No search results state -->
+            <div id="noResultsState" class="hidden text-center py-16">
+                <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mx-auto mb-4">
+                    <span class="material-symbols-outlined text-3xl">search_off</span>
+                </div>
+                <h4 class="font-bold text-lg text-slate-800 dark:text-slate-200 mb-1">No tools matched your search</h4>
+                <p class="text-xs text-slate-500 mb-4">Try checking for typos or searching a different keyword.</p>
+                <button onclick="clearCatSearch()" class="px-4 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-950 text-indigo-600 dark:text-indigo-400 font-semibold text-xs border border-indigo-200 dark:border-indigo-800 hover:bg-indigo-100">
+                    Clear Search Filter
+                </button>
+            </div>
+            {% else %}
+            <div class="text-center py-16 glass-card rounded-3xl p-8 border border-slate-200/80 dark:border-slate-800">
+                <div class="w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-950 text-indigo-500 flex items-center justify-center mx-auto mb-4">
+                    <span class="material-symbols-outlined text-3xl">construction</span>
+                </div>
+                <h4 class="font-bold text-xl text-slate-800 dark:text-slate-200 mb-2">Tools being synced for this category</h4>
+                <p class="text-sm text-slate-500 max-w-md mx-auto mb-6">Tools are being added or configured. Explore all other available utilities in the directory.</p>
+                <a href="/all-tools" class="px-6 py-2.5 rounded-xl btn-gradient text-white font-bold text-xs shadow-md inline-flex items-center gap-1.5">
+                    <span>Explore All Tools</span>
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+            {% endif %}
+        </section>
+
+        <!-- Explore Other Categories Hub -->
+        <section class="pt-8 border-t border-slate-200/80 dark:border-slate-800">
+            <div class="flex items-center justify-between mb-8">
+                <div>
+                    <h3 class="font-['Outfit'] text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                        Explore More Categories
+                    </h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Switch to other specialized tool collections</p>
+                </div>
+                <a href="/all-tools" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 hover:underline flex items-center gap-1">
+                    <span>View All Tools</span>
+                    <span class="material-symbols-outlined text-xs">arrow_forward</span>
+                </a>
+            </div>
+
+            <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-6">
+                {% for cat in all_categories %}
+                {% if cat.name != category.name %}
+                <a href="{{ cat.url }}" class="glass-card rounded-2xl sm:rounded-3xl p-3 sm:p-6 border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 hover:bg-white dark:hover:bg-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group flex flex-col justify-between cursor-pointer">
+                    <div>
+                        <div class="flex items-center justify-between mb-3 sm:mb-4">
+                            <div class="w-10 h-10 sm:w-12 sm:h-12 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 group-hover:scale-110 transition-transform">
+                                <span class="material-symbols-outlined text-lg sm:text-xl" style="font-variation-settings: 'FILL' 1;">{{ cat.icon or 'folder' }}</span>
+                            </div>
+                            <span class="px-2.5 py-1 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 text-[10px] font-bold">{{ cat.tool_count }} Tools</span>
+                        </div>
+                        <h3 class="font-['Outfit'] text-base sm:text-lg font-bold text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors mb-1 truncate">{{ cat.name }}</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed mb-3 sm:mb-4 line-clamp-2">{{ cat.description or (cat.name ~ ' tools and utilities.') }}</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-indigo-600 dark:text-indigo-400 text-xs font-bold font-mono">
+                        <span>Explore</span>
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </div>
+                </a>
+                {% endif %}
+                {% endfor %}
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Global Footer -->
+    {% include "public/footer.html" %}
+
+    <script>
+        function filterCategoryTools() {
+            var q = (document.getElementById('catSearchInput').value || '').trim().toLowerCase();
+            var cards = document.querySelectorAll('.tv-tool-card');
+            var visibleCount = 0;
+
+            cards.forEach(function(card) {
+                var name = card.getAttribute('data-tool-name') || '';
+                var desc = card.getAttribute('data-tool-desc') || '';
+                if (!q || name.indexOf(q) !== -1 || desc.indexOf(q) !== -1) {
+                    card.style.display = 'flex';
+                    visibleCount++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            var noRes = document.getElementById('noResultsState');
+            if (noRes) {
+                noRes.style.display = visibleCount === 0 ? 'block' : 'none';
+            }
+
+            var badge = document.getElementById('toolCountBadge');
+            if (badge) {
+                badge.innerText = visibleCount + ' tools';
+            }
+        }
+
+        function clearCatSearch() {
+            var input = document.getElementById('catSearchInput');
+            if (input) {
+                input.value = '';
+                filterCategoryTools();
+            }
+        }
+    </script>
+</body>
+</html>

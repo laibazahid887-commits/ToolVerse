@@ -1,0 +1,69 @@
+<!-- 4 Balanced Glowing KPI Cards for URL Redirects -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    
+    <!-- KPI 1: Active Redirect Rules -->
+    <div class="rounded-3xl p-5 relative overflow-hidden bg-white dark:bg-gradient-to-b dark:from-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-indigo-500/50 hover:shadow-md transition-all group">
+        <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-indigo-500/10 blur-xl group-hover:bg-indigo-500/20 transition-all pointer-events-none"></div>
+        <div class="flex items-center justify-between relative z-10">
+            <span class="text-xs font-mono text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider">Active Redirect Rules</span>
+            <div class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg">alt_route</span>
+            </div>
+        </div>
+        <div class="font-outfit text-3xl font-black text-slate-900 dark:text-white mt-3 relative z-10 kpi-metric-number">{{ metrics.active_rules }} Active</div>
+        <div class="text-xs text-emerald-600 dark:text-emerald-400 font-mono mt-1 flex items-center gap-1.5 relative z-10 font-bold">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse"></span>
+            <span>Out of {{ metrics.total_rules }} Total Rules</span>
+        </div>
+    </div>
+
+    <!-- KPI 2: Total Hits Resolved -->
+    <div class="rounded-3xl p-5 relative overflow-hidden bg-white dark:bg-gradient-to-b dark:from-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-purple-500/50 hover:shadow-md transition-all group">
+        <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-purple-500/10 blur-xl group-hover:bg-purple-500/20 transition-all pointer-events-none"></div>
+        <div class="flex items-center justify-between relative z-10">
+            <span class="text-xs font-mono text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider">Traffic Resolved</span>
+            <div class="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg">traffic</span>
+            </div>
+        </div>
+        <div class="font-outfit text-3xl font-black text-slate-900 dark:text-white mt-3 relative z-10 kpi-metric-number">{{ metrics.total_hits }} Hits</div>
+        <div class="text-xs text-slate-500 dark:text-slate-400 font-mono mt-1 flex items-center gap-1.5 relative z-10">
+            <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+            <span>Prevented 404 broken links</span>
+        </div>
+    </div>
+
+    <!-- KPI 3: 301 Permanent SEO Redirects -->
+    <div class="rounded-3xl p-5 relative overflow-hidden bg-white dark:bg-gradient-to-b dark:from-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-emerald-500/50 hover:shadow-md transition-all group">
+        <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-emerald-500/10 blur-xl group-hover:bg-emerald-500/20 transition-all pointer-events-none"></div>
+        <div class="flex items-center justify-between relative z-10">
+            <span class="text-xs font-mono text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider">301 Permanent SEO</span>
+            <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg">link</span>
+            </div>
+        </div>
+        <div class="font-outfit text-3xl font-black text-slate-900 dark:text-white mt-3 relative z-10 kpi-metric-number">{{ metrics.count_301 }} Rules</div>
+        <div class="text-xs text-slate-500 dark:text-slate-400 font-mono mt-1 flex items-center gap-1.5 relative z-10">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span>100% Link Juice & SEO Equity Passed</span>
+        </div>
+    </div>
+
+    <!-- KPI 4: 302 / Temporary Routes -->
+    <div class="rounded-3xl p-5 relative overflow-hidden bg-white dark:bg-gradient-to-b dark:from-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-amber-500/50 hover:shadow-md transition-all group">
+        <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-amber-500/10 blur-xl group-hover:bg-amber-500/20 transition-all pointer-events-none"></div>
+        <div class="flex items-center justify-between relative z-10">
+            <span class="text-xs font-mono text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider">302 / Temporary</span>
+            <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg">swap_horiz</span>
+            </div>
+        </div>
+        <div class="font-outfit text-3xl font-black text-slate-900 dark:text-white mt-3 relative z-10 kpi-metric-number">{{ metrics.count_302 }} Rules</div>
+        <div class="text-xs text-amber-600 dark:text-amber-400 font-mono mt-1 flex items-center gap-1.5 relative z-10 font-bold">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+            <span>Temporary campaign & A/B routes</span>
+        </div>
+    </div>
+
+</div>
+

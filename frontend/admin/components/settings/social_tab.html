@@ -1,0 +1,37 @@
+<!-- TAB 6: SOCIAL COMMUNITY LINKS -->
+<div id="tabContent-social" class="settings-tab-content space-y-6 hidden">
+    <div>
+        <h3 class="font-outfit text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <span class="material-symbols-outlined text-blue-500 dark:text-blue-400">share</span>
+            <span>Official Social Media & Community Links</span>
+        </h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Links displayed in public footer, navigation bars, and contact sections.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div>
+            <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1.5">Twitter / X Profile URL</label>
+            <input type="url" name="social_twitter" value="{{ settings.social_twitter or '' }}" placeholder="https://x.com/toolverse" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 shadow-inner transition-all"/>
+        </div>
+
+        <div>
+            <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1.5">GitHub Repository / Org URL</label>
+            <input type="url" name="social_github" value="{{ settings.social_github or '' }}" placeholder="https://github.com/toolverse" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 shadow-inner transition-all"/>
+        </div>
+
+        <div>
+            <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1.5">Discord Community Server</label>
+            <input type="url" name="social_discord" value="{{ settings.social_discord or '' }}" placeholder="https://discord.gg/toolverse" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 shadow-inner transition-all"/>
+        </div>
+
+        <div>
+            <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1.5">LinkedIn Company Page</label>
+            <input type="url" name="social_linkedin" value="{{ settings.social_linkedin or '' }}" placeholder="https://linkedin.com/company/toolverse" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 shadow-inner transition-all"/>
+        </div>
+
+        <div class="md:col-span-2">
+            <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1.5">YouTube Channel</label>
+            <input type="url" name="social_youtube" value="{{ settings.social_youtube or '' }}" placeholder="https://youtube.com/@toolverse" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 shadow-inner transition-all"/>
+        </div>
+    </div>
+</div>

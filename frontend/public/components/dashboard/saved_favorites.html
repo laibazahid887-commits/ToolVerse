@@ -1,0 +1,54 @@
+<!-- Dashboard: Saved Bookmarks & Favorite Tools Panel -->
+<div class="glass-card rounded-3xl p-6 sm:p-7 space-y-5 bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm dark:shadow-xl">
+    <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-2xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                <span class="material-symbols-outlined text-xl">bookmark</span>
+            </div>
+            <div>
+                <h2 class="font-outfit text-lg sm:text-xl font-bold text-slate-900 dark:text-white">Saved Favorite Utilities</h2>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Quickly launch tools bookmarked for instant single-click execution.</p>
+            </div>
+        </div>
+        <span class="px-2.5 py-1 rounded-full bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 text-amber-700 dark:text-amber-400 font-mono text-xs font-bold">
+            {{ favorites|length }} Saved
+        </span>
+    </div>
+
+    {% if favorites %}
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        {% for fav in favorites %}
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 hover:border-amber-500/40 transition-all flex flex-col justify-between space-y-3 group">
+            <div class="flex items-start justify-between gap-3">
+                <div class="w-10 h-10 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform">
+                    <span class="material-symbols-outlined text-xl">{{ fav.icon or 'star' }}</span>
+                </div>
+                <span class="px-2 py-0.5 rounded-md bg-slate-200 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-mono text-[10px]">{{ fav.category or 'Utility' }}</span>
+            </div>
+            <div>
+                <div class="font-outfit font-bold text-sm text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors truncate">{{ fav.name }}</div>
+                <div class="text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2 mt-0.5">{{ fav.description or 'High-performance on-device browser utility.' }}</div>
+            </div>
+            <div class="pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between">
+                <a href="/tool/{{ fav.slug or fav.tool_id }}/" class="px-3 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold text-xs font-mono transition-all inline-flex items-center gap-1 shadow-sm">
+                    <span>Launch</span>
+                    <span class="material-symbols-outlined text-xs">open_in_new</span>
+                </a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="py-12 text-center space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-amber-500/10 text-amber-500 flex items-center justify-center mx-auto">
+            <span class="material-symbols-outlined text-2xl">bookmark_border</span>
+        </div>
+        <p class="text-sm font-bold text-slate-800 dark:text-slate-200">No Favorite Tools Saved Yet</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">While browsing or using any tool, click the bookmark icon to pin it here for instant access.</p>
+        <a href="/all-tools" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-bold text-xs shadow-md shadow-indigo-500/25 transition-all mt-2">
+            <span>Explore All 68+ Tools</span>
+            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        </a>
+    </div>
+    {% endif %}
+</div>

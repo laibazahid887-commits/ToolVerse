@@ -1,0 +1,226 @@
+<!-- Code Injector Main Management Board -->
+<div class="rounded-3xl p-6 sm:p-7 space-y-6 border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 shadow-sm dark:shadow-2xl">
+    
+    <!-- Board Header & Actions (Integrated) -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-5 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-3">
+            <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
+                <span class="material-symbols-outlined text-xl">code</span>
+            </div>
+            <div>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                    <h1 class="font-outfit text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Code Injector Studio</h1>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-mono font-bold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 dark:bg-indigo-400 animate-pulse"></span> Dynamic Hooks
+                    </span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Inject custom JavaScript tags, Google Tag Manager, GA4, tracking pixels, and CSS styles without touching template files.</p>
+            </div>
+        </div>
+
+        <!-- Action Controls -->
+        <div class="flex items-center gap-2.5 flex-wrap shrink-0">
+            <!-- Quick Presets Dropdown Button -->
+            <div class="relative group">
+                <button 
+                    type="button" 
+                    onclick="togglePresetDropdown()" 
+                    id="presetDropdownBtn"
+                    class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-mono font-bold border border-slate-200 dark:border-slate-700 transition-all inline-flex items-center gap-1.5 shadow-sm cursor-pointer"
+                >
+                    <span class="material-symbols-outlined text-sm text-purple-600 dark:text-purple-400">auto_fix_high</span>
+                    <span>Insert Preset Template</span>
+                    <span class="material-symbols-outlined text-xs">expand_more</span>
+                </button>
+                
+                <div id="presetsMenu" class="hidden absolute right-0 top-full mt-2 w-64 p-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl z-50 space-y-1 font-mono text-xs">
+                    <button onclick="applySnippetPreset('ga4')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-indigo-600/20 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm text-amber-500 dark:text-amber-400">analytics</span>
+                        <span>Google Analytics 4 (GA4)</span>
+                    </button>
+                    <button onclick="applySnippetPreset('gtm')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-indigo-600/20 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm text-blue-500 dark:text-blue-400">label</span>
+                        <span>Google Tag Manager</span>
+                    </button>
+                    <button onclick="applySnippetPreset('meta_pixel')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-indigo-600/20 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm text-sky-500 dark:text-sky-400">visibility</span>
+                        <span>Meta (Facebook) Pixel</span>
+                    </button>
+                    <button onclick="applySnippetPreset('chat_widget')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-indigo-600/20 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm text-emerald-500 dark:text-emerald-400">chat</span>
+                        <span>Live Chat Widget Hook</span>
+                    </button>
+                    <button onclick="applySnippetPreset('custom_css')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-indigo-600/20 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors flex items-center gap-2">
+                        <span class="material-symbols-outlined text-sm text-purple-500 dark:text-purple-400">css</span>
+                        <span>Custom Global CSS Override</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- New Snippet CTA Button -->
+            <button 
+                type="button" 
+                onclick="openCreateSnippetModal()" 
+                class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-xs font-mono font-bold shadow-md shadow-indigo-500/25 transition-all inline-flex items-center gap-1.5 cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
+            >
+                <span class="material-symbols-outlined text-sm">add_code</span>
+                <span>New Code Snippet</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Filter Toolbar & Tabs -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-1">
+        
+        <!-- Search Bar -->
+        <div class="relative flex-1 min-w-[240px] max-w-sm">
+            <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 dark:text-slate-500 text-sm">search</span>
+            <input 
+                type="text" 
+                id="codeSearchInput" 
+                value="{{ current_search }}" 
+                placeholder="Search snippets by name or content..." 
+                class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-700/80 rounded-xl pl-9 pr-3 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 font-mono focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/30 transition-all shadow-inner"
+                onkeydown="if(event.key === 'Enter') filterCodeSnippets()"
+            />
+        </div>
+
+        <!-- Placement Filter Tabs -->
+        <div class="flex flex-wrap items-center gap-1.5 p-1.5 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs font-mono">
+            <a href="{{ url_for('admin.code_injector_management', placement='all', search=current_search) }}" class="px-3 py-1.5 rounded-lg {% if current_placement in ['all', '', None] %}bg-indigo-600 text-white font-bold shadow-md shadow-indigo-600/30{% else %}text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/80{% endif %} transition-all">All ({{ metrics.total_snippets }})</a>
+            <a href="{{ url_for('admin.code_injector_management', placement='head', search=current_search) }}" class="px-3 py-1.5 rounded-lg {% if current_placement == 'head' %}bg-indigo-600 text-white font-bold shadow-md shadow-indigo-600/30{% else %}text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/80{% endif %} transition-all">&lt;head&gt; ({{ metrics.head_count }})</a>
+            <a href="{{ url_for('admin.code_injector_management', placement='body_start', search=current_search) }}" class="px-3 py-1.5 rounded-lg {% if current_placement == 'body_start' %}bg-indigo-600 text-white font-bold shadow-md shadow-indigo-600/30{% else %}text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/80{% endif %} transition-all">&lt;body&gt; Top ({{ metrics.body_start_count }})</a>
+            <a href="{{ url_for('admin.code_injector_management', placement='body_end', search=current_search) }}" class="px-3 py-1.5 rounded-lg {% if current_placement == 'body_end' %}bg-indigo-600 text-white font-bold shadow-md shadow-indigo-600/30{% else %}text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/80{% endif %} transition-all">&lt;/body&gt; Footer ({{ metrics.body_end_count }})</a>
+            <a href="{{ url_for('admin.code_injector_management', placement='custom_css', search=current_search) }}" class="px-3 py-1.5 rounded-lg {% if current_placement == 'custom_css' %}bg-indigo-600 text-white font-bold shadow-md shadow-indigo-600/30{% else %}text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200/60 dark:hover:bg-slate-800/80{% endif %} transition-all">Custom CSS ({{ metrics.css_count }})</a>
+        </div>
+    </div>
+
+
+    <!-- Snippets List / Cards Grid -->
+    {% if snippets %}
+    <div class="space-y-4">
+        {% for s in snippets %}
+        <div class="p-5 sm:p-6 rounded-2xl bg-slate-50 dark:bg-slate-950 border {% if s.is_active %}border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500/50{% else %}border-slate-200/80 dark:border-slate-800/60 opacity-80 bg-slate-100/80 dark:bg-slate-950/80{% endif %} transition-all duration-200 space-y-4 shadow-sm group">
+            
+            <!-- Snippet Header Strip -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3.5 border-b border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-10 h-10 rounded-xl {% if s.placement == 'head' %}bg-blue-100 dark:bg-blue-500/20 text-blue-600 dark:text-blue-400 border border-blue-200 dark:border-blue-500/30{% elif s.placement == 'custom_css' %}bg-purple-100 dark:bg-purple-500/20 text-purple-600 dark:text-purple-400 border border-purple-200 dark:border-purple-500/30{% else %}bg-emerald-100 dark:bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30{% endif %} flex items-center justify-center font-bold text-xs flex-shrink-0 shadow-sm">
+                        <span class="material-symbols-outlined text-xl">
+                            {% if s.placement == 'head' %}html{% elif s.placement == 'custom_css' %}palette{% else %}terminal{% endif %}
+                        </span>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <h3 class="font-outfit font-bold text-slate-900 dark:text-white text-base group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">{{ s.name }}</h3>
+                            
+                            <!-- Placement Pill -->
+                            {% if s.placement == 'head' %}
+                            <span class="px-2.5 py-0.5 rounded-lg bg-blue-100 dark:bg-blue-500/20 text-blue-700 dark:text-blue-300 border border-blue-200 dark:border-blue-500/30 text-[11px] font-mono font-bold">&lt;head&gt; HEADER</span>
+                            {% elif s.placement == 'body_start' %}
+                            <span class="px-2.5 py-0.5 rounded-lg bg-cyan-100 dark:bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-500/30 text-[11px] font-mono font-bold">&lt;body&gt; TOP</span>
+                            {% elif s.placement == 'body_end' %}
+                            <span class="px-2.5 py-0.5 rounded-lg bg-emerald-100 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-500/30 text-[11px] font-mono font-bold">&lt;/body&gt; FOOTER</span>
+                            {% elif s.placement == 'custom_css' %}
+                            <span class="px-2.5 py-0.5 rounded-lg bg-purple-100 dark:bg-purple-500/20 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-500/30 text-[11px] font-mono font-bold">CUSTOM CSS</span>
+                            {% endif %}
+
+                            <!-- Target Page Pill -->
+                            <span class="px-2.5 py-0.5 rounded-lg bg-slate-200/80 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 text-[11px] font-mono font-medium">
+                                Target: {{ s.target_pages|replace('_', ' ')|upper }}
+                            </span>
+                        </div>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">{{ s.description or 'No description provided' }}</p>
+                    </div>
+                </div>
+
+                <!-- Control Buttons -->
+                <div class="flex items-center gap-2 flex-shrink-0">
+                    <!-- Toggle Active Button -->
+                    <button 
+                        type="button" 
+                        onclick="toggleSnippetStatus({{ s.id }})" 
+                        class="px-3 py-1.5 rounded-xl {% if s.is_active %}bg-emerald-100 dark:bg-emerald-500/20 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/40 hover:bg-emerald-200 dark:hover:bg-emerald-500/30{% else %}bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-300 dark:border-slate-700 hover:bg-slate-300 dark:hover:bg-slate-700{% endif %} text-xs font-mono font-bold transition-all inline-flex items-center gap-1.5 cursor-pointer shadow-sm"
+                        title="Toggle Active Status"
+                    >
+                        <span class="material-symbols-outlined text-sm font-bold">{% if s.is_active %}toggle_on{% else %}toggle_off{% endif %}</span>
+                        <span>{% if s.is_active %}Active{% else %}Disabled{% endif %}</span>
+                    </button>
+
+                    <!-- Edit Snippet -->
+                    <button 
+                        type="button" 
+                        data-id="{{ s.id }}"
+                        data-name="{{ s.name }}"
+                        data-placement="{{ s.placement }}"
+                        data-target="{{ s.target_pages }}"
+                        data-description="{{ s.description or '' }}"
+                        data-active="{{ s.is_active }}"
+                        onclick="editSnippet(this)"
+                        class="p-2 rounded-xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700/80 transition-all cursor-pointer shadow-sm"
+                        title="Edit Snippet"
+                    >
+                        <span class="material-symbols-outlined text-base">edit</span>
+                    </button>
+
+                    <!-- Delete Snippet -->
+                    <button 
+                        type="button" 
+                        onclick="deleteSnippet({{ s.id }}, '{{ s.name }}')" 
+                        class="p-2 rounded-xl bg-rose-50 dark:bg-rose-500/15 hover:bg-rose-100 dark:hover:bg-rose-500/25 text-rose-600 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 transition-all cursor-pointer shadow-sm"
+                        title="Delete Snippet"
+                    >
+                        <span class="material-symbols-outlined text-base">delete</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Terminal-Grade High Contrast Code Box -->
+            <div class="rounded-xl bg-[#0b0f19] border border-slate-800 overflow-hidden shadow-2xl">
+                <!-- Terminal Top Bar -->
+                <div class="flex items-center justify-between px-3.5 py-2 bg-[#080b12] border-b border-slate-800 text-slate-400">
+                    <div class="flex items-center gap-2">
+                        <div class="flex items-center gap-1.5">
+                            <span class="w-2.5 h-2.5 rounded-full bg-rose-500/80"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-500/80"></span>
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-500/80"></span>
+                        </div>
+                        <span class="text-[11px] font-mono text-slate-400 ml-2 uppercase font-semibold">
+                            {% if s.placement == 'custom_css' %}CSS Stylesheet{% else %}HTML / Script Hook{% endif %}
+                        </span>
+                    </div>
+                    <button 
+                        type="button" 
+                        onclick="copySnippetCode({{ s.id }})" 
+                        class="px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-200 hover:text-white font-mono text-[11px] border border-slate-700 transition-colors inline-flex items-center gap-1 shadow-sm cursor-pointer"
+                        title="Copy snippet to clipboard"
+                    >
+                        <span class="material-symbols-outlined text-xs">content_copy</span>
+                        <span>Copy</span>
+                    </button>
+                </div>
+
+                <!-- Code Content with High-Contrast Syntax Colors -->
+                <div class="p-4">
+                    <pre class="font-mono text-xs text-emerald-400 dark:text-emerald-300 overflow-x-auto max-h-48 custom-scrollbar leading-relaxed whitespace-pre-wrap select-all selection:bg-indigo-500/40 selection:text-white" id="codeSnippetContent-{{ s.id }}">{{ s.code_content }}</pre>
+                </div>
+            </div>
+
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="py-16 text-center space-y-3">
+        <div class="w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto border border-indigo-200 dark:border-indigo-500/20 shadow-sm">
+            <span class="material-symbols-outlined text-3xl">code_off</span>
+        </div>
+        <h3 class="font-outfit text-base font-bold text-slate-900 dark:text-slate-200">No Code Snippets Configured</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto font-sans">Click "New Code Snippet" or choose a preset template above to inject custom JavaScript or CSS.</p>
+        <button type="button" onclick="openNewSnippetModal()" class="mt-2 px-3.5 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-mono text-xs font-bold shadow-md shadow-indigo-600/25 transition-all inline-flex items-center gap-1.5 cursor-pointer">
+            <span class="material-symbols-outlined text-sm">add_circle</span>
+            <span>Create First Snippet</span>
+        </button>
+    </div>
+    {% endif %}
+
+</div>

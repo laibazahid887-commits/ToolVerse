@@ -1,0 +1,243 @@
+<script>
+    // --- TAB SWITCHER ---
+    function switchSettingsTab(tabKey) {
+        document.querySelectorAll('.settings-tab-btn').forEach(btn => {
+            btn.className = 'settings-tab-btn px-4 py-2.5 rounded-xl text-xs font-mono font-bold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800/80 inline-flex items-center gap-2';
+        });
+        document.querySelectorAll('.settings-tab-content').forEach(content => {
+            content.classList.add('hidden');
+        });
+
+        const activeBtn = document.getElementById(`tabBtn-${tabKey}`);
+        const activeContent = document.getElementById(`tabContent-${tabKey}`);
+        if (activeBtn) {
+            activeBtn.className = 'settings-tab-btn px-4 py-2.5 rounded-xl text-xs font-mono font-bold transition-all bg-indigo-600 text-white shadow-md shadow-indigo-600/20 inline-flex items-center gap-2';
+        }
+        if (activeContent) {
+            activeContent.classList.remove('hidden');
+        }
+    }
+
+    // --- LIVE PREVIEWS ---
+    function updateLogoPreview() {
+        const input = document.getElementById('siteLogoIconInput');
+        const icon = document.getElementById('logoIconPreview');
+        if (input && icon) {
+            icon.innerText = input.value.trim() || 'build';
+        }
+    }
+
+    function updateAnnouncementPreview() {
+        const textInput = document.getElementById('announcementTextInput');
+        const linkInput = document.getElementById('announcementLinkInput');
+        const previewText = document.getElementById('previewAnnouncementText');
+        const previewBar = document.getElementById('announcementPreviewBar');
+        const toggle = document.getElementById('announcementToggleInput');
+
+        if (previewText && textInput) {
+            previewText.innerText = textInput.value || 'Announcement preview text';
+        }
+        if (previewBar) {
+            if (toggle && !toggle.checked) {
+                previewBar.style.opacity = '0.4';
+            } else {
+                previewBar.style.opacity = '1';
+            }
+        }
+    }
+
+    // --- SAVE SETTINGS AJAX ---
+    async function saveAllSettings() {
+        const form = document.getElementById('settingsMasterForm');
+        if (!form) return;
+
+        const formData = new FormData(form);
+        const payload = {};
+        formData.forEach((value, key) => {
+            payload[key] = value;
+        });
+
+        const topBtn = document.getElementById('mainSaveSettingsBtn');
+        const bottomBtn = document.getElementById('bottomSaveBtn');
+        const label = document.getElementById('saveBtnLabel');
+
+        if (topBtn) topBtn.disabled = true;
+        if (bottomBtn) bottomBtn.disabled = true;
+        if (label) label.innerText = 'Saving...';
+
+        try {
+            const res = await fetch('/admin/api/settings/update', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (data.success) {
+                if (label) label.innerText = '✅ Saved Successfully!';
+                setTimeout(() => {
+                    if (label) label.innerText = 'Save All Changes';
+                }, 2000);
+            } else {
+                alert(data.error || 'Failed to save settings');
+                if (label) label.innerText = 'Save All Changes';
+            }
+        } catch (err) {
+            alert('Connection error while saving settings');
+            if (label) label.innerText = 'Save All Changes';
+        } finally {
+            if (topBtn) topBtn.disabled = false;
+            if (bottomBtn) bottomBtn.disabled = false;
+        }
+    }
+
+    // --- RESET SETTINGS AJAX ---
+    async function resetSettingsToDefaults() {
+        if (!confirm('Are you sure you want to restore ALL website settings back to system factory defaults? Any custom branding or quota configurations will be reset.')) {
+            return;
+        }
+
+        try {
+            const res = await fetch('/admin/api/settings/reset', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'}
+            });
+            const data = await res.json();
+            if (data.success) {
+                alert('Platform settings restored to factory defaults!');
+                location.reload();
+            } else {
+                alert(data.error || 'Failed to reset settings');
+            }
+        } catch (err) {
+            alert('Connection error');
+        }
+    }
+
+    // --- SMTP PASSWORD TOGGLE ---
+    function toggleSmtpPasswordVisibility() {
+        const input = document.getElementById('smtpPassInput');
+        const icon = document.getElementById('smtpEyeIcon');
+        if (!input || !icon) return;
+        if (input.type === 'password') {
+            input.type = 'text';
+            icon.innerText = 'visibility_off';
+        } else {
+            input.type = 'password';
+            icon.innerText = 'visibility';
+        }
+    }
+
+    // --- SMTP LIVE TEST & DISPATCH ---
+    async function runSmtpLiveTest() {
+        const host = document.getElementById('smtpHostInput')?.value?.trim();
+        const port = document.getElementById('smtpPortInput')?.value?.trim();
+        const encryption = document.getElementById('smtpEncryptionInput')?.value;
+        const user = document.getElementById('smtpUserInput')?.value?.trim();
+        const pass = document.getElementById('smtpPassInput')?.value?.trim();
+        const sender = document.getElementById('smtpSenderInput')?.value?.trim();
+        const recipient = document.getElementById('smtpTestRecipientInput')?.value?.trim();
+
+        const btn = document.getElementById('smtpTestBtn');
+        const label = document.getElementById('smtpTestBtnLabel');
+        const alertBox = document.getElementById('smtpTestResultAlert');
+
+        if (!host || !user || !pass) {
+            alert('Please fill in SMTP Host, Username and Password first.');
+            return;
+        }
+
+        if (!recipient || !recipient.includes('@')) {
+            alert('Please enter a valid recipient email address to receive the test verification email.');
+            document.getElementById('smtpTestRecipientInput')?.focus();
+            return;
+        }
+
+        if (btn) btn.disabled = true;
+        if (label) label.innerText = 'Connecting & Sending...';
+        if (alertBox) {
+            alertBox.classList.remove('hidden', 'bg-rose-50', 'text-rose-700', 'border-rose-200', 'dark:bg-rose-950/40', 'dark:text-rose-300', 'bg-emerald-50', 'text-emerald-700', 'border-emerald-200', 'dark:bg-emerald-950/40', 'dark:text-emerald-300');
+            alertBox.className = 'p-3.5 rounded-xl text-xs font-mono bg-indigo-50 text-indigo-700 border border-indigo-200 dark:bg-indigo-950/40 dark:text-indigo-300 dark:border-indigo-800 flex items-center gap-2';
+            alertBox.innerHTML = '<span class="material-symbols-outlined text-sm animate-spin">refresh</span><span>Connecting to SMTP server and verifying authentication handshake...</span>';
+        }
+
+        try {
+            const res = await fetch('/admin/api/settings/smtp/test', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    smtp_host: host,
+                    smtp_port: port,
+                    smtp_encryption: encryption,
+                    smtp_user: user,
+                    smtp_pass: pass,
+                    smtp_sender: sender,
+                    test_recipient: recipient
+                })
+            });
+
+            const data = await res.json();
+            if (data.success) {
+                if (alertBox) {
+                    alertBox.className = 'p-3.5 rounded-xl text-xs font-mono bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-700/60 flex items-start gap-2 shadow-sm';
+                    alertBox.innerHTML = `<span class="material-symbols-outlined text-base text-emerald-600 dark:text-emerald-400 shrink-0">check_circle</span><div><div class="font-bold">SMTP Connection Verified &amp; Active!</div><div class="text-[11px] mt-0.5">${data.message}</div></div>`;
+                }
+                const badge = document.getElementById('smtpStatusBadge');
+                if (badge) {
+                    badge.className = 'inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-mono font-bold';
+                    badge.innerHTML = '<span class="w-2 h-2 rounded-full bg-emerald-500"></span><span>VERIFIED &amp; ACTIVE</span>';
+                }
+            } else {
+                if (alertBox) {
+                    alertBox.className = 'p-3.5 rounded-xl text-xs font-mono bg-rose-50 text-rose-800 border border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-700/60 flex items-start gap-2 shadow-sm';
+                    alertBox.innerHTML = `<span class="material-symbols-outlined text-base text-rose-600 dark:text-rose-400 shrink-0">error</span><div><div class="font-bold">SMTP Connection Failed</div><div class="text-[11px] mt-0.5">${data.message || data.error}</div></div>`;
+                }
+            }
+        } catch (err) {
+            if (alertBox) {
+                alertBox.className = 'p-3.5 rounded-xl text-xs font-mono bg-rose-50 text-rose-800 border border-rose-200 dark:bg-rose-950/50 dark:text-rose-300 dark:border-rose-700/60 flex items-start gap-2 shadow-sm';
+                alertBox.innerHTML = `<span class="material-symbols-outlined text-base text-rose-600 dark:text-rose-400 shrink-0">error</span><div><div class="font-bold">Network / Server Error</div><div class="text-[11px] mt-0.5">Could not reach admin test endpoint: ${err.message}</div></div>`;
+            }
+        } finally {
+            if (btn) btn.disabled = false;
+            if (label) label.innerText = 'Send Test Email';
+        }
+    }
+
+    // --- DATABASE BACKUP AJAX ---
+    async function createSystemBackup() {
+        const btn = document.getElementById('createBackupBtn');
+        const label = document.getElementById('createBackupLabel');
+        const alertBox = document.getElementById('backupAlertBox');
+
+        if (btn) btn.disabled = true;
+        if (label) label.innerText = 'Creating Snapshot...';
+
+        try {
+            const res = await fetch('/admin/api/settings/backup/create', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'}
+            });
+            const data = await res.json();
+            if (data.success) {
+                if (alertBox) {
+                    alertBox.classList.remove('hidden', 'bg-rose-50', 'text-rose-700', 'border-rose-200');
+                    alertBox.className = 'text-xs font-mono p-3 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/50 dark:text-emerald-300 dark:border-emerald-700/60 flex items-center gap-2';
+                    alertBox.innerHTML = `<span class="material-symbols-outlined text-base text-emerald-600">check_circle</span><span>${data.message}</span>`;
+                }
+                alert('✅ Backup snapshot created successfully!');
+            } else {
+                if (alertBox) {
+                    alertBox.classList.remove('hidden');
+                    alertBox.className = 'text-xs font-mono p-3 rounded-xl bg-rose-50 text-rose-800 border border-rose-200 flex items-center gap-2';
+                    alertBox.innerHTML = `<span class="material-symbols-outlined text-base text-rose-600">error</span><span>${data.message || 'Failed to create backup'}</span>`;
+                }
+                alert('Failed to create backup: ' + (data.message || 'Unknown error'));
+            }
+        } catch (err) {
+            alert('Connection error while creating backup: ' + err.message);
+        } finally {
+            if (btn) btn.disabled = false;
+            if (label) label.innerText = 'Create Instant Snapshot';
+        }
+    }
+</script>

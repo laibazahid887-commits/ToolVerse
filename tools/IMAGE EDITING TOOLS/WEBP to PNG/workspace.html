@@ -1,0 +1,193 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="/tool/webp-to-png/style.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-6">
+<main class="main-container">
+<!-- BLOCK 2: TOOL HERO HEADER -->
+
+<!-- BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS -->
+<section class="card-wrapper">
+  <!-- WORKSPACE CARD HEADING -->
+  <div class="tool-workspace-header">
+    <div class="tool-workspace-title">
+      <div class="tool-workspace-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      </div>
+      <span>WEBP to PNG Converter</span>
+    </div>
+    <div class="tool-workspace-pill">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Ready</span>
+    </div>
+  </div>
+
+<!-- INPUT PANEL: DROPZONE -->
+<div class="dropzone-canvas" id="dropzone">
+<input accept=".webp,image/webp" hidden="" id="fileInput" type="file"/>
+<div class="drop-cloud-icon">☁️</div>
+<h3 class="drop-title-text">Drag &amp; Drop your WEBP image here</h3>
+<p class="drop-sub-text">or click to browse files from your computer</p>
+<div class="drop-pill-row">
+<span class="drop-pill-tag">🖼️ WEBP Format Only</span>
+<span class="drop-pill-tag">⚖️ Max 5MB</span>
+<span class="drop-pill-tag sample" id="samplePill">🚀 Try Sample Image</span>
+</div>
+</div>
+<!-- ACTION TRIGGER BAR -->
+<div class="cta-wrapper">
+<button class="btn-primary-cta" id="processBtn">
+<span>Convert WEBP to PNG</span>
+<span class="hidden" id="spinner">⏳</span>
+</button>
+</div>
+<!-- OUTPUT PANEL -->
+<div class="result-card hidden" id="resultCard">
+<div class="result-header-row">
+<h3 class="result-title">Converted PNG Output Result</h3>
+<div class="result-actions">
+<a class="btn-action-sm success" download="converted.png" href="#" id="downloadBtn">Download PNG File</a>
+</div>
+</div>
+<div class="stats-grid">
+<div class="stat-box">
+<span class="stat-label">Original Size</span>
+<span class="stat-val" id="origSizeText">0 KB</span>
+</div>
+<div class="stat-box">
+<span class="stat-label">PNG Output Size</span>
+<span class="stat-val" id="pngSizeText">0 KB</span>
+</div>
+<div class="stat-box">
+<span class="stat-label">Dimensions</span>
+<span class="stat-val" id="dimensionsText">0 × 0 px</span>
+</div>
+</div>
+<div class="result-preview-box">
+<img alt="Converted PNG Preview" id="convertedImg" src=""/>
+</div>
+</div>
+</section>
+<!-- BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION -->
+<section class="seo-section">
+<div class="section-tag">SIMPLE WORKFLOW</div>
+<h2 class="section-h2">How to use WEBP to PNG in 3 Simple Steps</h2>
+<p class="section-sub">Convert web-optimized WEBP images into universally compatible PNG files in seconds.</p>
+<div class="steps-row">
+<div class="step-card-box">
+<div class="step-card-icon">📁</div>
+<span class="step-card-num">01</span>
+<h3 class="step-card-title">Upload WEBP Image</h3>
+<p class="step-card-desc">Drag and drop your WEBP image into the dropzone canvas above.</p>
+</div>
+<div class="step-card-box">
+<div class="step-card-icon">⚡</div>
+<span class="step-card-num">02</span>
+<h3 class="step-card-title">Python Engine Conversion</h3>
+<p class="step-card-desc">Our high-speed Python backend decodes your WEBP file and converts it to crisp PNG.</p>
+</div>
+<div class="step-card-box">
+<div class="step-card-icon">📥</div>
+<span class="step-card-num">03</span>
+<h3 class="step-card-title">Download High-Res PNG</h3>
+<p class="step-card-desc">Instantly download your transparent, crisp PNG photo ready to edit or print.</p>
+</div>
+</div>
+<div style="margin-top: 4rem;">
+<div class="section-tag">ENGINE FEATURES</div>
+<h2 class="section-h2">Key Features &amp; Benefits of WEBP to PNG</h2>
+<p class="section-sub">Engineered for digital artists, web designers, and software engineers.</p>
+<div class="features-2x2">
+<div class="feature-box">
+<div class="feature-icon-sq">📐</div>
+<div class="feature-info">
+<h4>100% Alpha Channel Transparency</h4>
+<p>Preserves all transparent backgrounds and alpha layers from original WEBP files.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">⚡</div>
+<div class="feature-info">
+<h4>Ultra Fast Python Engine</h4>
+<p>Leverages multi-threaded Python Pillow decoding for instant conversions.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">🔒</div>
+<div class="feature-info">
+<h4>100% Privacy Guarantee</h4>
+<p>Your photos stay on your device and are processed securely without permanent cloud storage.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">💻</div>
+<div class="feature-info">
+<h4>Universal Device Support</h4>
+<p>Convert modern web WEBP files to standard PNG format compatible with older software and OS.</p>
+</div>
+</div>
+</div>
+</div>
+<div style="margin-top: 4rem;">
+<div class="section-tag">GOT QUESTIONS?</div>
+<h2 class="section-h2">Frequently Asked Questions</h2>
+<p class="section-sub">Everything you need to know about WEBP to PNG photo conversion.</p>
+<div class="faq-accordion-list">
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Why convert WEBP to PNG? <span>+</span></div>
+<div class="faq-card-ans hidden">WEBP is great for web speed, but many desktop photo editors, office programs, and printers require PNG format. Converting to PNG guarantees 100% compatibility.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Will transparent WEBP backgrounds remain transparent? <span>+</span></div>
+<div class="faq-card-ans hidden">Yes! PNG supports alpha transparency, so all transparent backgrounds will be 100% preserved.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Is this WEBP to PNG converter free to use? <span>+</span></div>
+<div class="faq-card-ans hidden">Yes, it is 100% free with no hidden subscriptions, zero file size caps, and no watermark added to your output images.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Is my privacy safe when converting photos? <span>+</span></div>
+<div class="faq-card-ans hidden">Yes! Your images are processed securely in memory and never stored or shared with any third parties.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- BLOCK 5: RELATED TOOLS CAROUSEL & FOOTER -->
+<section class="carousel-section">
+<div class="carousel-header-row">
+<h3 class="carousel-title">Related Image &amp; File Tools</h3>
+<a class="carousel-link" href="#">View All 136 Tools →</a>
+</div>
+<div class="carousel-cards-grid">
+<a class="mini-tool-card" href="/tool/jpg-to-png">
+<span class="mini-tool-tag">Format</span>
+<h4 class="mini-tool-title">JPG to PNG</h4>
+<p class="mini-tool-desc">Convert JPG images to lossless PNG format.</p>
+</a>
+<a class="mini-tool-card" href="/tool/heic-to-png">
+<span class="mini-tool-tag">Format</span>
+<h4 class="mini-tool-title">HEIC to PNG</h4>
+<p class="mini-tool-desc">Convert Apple HEIC photos to transparent PNG.</p>
+</a>
+<a class="mini-tool-card" href="/tool/svg-to-png">
+<span class="mini-tool-tag">Raster</span>
+<h4 class="mini-tool-title">SVG to PNG</h4>
+<p class="mini-tool-desc">Rasterize SVG vector files to HD PNG images.</p>
+</a>
+<a class="mini-tool-card" href="/tool/convert-to-jpg">
+<span class="mini-tool-tag">Format</span>
+<h4 class="mini-tool-title">Convert To JPG</h4>
+<p class="mini-tool-desc">Convert any image format to standard JPG.</p>
+</a>
+</div>
+</section>
+</main>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/webp-to-png/app.js"></script><script src="/tool/webp-to-png/script.js"></script>
+{% endblock %}

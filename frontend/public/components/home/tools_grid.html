@@ -1,0 +1,107 @@
+<!-- Popular Tools Section with Category Filter Dropdown & Bento Glow Cards Grid -->
+<section id="popular" class="mb-20">
+    <div class="flex flex-col md:flex-row items-start md:items-center justify-between gap-4 mb-8 pb-4 border-b border-slate-200/80 dark:border-slate-800">
+        <div>
+            <h2 class="font-['Outfit'] text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600">Popular Tools</span>
+            </h2>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Explore fast, browser-based online tools and utilities.</p>
+        </div>
+        
+        <!-- Category Filter Dropdown & View All Toolbar -->
+        <div class="flex items-center gap-2 sm:gap-3 w-full md:w-auto justify-between md:justify-end">
+            <!-- Dropdown Trigger & Popover Menu -->
+            <div class="relative flex-1 md:flex-initial min-w-0" id="homeCategoryDropdownWrapper">
+                <button id="homeCategoryDropdownBtn" type="button" class="w-full md:w-auto h-11 px-3 sm:px-4 rounded-xl sm:rounded-2xl bg-white dark:bg-slate-900 border border-slate-200/90 dark:border-slate-800 text-slate-700 dark:text-slate-200 font-bold text-xs sm:text-sm flex items-center justify-between gap-2 sm:gap-3 shadow-xs hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-slate-50 dark:hover:bg-slate-800 transition-all cursor-pointer">
+                    <span class="flex items-center gap-1.5 sm:gap-2 min-w-0">
+                        <span id="homeSelectedCatIcon" class="material-symbols-outlined text-indigo-600 dark:text-indigo-400 text-base sm:text-lg shrink-0">apps</span>
+                        <span id="homeSelectedCatLabel" class="truncate font-['Outfit'] font-bold text-slate-800 dark:text-slate-100 text-xs sm:text-sm">All Categories</span>
+                    </span>
+                    <span id="homeCatDropdownChevron" class="material-symbols-outlined text-slate-400 text-base transition-transform duration-200 shrink-0">expand_more</span>
+                </button>
+
+                <!-- Dropdown Popover Menu -->
+                <div id="homeCategoryDropdownMenu" class="hidden absolute right-0 top-full mt-2 w-72 max-h-80 overflow-y-auto custom-scrollbar bg-white/95 dark:bg-slate-900/95 backdrop-blur-xl border border-slate-200/90 dark:border-slate-800 rounded-2xl shadow-2xl p-2 z-50">
+                    <div class="px-2.5 py-1.5 text-[10px] font-extrabold uppercase tracking-wider text-slate-400 border-b border-slate-100 dark:border-slate-800 mb-1 flex items-center justify-between">
+                        <span>Select Category</span>
+                        <span class="text-indigo-600 dark:text-indigo-400 font-mono">{{ categories|length }} Categories</span>
+                    </div>
+                    
+                    <!-- All Categories Option -->
+                    <button type="button" onclick="selectHomeCategory('all', 'All Categories', 'apps')" data-cat-name="all" class="home-cat-menu-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-bold text-slate-700 dark:text-slate-200 hover:bg-indigo-50/80 dark:hover:bg-indigo-950/50 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left bg-indigo-50/90 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 cursor-pointer">
+                        <span class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-indigo-100 dark:bg-indigo-900/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-sm">apps</span>
+                            </span>
+                            <span>All Categories</span>
+                        </span>
+                        <span class="px-2 py-0.5 rounded-full bg-indigo-100/80 dark:bg-indigo-900/50 text-indigo-700 dark:text-indigo-300 text-[10px] font-mono font-bold">{{ tools|length }}</span>
+                    </button>
+
+                    <!-- Category Items -->
+                    {% for cat in categories %}
+                    <button type="button" onclick="selectHomeCategory(this.getAttribute('data-cat-name'), this.getAttribute('data-display-name'), this.getAttribute('data-cat-icon'))" data-cat-name="{{ cat.name }}" data-display-name="{{ cat.name }}" data-cat-icon="{{ cat.icon or 'folder' }}" class="home-cat-menu-item w-full flex items-center justify-between px-3 py-2.5 rounded-xl text-xs font-semibold text-slate-700 dark:text-slate-200 hover:bg-indigo-50/80 dark:hover:bg-indigo-950/50 hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors text-left mt-0.5 cursor-pointer">
+                        <span class="flex items-center gap-2.5">
+                            <span class="w-7 h-7 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-sm">{{ cat.icon or 'folder' }}</span>
+                            </span>
+                            <span class="truncate">{{ cat.name }}</span>
+                        </span>
+                        <span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 text-[10px] font-mono font-bold">{{ cat.tool_count }}</span>
+                    </button>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- View All Link Button -->
+            <a href="/all-tools" class="h-11 button-primary text-white text-xs sm:text-sm font-bold px-3.5 sm:px-5 rounded-xl sm:rounded-2xl shadow-sm inline-flex items-center gap-1.5 flex-shrink-0">
+                <span>View All <span class="hidden xs:inline">({{ tools|length }})</span></span> <span class="material-symbols-outlined text-base">arrow_forward</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Popular Tools Grid (DYNAMICALLY FROM DATABASE - Bento Glow Pill Cards) -->
+    <div id="popularToolsGrid" class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-4.5">
+
+        {% if tools %}
+        {% for tool in tools %}
+        <a href="/tool/{{ tool.slug }}" data-category="{{ tool.category }}" data-name="{{ tool.name }}" data-desc="{{ tool.description }}" class="tool-card bento-glow-card group flex items-center justify-between gap-3.5 cursor-pointer relative">
+            <div class="flex items-center gap-3.5 min-w-0 flex-1">
+                <!-- Circular Bento Glowing Icon Badge -->
+                <div class="bento-icon-glow">
+                    <span class="material-symbols-outlined text-xl">{{ tool.icon or 'auto_awesome' }}</span>
+                </div>
+                <!-- Tool Name & Category Subtitle -->
+                <div class="min-w-0 flex-1">
+                    <h3 class="font-['Outfit'] text-sm font-bold text-slate-900 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors truncate">
+                        {{ tool.name }}
+                    </h3>
+                    <p class="text-[10px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider truncate mt-0.5">
+                        {{ tool.category }}
+                    </p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-1.5 flex-shrink-0">
+                
+                {% if tool.is_featured %}
+                <span class="px-2 py-0.5 rounded-full bg-rose-500/15 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/30 text-[9px] font-mono font-extrabold uppercase tracking-wider">
+                    HOT
+                </span>
+                {% endif %}
+                <span class="w-7 h-7 rounded-full bg-slate-100 dark:bg-slate-800/90 flex items-center justify-center text-slate-500 dark:text-slate-400 group-hover:text-white group-hover:bg-indigo-600 dark:group-hover:bg-indigo-500 group-hover:shadow-xs group-hover:translate-x-0.5 transition-all">
+                    <span class="material-symbols-outlined text-xs font-bold">chevron_right</span>
+                </span>
+            </div>
+        </a>
+        {% endfor %}
+
+        {% else %}
+        <div class="col-span-full py-12 text-center space-y-2">
+            <span class="material-symbols-outlined text-4xl text-slate-400">folder_open</span>
+            <div class="text-sm font-bold text-slate-700 dark:text-slate-200">No Tools Registered Yet</div>
+            <p class="text-xs text-slate-400">Add your tool folders into <code class="text-indigo-600 dark:text-indigo-400 font-mono">tools/</code> to see them here.</p>
+        </div>
+        {% endif %}
+    </div>
+</section>

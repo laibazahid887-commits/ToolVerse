@@ -1,0 +1,220 @@
+<!-- Registered Website Users / Subscribers Directory Table (DUAL-THEME HIGH-CONTRAST) -->
+<div class="glass-card rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800/80 p-6 space-y-5 shadow-sm dark:shadow-xl">
+    
+    <!-- Table Header & Action Controls (Integrated) -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
+                <span class="material-symbols-outlined text-xl">group</span>
+            </div>
+            <div>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                    <h1 class="font-outfit text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Website Users &amp; Subscribers</h1>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 text-xs font-mono font-bold">
+                        {{ metrics.total_users if metrics and metrics.total_users is not none else 0 }} Registered
+                    </span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Manage registered users, monitor tool executions, and adjust tiers.</p>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+            <div class="relative min-w-[200px]">
+                <form method="GET" action="{{ url_for('admin.users_management') }}">
+                    <input 
+                        type="text" 
+                        name="search" 
+                        value="{{ current_search or '' }}"
+                        placeholder="Search user or email..." 
+                        class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 pl-9 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 font-sans transition-all"
+                    />
+                    <span class="material-symbols-outlined text-sm text-slate-400 absolute left-2.5 top-2.5">search</span>
+                </form>
+            </div>
+
+            <a 
+                href="{{ url_for('admin.team_management') }}" 
+                class="px-3.5 py-2 rounded-xl bg-purple-50 dark:bg-purple-600/20 hover:bg-purple-100 dark:hover:bg-purple-600/30 border border-purple-200 dark:border-purple-500/30 text-purple-700 dark:text-purple-300 text-xs font-semibold transition-all inline-flex items-center gap-1.5 shadow-sm"
+            >
+                <span class="material-symbols-outlined text-sm text-purple-600 dark:text-purple-400">badge</span>
+                <span>Team &amp; Roles</span>
+            </a>
+
+            <button 
+                type="button" 
+                onclick="openCreateUserModal()" 
+                class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:to-pink-500 text-white text-xs font-semibold shadow-md shadow-indigo-500/25 transition-all inline-flex items-center gap-1.5 cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
+            >
+                <span class="material-symbols-outlined text-sm">person_add</span>
+                <span>Add User</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Table Filter Pills for Plans -->
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
+        <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Filter Plan:</span>
+            <div class="flex flex-wrap items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 text-xs font-mono">
+                <a href="{{ url_for('admin.users_management', plan='all', search=current_search) }}" class="px-2.5 py-1 rounded-lg {% if current_plan in ['all', '', None] %}bg-indigo-600 text-white font-bold shadow-sm{% else %}text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %} transition-all">All Plans</a>
+                <a href="{{ url_for('admin.users_management', plan='free', search=current_search) }}" class="px-2.5 py-1 rounded-lg {% if current_plan == 'free' %}bg-indigo-600 text-white font-bold shadow-sm{% else %}text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %} transition-all">Free</a>
+                <a href="{{ url_for('admin.users_management', plan='starter', search=current_search) }}" class="px-2.5 py-1 rounded-lg {% if current_plan == 'starter' %}bg-indigo-600 text-white font-bold shadow-sm{% else %}text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %} transition-all">Starter</a>
+                <a href="{{ url_for('admin.users_management', plan='pro', search=current_search) }}" class="px-2.5 py-1 rounded-lg {% if current_plan == 'pro' %}bg-indigo-600 text-white font-bold shadow-sm{% else %}text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %} transition-all">Pro</a>
+            </div>
+        </div>
+
+        <div class="text-xs font-mono text-slate-500 dark:text-slate-400">
+            Showing <strong class="text-slate-900 dark:text-white">{{ users|length if users else 0 }}</strong> Website Users
+        </div>
+    </div>
+
+    <!-- Table Container -->
+    <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+            <thead>
+                <tr class="text-slate-500 dark:text-slate-400 font-mono uppercase text-[10px] border-b border-slate-200 dark:border-slate-800">
+                    <th class="pb-3 font-semibold">Registered User</th>
+                    <th class="pb-3 font-semibold">Email</th>
+                    <th class="pb-3 font-semibold">Subscription Tier</th>
+                    <th class="pb-3 font-semibold">Today Quota</th>
+                    <th class="pb-3 font-semibold">Lifetime Runs</th>
+                    <th class="pb-3 font-semibold">Status</th>
+                    <th class="pb-3 font-semibold text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80">
+                {% if users %}
+                {% for u in users %}
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/40 transition-colors">
+                    <!-- User Name & Avatar -->
+                    <td class="py-3.5">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white font-bold flex items-center justify-center font-display text-sm flex-shrink-0 shadow-sm">
+                                {{ (u.name or 'U')[:1].upper() }}
+                            </div>
+                            <div>
+                                <div class="font-bold text-slate-900 dark:text-white">{{ u.name or 'Unnamed User' }}</div>
+                                <div class="text-[10px] text-slate-500 font-mono">ID #{{ u.id }} • Joined {{ u.created_at or 'N/A' }}</div>
+                            </div>
+                        </div>
+                    </td>
+
+                    <!-- Email -->
+                    <td class="py-3.5 font-mono text-slate-700 dark:text-slate-300">{{ u.email or '' }}</td>
+
+                    <!-- Plan Tier -->
+                    <td class="py-3.5">
+                        {% if (u.plan or '')|lower == 'pro' %}
+                        <span class="px-2.5 py-1 rounded-xl bg-purple-50 dark:bg-purple-500/15 text-purple-700 dark:text-purple-400 border border-purple-200 dark:border-purple-500/30 font-mono text-[11px] font-bold inline-flex items-center gap-1 shadow-sm">
+                            <span class="material-symbols-outlined text-xs text-purple-600 dark:text-purple-400">bolt</span> PRO
+                        </span>
+                        {% elif (u.plan or '')|lower == 'starter' %}
+                        <span class="px-2.5 py-1 rounded-xl bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-500/30 font-mono text-[11px] font-bold shadow-sm">
+                            STARTER
+                        </span>
+                        {% else %}
+                        <span class="px-2.5 py-1 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-500/30 font-mono text-[11px] font-bold shadow-sm">
+                            FREE
+                        </span>
+                        {% endif %}
+                    </td>
+
+                    <!-- Today Quota -->
+                    <td class="py-3.5">
+                        <div class="space-y-1">
+                            <div class="font-mono text-xs font-bold text-slate-900 dark:text-white">
+                                {{ u.today_usage or 0 }} / <span class="text-slate-500 dark:text-slate-400">{{ '∞' if ((u.plan or '')|lower == 'pro' or (u.daily_limit and u.daily_limit >= 999999)) else (u.daily_limit if u.daily_limit is not none else 5) }}</span>
+                            </div>
+                            {% if (u.plan or '')|lower != 'pro' and u.daily_limit and u.daily_limit < 999999 %}
+                            {% set usage = (u.today_usage|int) if u.today_usage else 0 %}
+                            {% set limit = (u.daily_limit|int) if u.daily_limit else 5 %}
+                            {% set pct = (usage / limit * 100) if limit > 0 else 0 %}
+                            <div class="w-24 bg-slate-200 dark:bg-slate-950 h-1.5 rounded-full overflow-hidden">
+                                <div class="h-full bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full" style="width: {{ 100 if pct > 100 else pct }}%;"></div>
+                            </div>
+                            {% endif %}
+                        </div>
+                    </td>
+
+                    <!-- Lifetime Runs -->
+                    <td class="py-3.5 font-mono text-slate-700 dark:text-slate-300 font-semibold">{{ u.total_runs or 0 }} runs</td>
+
+                    <!-- Status -->
+                    <td class="py-3.5">
+                        {% if (u.status or '')|lower == 'suspended' %}
+                        <span class="px-2 py-0.5 rounded-full bg-rose-50 dark:bg-rose-500/15 text-rose-700 dark:text-rose-400 border border-rose-200 dark:border-rose-500/30 font-mono text-[10px] font-bold">SUSPENDED</span>
+                        {% else %}
+                        <span class="px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30 font-mono text-[10px] font-bold">ACTIVE</span>
+                        {% endif %}
+                    </td>
+
+                    <!-- Actions -->
+                    <td class="py-3.5 text-right">
+                        <div class="inline-flex items-center gap-1.5">
+                            <!-- Edit Plan Button -->
+                            <button 
+                                type="button" 
+                                data-user-id="{{ u.id }}"
+                                data-user-name="{{ u.name or '' }}"
+                                data-user-plan="{{ u.plan or 'Free' }}"
+                                data-user-limit="{{ u.daily_limit if u.daily_limit is not none else 5 }}"
+                                onclick="openEditPlanModal(this.dataset.userId, this.dataset.userName, this.dataset.userPlan, this.dataset.userLimit)" 
+                                class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-600/20 hover:bg-indigo-100 dark:hover:bg-indigo-600/30 text-indigo-700 dark:text-indigo-400 hover:text-indigo-900 dark:hover:text-white border border-indigo-200 dark:border-indigo-500/30 text-[11px] font-mono font-semibold transition-colors cursor-pointer shadow-sm"
+                                title="Change Plan Tier & Limit"
+                            >
+                                Plan
+                            </button>
+
+                            <!-- Reset Quota Button -->
+                            <button 
+                                type="button" 
+                                data-user-id="{{ u.id }}"
+                                data-user-name="{{ u.name or '' }}"
+                                onclick="resetUserQuota(this.dataset.userId, this.dataset.userName)" 
+                                class="px-2.5 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-700 text-[11px] font-mono transition-colors cursor-pointer shadow-sm"
+                                title="Reset Today's Quota to 0"
+                            >
+                                Reset Quota
+                            </button>
+
+                            <!-- Suspend / Activate Toggle -->
+                            <button 
+                                type="button" 
+                                data-user-id="{{ u.id }}"
+                                data-user-status="{{ u.status or 'Active' }}"
+                                onclick="toggleUserStatus(this.dataset.userId, this.dataset.userStatus)" 
+                                class="px-2.5 py-1 rounded-lg {% if (u.status or '')|lower == 'suspended' %}bg-emerald-50 dark:bg-emerald-500/20 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-500/30 border-emerald-200 dark:border-emerald-500/30{% else %}bg-amber-50 dark:bg-amber-500/20 text-amber-700 dark:text-amber-400 hover:bg-amber-100 dark:hover:bg-amber-500/30 border-amber-200 dark:border-amber-500/30{% endif %} border text-[11px] font-mono transition-colors cursor-pointer shadow-sm"
+                                title="{% if (u.status or '')|lower == 'suspended' %}Activate User{% else %}Suspend User{% endif %}"
+                            >
+                                {% if (u.status or '')|lower == 'suspended' %}Activate{% else %}Suspend{% endif %}
+                            </button>
+
+                            {% if u.role != 'admin' %}
+                            <!-- Delete User Button -->
+                            <button 
+                                type="button" 
+                                data-user-id="{{ u.id }}"
+                                data-user-name="{{ u.name or '' }}"
+                                onclick="deleteUserAccount(this.dataset.userId, this.dataset.userName)" 
+                                class="px-2.5 py-1 rounded-lg bg-rose-500/20 text-rose-400 hover:bg-rose-500/30 border border-rose-500/30 text-[11px] font-mono transition-colors cursor-pointer"
+                                title="Permanently Delete User"
+                            >
+                                Delete
+                            </button>
+                            {% endif %}
+                        </div>
+                    </td>
+
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="7" class="py-8 text-center text-slate-500 font-mono">
+                        No website users found matching filter criteria.
+                    </td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>

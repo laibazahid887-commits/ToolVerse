@@ -1,0 +1,383 @@
+<!-- ========================================== -->
+<!-- 1. ORDER DETAILS SLIDE-OVER DRAWER          -->
+<!-- ========================================== -->
+<div id="orderDetailsDrawerOverlay" class="fixed inset-0 z-50 overflow-hidden hidden" onclick="closeOrderDrawer()">
+    <!-- Backdrop Blur -->
+    <div class="fixed inset-0 bg-black/60 backdrop-blur-xs transition-opacity duration-300"></div>
+
+    <!-- Slide-over Drawer Panel -->
+    <div class="fixed inset-y-0 right-0 max-w-xl w-full bg-[#FFFFFF] dark:bg-[#1E192B] border-l border-[#E0D7F0] dark:border-[#393248] shadow-2xl flex flex-col z-50 transform transition-transform duration-300 ease-in-out translate-x-full" id="orderDetailsDrawerPanel" onclick="event.stopPropagation()">
+        
+        <!-- Drawer Header -->
+        <div class="p-5 sm:p-6 border-b border-[#E0D7F0] dark:border-[#393248] flex items-center justify-between bg-[#F5F1FC]/50 dark:bg-[#171522]/50">
+            <div class="flex items-center gap-3 min-w-0">
+                <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#087F8C] to-[#25B8C4] text-white flex items-center justify-center font-bold text-lg shadow-sm flex-shrink-0">
+                    <span class="material-symbols-outlined text-xl">receipt_long</span>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-2">
+                        <h3 class="font-outfit text-base font-bold text-[#292337] dark:text-[#F4EFFA] truncate" id="drawerOrderCode">Order Details</h3>
+                        <span id="drawerStatusBadge" class="inline-flex items-center px-2 py-0.5 rounded-lg font-mono text-[10px] font-bold"></span>
+                    </div>
+                    <p class="text-[11px] text-[#8A829A] dark:text-[#8E869E] font-mono mt-0.5 flex items-center gap-1">
+                        <span class="material-symbols-outlined text-xs">schedule</span>
+                        <span id="drawerCreatedAt">Created recently</span>
+                    </p>
+                </div>
+            </div>
+            <button type="button" onclick="closeOrderDrawer()" class="p-2 rounded-xl hover:bg-[#F0EBFA] dark:hover:bg-[#302541] text-[#625B70] dark:text-[#C4BDD3] transition-colors cursor-pointer flex-shrink-0" title="Close Drawer (Esc)">
+                <span class="material-symbols-outlined text-xl">close</span>
+            </button>
+        </div>
+
+        <!-- Drawer Scrollable Content -->
+        <div class="flex-1 overflow-y-auto p-5 sm:p-6 space-y-5 custom-scrollbar font-sans text-xs">
+            
+            <!-- Contextual Status Callout / Banner -->
+            <div id="drawerStatusBanner" class="p-3.5 rounded-xl border flex items-start gap-3">
+                <span class="material-symbols-outlined text-lg flex-shrink-0 mt-0.5" id="drawerBannerIcon">info</span>
+                <div class="flex-1">
+                    <div class="font-bold text-xs" id="drawerBannerTitle">Status Information</div>
+                    <p class="text-[11px] mt-0.5 text-[#625B70] dark:text-[#C4BDD3]" id="drawerBannerDesc">Detailed order status notes.</p>
+                </div>
+            </div>
+
+            <!-- Card 1: Customer Account Details -->
+            <div class="p-4 rounded-xl bg-[#F5F1FC] dark:bg-[#171522] border border-[#E0D7F0] dark:border-[#393248] space-y-3">
+                <div class="flex items-center justify-between pb-2 border-b border-[#E0D7F0] dark:border-[#393248]">
+                    <div class="font-outfit font-bold text-xs text-[#292337] dark:text-[#F4EFFA] flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-sm text-[#087F8C] dark:text-[#48D9E8]">person</span>
+                        <span>Customer Information</span>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="openCustomer360FromOrderDrawer()" class="btn-admin-secondary text-[10px] px-2 py-0.5 flex items-center gap-1 cursor-pointer font-mono" title="Inspect Complete Customer History">
+                            <span class="material-symbols-outlined text-[13px]">badge</span>
+                            <span>Customer 360</span>
+                        </button>
+                        <span id="drawerUserRoleBadge" class="px-2 py-0.5 rounded-md bg-[#F0EBFA] dark:bg-[#302541] border border-[#E0D7F0] dark:border-[#393248] text-[10px] font-mono text-[#625B70] dark:text-[#C4BDD3] uppercase">user</span>
+                    </div>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-1">
+                    <div>
+                        <div class="text-[10px] font-mono uppercase text-[#8A829A] dark:text-[#8E869E]">Full Name</div>
+                        <div class="font-bold text-xs text-[#292337] dark:text-[#F4EFFA] mt-0.5" id="drawerUserName">Customer Name</div>
+                    </div>
+                    <div>
+                        <div class="text-[10px] font-mono uppercase text-[#8A829A] dark:text-[#8E869E]">Email Address</div>
+                        <div class="font-mono text-xs text-[#087F8C] dark:text-[#48D9E8] mt-0.5 truncate" id="drawerUserEmail">user@example.com</div>
+                    </div>
+                    <div>
+                        <div class="text-[10px] font-mono uppercase text-[#8A829A] dark:text-[#8E869E]">Account ID</div>
+                        <div class="font-mono text-xs text-[#292337] dark:text-[#F4EFFA] mt-0.5" id="drawerUserId">#--</div>
+                    </div>
+                    <div>
+                        <div class="text-[10px] font-mono uppercase text-[#8A829A] dark:text-[#8E869E]">Current Active Plan</div>
+                        <div class="font-mono font-bold text-xs text-emerald-600 dark:text-emerald-400 mt-0.5" id="drawerCurrentPlan">Free</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 2: Subscription Tier & Pricing -->
+            <div class="p-4 rounded-xl bg-[#F5F1FC] dark:bg-[#171522] border border-[#E0D7F0] dark:border-[#393248] space-y-3">
+                <div class="flex items-center justify-between pb-2 border-b border-[#E0D7F0] dark:border-[#393248]">
+                    <div class="font-outfit font-bold text-xs text-[#292337] dark:text-[#F4EFFA] flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-sm text-[#087F8C] dark:text-[#48D9E8]">loyalty</span>
+                        <span>Subscription &amp; Pricing</span>
+                    </div>
+                    <span id="drawerPlanBadge" class="px-2 py-0.5 rounded-lg border font-mono text-[10px] font-bold"></span>
+                </div>
+                
+                <div class="grid grid-cols-2 gap-3 pt-1">
+                    <div>
+                        <div class="text-[10px] font-mono uppercase text-[#8A829A] dark:text-[#8E869E]">Billing Cycle</div>
+                        <div class="font-bold text-xs text-[#292337] dark:text-[#F4EFFA] mt-0.5 capitalize" id="drawerBillingCycle">Monthly</div>
+                    </div>
+                    <div>
+                        <div class="text-[10px] font-mono uppercase text-[#8A829A] dark:text-[#8E869E]">Total Amount Paid</div>
+                        <div class="font-mono font-extrabold text-sm text-[#292337] dark:text-[#F4EFFA] mt-0.5" id="drawerAmount">$0.00 USD</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Payment & Transaction Details -->
+            <div class="p-4 rounded-xl bg-[#F5F1FC] dark:bg-[#171522] border border-[#E0D7F0] dark:border-[#393248] space-y-3">
+                <div class="flex items-center justify-between pb-2 border-b border-[#E0D7F0] dark:border-[#393248]">
+                    <div class="font-outfit font-bold text-xs text-[#292337] dark:text-[#F4EFFA] flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-sm text-[#087F8C] dark:text-[#48D9E8]">payments</span>
+                        <span>Payment &amp; Transaction</span>
+                    </div>
+                    <span id="drawerPaymentTypeBadge" class="px-2 py-0.5 rounded-md font-mono text-[10px] font-bold uppercase">Manual</span>
+                </div>
+
+                <div class="space-y-3 pt-1">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[10px] font-mono uppercase text-[#8A829A] dark:text-[#8E869E]">Payment Method:</span>
+                        <strong class="font-bold text-xs text-[#292337] dark:text-[#F4EFFA]" id="drawerPaymentMethod">Manual Payment</strong>
+                    </div>
+
+                    <!-- Monospace Transaction ID Container with 1-click copy -->
+                    <div class="space-y-1">
+                        <div class="flex items-center justify-between text-[10px] font-mono uppercase text-[#8A829A] dark:text-[#8E869E]">
+                            <span>Transaction Reference (TxID):</span>
+                            <span id="drawerCopySuccess" class="text-emerald-600 dark:text-emerald-400 font-bold hidden">Copied to clipboard!</span>
+                        </div>
+                        <div class="flex items-center gap-2 p-2 rounded-lg bg-[#FFFFFF] dark:bg-[#1E192B] border border-[#E0D7F0] dark:border-[#393248]">
+                            <code class="flex-1 font-mono text-xs font-bold text-[#087F8C] dark:text-[#48D9E8] break-all select-all" id="drawerTxId">N/A</code>
+                            <button type="button" id="drawerCopyTxBtn" onclick="copyDrawerTxId()" class="p-1.5 rounded-md hover:bg-[#F0EBFA] dark:hover:bg-[#302541] text-[#625B70] dark:text-[#C4BDD3] hover:text-[#087F8C] transition-colors cursor-pointer flex-shrink-0" title="Copy Transaction ID">
+                                <span class="material-symbols-outlined text-sm">content_copy</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Payment Notes -->
+                    <div class="space-y-1" id="drawerNotesContainer">
+                        <span class="text-[10px] font-mono uppercase text-[#8A829A] dark:text-[#8E869E]">Customer / Admin Notes:</span>
+                        <div class="p-2.5 rounded-lg bg-[#FFFFFF] dark:bg-[#1E192B] border border-[#E0D7F0] dark:border-[#393248] text-xs text-[#625B70] dark:text-[#C4BDD3] leading-relaxed" id="drawerNotes">
+                            No additional notes provided.
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 4: Receipt / Proof of Payment -->
+            <div class="p-4 rounded-xl bg-[#F5F1FC] dark:bg-[#171522] border border-[#E0D7F0] dark:border-[#393248] space-y-3">
+                <div class="flex items-center justify-between pb-2 border-b border-[#E0D7F0] dark:border-[#393248]">
+                    <div class="font-outfit font-bold text-xs text-[#292337] dark:text-[#F4EFFA] flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-sm text-[#087F8C] dark:text-[#48D9E8]">image</span>
+                        <span>Payment Proof / Receipt</span>
+                    </div>
+                </div>
+
+                <!-- Proof Image Display or Fallback State -->
+                <div id="drawerReceiptProofBlock" class="pt-1">
+                    <div id="drawerReceiptImageContainer" class="hidden space-y-2">
+                        <div class="relative group rounded-xl overflow-hidden border border-[#E0D7F0] dark:border-[#393248] bg-black/5 flex items-center justify-center max-h-60">
+                            <img id="drawerReceiptImg" src="" alt="Payment Receipt" class="max-h-60 w-auto object-contain cursor-pointer transition-transform group-hover:scale-[1.02]" onclick="openDrawerLightbox()">
+                            <button type="button" onclick="openDrawerLightbox()" class="absolute inset-0 bg-black/40 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center text-white gap-1.5 font-mono text-xs font-bold cursor-pointer">
+                                <span class="material-symbols-outlined text-base">zoom_in</span>
+                                <span>Inspect Full Size</span>
+                            </button>
+                        </div>
+                        <div class="flex justify-end">
+                            <button type="button" onclick="openDrawerLightbox()" class="btn-admin-secondary text-xs px-3 py-1.5">
+                                <span class="material-symbols-outlined text-sm">open_in_new</span>
+                                <span>Open Fullscreen Lightbox</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div id="drawerReceiptAutomated" class="hidden p-3 rounded-lg bg-cyan-500/10 border border-cyan-500/20 text-cyan-800 dark:text-cyan-300 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-base text-cyan-600 dark:text-cyan-400">verified</span>
+                        <span>Verified automatically via online payment gateway. No physical receipt proof required.</span>
+                    </div>
+
+                    <div id="drawerReceiptNone" class="p-3 rounded-lg bg-[#FFFFFF] dark:bg-[#1E192B] border border-[#E0D7F0] dark:border-[#393248] text-[#8A829A] dark:text-[#8E869E] flex items-center gap-2">
+                        <span class="material-symbols-outlined text-base">hide_image</span>
+                        <span>No uploaded payment receipt proof file attached to this order.</span>
+                    </div>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Drawer Action Footer -->
+        <div class="p-4 sm:p-5 border-t border-[#E0D7F0] dark:border-[#393248] bg-[#F5F1FC]/50 dark:bg-[#171522]/50 flex items-center justify-between gap-3">
+            <button type="button" onclick="closeOrderDrawer()" class="btn-admin-secondary font-mono text-xs">
+                Close
+            </button>
+            
+            <div class="flex items-center gap-2" id="drawerActionButtons">
+                <!-- Dynamically populated buttons (Approve, Reject, Refund) -->
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- 2. APPROVE ORDER MODAL                     -->
+<!-- ========================================== -->
+<div id="approveOrderModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 dark:bg-black/85 backdrop-blur-md hidden" onclick="closeApproveModal()">
+    <div class="admin-modal-box max-w-lg w-full p-6 space-y-5" onclick="event.stopPropagation()">
+        
+        <div class="flex items-center justify-between pb-3 border-b border-[#E0D7F0] dark:border-[#393248]">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-xl">verified</span>
+                </div>
+                <div>
+                    <h3 class="font-outfit text-base font-bold text-[#292337] dark:text-[#F4EFFA]">Approve &amp; Activate Plan</h3>
+                    <p class="text-[11px] text-[#625B70] dark:text-[#C4BDD3]/70 font-sans">Grant plan entitlements and mark order as verified.</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeApproveModal()" class="p-1.5 rounded-lg hover:bg-[#F0EBFA] dark:hover:bg-[#302541] text-[#625B70] dark:text-[#C4BDD3] transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-lg">close</span>
+            </button>
+        </div>
+
+        <div class="space-y-3 font-sans text-xs">
+            <div class="p-3.5 rounded-xl bg-[#F5F1FC] dark:bg-[#171522] border border-[#E0D7F0] dark:border-[#393248] space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-[#625B70] dark:text-[#C4BDD3]">Order Reference:</span>
+                    <strong class="font-mono text-[#292337] dark:text-[#F4EFFA]" id="approveOrderCode">ORD-2026-0000</strong>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-[#625B70] dark:text-[#C4BDD3]">Customer:</span>
+                    <strong class="text-[#292337] dark:text-[#F4EFFA]" id="approveUserName">Customer Name</strong>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-[#625B70] dark:text-[#C4BDD3]">Plan to Activate:</span>
+                    <span class="px-2.5 py-0.5 rounded-lg bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20 font-mono font-bold" id="approvePlanName">Pro Tier</span>
+                </div>
+            </div>
+
+            <div class="space-y-1">
+                <label class="block text-[#625B70] dark:text-[#C4BDD3] font-mono uppercase text-[10px] font-semibold">Approval Note (Optional)</label>
+                <input 
+                    type="text" 
+                    id="approveAdminNote" 
+                    placeholder="e.g. Payment verified via bank statement"
+                    class="admin-input text-xs w-full"
+                >
+            </div>
+        </div>
+
+        <div class="pt-3 flex justify-end gap-2.5 border-t border-[#E0D7F0] dark:border-[#393248]">
+            <button 
+                type="button" 
+                onclick="closeApproveModal()" 
+                class="btn-admin-secondary"
+            >
+                Cancel
+            </button>
+            <button 
+                type="button" 
+                id="confirmApproveBtn" 
+                onclick="submitApproveOrder()" 
+                class="px-4 py-2 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-bold text-xs shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
+            >
+                <span class="material-symbols-outlined text-sm">done_all</span>
+                <span>Confirm &amp; Activate Plan</span>
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- 3. REJECT ORDER MODAL                      -->
+<!-- ========================================== -->
+<div id="rejectOrderModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 dark:bg-black/85 backdrop-blur-md hidden" onclick="closeRejectModal()">
+    <div class="admin-modal-box max-w-lg w-full p-6 space-y-5" onclick="event.stopPropagation()">
+        
+        <div class="flex items-center justify-between pb-3 border-b border-[#E0D7F0] dark:border-[#393248]">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-xl">cancel</span>
+                </div>
+                <div>
+                    <h3 class="font-outfit text-base font-bold text-[#292337] dark:text-[#F4EFFA]">Reject Payment Order</h3>
+                    <p class="text-[11px] text-[#625B70] dark:text-[#C4BDD3]/70 font-sans">Set order status to rejected without altering user plan.</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeRejectModal()" class="p-1.5 rounded-lg hover:bg-[#F0EBFA] dark:hover:bg-[#302541] text-[#625B70] dark:text-[#C4BDD3] transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-lg">close</span>
+            </button>
+        </div>
+
+        <div class="space-y-3 font-sans text-xs">
+            <div class="p-3.5 rounded-xl bg-[#F5F1FC] dark:bg-[#171522] border border-[#E0D7F0] dark:border-[#393248] space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-[#625B70] dark:text-[#C4BDD3]">Order Reference:</span>
+                    <strong class="font-mono text-[#292337] dark:text-[#F4EFFA]" id="rejectOrderCode">ORD-2026-0000</strong>
+                </div>
+                <div class="flex items-center justify-between">
+                    <span class="text-[#625B70] dark:text-[#C4BDD3]">Customer:</span>
+                    <strong class="text-[#292337] dark:text-[#F4EFFA]" id="rejectUserName">Customer Name</strong>
+                </div>
+            </div>
+
+            <div class="space-y-1">
+                <label class="block text-[#625B70] dark:text-[#C4BDD3] font-mono uppercase text-[10px] font-semibold">Select Rejection Reason</label>
+                <select 
+                    id="rejectReasonSelect" 
+                    onchange="handleRejectReasonChange(this)" 
+                    class="admin-select w-full"
+                >
+                    <option value="Transaction ID not found in bank statement">Transaction ID not found in bank statement</option>
+                    <option value="Incorrect transfer amount">Incorrect transfer amount</option>
+                    <option value="Payment proof image is unreadable or blurry">Payment proof image is unreadable or blurry</option>
+                    <option value="Duplicate transaction reference">Duplicate transaction reference</option>
+                    <option value="Other">Other reason (specify below)</option>
+                </select>
+                
+                <input 
+                    type="text" 
+                    id="rejectCustomReason" 
+                    placeholder="Specify custom reason..." 
+                    class="admin-input text-xs w-full mt-2 hidden"
+                >
+            </div>
+        </div>
+
+        <div class="pt-3 flex justify-end gap-2.5 border-t border-[#E0D7F0] dark:border-[#393248]">
+            <button 
+                type="button" 
+                onclick="closeRejectModal()" 
+                class="btn-admin-secondary"
+            >
+                Cancel
+            </button>
+            <button 
+                type="button" 
+                id="confirmRejectBtn" 
+                onclick="submitRejectOrder()" 
+                class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-mono font-bold text-xs shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
+            >
+                <span class="material-symbols-outlined text-sm">close</span>
+                <span>Reject Order</span>
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- 4. RECEIPT LIGHTBOX MODAL                  -->
+<!-- ========================================== -->
+<div id="receiptLightboxModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/75 dark:bg-black/85 backdrop-blur-md hidden" onclick="closeReceiptLightbox()">
+    <div class="admin-modal-box max-w-2xl w-full p-6 space-y-4" onclick="event.stopPropagation()">
+        
+        <div class="flex items-center justify-between pb-3 border-b border-[#E0D7F0] dark:border-[#393248]">
+            <div class="flex items-center gap-2 font-mono text-xs">
+                <span class="material-symbols-outlined text-[#087F8C] dark:text-[#48D9E8] text-lg">receipt_long</span>
+                <span class="font-bold text-[#292337] dark:text-[#F4EFFA]" id="lightboxOrderCode">ORD-2026</span>
+                <span class="text-[#8A829A]">•</span>
+                <span class="text-[#625B70] dark:text-[#C4BDD3]" id="lightboxUserName">Customer</span>
+            </div>
+            <div class="flex items-center gap-2">
+                <a id="lightboxFullLink" href="#" target="_blank" class="btn-admin-secondary text-xs px-2.5 py-1">
+                    <span class="material-symbols-outlined text-sm">open_in_new</span>
+                    <span>Full Size</span>
+                </a>
+                <button type="button" onclick="closeReceiptLightbox()" class="p-1.5 rounded-lg hover:bg-[#F0EBFA] dark:hover:bg-[#302541] text-[#625B70] dark:text-[#C4BDD3] transition-colors cursor-pointer">
+                    <span class="material-symbols-outlined text-lg">close</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="p-2 bg-[#F5F1FC] dark:bg-[#171522] rounded-xl flex items-center justify-center max-h-[70vh] overflow-hidden border border-[#E0D7F0] dark:border-[#393248]">
+            <img id="lightboxImg" src="" alt="Payment Receipt Proof" class="max-h-[65vh] w-auto object-contain rounded-lg shadow-sm">
+        </div>
+
+    </div>
+</div>
+
+<!-- ========================================== -->
+<!-- 5. CUSTOMER 360 PROFILE & ORDER HISTORY    -->
+<!-- ========================================== -->
+{% include "admin/components/customer_360_drawer.html" %}
+
+{% include "admin/components/delete_user_modal.html" %}
+{% include "admin/components/cleanup_test_data_modal.html" %}

@@ -1,0 +1,487 @@
+<!-- Subscriptions & Orders Management Dynamic Logic -->
+<script>
+let activeOrderId = null;
+let currentDrawerOrder = null;
+
+// ==========================================
+// ORDER DETAILS SLIDE-OVER DRAWER LOGIC
+// ==========================================
+function openOrderDrawerFromRow(rowEl) {
+    if (!rowEl) return;
+    const d = rowEl.dataset;
+    const order = {
+        id: parseInt(d.orderId),
+        order_code: d.orderCode,
+        created_at: d.createdAt,
+        user_name: d.userName,
+        user_email: d.userEmail,
+        user_id: d.userId,
+        current_user_plan: d.currentPlan,
+        user_role: d.userRole,
+        plan_display: d.planDisplay,
+        billing_cycle: d.billingCycle,
+        amount: d.amount,
+        currency: d.currency,
+        payment_method: d.paymentMethod,
+        payment_type: d.paymentType,
+        provider: d.provider,
+        transaction_id: d.transactionId,
+        receipt_proof: d.receiptProof,
+        notes: d.notes,
+        status: d.status,
+        rejection_reason: d.rejectionReason
+    };
+    renderOrderDrawer(order);
+}
+
+function openOrderDrawerById(orderId) {
+    const row = document.querySelector(`tr[data-order-id="${orderId}"]`);
+    if (row) {
+        openOrderDrawerFromRow(row);
+        return;
+    }
+    // Fallback: fetch via API
+    fetch(`/admin/api/orders/${orderId}`)
+        .then(res => res.json())
+        .then(data => {
+            if (data.success && data.order) {
+                renderOrderDrawer(data.order);
+            } else {
+                alert('Order details could not be loaded.');
+            }
+        })
+        .catch(err => {
+            console.error(err);
+            alert('Error fetching order details.');
+        });
+}
+
+function renderOrderDrawer(order) {
+    currentDrawerOrder = order;
+    activeOrderId = order.id;
+
+    // 1. Header & Identifiers
+    const codeEl = document.getElementById('drawerOrderCode');
+    const createdEl = document.getElementById('drawerCreatedAt');
+    const statusBadge = document.getElementById('drawerStatusBadge');
+    
+    if (codeEl) codeEl.innerText = order.order_code || `Order #${order.id}`;
+    if (createdEl) createdEl.innerText = order.created_at ? `Created ${order.created_at}` : 'Recently submitted';
+    
+    // Status Badge & Banner
+    const st = (order.status || 'pending').toLowerCase();
+    const banner = document.getElementById('drawerStatusBanner');
+    const bIcon = document.getElementById('drawerBannerIcon');
+    const bTitle = document.getElementById('drawerBannerTitle');
+    const bDesc = document.getElementById('drawerBannerDesc');
+
+    if (st === 'approved' || st === 'paid') {
+        if (statusBadge) {
+            statusBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-lg font-mono text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20';
+            statusBadge.innerHTML = '<span class="material-symbols-outlined text-xs mr-0.5">check_circle</span> Approved';
+        }
+        if (banner) {
+            banner.className = 'p-3.5 rounded-xl border flex items-start gap-3 bg-emerald-500/10 border-emerald-500/20 text-emerald-800 dark:text-emerald-300';
+            bIcon.innerText = 'check_circle';
+            bTitle.innerText = 'Payment Verified & Plan Active';
+            bDesc.innerText = 'This customer has full access to their subscription entitlements.';
+        }
+    } else if (st === 'rejected') {
+        if (statusBadge) {
+            statusBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-lg font-mono text-[10px] font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20';
+            statusBadge.innerHTML = '<span class="material-symbols-outlined text-xs mr-0.5">cancel</span> Rejected';
+        }
+        if (banner) {
+            banner.className = 'p-3.5 rounded-xl border flex items-start gap-3 bg-rose-500/10 border-rose-500/20 text-rose-800 dark:text-rose-300';
+            bIcon.innerText = 'cancel';
+            bTitle.innerText = 'Order Rejected';
+            bDesc.innerText = order.rejection_reason ? `Reason: ${order.rejection_reason}` : 'Payment was rejected during admin verification.';
+        }
+    } else if (st === 'refunded') {
+        if (statusBadge) {
+            statusBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-lg font-mono text-[10px] font-bold bg-slate-500/10 text-slate-600 dark:text-slate-400 border border-slate-500/20';
+            statusBadge.innerHTML = '<span class="material-symbols-outlined text-xs mr-0.5">replay</span> Refunded';
+        }
+        if (banner) {
+            banner.className = 'p-3.5 rounded-xl border flex items-start gap-3 bg-slate-500/10 border-slate-500/20 text-slate-800 dark:text-slate-300';
+            bIcon.innerText = 'replay';
+            bTitle.innerText = 'Subscription Refunded';
+            bDesc.innerText = 'Refund has been issued and plan access reverted.';
+        }
+    } else {
+        if (statusBadge) {
+            statusBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-lg font-mono text-[10px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20';
+            statusBadge.innerHTML = '<span class="w-1.5 h-1.5 rounded-full bg-amber-500 animate-pulse mr-1"></span> Pending Review';
+        }
+        if (banner) {
+            banner.className = 'p-3.5 rounded-xl border flex items-start gap-3 bg-amber-500/10 border-amber-500/20 text-amber-800 dark:text-amber-300';
+            bIcon.innerText = 'hourglass_empty';
+            bTitle.innerText = 'Action Required: Verify Payment Proof';
+            bDesc.innerText = 'Review the transaction ID and receipt image below before granting plan access.';
+        }
+    }
+
+    // 2. Customer Details
+    document.getElementById('drawerUserName').innerText = order.user_name || 'Guest User';
+    document.getElementById('drawerUserEmail').innerText = order.user_email || 'No email provided';
+    document.getElementById('drawerUserId').innerText = order.user_id ? `#USR-${order.user_id}` : 'Guest / Unlinked';
+    document.getElementById('drawerCurrentPlan').innerText = order.current_user_plan || 'Free';
+    document.getElementById('drawerUserRoleBadge').innerText = order.user_role || 'user';
+
+    // 3. Plan & Pricing
+    const pDisplay = order.plan_display || order.plan || 'Plan';
+    const planBadge = document.getElementById('drawerPlanBadge');
+    if (planBadge) {
+        if (pDisplay.toLowerCase().includes('pro')) {
+            planBadge.className = 'px-2 py-0.5 rounded-lg border font-mono text-[10px] font-bold bg-[#F0EBFA] text-[#8B6CCF] dark:bg-[#302541] dark:text-[#A78BFA] border-[#8B6CCF]/30';
+        } else if (pDisplay.toLowerCase().includes('plus')) {
+            planBadge.className = 'px-2 py-0.5 rounded-lg border font-mono text-[10px] font-bold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/20';
+        } else {
+            planBadge.className = 'px-2 py-0.5 rounded-lg border font-mono text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20';
+        }
+        planBadge.innerText = pDisplay;
+    }
+    document.getElementById('drawerBillingCycle').innerText = (order.billing_cycle || 'monthly') + ' Billing';
+    document.getElementById('drawerAmount').innerText = `$${parseFloat(order.amount || 0).toFixed(2)} ${order.currency || 'USD'}`;
+
+    // 4. Payment & TxID
+    document.getElementById('drawerPaymentMethod').innerText = order.payment_method || 'Manual Payment';
+    const pTypeBadge = document.getElementById('drawerPaymentTypeBadge');
+    if (pTypeBadge) {
+        if (order.payment_type === 'automated' || order.provider === 'stripe') {
+            pTypeBadge.className = 'px-2 py-0.5 rounded-md font-mono text-[10px] font-bold uppercase bg-cyan-500/10 text-cyan-700 dark:text-cyan-300 border border-cyan-500/20';
+            pTypeBadge.innerText = 'Automated';
+        } else {
+            pTypeBadge.className = 'px-2 py-0.5 rounded-md font-mono text-[10px] font-bold uppercase bg-[#F0EBFA] dark:bg-[#302541] text-[#625B70] dark:text-[#C4BDD3] border border-[#E0D7F0] dark:border-[#393248]';
+            pTypeBadge.innerText = 'Manual Proof';
+        }
+    }
+    document.getElementById('drawerTxId').innerText = order.transaction_id || 'No transaction ID recorded';
+    
+    // Notes
+    const notesEl = document.getElementById('drawerNotes');
+    if (notesEl) {
+        notesEl.innerText = order.notes && order.notes.trim() ? order.notes : 'No customer or admin notes attached.';
+    }
+
+    // 5. Receipt Proof
+    const imgContainer = document.getElementById('drawerReceiptImageContainer');
+    const autoContainer = document.getElementById('drawerReceiptAutomated');
+    const noneContainer = document.getElementById('drawerReceiptNone');
+    const imgEl = document.getElementById('drawerReceiptImg');
+
+    imgContainer.classList.add('hidden');
+    autoContainer.classList.add('hidden');
+    noneContainer.classList.add('hidden');
+
+    if (order.receipt_proof && order.receipt_proof.trim()) {
+        imgContainer.classList.remove('hidden');
+        imgEl.src = order.receipt_proof;
+    } else if (order.payment_type === 'automated' || order.provider === 'stripe') {
+        autoContainer.classList.remove('hidden');
+    } else {
+        noneContainer.classList.remove('hidden');
+    }
+
+    // 6. Action Buttons in Drawer Footer
+    const actionsBox = document.getElementById('drawerActionButtons');
+    actionsBox.innerHTML = '';
+    
+    if (st === 'pending') {
+        actionsBox.innerHTML = `
+            <button 
+                type="button" 
+                onclick="openRejectOrderModal(${order.id}, '${order.order_code}', '${(order.user_name || '').replace(/'/g, "\'")}')" 
+                class="px-3 py-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 font-mono font-bold text-xs border border-rose-500/20 transition-colors flex items-center gap-1 cursor-pointer"
+            >
+                <span class="material-symbols-outlined text-xs">close</span>
+                <span>Reject Order</span>
+            </button>
+            <button 
+                type="button" 
+                onclick="openApproveOrderModal(${order.id}, '${order.order_code}', '${(order.user_name || '').replace(/'/g, "\'")}', '${pDisplay}', '${order.amount}')" 
+                class="px-4 py-1.5 rounded-lg bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-bold text-xs shadow-xs transition-colors flex items-center gap-1.5 cursor-pointer"
+            >
+                <span class="material-symbols-outlined text-sm">done_all</span>
+                <span>Approve &amp; Activate Plan</span>
+            </button>
+        `;
+    } else if (st === 'approved' || st === 'paid') {
+        actionsBox.innerHTML = `
+            <button 
+                type="button" 
+                onclick="handleRefundOrder(${order.id}, '${order.order_code}')" 
+                class="px-3.5 py-1.5 rounded-lg border border-[#E0D7F0] dark:border-[#393248] hover:border-rose-500 hover:text-rose-500 text-[#625B70] dark:text-[#C4BDD3] text-xs font-mono font-bold transition-colors cursor-pointer flex items-center gap-1"
+            >
+                <span class="material-symbols-outlined text-xs">replay</span>
+                <span>Issue Refund</span>
+            </button>
+        `;
+    }
+
+    // Show Drawer with Animation
+    const overlay = document.getElementById('orderDetailsDrawerOverlay');
+    const panel = document.getElementById('orderDetailsDrawerPanel');
+    if (overlay && panel) {
+        overlay.classList.remove('hidden');
+        requestAnimationFrame(() => {
+            panel.classList.remove('translate-x-full');
+        });
+    }
+}
+
+function closeOrderDrawer() {
+    const overlay = document.getElementById('orderDetailsDrawerOverlay');
+    const panel = document.getElementById('orderDetailsDrawerPanel');
+    if (panel) {
+        panel.classList.add('translate-x-full');
+        setTimeout(() => {
+            if (overlay) overlay.classList.add('hidden');
+        }, 300);
+    } else if (overlay) {
+        overlay.classList.add('hidden');
+    }
+}
+
+// Delegated event listener for Customer 360 triggers across the DOM
+document.addEventListener('click', function(e) {
+    const trigger = e.target.closest('[data-c360-trigger]');
+    if (trigger) {
+        e.stopPropagation();
+        const uid = trigger.getAttribute('data-user-id') || null;
+        const oid = trigger.getAttribute('data-order-id') || null;
+        openCustomer360Drawer(uid, oid);
+    }
+});
+
+function copyDrawerTxId() {
+    if (!currentDrawerOrder || !currentDrawerOrder.transaction_id) return;
+    navigator.clipboard.writeText(currentDrawerOrder.transaction_id);
+    const successMsg = document.getElementById('drawerCopySuccess');
+    if (successMsg) {
+        successMsg.classList.remove('hidden');
+        setTimeout(() => {
+            successMsg.classList.add('hidden');
+        }, 2500);
+    }
+}
+
+function openDrawerLightbox() {
+    if (currentDrawerOrder && currentDrawerOrder.receipt_proof) {
+        openReceiptLightbox(currentDrawerOrder.receipt_proof, currentDrawerOrder.order_code, currentDrawerOrder.user_name);
+    }
+}
+
+
+// ==========================================
+// ORDER-SPECIFIC CUSTOMER 360 BRIDGE
+// ==========================================
+function openCustomer360FromOrderDrawer() {
+    if (!currentDrawerOrder) return;
+    openCustomer360Drawer(currentDrawerOrder.user_id, currentDrawerOrder.id);
+}
+
+// Global Escape Key Handler for Drawer & Modals
+document.addEventListener('keydown', function(e) {
+    if (e.key === 'Escape') {
+        closeCustomer360Drawer();
+        closeOrderDrawer();
+        closeApproveModal();
+        closeRejectModal();
+        closeReceiptLightbox();
+    }
+});
+
+// ==========================================
+// APPROVE ORDER MODAL LOGIC
+// ==========================================
+function openApproveOrderModal(orderId, orderCode, userName, planName, amount) {
+    activeOrderId = orderId;
+    const codeEl = document.getElementById('approveOrderCode');
+    const userEl = document.getElementById('approveUserName');
+    const planEl = document.getElementById('approvePlanName');
+    const noteEl = document.getElementById('approveAdminNote');
+    
+    if (codeEl) codeEl.innerText = orderCode;
+    if (userEl) userEl.innerText = userName || 'Customer';
+    if (planEl) planEl.innerText = `${planName} ($${parseFloat(amount || 0).toFixed(2)})`;
+    if (noteEl) noteEl.value = '';
+    
+    const modal = document.getElementById('approveOrderModal');
+    if (modal) modal.classList.remove('hidden');
+}
+
+function closeApproveModal() {
+    const modal = document.getElementById('approveOrderModal');
+    if (modal) modal.classList.add('hidden');
+}
+
+async function submitApproveOrder() {
+    if (!activeOrderId) return;
+    const btn = document.getElementById('confirmApproveBtn');
+    const noteEl = document.getElementById('approveAdminNote');
+    const note = noteEl ? noteEl.value.trim() : '';
+
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span class="material-symbols-outlined text-sm animate-spin">refresh</span><span>Activating Plan...</span>';
+    }
+
+    try {
+        const res = await fetch(`/admin/api/subscriptions/${activeOrderId}/approve`, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({notes: note, admin_notes: note})
+        });
+        const data = await res.json();
+        if (data.success) {
+            closeApproveModal();
+            closeOrderDrawer();
+            location.reload();
+        } else {
+            alert(data.error || 'Failed to approve order');
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = '<span class="material-symbols-outlined text-sm">done_all</span><span>Confirm &amp; Activate Plan</span>';
+            }
+        }
+    } catch(err) {
+        alert('Connection error occurred');
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = '<span class="material-symbols-outlined text-sm">done_all</span><span>Confirm &amp; Activate Plan</span>';
+        }
+    }
+}
+
+// ==========================================
+// REJECT ORDER MODAL LOGIC
+// ==========================================
+function openRejectOrderModal(orderId, orderCode, userName) {
+    activeOrderId = orderId;
+    const codeEl = document.getElementById('rejectOrderCode');
+    const userEl = document.getElementById('rejectUserName');
+    const selEl = document.getElementById('rejectReasonSelect');
+    const customEl = document.getElementById('rejectCustomReason');
+    
+    if (codeEl) codeEl.innerText = orderCode;
+    if (userEl) userEl.innerText = userName || 'Customer';
+    if (selEl) selEl.selectedIndex = 0;
+    if (customEl) {
+        customEl.value = '';
+        customEl.classList.add('hidden');
+    }
+    
+    const modal = document.getElementById('rejectOrderModal');
+    if (modal) modal.classList.remove('hidden');
+}
+
+function closeRejectModal() {
+    const modal = document.getElementById('rejectOrderModal');
+    if (modal) modal.classList.add('hidden');
+}
+
+function handleRejectReasonChange(selectEl) {
+    const customInput = document.getElementById('rejectCustomReason');
+    if (!customInput) return;
+    if (selectEl.value === 'Other') {
+        customInput.classList.remove('hidden');
+        customInput.focus();
+    } else {
+        customInput.classList.add('hidden');
+    }
+}
+
+async function submitRejectOrder() {
+    if (!activeOrderId) return;
+    const btn = document.getElementById('confirmRejectBtn');
+    const selectEl = document.getElementById('rejectReasonSelect');
+    const customInput = document.getElementById('rejectCustomReason');
+    
+    let reason = selectEl ? selectEl.value : 'Payment not verified';
+    if (reason === 'Other' && customInput) {
+        reason = customInput.value.trim() || 'Payment not verified';
+    }
+
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span class="material-symbols-outlined text-sm animate-spin">refresh</span><span>Rejecting...</span>';
+    }
+
+    try {
+        const res = await fetch(`/admin/api/subscriptions/${activeOrderId}/reject`, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({reason: reason, admin_notes: reason})
+        });
+        const data = await res.json();
+        if (data.success) {
+            closeRejectModal();
+            closeOrderDrawer();
+            location.reload();
+        } else {
+            alert(data.error || 'Failed to reject order');
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = '<span class="material-symbols-outlined text-sm">close</span><span>Reject Order</span>';
+            }
+        }
+    } catch(err) {
+        alert('Connection error occurred');
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = '<span class="material-symbols-outlined text-sm">close</span><span>Reject Order</span>';
+        }
+    }
+}
+
+// ==========================================
+// RECEIPT LIGHTBOX LOGIC
+// ==========================================
+function openReceiptLightbox(imgUrl, orderCode, userName) {
+    const modal = document.getElementById('receiptLightboxModal');
+    const img = document.getElementById('lightboxImg');
+    const codeEl = document.getElementById('lightboxOrderCode');
+    const userEl = document.getElementById('lightboxUserName');
+    const linkEl = document.getElementById('lightboxFullLink');
+
+    if (img) img.src = imgUrl;
+    if (codeEl) codeEl.innerText = orderCode;
+    if (userEl) userEl.innerText = userName;
+    if (linkEl) linkEl.href = imgUrl;
+
+    if (modal) modal.classList.remove('hidden');
+}
+
+function closeReceiptLightbox() {
+    const modal = document.getElementById('receiptLightboxModal');
+    if (modal) modal.classList.add('hidden');
+}
+
+// ==========================================
+// REFUND ACTION LOGIC
+// ==========================================
+async function handleRefundOrder(orderId, orderCode) {
+    if (!orderId) return;
+    if (!confirm(`Are you sure you want to refund Order #${orderCode}? This will cancel the user plan benefits.`)) return;
+
+    try {
+        const res = await fetch(`/admin/api/subscriptions/${orderId}/refund`, {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'}
+        });
+        const data = await res.json();
+        if (data.success) {
+            closeOrderDrawer();
+            location.reload();
+        } else {
+            alert(data.error || 'Refund failed');
+        }
+    } catch(err) {
+        alert('Connection error');
+    }
+}
+</script>
+
+
+{% include "admin/components/customer_360_scripts.html" %}

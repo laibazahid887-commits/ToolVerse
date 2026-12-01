@@ -1,0 +1,133 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="/tool/online-ping-website-tool/style.css" rel="stylesheet"/>
+<style>
+  .btn-indigo-gradient {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    box-shadow: 0 4px 20px rgba(79, 70, 229, 0.35);
+    transition: all 0.25s ease;
+  }
+  .btn-indigo-gradient:hover {
+    box-shadow: 0 6px 25px rgba(79, 70, 229, 0.5);
+    transform: translateY(-1px);
+  }
+</style>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-8 w-full max-w-4xl mx-auto">
+
+  <!-- Primary Input & Control Glass Card -->
+  <section class="glass-card p-6 sm:p-8 space-y-6">
+  <!-- WORKSPACE CARD HEADING -->
+  <div class="tool-workspace-header">
+    <div class="tool-workspace-title">
+      <div class="tool-workspace-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+      </div>
+      <span>Global Network Ping Diagnostic</span>
+    </div>
+    <div class="tool-workspace-pill">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Ready</span>
+    </div>
+  </div>
+
+    <div class="border-b border-slate-100 pb-4">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
+        <i data-lucide="globe" class="w-5 h-5 text-indigo-600"></i>
+        <span>Target Website URL</span>
+      </h2>
+      <p class="text-xs text-slate-500 font-medium mt-1">Enter your website URL to ping search engine crawlers and discover internal pages</p>
+    </div>
+
+    <form id="pingForm" class="space-y-5">
+      <!-- Single URL Input Field -->
+      <div class="space-y-2">
+        <div class="flex items-center justify-between">
+          <label for="urlsInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700">
+            Website Address (URL)
+          </label>
+          <button type="button" id="pasteBtn" class="text-xs text-indigo-600 hover:text-indigo-800 font-semibold inline-flex items-center gap-1 cursor-pointer">
+            <i data-lucide="clipboard" class="w-3.5 h-3.5"></i> Paste URL
+          </button>
+        </div>
+
+        <div class="relative flex-1 w-full">
+          <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+            <i data-lucide="link-2" class="w-4 h-4 text-indigo-500"></i>
+          </div>
+          <input 
+            type="text" 
+            id="urlsInput" 
+            required 
+            placeholder="https://example.com" 
+            class="w-full pl-10 pr-10 py-3.5 bg-slate-50/80 hover:bg-white focus:bg-white border border-slate-300 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-600/10 rounded-xl text-xs sm:text-sm font-mono text-slate-800 placeholder-slate-400 transition-all shadow-inner outline-none"
+          />
+          <button 
+            type="button" 
+            id="clearInputBtn" 
+            class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/80 transition hidden cursor-pointer" 
+            title="Clear input"
+          >
+            <i data-lucide="x" class="w-4 h-4"></i>
+          </button>
+        </div>
+      </div>
+
+      <!-- Category Selector -->
+      <div class="space-y-1.5 pt-1">
+        <label for="categorySelect" class="block text-xs font-extrabold uppercase tracking-wider text-slate-700">
+          Category Tag
+        </label>
+        <div class="relative">
+          <select id="categorySelect" class="w-full px-4 py-3 bg-slate-50/80 hover:bg-white focus:bg-white border border-slate-300 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-600/10 rounded-xl text-xs font-bold text-slate-800 appearance-none cursor-pointer pr-10 min-h-[44px] outline-none transition">
+          </select>
+          <div class="absolute inset-y-0 right-0 pr-3.5 flex items-center pointer-events-none text-slate-400">
+            <i data-lucide="chevron-down" class="w-4 h-4"></i>
+          </div>
+        </div>
+      </div>
+
+      <!-- ACTION TRIGGER BAR -->
+      <div class="pt-2">
+        <button type="submit" id="submitBtn" class="w-full py-4 px-6 btn-indigo-gradient text-white font-extrabold text-sm rounded-xl shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75 min-h-[48px]">
+          <span>Process Ping Audit</span>
+          <i data-lucide="arrow-right" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </form>
+  </section>
+
+  <!-- Live Progress Bar Card -->
+  <div id="progressCard" class="hidden glass-card p-5 border border-slate-200/90 shadow-sm space-y-3">
+    <div class="flex items-center justify-between text-xs font-extrabold text-slate-700">
+      <span class="flex items-center gap-2">
+        <i data-lucide="refresh-cw" class="w-4 h-4 animate-spin text-indigo-600"></i>
+        <span>Crawling Website & Pinging Discovered Pages Live...</span>
+      </span>
+      <span id="progressCountText" class="font-mono text-indigo-700 font-bold">0 Pages Pinged</span>
+    </div>
+    <div class="w-full bg-slate-200/80 h-2.5 rounded-full overflow-hidden">
+      <div id="progressBarFill" class="bg-gradient-to-r from-indigo-500 to-violet-500 h-full rounded-full transition-all duration-300 w-[10%]"></div>
+    </div>
+  </div>
+
+  <!-- Error Alert Card -->
+  <div id="errorCard" class="hidden bg-rose-50 border border-rose-200 text-rose-800 rounded-2xl p-4 text-sm flex items-center gap-3">
+    <i data-lucide="alert-circle" class="w-5 h-5 text-rose-500 shrink-0"></i>
+    <div class="flex-1">
+      <p id="errorMsgText" class="font-semibold text-xs sm:text-sm"></p>
+    </div>
+  </div>
+
+  <!-- OUTPUT PANEL CONTAINER -->
+  <div id="resultsContainer" class="space-y-6"></div>
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/online-ping-website-tool/app.js"></script>
+{% endblock %}

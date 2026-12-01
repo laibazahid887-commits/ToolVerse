@@ -1,0 +1,37 @@
+<!-- Live Quick Text Playground Card -->
+<section class="mb-12">
+    <div class="glass-card rounded-3xl p-6 sm:p-8 border border-indigo-200 bg-white/95 shadow-xl">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-lg">bolt</span>
+                </div>
+                <h3 class="font-display text-lg font-bold text-slate-900">Instant Text Analyzer Sandbox</h3>
+            </div>
+            <span class="text-xs font-mono text-emerald-600 font-semibold flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> 100% WASM Local
+            </span>
+        </div>
+
+        <textarea id="sandboxInput" oninput="analyzeSandboxText()" rows="3" class="w-full p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 font-sans transition-all resize-none mb-4" placeholder="Type or paste your text here to run real-time WASM word count, reading time, and sentiment analysis..."></textarea>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+            <div class="p-3 rounded-xl bg-indigo-50/80 border border-indigo-100 text-center">
+                <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Word Count</div>
+                <div id="statWords" class="text-xl font-extrabold text-indigo-700">0</div>
+            </div>
+            <div class="p-3 rounded-xl bg-purple-50/80 border border-purple-100 text-center">
+                <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Characters</div>
+                <div id="statChars" class="text-xl font-extrabold text-purple-700">0</div>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-100 text-center">
+                <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Read Time</div>
+                <div id="statReadTime" class="text-xl font-extrabold text-emerald-700">0 sec</div>
+            </div>
+            <div class="p-3 rounded-xl bg-pink-50/80 border border-pink-100 text-center">
+                <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Readability</div>
+                <div id="statReadability" class="text-xl font-extrabold text-pink-700">N/A</div>
+            </div>
+        </div>
+    </div>
+</section>

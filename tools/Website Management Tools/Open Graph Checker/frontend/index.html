@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Graph Checker - ToolVerse Tier C Suite</title>
+  <meta name="description" content="Audit, preview, and inspect Open Graph and Twitter meta tags for any website URL.">
+  
+  <!-- Modern Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+  
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- BLOCK 1: GLOBAL NAVIGATION HEADER -->
+  <header class="site-header">
+    <div class="container header-content">
+      
+      <!-- Brand Logo -->
+      <a href="index.html" class="logo-box">
+        <div class="logo-icon-box">&lt;/&gt;</div>
+        <div class="logo-text-group">
+          <div class="logo-brand">ToolVerse</div>
+          <div class="logo-subbrand">TIER C DEVELOPER SUITE</div>
+        </div>
+      </a>
+
+      <!-- Center Search Bar -->
+      <div class="header-search-bar" onclick="focusSearch()">
+        <span class="search-icon">🔍</span>
+        <span class="search-placeholder">Search 136+ SaaS tools...</span>
+        <span class="search-badge">ctrl + K</span>
+      </div>
+
+      <!-- Right Action Items -->
+      <div class="header-actions">
+        <div class="categories-dropdown">
+          <button type="button" class="categories-btn">
+            <span class="cat-icon">📚</span>
+            <span>Categories</span>
+            <span class="cat-arrow">❯</span>
+          </button>
+        </div>
+
+        <button type="button" class="theme-toggle-btn" title="Toggle Theme">☀️</button>
+
+        <span class="header-divider"></span>
+
+        <button type="button" class="btn-signup">
+          <span class="signup-icon">👤⁺</span>
+          <span>Sign Up</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- BLOCK 2: TOOL HERO HEADER -->
+    <section class="tool-hero">
+      <div class="breadcrumbs">
+        <a href="#">Home</a> &rsaquo; <a href="#">Meta Tags</a> &rsaquo; <span>Open Graph Checker</span>
+      </div>
+
+      <div class="hero-title-box">
+        <span class="hero-icon">🏷️</span>
+        <h1 class="hero-title">Open Graph Checker</h1>
+      </div>
+
+      <p class="hero-subtitle">Audit, preview, and inspect Open Graph and Twitter meta tags for any website URL.</p>
+    </section>
+
+    <!-- BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS (PRIMARY ACTION AREA) -->
+    <section id="workspace" class="workspace-canvas">
+      
+      <!-- Input Panel -->
+      <form id="og-form" class="input-panel">
+        <div class="input-group-header">
+          <label class="input-label" for="url-input">Target Website URL to Inspect</label>
+        </div>
+
+        <div class="form-row">
+          <div class="input-wrapper">
+            <span class="input-icon">🌐</span>
+            <input type="text" id="url-input" placeholder="Enter website URL..." required autocomplete="off">
+          </div>
+        </div>
+
+        <!-- Action Trigger Bar -->
+        <div class="action-trigger-bar">
+          <button type="submit" id="submit-btn" class="btn-primary">
+            <span>Process Open Graph Check</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- Error Alert Box -->
+      <div id="error-alert" class="alert alert-danger hidden">
+        <span class="alert-icon">⚠️</span>
+        <div class="alert-content">
+          <strong id="error-title">Error inspecting website</strong>
+          <p id="error-message">Could not fetch URL metadata.</p>
+        </div>
+      </div>
+
+      <!-- Audit Loading State -->
+      <div id="loading-state" class="loading-container hidden">
+        <div class="spinner"></div>
+        <p class="loading-text">Fetching website HTML & inspecting meta tags...</p>
+      </div>
+
+      <!-- Output Panel Container (Exact Match Result Table Layout) -->
+      <div id="results-container" class="output-panel hidden">
+        
+        <h2 class="result-heading">Result</h2>
+
+        <div class="result-box">
+          <!-- Top URL Table -->
+          <table class="result-url-table">
+            <tr>
+              <td class="url-label">URL</td>
+              <td class="url-value" id="res-url">https://example.com/</td>
+            </tr>
+          </table>
+
+          <!-- Graph Meta Tag Section Header Banner -->
+          <div class="meta-section-header">Graph Meta Tag</div>
+
+          <!-- Main Graph Meta Tag Table -->
+          <table class="meta-result-table">
+            <thead>
+              <tr>
+                <th class="col-sr">Sr#</th>
+                <th class="col-tag">Tag Name</th>
+                <th class="col-val">Value</th>
+              </tr>
+            </thead>
+            <tbody id="meta-result-tbody">
+              <!-- Dynamically populated -->
+            </tbody>
+          </table>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION (BELOW THE FOLD) -->
+    <section id="how-it-works" class="seo-section">
+      <h2>How to use Open Graph Checker in 3 Simple Steps</h2>
+      
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-num">1</div>
+          <h3>Enter Target Website URL</h3>
+          <p>Paste any public website or webpage link into the workspace input bar above.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">2</div>
+          <h3>Run Real-Time Audit</h3>
+          <p>Click "Process Open Graph Check" to deep-scan Open Graph, Twitter Cards, and image metadata.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-num">3</div>
+          <h3>Inspect Result Table</h3>
+          <p>Review exact meta tags (`og:title`, `og:description`, `og:url`, `og:image`), dimensions, and visual thumbnail previews.</p>
+        </div>
+      </div>
+
+      <h2 id="features">Key Features & Benefits of Open Graph Checker</h2>
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon-box">🏷️</div>
+          <h3>Open Graph Tag Detection</h3>
+          <p>Detects all standard og:* properties used by Facebook, LinkedIn, Discord, and Slack.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">🖼️</div>
+          <h3>Live Image Preview</h3>
+          <p>Validates and displays live image previews for og:image and twitter:image tags directly in the result table.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">🔍</div>
+          <h3>Real-Time HTML Crawler</h3>
+          <p>Fetches fresh webpage metadata directly without stale platform caches.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon-box">⚡</div>
+          <h3>Client WASM Privacy</h3>
+          <p>Fast client processing with zero file retention or privacy compromise on tested domain metadata.</p>
+        </div>
+      </div>
+
+      <h2 id="faq">Frequently Asked Questions</h2>
+      <div class="faq-accordion">
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>What are Open Graph (OG) meta tags?</span>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            Open Graph meta tags are HTML head tags (such as og:title, og:description, and og:image) that control how your website content appears when shared across social networks.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>What is the recommended size for an og:image?</span>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            The recommended og:image dimension is 1200 x 630 pixels (1.91:1 aspect ratio) for crisp display on high-resolution screens.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Why are my social previews not updating?</span>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            Platforms like Facebook and Twitter cache link preview metadata. Use this checker to verify your live HTML tags, then refresh the platform cache using official debugging tools.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question" onclick="toggleFaq(this)">
+            <span>Is this Open Graph Checker 100% free?</span>
+            <span class="faq-arrow">▼</span>
+          </div>
+          <div class="faq-answer">
+            Yes! This tool is 100% free with unlimited real-time audits and instant image preview rendering.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 5: RELATED TOOLS CAROUSEL -->
+    <section class="related-section">
+      <h3>Related Tools in Meta Tags Category</h3>
+      <div class="carousel-grid">
+        <a href="#workspace" class="carousel-card">
+          <div class="carousel-title">🏷️ Meta Tag Generator</div>
+          <div class="carousel-desc">Generate custom HTML meta tags for SEO.</div>
+        </a>
+
+        <a href="#workspace" class="carousel-card">
+          <div class="carousel-title">𝕏 Twitter Card Checker</div>
+          <div class="carousel-desc">Inspect summary & summary_large_image cards.</div>
+        </a>
+
+        <a href="#workspace" class="carousel-card">
+          <div class="carousel-title">📜 Schema JSON-LD Generator</div>
+          <div class="carousel-desc">Build structured data snippets for Google.</div>
+        </a>
+
+        <a href="#workspace" class="carousel-card">
+          <div class="carousel-title">🌐 Favicon Tester</div>
+          <div class="carousel-desc">Verify browser icon displays and sizes.</div>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- GLOBAL MULTI-COLUMN FOOTER -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="index.html" class="logo-box" style="margin-bottom:1rem;">
+            <div class="logo-icon-box">&lt;/&gt;</div>
+            <div class="logo-text-group">
+              <div class="logo-brand">ToolVerse</div>
+              <div class="logo-subbrand">TIER C DEVELOPER SUITE</div>
+            </div>
+          </a>
+          <p style="color:var(--text-secondary); font-size:0.9rem; margin-top:0.5rem; line-height:1.5;">
+            The enterprise suite of 136+ single workspace web tools. Built with modern Light Glassmorphism & WASM processing.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Tool Categories</h4>
+          <ul class="footer-links">
+            <li><a href="#">Text Analysis</a></li>
+            <li><a href="#">Image Editing</a></li>
+            <li><a href="#">SEO & Keywords</a></li>
+            <li><a href="#">Meta Tags Tools</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Popular Tools</h4>
+          <ul class="footer-links">
+            <li><a href="#">Plagiarism Checker</a></li>
+            <li><a href="#">Open Graph Checker</a></li>
+            <li><a href="#">JSON Formatter</a></li>
+            <li><a href="#">Merge PDF Online</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Legal & Privacy</h4>
+          <ul class="footer-links">
+            <li><a href="#">Privacy Guarantee</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">API Documentation</a></li>
+            <li><a href="#">Contact Support</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 ToolVerse. All rights reserved. Tier C Universal Blueprint Standard.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

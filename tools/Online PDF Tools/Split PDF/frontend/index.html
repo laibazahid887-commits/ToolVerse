@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Split PDF - Extract Pages & Split PDF Files Online Free | ToolVerse</title>
+    <meta name="description" content="Split PDF files online into individual pages, custom page ranges, or merged subsets. High-speed visual page selector with zero quality loss and 100% privacy.">
+    <meta name="keywords" content="split pdf, extract pdf pages, separate pdf, split pdf online, divide pdf, pdf page extractor">
+    <link rel="canonical" href="/all-tools">
+
+    <!-- Google Fonts & Material Symbols -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+
+    <!-- Core Design System Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="light-mesh-gradient">
+
+    <!-- Fixed Atmospheric Ambient Radial Mists -->
+    <div class="ambient-bg" aria-hidden="true"></div>
+
+<!-- Main Content Container -->
+    <main class="container-max" style="padding-top: 2.5rem;">
+
+        <!-- ==========================================================================
+             BLOCK 2: STANDARDIZED HERO HEADER (max-w-4xl centered)
+             ========================================================================== -->
+        <header class="tool-hero" style="max-width: 896px; margin: 0 auto 2.5rem auto;">
+            <!-- Floating Glass Breadcrumb Pill -->
+            <nav class="breadcrumb-pill">
+                <a href="/" style="display: inline-flex; align-items: center; gap: 0.25rem;">
+                    <span class="material-symbols-outlined" style="font-size: 1rem;">home</span>
+                    <span>Home</span>
+                </a>
+                <span>/</span>
+                <span>Online PDF Tools</span>
+                <span>/</span>
+                <span style="color: var(--accent-indigo); font-weight: 700; display: inline-flex; align-items: center; gap: 0.35rem;">
+                    <span class="pulse-dot"></span>
+                    <span>Split PDF</span>
+                </span>
+            </nav>
+
+            <!-- Interactive Tool Icon & Master Title -->
+            <div class="hero-title-wrap">
+                <div class="hero-icon-box">
+                    <span class="material-symbols-outlined">call_split</span>
+                </div>
+                <h1 class="hero-heading">Split PDF Files Online</h1>
+            </div>
+
+            <!-- Clean Subtitle -->
+            <p class="hero-subtitle">
+                Extract specific page ranges, separate individual pages into dedicated files, or visually click and choose pages to merge into a clean new document.
+            </p>
+        </header>
+
+        <!-- ==========================================================================
+             BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS
+             ========================================================================== -->
+        <section class="workspace-wrapper" id="workspace" style="max-width: 1040px; margin-left: auto; margin-right: auto; margin-bottom: 3.5rem;">
+            <div class="glass-card workspace-canvas">
+
+                <!-- File Upload Dropzone (Remains visible upon file selection) -->
+                <div class="dropzone-container" id="dropzone">
+                    <div class="dropzone-content">
+                        <div class="dropzone-icon">
+                            <span class="material-symbols-outlined">cloud_upload</span>
+                        </div>
+                        <h2 class="dropzone-title">Select or Drop PDF File Here</h2>
+                        <p class="dropzone-desc">Drag and drop your multi-page document or click to browse from device</p>
+                        <div class="dropzone-badges-row">
+                            <span class="dropzone-badge-pill">
+                                <span>📄</span>
+                                <span>PDF Only</span>
+                            </span>
+                            <span class="dropzone-badge-pill">
+                                <span>⚖️</span>
+                                <span>Max 100MB</span>
+                            </span>
+                            <button type="button" class="dropzone-badge-pill sample-btn" id="samplePdfBtn">
+                                <span>🚀</span>
+                                <span>Try Sample PDF</span>
+                            </button>
+                        </div>
+                    </div>
+                    <input type="file" id="fileInput" accept=".pdf,application/pdf">
+                </div>
+
+                <!-- Interactive Split Studio (Reveals below dropzone) -->
+                <div class="split-studio" id="splitStudio" style="display: none; margin-top: 1.75rem;">
+
+                    <!-- Document Information Status Card -->
+                    <div class="doc-status-card">
+                        <div class="doc-info-group">
+                            <div class="doc-icon-box">
+                                <span class="material-symbols-outlined">description</span>
+                            </div>
+                            <div class="doc-details">
+                                <h3 class="doc-title" id="docTitle">document.pdf</h3>
+                                <div class="doc-meta mono-font" id="docMeta">0 KB • 0 Pages</div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <span class="status-badge">
+                                <span class="material-symbols-outlined" style="font-size: 1rem;">check_circle</span>
+                                <span>Ready to Split</span>
+                            </span>
+                            <button type="button" class="btn-secondary" id="clearDocBtn" style="padding: 0.45rem 0.85rem; font-size: 0.825rem; color: #EF4444;" title="Upload Different File">
+                                <span class="material-symbols-outlined" style="font-size: 1.1rem;">close</span>
+                                <span>Clear</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Selection & Range Controls -->
+                    <div id="selectionControlsArea" style="margin-top: 1.5rem;">
+                        <div class="selection-toolbar">
+                            <div class="selection-badge-count">
+                                <span class="material-symbols-outlined" style="font-size: 1.25rem;">check_box</span>
+                                <span id="selectionCounterText">Selected: 0 of 0 pages</span>
+                            </div>
+                            <div class="selection-action-btns">
+                                <button type="button" class="btn-pill-small" id="selectAllBtn">
+                                    <span class="material-symbols-outlined" style="font-size: 0.9rem;">done_all</span>
+                                    <span>Select All</span>
+                                </button>
+                                <button type="button" class="btn-pill-small" id="deselectAllBtn">
+                                    <span class="material-symbols-outlined" style="font-size: 0.9rem;">remove_done</span>
+                                    <span>Deselect All</span>
+                                </button>
+                                <button type="button" class="btn-pill-small" id="invertSelectionBtn">
+                                    <span class="material-symbols-outlined" style="font-size: 0.9rem;">sync_alt</span>
+                                    <span>Invert</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Range Input Field & Merge Checkbox -->
+                        <div class="range-config-box">
+                            <label for="rangeInput" style="font-size: 0.85rem; font-weight: 700; color: var(--text-primary); display: block;">
+                                Custom Range or Page Numbers:
+                            </label>
+                            <div class="range-input-flex">
+                                <input type="text" id="rangeInput" class="range-text-input" placeholder="e.g. 1-3, 5 (or click page cards below)">
+                                <button type="button" class="btn-secondary" id="applyRangeBtn" style="padding: 0.75rem 1.25rem; font-size: 0.85rem;">
+                                    <span>Apply</span>
+                                </button>
+                            </div>
+                            <label class="merge-option-label">
+                                <input type="checkbox" id="mergeOptionCheckbox" class="merge-checkbox" checked>
+                                <span>Merge all selected pages into a single PDF document</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Visual Interactive Page Thumbnails Grid -->
+                    <div id="visualGridWrapper">
+                        <div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+                            <span style="font-size: 0.85rem; font-weight: 700; color: var(--text-primary);">Click pages to toggle selection:</span>
+                            <span style="font-size: 0.775rem; color: var(--text-muted);">Selected pages will be processed in order</span>
+                        </div>
+                        <div class="pages-grid" id="pagesGrid">
+                            <!-- Dynamically populated page cards -->
+                        </div>
+                    </div>
+
+                    <!-- Direct Action Trigger & Progress Animation -->
+                    <div class="action-trigger-bar" style="padding-top: 1.25rem; text-align: center;">
+                        <button type="button" class="btn-primary-cta" id="splitBtn" style="width: 100%; max-width: 360px; font-size: 1.05rem;">
+                            <span class="material-symbols-outlined">call_split</span>
+                            <span>Split PDF Document</span>
+                        </button>
+
+                        <div class="progress-container" id="progressContainer" style="display: none; margin-top: 1.5rem;">
+                            <div class="progress-bar-track">
+                                <div class="progress-bar-fill" id="progressBarFill"></div>
+                            </div>
+                            <div class="progress-status-text" id="progressStatusText">Analyzing page structure...</div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Conversion Output & Download Panel -->
+                <div class="output-panel" id="outputPanel" style="display: none; margin-top: 2rem;">
+                    <div class="glass-card result-card" style="text-align: center; padding: 2.5rem 1.5rem;">
+                        <div class="result-icon-box" style="margin: 0 auto 1.25rem auto;">
+                            <span class="material-symbols-outlined">check_circle</span>
+                        </div>
+
+                        <h2 class="result-title" style="font-size: 1.6rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.5rem;">
+                            PDF Split Successfully!
+                        </h2>
+                        <p class="result-subtitle" style="font-size: 0.95rem; color: var(--text-muted); max-width: 500px; margin: 0 auto 2rem auto;">
+                            Your pages have been extracted with full vector fidelity and clean page bounds.
+                        </p>
+
+                        <!-- Result Metrics Grid -->
+                        <div class="result-metrics-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 580px; margin: 0 auto 2.25rem auto;">
+                            <div class="metric-card">
+                                <div class="metric-label">PAGES PROCESSED</div>
+                                <div class="metric-value" id="resultPagesCount">0</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-label">OUTPUT FORMAT</div>
+                                <div class="metric-value mono-font" id="resultFormat" style="font-size: 1.15rem;">PDF</div>
+                            </div>
+                            <div class="metric-card">
+                                <div class="metric-label">TOTAL SIZE</div>
+                                <div class="metric-value mono-font" id="resultOutputSize" style="font-size: 1.15rem;">0 KB</div>
+                            </div>
+                        </div>
+
+                        <!-- Action Buttons -->
+                        <div class="result-actions" style="display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+                            <button type="button" class="btn-primary-cta" id="downloadResultBtn" style="padding: 0.85rem 2rem;">
+                                <span class="material-symbols-outlined">download</span>
+                                <span>Download Split Files</span>
+                            </button>
+                            <button type="button" class="btn-secondary" id="resetStudioBtn" style="padding: 0.85rem 1.75rem;">
+                                <span class="material-symbols-outlined">restart_alt</span>
+                                <span>Split Another PDF</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             BLOCK 4: HOW IT WORKS (3-Step Guide)
+             ========================================================================== -->
+        <section class="educational-section" id="how-to">
+            <div class="section-header">
+                <h2 class="section-title">How to Split PDF Documents in 3 Easy Steps</h2>
+                <p class="section-subtitle">Effortless, browser-based PDF page extraction without desktop software.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="glass-card step-card">
+                    <div class="step-number-badge">1</div>
+                    <h3 class="step-card-title">Upload Your Document</h3>
+                    <p class="step-card-desc">
+                        Drag and drop your multi-page PDF into the upload zone or choose a file from your desktop or mobile device.
+                    </p>
+                </div>
+
+                <div class="glass-card step-card">
+                    <div class="step-number-badge">2</div>
+                    <h3 class="step-card-title">Select Pages or Ranges</h3>
+                    <p class="step-card-desc">
+                        Click individual visual page thumbnails, enter custom page ranges like 1-3, 5, or choose to extract every page.
+                    </p>
+                </div>
+
+                <div class="glass-card step-card">
+                    <div class="step-number-badge">3</div>
+                    <h3 class="step-card-title">Download Split Files</h3>
+                    <p class="step-card-desc">
+                        Click Split PDF to process your pages in real-time, then download your clean merged PDF or multi-file ZIP archive.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             BLOCK 5: KEY FEATURES SECTION (Exact Div Arrangement & Dimensions)
+             ========================================================================== -->
+        <section class="educational-section" id="features">
+            <div class="section-header" style="text-align: center; margin-bottom: 2rem;">
+                <div class="enterprise-badge">ENTERPRISE GRADE</div>
+                <h2 class="section-title">Key Features & Benefits of Split PDF</h2>
+                <p class="section-subtitle">Engineered for precision, high security, and effortless page extraction.</p>
+            </div>
+
+            <div class="features-grid">
+                <!-- Card 1: Privacy Shield -->
+                <div class="feature-card-v2">
+                    <div class="feature-card-header">
+                        <div class="feature-icon-box-v2 icon-purple">
+                            <span class="material-symbols-outlined">lock</span>
+                        </div>
+                        <span class="feature-badge badge-blue">Privacy Shield</span>
+                    </div>
+                    <h3 class="feature-card-title">100% Private & Secure</h3>
+                    <p class="feature-card-desc">
+                        Files are processed in sandboxed memory and automatically purged, safeguarding sensitive documents.
+                    </p>
+                </div>
+
+                <!-- Card 2: Instant Speed -->
+                <div class="feature-card-v2">
+                    <div class="feature-card-header">
+                        <div class="feature-icon-box-v2 icon-indigo">
+                            <span class="material-symbols-outlined">bolt</span>
+                        </div>
+                        <span class="feature-badge badge-indigo">Ultra Fast</span>
+                    </div>
+                    <h3 class="feature-card-title">Instant Real-Time Split</h3>
+                    <p class="feature-card-desc">
+                        Optimized computation engine delivers sub-second page extraction with zero quality degradation.
+                    </p>
+                </div>
+
+                <!-- Card 3: Interactive Grid -->
+                <div class="feature-card-v2">
+                    <div class="feature-card-header">
+                        <div class="feature-icon-box-v2 icon-emerald">
+                            <span class="material-symbols-outlined">grid_view</span>
+                        </div>
+                        <span class="feature-badge badge-emerald">Interactive</span>
+                    </div>
+                    <h3 class="feature-card-title">Visual Page Selector</h3>
+                    <p class="feature-card-desc">
+                        Click and select individual page thumbnails, type custom page ranges, and merge selected pages into a new document.
+                    </p>
+                </div>
+
+                <!-- Card 4: Unlimited Free -->
+                <div class="feature-card-v2">
+                    <div class="feature-card-header">
+                        <div class="feature-icon-box-v2 icon-amber">
+                            <span class="material-symbols-outlined">check_circle</span>
+                        </div>
+                        <span class="feature-badge badge-amber">Unlimited</span>
+                    </div>
+                    <h3 class="feature-card-title">100% Free Forever</h3>
+                    <p class="feature-card-desc">
+                        Unlimited daily usage with zero hidden paywalls, subscriptions, or credit card requirements.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             BLOCK 6: FREQUENTLY ASKED QUESTIONS (All closed on initial load)
+             ========================================================================== -->
+        <section class="educational-section" id="faqs">
+            <div class="section-header">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle">Quick answers to common questions about splitting PDF files.</p>
+            </div>
+
+            <div class="faq-list">
+                <div class="glass-card faq-item">
+                    <button type="button" class="faq-question-btn">
+                        <span>How does the visual page selection work?</span>
+                        <span class="material-symbols-outlined faq-chevron">expand_more</span>
+                    </button>
+                    <div class="faq-answer">
+                        Once you upload your document, crisp preview cards appear for every page. You can click any page card to toggle its selection or type exact page ranges (like 1-3, 5) into the range input box.
+                    </div>
+                </div>
+
+                <div class="glass-card faq-item">
+                    <button type="button" class="faq-question-btn">
+                        <span>Can I merge the split pages into a single new PDF?</span>
+                        <span class="material-symbols-outlined faq-chevron">expand_more</span>
+                    </button>
+                    <div class="faq-answer">
+                        Yes! Simply leave the &quot;Merge all selected pages into a single PDF document&quot; option checked. Your selected pages will be extracted and merged into one clean, continuous PDF file.
+                    </div>
+                </div>
+
+                <div class="glass-card faq-item">
+                    <button type="button" class="faq-question-btn">
+                        <span>Does splitting reduce the quality or vector resolution?</span>
+                        <span class="material-symbols-outlined faq-chevron">expand_more</span>
+                    </button>
+                    <div class="faq-answer">
+                        No. The extraction engine operates directly on the underlying vector streams, typography, fonts, and embedded images, guaranteeing 100% identical quality without re-rasterizing.
+                    </div>
+                </div>
+
+                <div class="glass-card faq-item">
+                    <button type="button" class="faq-question-btn">
+                        <span>Is my private document stored on your servers?</span>
+                        <span class="material-symbols-outlined faq-chevron">expand_more</span>
+                    </button>
+                    <div class="faq-answer">
+                        No desktop software or third-party tracking is involved. Files are temporarily processed solely to execute the requested split action and are automatically purged from temporary memory.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             BLOCK 7: RELATED TOOLS CAROUSEL (Exactly 4 Cards)
+             ========================================================================== -->
+        <section class="related-tools-section" id="related">
+            <div class="section-header">
+                <h2 class="section-title">Explore Related Document Tools</h2>
+                <p class="section-subtitle">Complementary utilities to organize, convert, and secure your files.</p>
+            </div>
+
+            <div class="related-grid">
+                <a href="/all-tools" class="glass-card related-card">
+                    <div class="related-icon">
+                        <span class="material-symbols-outlined">merge</span>
+                    </div>
+                    <div class="related-title">Merge PDF</div>
+                    <div class="related-desc">Combine multiple PDF documents into a single unified file.</div>
+                </a>
+
+                <a href="/all-tools" class="glass-card related-card">
+                    <div class="related-icon">
+                        <span class="material-symbols-outlined">rotate_right</span>
+                    </div>
+                    <div class="related-title">Rotate PDF</div>
+                    <div class="related-desc">Rotate individual or all pages to your preferred orientation.</div>
+                </a>
+
+                <a href="/all-tools" class="glass-card related-card">
+                    <div class="related-icon">
+                        <span class="material-symbols-outlined">compress</span>
+                    </div>
+                    <div class="related-title">Compress PDF</div>
+                    <div class="related-desc">Reduce PDF file size while maintaining maximum clarity.</div>
+                </a>
+
+                <a href="/all-tools" class="glass-card related-card">
+                    <div class="related-icon">
+                        <span class="material-symbols-outlined">description</span>
+                    </div>
+                    <div class="related-title">PDF to Word</div>
+                    <div class="related-desc">Convert PDF files into fully editable Word documents.</div>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+<!-- Toast Notification Anchor -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Client-side Interactive Logic -->
+    <script src="js/app.js"></script>
+</body>
+</html>

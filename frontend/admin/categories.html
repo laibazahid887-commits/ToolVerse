@@ -1,0 +1,208 @@
+{% extends "base.html" %}
+
+{% block title %}ToolVerse Admin - Category Hubs & Menu Settings{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Header Controls -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-1">
+        <div>
+            <h1 class="font-outfit text-2xl lg:text-3xl font-extrabold text-[#292337] dark:text-[#F4EFFA] tracking-tight">Category Hubs & Menu Routes</h1>
+            <p class="text-xs text-[#625B70] dark:text-[#C4BDD3] mt-1">Configure category pillars, tool assignments, header links, and slug routing.</p>
+        </div>
+        <div class="flex items-center gap-2">
+            <button onclick="openNewCategoryModal()" class="btn-admin-primary">
+                <span class="material-symbols-outlined text-sm">add_circle</span>
+                <span>Create New Category Hub</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Category Stats Overview -->
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+        <div class="admin-card p-5 relative overflow-hidden">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-mono text-[#625B70] dark:text-[#C4BDD3] uppercase tracking-wider font-semibold">Total Category Hubs</span>
+                <div class="w-8 h-8 rounded-xl bg-[#087F8C]/10 dark:bg-[#48D9E8]/10 text-[#087F8C] dark:text-[#48D9E8] flex items-center justify-center">
+                    <span class="material-symbols-outlined text-lg">folder_special</span>
+                </div>
+            </div>
+            <div class="font-outfit text-2xl lg:text-3xl font-black text-[#292337] dark:text-[#F4EFFA] mt-2" id="totalCategoryLabel">{{ categories|length }} Hubs</div>
+            <div class="text-[11px] text-[#625B70] dark:text-[#C4BDD3]/70 mt-1 flex items-center gap-1">
+                <span class="material-symbols-outlined text-xs text-[#087F8C] dark:text-[#48D9E8]">alt_route</span>
+                <span>Mapped to public category routes</span>
+            </div>
+        </div>
+
+        <div class="admin-card p-5 relative overflow-hidden">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-mono text-[#625B70] dark:text-[#C4BDD3] uppercase tracking-wider font-semibold">Total Registered Plugins</span>
+                <div class="w-8 h-8 rounded-xl bg-[#8B6CCF]/10 dark:bg-[#A78BFA]/10 text-[#8B6CCF] dark:text-[#A78BFA] flex items-center justify-center">
+                    <span class="material-symbols-outlined text-lg">extension</span>
+                </div>
+            </div>
+            <div class="font-outfit text-2xl lg:text-3xl font-black text-[#292337] dark:text-[#F4EFFA] mt-2">{{ total_tools }} Tools</div>
+            <div class="text-[11px] text-emerald-600 dark:text-emerald-400 font-mono mt-1 flex items-center gap-1">
+                <span class="material-symbols-outlined text-xs">verified</span>
+                <span>100% Modular Discovery</span>
+            </div>
+        </div>
+
+        <div class="admin-card p-5 relative overflow-hidden">
+            <div class="flex items-center justify-between">
+                <span class="text-xs font-mono text-[#625B70] dark:text-[#C4BDD3] uppercase tracking-wider font-semibold">Active Plugins Ready</span>
+                <div class="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-lg">check_circle</span>
+                </div>
+            </div>
+            <div class="font-outfit text-2xl lg:text-3xl font-black text-[#292337] dark:text-[#F4EFFA] mt-2" id="activeHubsStatus">{{ active_tools_count }} Active</div>
+            <div class="text-[11px] text-[#087F8C] dark:text-[#48D9E8] font-mono mt-1 flex items-center gap-1">
+                <span class="material-symbols-outlined text-xs">public</span>
+                <span>Available on Public Site</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Categories Manager Table -->
+    <div class="admin-card overflow-hidden">
+        <!-- Search & Hub Status Header Bar -->
+        <div class="p-4 border-b border-[#E0D7F0] dark:border-[#393248] flex flex-col sm:flex-row sm:items-center justify-between gap-3 bg-[#F0EBFA]/30 dark:bg-[#1E1A29]/40">
+            <div class="relative flex-1 max-w-md">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-sm text-[#625B70] dark:text-[#C4BDD3]">search</span>
+                <input 
+                    type="text" 
+                    id="catSearchInput" 
+                    oninput="filterCategories(this.value)" 
+                    placeholder="Search category hubs by name, slug, description..." 
+                    class="admin-input pl-9 text-xs"
+                />
+            </div>
+            <div class="text-xs text-[#625B70] dark:text-[#C4BDD3] font-mono">
+                Showing <span id="filteredCatCount" class="font-bold text-[#087F8C] dark:text-[#48D9E8]">{{ categories|length }}</span> of {{ categories|length }} category hubs
+            </div>
+        </div>
+
+        <div class="overflow-x-auto custom-scrollbar">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th class="w-14 hidden sm:table-cell">Order</th>
+                        <th>Hub Name &amp; Icon</th>
+                        <th class="hidden md:table-cell">URL Slug</th>
+                        <th>Assigned Tools</th>
+                        <th class="text-center">Status</th>
+                        <th class="text-center hidden sm:table-cell">Header Nav</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="categoryTableBody">
+                    {% if categories %}
+                    {% for cat in categories %}
+                    <tr class="group hover:bg-[#F0EBFA]/50 dark:hover:bg-[#2A2338]/40 transition-colors" data-cat-id="{{ cat.id }}">
+                        <td class="font-mono text-[#625B70] dark:text-[#C4BDD3]/70 hidden sm:table-cell">
+                            <div class="flex items-center gap-1.5">
+                                <span class="material-symbols-outlined text-[#625B70] dark:text-[#C4BDD3]/40 group-hover:text-[#087F8C] text-sm cursor-grab">drag_handle</span>
+                                <span class="text-[#087F8C] dark:text-[#48D9E8] font-bold">#{{ loop.index }}</span>
+                            </div>
+                        </td>
+                        <td>
+                            <div class="flex items-center gap-2.5">
+                                <div class="admin-icon-badge">
+                                    <span class="material-symbols-outlined text-base cat-icon-text">{{ cat.icon }}</span>
+                                </div>
+                                <div class="min-w-0 max-w-[200px] sm:max-w-xs">
+                                    <div class="font-bold text-[#292337] dark:text-[#F4EFFA] group-hover:text-[#087F8C] dark:group-hover:text-[#48D9E8] transition-colors cat-name truncate">{{ cat.name }}</div>
+                                    <div class="text-[10px] text-[#625B70] dark:text-[#C4BDD3]/70 truncate cat-desc">{{ cat.description }}</div>
+                                    <div class="text-[10px] text-[#087F8C] dark:text-[#48D9E8] font-mono md:hidden truncate">/{{ cat.slug }}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="font-mono text-[#625B70] dark:text-[#C4BDD3]/80 cat-slug hidden md:table-cell">{{ cat.slug }}</td>
+                        <td class="font-mono text-[#8B6CCF] dark:text-[#A78BFA] font-bold cat-count">{{ cat.tool_count }} {{ 'Tool' if cat.tool_count == 1 else 'Tools' }}</td>
+                        <td class="text-center">
+                            <span class="px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 text-[10px] font-bold border border-emerald-500/25 font-mono cat-status">{{ cat.status }}</span>
+                        </td>
+                        <td class="text-center hidden sm:table-cell">
+                            <label class="inline-flex items-center cursor-pointer">
+                                <input type="checkbox" {% if cat.show_in_nav %}checked{% endif %} onchange="toggleNavVis({{ cat.id }}, this.checked)" class="w-4 h-4 rounded text-[#087F8C] bg-white dark:bg-[#1E1A29] border-[#E0D7F0] dark:border-[#393248] focus:ring-[#087F8C] cursor-pointer"/>
+                            </label>
+                        </td>
+                        <td class="text-right">
+                            <div class="inline-flex items-center justify-end gap-1 flex-wrap">
+                                <button type="button" onclick="editCategory(this, {{ cat.id }})" class="px-2.5 py-1.5 rounded-lg bg-[#F0EBFA] hover:bg-[#EAE4F8] text-[#087F8C] dark:bg-[#302541] dark:hover:bg-[#393248] dark:text-[#48D9E8] text-xs font-bold transition-colors cursor-pointer border border-[#E0D7F0] dark:border-[#393248]">Configure</button>
+                                <button type="button" data-cat-id="{{ cat.id }}" data-cat-name="{{ cat.name or '' }}" onclick="deleteCategory(this.dataset.catId, this.dataset.catName)" class="p-1.5 rounded-lg bg-rose-500/10 hover:bg-rose-500/20 text-rose-600 dark:text-rose-400 text-xs transition-colors cursor-pointer border border-rose-500/20" title="Delete Category"><span class="material-symbols-outlined text-xs">delete</span></button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="py-14 px-4 text-center">
+                            <div class="flex flex-col items-center justify-center space-y-2 text-[#625B70] dark:text-[#C4BDD3]">
+                                <span class="material-symbols-outlined text-4xl text-[#625B70] dark:text-[#C4BDD3]/50">folder_off</span>
+                                <div class="font-bold text-[#292337] dark:text-[#F4EFFA]">No Category Hubs Active</div>
+                                <div class="text-xs text-[#625B70] dark:text-[#C4BDD3]/70 max-w-sm">Categories will automatically appear when you add tools with category names, or you can create one above.</div>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- CATEGORY EDIT / CREATE MODAL -->
+<div id="categoryModal" class="admin-modal-backdrop hidden" onclick="closeCategoryModal()">
+    <div class="admin-modal-box max-w-lg w-full p-6 space-y-5 my-auto" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between pb-3 border-b border-[#E0D7F0] dark:border-[#393248]">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-[#087F8C]/10 text-[#087F8C] dark:text-[#48D9E8] flex items-center justify-center font-bold">
+                    <span class="material-symbols-outlined text-lg">folder_special</span>
+                </div>
+                <h3 class="font-outfit text-base font-bold text-[#292337] dark:text-[#F4EFFA]" id="catModalTitle">Edit Category Hub</h3>
+            </div>
+            <button onclick="closeCategoryModal()" class="p-1.5 rounded-lg hover:bg-[#F0EBFA] dark:hover:bg-[#302541] text-[#625B70] dark:text-[#C4BDD3] transition-colors"><span class="material-symbols-outlined text-lg">close</span></button>
+        </div>
+        <div class="space-y-4 text-xs">
+            <div>
+                <label class="block text-[#625B70] dark:text-[#C4BDD3] mb-1.5 font-mono font-medium">Hub Name</label>
+                <input type="text" id="catName" class="admin-input" placeholder="e.g. Developer Utilities"/>
+            </div>
+            <div>
+                <label class="block text-[#625B70] dark:text-[#C4BDD3] mb-1.5 font-mono font-medium">URL Slug</label>
+                <input type="text" id="catSlug" class="admin-input font-mono" placeholder="/categories/developer-tools"/>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-[#625B70] dark:text-[#C4BDD3] mb-1.5 font-mono font-medium">Material Icon</label>
+                    <input type="text" id="catIcon" class="admin-input font-mono" placeholder="code"/>
+                </div>
+                <div>
+                    <label class="block text-[#625B70] dark:text-[#C4BDD3] mb-1.5 font-mono font-medium">Assigned Tools</label>
+                    <input type="number" id="catCount" class="admin-input font-mono bg-slate-50 dark:bg-[#1E1A29] cursor-not-allowed" placeholder="0" readonly disabled title="Calculated from active tools in this category"/>
+                </div>
+            </div>
+            <div>
+                <label class="block text-[#625B70] dark:text-[#C4BDD3] mb-1.5 font-mono font-medium">Description</label>
+                <input type="text" id="catDesc" class="admin-input" placeholder="Brief summary of utilities in this category hub"/>
+            </div>
+            <div>
+                <label class="block text-[#625B70] dark:text-[#C4BDD3] mb-1.5 font-mono font-medium">Status</label>
+                <select id="catStatus" class="admin-select">
+                    <option value="Active">Active</option>
+                    <option value="Disabled">Disabled</option>
+                </select>
+            </div>
+            <div class="flex justify-end gap-2.5 pt-3 border-t border-[#E0D7F0] dark:border-[#393248]">
+                <button type="button" onclick="closeCategoryModal()" class="btn-admin-secondary">Cancel</button>
+                <button type="button" onclick="saveCategoryModal()" class="btn-admin-primary">Save Changes</button>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/categories.js') }}"></script>
+{% endblock %}

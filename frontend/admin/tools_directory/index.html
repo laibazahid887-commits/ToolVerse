@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}ToolVerse Admin - Tools Registry{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    {% include "admin/components/tools_directory/filter_pills.html" %}
+    {% include "admin/components/tools_directory/tools_table.html" %}
+</div>
+
+{% include "admin/components/tools_directory/tool_modals.html" %}
+{% include "admin/components/tools_directory/bundle_modals.html" %}
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/tools.js') }}"></script>
+{% endblock %}

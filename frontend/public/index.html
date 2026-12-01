@@ -1,0 +1,809 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <!-- Anti-Flicker Theme Init Script -->
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('toolverse_theme');
+                if (t === 'dark') {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.classList.remove('light');
+                } else {
+                    document.documentElement.classList.add('light');
+                    document.documentElement.classList.remove('dark');
+                }
+            } catch(e) {}
+        })();
+    </script>
+
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class'
+        };
+    </script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet">
+    <style>
+        .material-symbols-outlined { font-family: 'Material Symbols Outlined'; font-weight: normal; font-style: normal; font-size: 24px; line-height: 1; display: inline-block; white-space: nowrap; word-wrap: normal; }
+                        
+        :root {
+        --bg-main: #F5F1FC;
+        --bg-gradient-1: #EAE4F8;
+        --bg-gradient-2: #F5F1FC;
+        }
+        body,
+        body.light-mesh-gradient,
+        .light-mesh-gradient {
+            background: linear-gradient(135deg, #EAE4F8 0%, #D8C9F3 35%, #DDF5F4 68%, #F5F1FC 100%) !important;
+            background-color: #F5F1FC !important;
+            background-attachment: fixed !important;
+            color: #1E293B !important;
+        }
+        .ambient-bg {
+            position: fixed !important;
+            inset: 0 !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            pointer-events: none !important;
+            z-index: -1 !important;
+            background: linear-gradient(135deg, #EAE4F8 0%, #D8C9F3 35%, #DDF5F4 68%, #F5F1FC 100%) !important;
+            background-color: #F5F1FC !important;
+            background-attachment: fixed !important;
+        }
+.glass-card { background: rgba(255, 255, 255, 0.90); backdrop-filter: blur(16px); border: 1px solid rgba(226, 232, 240, 0.85); border-radius: 1.25rem; box-shadow: 0 10px 30px -5px rgba(79, 70, 229, 0.06); }
+        .glow-hover { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1); }
+        .glow-hover:hover { transform: translateY(-4px); box-shadow: 0 14px 30px -5px rgba(99, 102, 241, 0.25); border-color: rgba(99, 102, 241, 0.4); }
+    
+        /* ==========================================================================
+           UNIVERSAL DARK THEME COMPANION ENFORCER
+           Active strictly when <html class="dark">. Light theme is 100% untouched.
+           ========================================================================== */
+        html.dark,
+        html.dark body,
+        html.dark body.light-mesh-gradient,
+        html.dark .light-mesh-gradient {
+            background: #171522; /* fallback */
+            background: linear-gradient(135deg, #171522 0%, #211D30 40%, #302541 72%, #25253B 100%) !important;
+            background-color: #171522 !important;
+            background-attachment: fixed !important;
+            color: #F4EFFA !important;
+        }
+
+        html.dark .ambient-bg {
+            position: fixed !important;
+            inset: 0 !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            pointer-events: none !important;
+            z-index: -1 !important;
+            background: #171522; /* fallback */
+            background: linear-gradient(135deg, #171522 0%, #211D30 40%, #302541 72%, #25253B 100%) !important;
+            background-color: #171522 !important;
+            background-attachment: fixed !important;
+        }
+
+        /* Dark Cards & Panels */
+        html.dark .glass-card,
+        html.dark .workspace-canvas,
+        html.dark .card-wrapper,
+        html.dark .canvas-card,
+        html.dark .calculator-card,
+        html.dark .tool-card,
+        html.dark .bento-glow-card,
+        html.dark .dir-tool-card,
+        html.dark .shelf-card,
+        html.dark .main-container > section.card-wrapper,
+        html.dark .space-y-6 > main > section.card-wrapper,
+        html.dark .space-y-6 > section.workspace-canvas {
+            background: #211D30 !important;
+            border: 1px solid #393248 !important;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4) !important;
+            backdrop-filter: blur(20px) !important;
+            -webkit-backdrop-filter: blur(20px) !important;
+            color: #C4BDD3 !important;
+        }
+
+        html.dark .glass-card:hover,
+        html.dark .workspace-canvas:hover,
+        html.dark .card-wrapper:hover,
+        html.dark .canvas-card:hover,
+        html.dark .calculator-card:hover,
+        html.dark .tool-card:hover,
+        html.dark .bento-glow-card:hover,
+        html.dark .dir-tool-card:hover {
+            background-color: #302840 !important;
+            border-color: #48D9E8 !important;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4) !important;
+        }
+
+        /* Tool Card Headings & Hover */
+        html.dark .tool-card h3,
+        html.dark .bento-glow-card h3,
+        html.dark .dir-tool-card h3 {
+            color: #F4EFFA !important;
+            -webkit-text-fill-color: #F4EFFA !important;
+        }
+
+        html.dark .tool-card:hover h3,
+        html.dark .bento-glow-card:hover h3,
+        html.dark .dir-tool-card:hover h3 {
+            color: #48D9E8 !important;
+            -webkit-text-fill-color: #48D9E8 !important;
+        }
+
+        /* Category Subtitle in Dark Mode - Clean Unboxed Text with Zero Clipping */
+        html.dark .tool-card p,
+        html.dark .bento-glow-card p,
+        html.dark .dir-tool-card p {
+            display: block !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            padding: 0 !important;
+            margin: 0.2rem 0 0 0 !important;
+            color: #C4BDD3 !important;
+            -webkit-text-fill-color: #C4BDD3 !important;
+            line-height: 1.4 !important;
+        }
+
+        html.dark .tool-card:hover p,
+        html.dark .bento-glow-card:hover p,
+        html.dark .dir-tool-card:hover p {
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            outline: none !important;
+            color: #C4BDD3 !important;
+            -webkit-text-fill-color: #C4BDD3 !important;
+        }
+
+        /* Tool Card Icons & Pill Badges */
+        html.dark .bento-icon-glow,
+        html.dark [class*="bento-icon-glow"] {
+            border-radius: 12px !important;
+            background: #302840 !important;
+            border: 1.5px solid #393248 !important;
+            color: #48D9E8 !important;
+            box-shadow: none !important;
+        }
+
+        html.dark .tool-card:hover .bento-icon-glow,
+        html.dark .bento-glow-card:hover .bento-icon-glow,
+        html.dark .dir-tool-card:hover .bento-icon-glow {
+            background: #393248 !important;
+            border-color: #48D9E8 !important;
+            color: #48D9E8 !important;
+            box-shadow: none !important;
+        }
+
+        html.dark .tool-card .w-7,
+        html.dark .bento-glow-card .w-7,
+        html.dark .dir-tool-card span.w-7 {
+            border-radius: 9999px !important;
+            width: 2.1rem !important;
+            height: 2.1rem !important;
+            min-width: 2.1rem !important;
+            background: #302840 !important;
+            border: 1px solid #393248 !important;
+            color: #48D9E8 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        html.dark .tool-card:hover .w-7,
+        html.dark .bento-glow-card:hover .w-7,
+        html.dark .dir-tool-card:hover span.w-7 {
+            background: #393248 !important;
+            border-color: #48D9E8 !important;
+            color: #48D9E8 !important;
+            transform: translateX(2px) !important;
+            box-shadow: none !important;
+        }
+
+        /* Inputs and Interactive Fields in Dark Mode */
+        html.dark .form-input-glass,
+        html.dark .form-textarea-glass,
+        html.dark .form-select-glass,
+        html.dark .url-input-field,
+        html.dark .date-picker-input,
+        html.dark .custom-input,
+        html.dark .calc-input-grid input,
+        html.dark .calc-input-grid textarea,
+        html.dark .calc-input-grid select,
+        html.dark .input-group-box input,
+        html.dark .input-group-box textarea,
+        html.dark .input-group-box select,
+        html.dark .card-wrapper input,
+        html.dark .card-wrapper textarea,
+        html.dark .card-wrapper select,
+        html.dark input[type="text"],
+        html.dark input[type="number"],
+        html.dark input[type="url"],
+        html.dark input[type="search"],
+        html.dark input[type="email"],
+        html.dark input[type="password"],
+        html.dark textarea,
+        html.dark select {
+            background-color: #302541 !important;
+            border-color: #393248 !important;
+            color: #F4EFFA !important;
+        }
+
+        html.dark .form-input-glass:focus,
+        html.dark .url-input-field:focus,
+        html.dark input:focus,
+        html.dark textarea:focus,
+        html.dark select:focus {
+            border-color: #48D9E8 !important;
+            box-shadow: 0 0 0 3px rgba(72, 217, 232, 0.25) !important;
+        }
+
+        /* Labels and Text in Dark Mode */
+        html.dark label,
+        html.dark .input-label-text,
+        html.dark .form-group label,
+        html.dark .slider-row label,
+        html.dark .dropzone-canvas h3 {
+            color: #F4EFFA !important;
+        }
+
+        html.dark h1:not([class*="bg-"]), html.dark h2:not([class*="bg-"]), html.dark h3:not([class*="bg-"]),
+        html.dark h4:not([class*="bg-"]), html.dark h5:not([class*="bg-"]), html.dark h6:not([class*="bg-"]),
+        html.dark .font-display:not([class*="bg-"]),
+        html.dark .font-outfit:not([class*="bg-"]),
+        html.dark .text-slate-900:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-slate-800:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-gray-900:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-gray-800:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]) {
+            color: #F4EFFA !important;
+            -webkit-text-fill-color: #F4EFFA !important;
+        }
+
+        html.dark .text-slate-700:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-slate-600:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-gray-700:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-gray-600:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]) {
+            color: #C4BDD3 !important;
+        }
+
+        html.dark .text-slate-500:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-slate-400:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-gray-500:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-gray-400:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]) {
+            color: #C4BDD3 !important;
+        }
+
+        html.dark .bg-white,
+        html.dark .bg-slate-50,
+        html.dark .bg-slate-100,
+        html.dark .bg-gray-50,
+        html.dark .bg-gray-100 {
+            background-color: #211D30 !important;
+        }
+
+        html.dark .border-slate-200,
+        html.dark .border-slate-100,
+        html.dark .border-gray-200,
+        html.dark .border-slate-200\/80 {
+            border-color: #393248 !important;
+        }
+
+        /* Result panels & output boxes */
+        html.dark .output-panel,
+        html.dark .result-card,
+        html.dark .output-canvas,
+        html.dark .preview-container,
+        html.dark pre,
+        html.dark code {
+            background-color: #302541 !important;
+            border-color: #393248 !important;
+            color: #F4EFFA !important;
+        }
+
+        /* FAQ accordions, SEO sections, feature cards */
+        html.dark details,
+        html.dark .faq-item,
+        html.dark .feature-card,
+        html.dark .guide-card,
+        html.dark .bg-slate-50\/80 {
+            background-color: #211D30 !important;
+            border-color: #393248 !important;
+            color: #F4EFFA !important;
+        }
+
+        /* Floating breadcrumb pill in dark mode */
+        html.dark nav.inline-flex.items-center.gap-2.bg-white\/85 {
+            background-color: #211D30 !important;
+            border-color: #393248 !important;
+            color: #C4BDD3 !important;
+        }
+
+        /* Secondary Action Buttons & Copy Buttons */
+        html.dark .btn-action-sm,
+        html.dark .btn-copy-action,
+        html.dark .btn-outline-glass,
+        html.dark .btn-code-action,
+        html.dark .btn-copy {
+            background: #211D30 !important;
+            border: 1px solid #393248 !important;
+            color: #F4EFFA !important;
+        }
+        html.dark .btn-action-sm:hover,
+        html.dark .btn-copy-action:hover,
+        html.dark .btn-outline-glass:hover,
+        html.dark .btn-code-action:hover,
+        html.dark .btn-copy:hover {
+            background: #302840 !important;
+            border-color: #48D9E8 !important;
+            color: #FFFFFF !important;
+        }
+
+        /* Dropzone / Upload Area */
+        html.dark .dropzone-canvas {
+            background: #302541 !important;
+            border-color: #393248 !important;
+        }
+        html.dark .dropzone-canvas:hover {
+            background: #211D30 !important;
+            border-color: #48D9E8 !important;
+        }
+        html.dark .drop-title-text {
+            color: #F4EFFA !important;
+        }
+        html.dark .drop-sub-text {
+            color: #C4BDD3 !important;
+        }
+        html.dark .drop-pill-tag {
+            background: #302840 !important;
+            border-color: #393248 !important;
+            color: #48D9E8 !important;
+        }
+
+        /* Links & Accents */
+        html.dark a:not(.btn-primary):not(.btn-gradient):not(.button-primary):not(.btn-teal):not(.tv-brand-link):not([class*="bg-"]) {
+            color: #48D9E8 !important;
+        }
+    </style>
+</head>
+<body class="light-mesh-gradient text-slate-900 font-['Inter'] min-h-screen antialiased selection:bg-indigo-500 selection:text-white relative">
+
+    <!-- Ambient Background Radial Gradient Blurs -->
+    <div class="ambient-bg"></div>
+
+    <!-- Header -->
+    <!-- TopNavBar -->
+{% include "public/header.html" %}
+
+    <!-- Main Workspace -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+        
+        <!-- Hero Summary -->
+        <div class="glass-card rounded-3xl p-8 sm:p-10 relative overflow-hidden bg-gradient-to-br from-indigo-50/50 via-white to-violet-50/50 border border-indigo-100 shadow-sm">
+            <div class="relative z-10 max-w-3xl">
+                <span class="px-3 py-1 rounded-full bg-indigo-600 text-white text-xs font-bold uppercase tracking-wider mb-4 inline-block shadow-md shadow-indigo-500/20">Interactive Light Theme</span>
+                <h2 class="text-3xl sm:text-4xl font-extrabold font-['Outfit'] text-slate-900 tracking-tight leading-tight">
+                    Explore All 25 ToolVerse Screens in Real-Time
+                </h2>
+                <p class="mt-3 text-slate-600 text-base leading-relaxed">
+                    Click on any screen card below to open its live single-page HTML interface directly in your browser. Complete with Tailwind CSS, Google Fonts, Material Icons, and micro-interactions.
+                </p>
+            </div>
+        </div>
+
+        <!-- Tier A Section: Core Platform Screens -->
+        <section class="space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+                <div>
+                    <h3 class="text-2xl font-bold font-['Outfit'] text-slate-900 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-indigo-600">apps</span>
+                        Tier A — Core Platform Screens (11 Screens)
+                    </h3>
+                    <p class="text-sm text-slate-500 mt-1">Main landing, authentication, user dashboard, pricing, API documentation, and legal routes</p>
+                </div>
+                <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">11 Routes</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Home -->
+                <a href="/" target="_blank" class="glass-card rounded-2xl p-6 glow-hover bg-white block group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold group-hover:bg-indigo-600 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined">home</span>
+                        </div>
+                        <span class="text-xs font-mono font-semibold text-slate-400">/home.html</span>
+                    </div>
+                    <h4 class="text-lg font-bold font-['Outfit'] text-slate-900 group-hover:text-indigo-600 transition-colors">Home Landing Page</h4>
+                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">136+ Free Online Tools Hero, Fuzzy Tool Search, Popular Grid, and Quick Categories.</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                        <span>Launch Live Screen</span>
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </div>
+                </a>
+
+                <!-- Dashboard -->
+                <a href="dashboard.html" target="_blank" class="glass-card rounded-2xl p-6 glow-hover bg-white block group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold group-hover:bg-indigo-600 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined">dashboard</span>
+                        </div>
+                        <span class="text-xs font-mono font-semibold text-slate-400">/dashboard.html</span>
+                    </div>
+                    <h4 class="text-lg font-bold font-['Outfit'] text-slate-900 group-hover:text-indigo-600 transition-colors">User & API Dashboard</h4>
+                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">Executions metrics, file history, API keys generator, and rate-limiting overview.</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                        <span>Launch Live Screen</span>
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </div>
+                </a>
+
+                <!-- Login -->
+                <a href="/login" target="_blank" class="glass-card rounded-2xl p-6 glow-hover bg-white block group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold group-hover:bg-indigo-600 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined">login</span>
+                        </div>
+                        <span class="text-xs font-mono font-semibold text-slate-400">/login.html</span>
+                    </div>
+                    <h4 class="text-lg font-bold font-['Outfit'] text-slate-900 group-hover:text-indigo-600 transition-colors">User Login Screen</h4>
+                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">Split-screen layout with OAuth, email/password form, and floating labels.</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                        <span>Launch Live Screen</span>
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </div>
+                </a>
+
+                <!-- Register -->
+                <a href="/register" target="_blank" class="glass-card rounded-2xl p-6 glow-hover bg-white block group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold group-hover:bg-indigo-600 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined">person_add</span>
+                        </div>
+                        <span class="text-xs font-mono font-semibold text-slate-400">/register.html</span>
+                    </div>
+                    <h4 class="text-lg font-bold font-['Outfit'] text-slate-900 group-hover:text-indigo-600 transition-colors">User Registration Screen</h4>
+                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">Account creation modal, plan toggle tabs, password strength indicator.</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                        <span>Launch Live Screen</span>
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </div>
+                </a>
+
+                <!-- Forgot Password -->
+                <a href="forgot-password.html" target="_blank" class="glass-card rounded-2xl p-6 glow-hover bg-white block group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold group-hover:bg-indigo-600 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined">lock_reset</span>
+                        </div>
+                        <span class="text-xs font-mono font-semibold text-slate-400">/forgot-password.html</span>
+                    </div>
+                    <h4 class="text-lg font-bold font-['Outfit'] text-slate-900 group-hover:text-indigo-600 transition-colors">Password Reset Screen</h4>
+                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">3-Step password recovery: Email request, numeric OTP inputs, password update.</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                        <span>Launch Live Screen</span>
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </div>
+                </a>
+
+                <!-- Pricing -->
+                <a href="/pricing" target="_blank" class="glass-card rounded-2xl p-6 glow-hover bg-white block group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold group-hover:bg-indigo-600 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined">payments</span>
+                        </div>
+                        <span class="text-xs font-mono font-semibold text-slate-400">/pricing.html</span>
+                    </div>
+                    <h4 class="text-lg font-bold font-['Outfit'] text-slate-900 group-hover:text-indigo-600 transition-colors">Pricing & Plans Page</h4>
+                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">Free vs Pro vs Enterprise pricing cards, feature matrix table, and FAQ accordion.</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                        <span>Launch Live Screen</span>
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </div>
+                </a>
+
+                <!-- About Us -->
+                <a href="/about" target="_blank" class="glass-card rounded-2xl p-6 glow-hover bg-white block group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold group-hover:bg-indigo-600 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined">info</span>
+                        </div>
+                        <span class="text-xs font-mono font-semibold text-slate-400">/about.html</span>
+                    </div>
+                    <h4 class="text-lg font-bold font-['Outfit'] text-slate-900 group-hover:text-indigo-600 transition-colors">About Us Mission Page</h4>
+                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">Platform vision, performance metric counter grid, WASM architecture showcase.</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                        <span>Launch Live Screen</span>
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </div>
+                </a>
+
+                <!-- Contact Us -->
+                <a href="/contact" target="_blank" class="glass-card rounded-2xl p-6 glow-hover bg-white block group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold group-hover:bg-indigo-600 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined">support_agent</span>
+                        </div>
+                        <span class="text-xs font-mono font-semibold text-slate-400">/contact.html</span>
+                    </div>
+                    <h4 class="text-lg font-bold font-['Outfit'] text-slate-900 group-hover:text-indigo-600 transition-colors">Contact Us & Support</h4>
+                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">Interactive support ticket form, attachment dropzone, FAQ filter accordion.</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                        <span>Launch Live Screen</span>
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </div>
+                </a>
+
+                <!-- Privacy Policy -->
+                <a href="/privacy" target="_blank" class="glass-card rounded-2xl p-6 glow-hover bg-white block group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold group-hover:bg-indigo-600 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined">shield</span>
+                        </div>
+                        <span class="text-xs font-mono font-semibold text-slate-400">/privacy.html</span>
+                    </div>
+                    <h4 class="text-lg font-bold font-['Outfit'] text-slate-900 group-hover:text-indigo-600 transition-colors">Privacy Policy</h4>
+                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">GDPR & CCPA compliant document with sticky sidebar table of contents.</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                        <span>Launch Live Screen</span>
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </div>
+                </a>
+
+                <!-- Terms of Service -->
+                <a href="/terms" target="_blank" class="glass-card rounded-2xl p-6 glow-hover bg-white block group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold group-hover:bg-indigo-600 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined">gavel</span>
+                        </div>
+                        <span class="text-xs font-mono font-semibold text-slate-400">/terms.html</span>
+                    </div>
+                    <h4 class="text-lg font-bold font-['Outfit'] text-slate-900 group-hover:text-indigo-600 transition-colors">Terms of Service</h4>
+                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">Acceptable use policy, API rate limits legal framework, PDF export trigger.</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                        <span>Launch Live Screen</span>
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+        <!-- Tier B Section: Category Hub Screens -->
+        <section class="space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-200 pb-4">
+                <div>
+                    <h3 class="text-2xl font-bold font-['Outfit'] text-slate-900 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-indigo-600">category</span>
+                        Tier B — Category Hub Screens (13 Category Pages)
+                    </h3>
+                    <p class="text-sm text-slate-500 mt-1">Dedicated hub pages for all 13 tool categories housing 136 micro-tools</p>
+                </div>
+                <span class="px-3 py-1 rounded-lg bg-slate-100 text-slate-700 text-xs font-bold">13 Routes</span>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+                <!-- Text Analysis -->
+                <a href="category-text-analysis.html" target="_blank" class="glass-card rounded-2xl p-6 glow-hover bg-white block group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-violet-50 text-violet-600 flex items-center justify-center font-bold group-hover:bg-violet-600 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined">description</span>
+                        </div>
+                        <span class="text-xs font-mono font-semibold text-slate-400">19 Tools</span>
+                    </div>
+                    <h4 class="text-lg font-bold font-['Outfit'] text-slate-900 group-hover:text-indigo-600 transition-colors">Text Analysis Tools Hub</h4>
+                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">Plagiarism checker, AI detector, article rewriter, case converter suite.</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                        <span>Launch Category Hub</span>
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </div>
+                </a>
+
+                <!-- PDF Tools -->
+                <a href="category-pdf-tools.html" target="_blank" class="glass-card rounded-2xl p-6 glow-hover bg-white block group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-rose-50 text-rose-600 flex items-center justify-center font-bold group-hover:bg-rose-600 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined">picture_as_pdf</span>
+                        </div>
+                        <span class="text-xs font-mono font-semibold text-slate-400">21 Tools</span>
+                    </div>
+                    <h4 class="text-lg font-bold font-['Outfit'] text-slate-900 group-hover:text-indigo-600 transition-colors">Online PDF Tools Studio</h4>
+                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">Merge PDF, split, compress, unlock, convert PDF to Word/Excel/JPG.</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                        <span>Launch Category Hub</span>
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </div>
+                </a>
+
+                <!-- Image Editing -->
+                <a href="category-image-editing.html" target="_blank" class="glass-card rounded-2xl p-6 glow-hover bg-white block group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-cyan-50 text-cyan-600 flex items-center justify-center font-bold group-hover:bg-cyan-600 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined">image</span>
+                        </div>
+                        <span class="text-xs font-mono font-semibold text-slate-400">39 Tools</span>
+                    </div>
+                    <h4 class="text-lg font-bold font-['Outfit'] text-slate-900 group-hover:text-indigo-600 transition-colors">Image Editing & Converter</h4>
+                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">Compress images, WEBP to PNG, HEIC to JPG, resizer in KB.</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                        <span>Launch Category Hub</span>
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </div>
+                </a>
+
+                <!-- Design Studio -->
+                <a href="category-design-studio.html" target="_blank" class="glass-card rounded-2xl p-6 glow-hover bg-white block group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-fuchsia-50 text-fuchsia-600 flex items-center justify-center font-bold group-hover:bg-fuchsia-600 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined">palette</span>
+                        </div>
+                        <span class="text-xs font-mono font-semibold text-slate-400">8 Tools</span>
+                    </div>
+                    <h4 class="text-lg font-bold font-['Outfit'] text-slate-900 group-hover:text-indigo-600 transition-colors">Design Studio Hub</h4>
+                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">Logo maker, resume builder, flyer creator, meme generator, business cards.</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                        <span>Launch Category Hub</span>
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </div>
+                </a>
+
+                <!-- Keywords Tools -->
+                <a href="category-keywords.html" target="_blank" class="glass-card rounded-2xl p-6 glow-hover bg-white block group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-emerald-50 text-emerald-600 flex items-center justify-center font-bold group-hover:bg-emerald-600 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined">key</span>
+                        </div>
+                        <span class="text-xs font-mono font-semibold text-slate-400">4 Tools</span>
+                    </div>
+                    <h4 class="text-lg font-bold font-['Outfit'] text-slate-900 group-hover:text-indigo-600 transition-colors">Keywords Tools Hub</h4>
+                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">Keyword position rank checker, density audit, long-tail suggestion tool.</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                        <span>Launch Category Hub</span>
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </div>
+                </a>
+
+                <!-- Backlinks Tools -->
+                <a href="category-backlinks.html" target="_blank" class="glass-card rounded-2xl p-6 glow-hover bg-white block group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-sky-50 text-sky-600 flex items-center justify-center font-bold group-hover:bg-sky-600 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined">link</span>
+                        </div>
+                        <span class="text-xs font-mono font-semibold text-slate-400">2 Tools</span>
+                    </div>
+                    <h4 class="text-lg font-bold font-['Outfit'] text-slate-900 group-hover:text-indigo-600 transition-colors">Backlink Tools Hub</h4>
+                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">Backlink checker audit, referring domain list, automated backlink maker.</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                        <span>Launch Category Hub</span>
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </div>
+                </a>
+
+                <!-- Web Management -->
+                <a href="category-web-management.html" target="_blank" class="glass-card rounded-2xl p-6 glow-hover bg-white block group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-amber-50 text-amber-600 flex items-center justify-center font-bold group-hover:bg-amber-600 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined">settings_suggest</span>
+                        </div>
+                        <span class="text-xs font-mono font-semibold text-slate-400">18 Tools</span>
+                    </div>
+                    <h4 class="text-lg font-bold font-['Outfit'] text-slate-900 group-hover:text-indigo-600 transition-colors">Website Management Hub</h4>
+                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">XML sitemap generator, page speed test, website SEO score audit.</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                        <span>Launch Category Hub</span>
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </div>
+                </a>
+
+                <!-- Web Tracking -->
+                <a href="category-web-tracking.html" target="_blank" class="glass-card rounded-2xl p-6 glow-hover bg-white block group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-teal-50 text-teal-600 flex items-center justify-center font-bold group-hover:bg-teal-600 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined">radar</span>
+                        </div>
+                        <span class="text-xs font-mono font-semibold text-slate-400">10 Tools</span>
+                    </div>
+                    <h4 class="text-lg font-bold font-['Outfit'] text-slate-900 group-hover:text-indigo-600 transition-colors">Website Tracking & Server</h4>
+                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">Check server HTTP status, Google cache checker, GEO IP locator.</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                        <span>Launch Category Hub</span>
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </div>
+                </a>
+
+                <!-- Domains Tools -->
+                <a href="category-domains.html" target="_blank" class="glass-card rounded-2xl p-6 glow-hover bg-white block group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-blue-50 text-blue-600 flex items-center justify-center font-bold group-hover:bg-blue-600 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined">language</span>
+                        </div>
+                        <span class="text-xs font-mono font-semibold text-slate-400">6 Tools</span>
+                    </div>
+                    <h4 class="text-lg font-bold font-['Outfit'] text-slate-900 group-hover:text-indigo-600 transition-colors">Domains Inspection Hub</h4>
+                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">Domain age checker, domain authority meter, WHOIS hosting search.</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                        <span>Launch Category Hub</span>
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </div>
+                </a>
+
+                <!-- Meta Tags -->
+                <a href="category-meta-tags.html" target="_blank" class="glass-card rounded-2xl p-6 glow-hover bg-white block group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold group-hover:bg-indigo-600 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined">sell</span>
+                        </div>
+                        <span class="text-xs font-mono font-semibold text-slate-400">2 Tools</span>
+                    </div>
+                    <h4 class="text-lg font-bold font-['Outfit'] text-slate-900 group-hover:text-indigo-600 transition-colors">Meta Tags Tools Hub</h4>
+                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">Meta tags crawler analyzer, HTML head meta tags code generator.</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                        <span>Launch Category Hub</span>
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </div>
+                </a>
+
+                <!-- Development Tools -->
+                <a href="category-development.html" target="_blank" class="glass-card rounded-2xl p-6 glow-hover bg-white block group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-purple-50 text-purple-600 flex items-center justify-center font-bold group-hover:bg-purple-600 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined">terminal</span>
+                        </div>
+                        <span class="text-xs font-mono font-semibold text-slate-400">Dev Suite</span>
+                    </div>
+                    <h4 class="text-lg font-bold font-['Outfit'] text-slate-900 group-hover:text-indigo-600 transition-colors">Developer Utilities Hub</h4>
+                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">JSON viewer tree & minifier, HTML beautifier, binary converters.</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                        <span>Launch Category Hub</span>
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </div>
+                </a>
+
+                <!-- Calculators -->
+                <a href="category-calculators.html" target="_blank" class="glass-card rounded-2xl p-6 glow-hover bg-white block group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-orange-50 text-orange-600 flex items-center justify-center font-bold group-hover:bg-orange-600 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined">calculate</span>
+                        </div>
+                        <span class="text-xs font-mono font-semibold text-slate-400">2 Tools</span>
+                    </div>
+                    <h4 class="text-lg font-bold font-['Outfit'] text-slate-900 group-hover:text-indigo-600 transition-colors">Online Calculators Hub</h4>
+                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">Age calculator in seconds, work timecard hours calculator.</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                        <span>Launch Category Hub</span>
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </div>
+                </a>
+
+                <!-- Other Utilities -->
+                <a href="category-utilities.html" target="_blank" class="glass-card rounded-2xl p-6 glow-hover bg-white block group">
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-xl bg-pink-50 text-pink-600 flex items-center justify-center font-bold group-hover:bg-pink-600 group-hover:text-white transition-all">
+                            <span class="material-symbols-outlined">widgets</span>
+                        </div>
+                        <span class="text-xs font-mono font-semibold text-slate-400">4 Tools</span>
+                    </div>
+                    <h4 class="text-lg font-bold font-['Outfit'] text-slate-900 group-hover:text-indigo-600 transition-colors">Miscellaneous Utilities</h4>
+                    <p class="text-xs text-slate-500 mt-1.5 line-clamp-2">Test credit card generator, fake identity generator, text to binary decoder.</p>
+                    <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between text-xs font-semibold text-indigo-600">
+                        <span>Launch Category Hub</span>
+                        <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                    </div>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- UNIVERSAL MASTER FOOTER -->
+{% include "public/footer.html" %}
+</body>
+</html>

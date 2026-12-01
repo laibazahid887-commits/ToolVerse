@@ -1,0 +1,226 @@
+[
+  {
+    "url": "https://www.wikipedia.org/",
+    "isMobileFriendly": true,
+    "mobileScore": 85,
+    "speedScore": 85,
+    "status": "MOBILE_FRIENDLY",
+    "loadTimeMs": 906,
+    "ttfbMs": 892,
+    "stats": {
+      "scriptsCount": 4,
+      "stylesheetCount": 0,
+      "imageCount": 7,
+      "totalRequestsEstimate": 12,
+      "pageSizeBytes": 122421,
+      "pageSizeKb": 120,
+      "compressed": true
+    },
+    "checks": [
+      {
+        "id": "viewport",
+        "title": "Mobile Viewport Configuration",
+        "passed": false,
+        "score": 15,
+        "detail": "Viewport tag exists (\"initial-scale=1,user-scalable=yes\") but missing \"width=device-width\"."
+      },
+      {
+        "id": "https",
+        "title": "HTTPS & Security Protocol",
+        "passed": true,
+        "score": 15,
+        "detail": "Site is served over secure HTTPS protocol."
+      },
+      {
+        "id": "responsive_layout",
+        "title": "Responsive Grid & Frameworks",
+        "passed": true,
+        "score": 20,
+        "detail": "Fluid responsive layout detected"
+      },
+      {
+        "id": "responsive_images",
+        "title": "Responsive Image Optimization",
+        "passed": true,
+        "score": 15,
+        "detail": "7 out of 7 images utilize responsive attributes (srcset, max-width 100%, or fluid classes)."
+      },
+      {
+        "id": "touch_targets",
+        "title": "Interactive Touch Targets",
+        "passed": true,
+        "score": 20,
+        "detail": "Verified 403 interactive tap elements (buttons, links, inputs) for mobile touch readability."
+      }
+    ],
+    "testedAt": "2026-10-30T07:25:28.390592Z"
+  },
+  {
+    "url": "https://example.com",
+    "isMobileFriendly": false,
+    "mobileScore": 55,
+    "speedScore": 95,
+    "status": "NEEDS_WORK",
+    "loadTimeMs": 641,
+    "ttfbMs": 415,
+    "stats": {
+      "scriptsCount": 0,
+      "stylesheetCount": 0,
+      "imageCount": 0,
+      "totalRequestsEstimate": 1,
+      "pageSizeBytes": 620,
+      "pageSizeKb": 1,
+      "compressed": true
+    },
+    "checks": [
+      {
+        "id": "viewport",
+        "title": "Mobile Viewport Configuration",
+        "passed": false,
+        "score": 0,
+        "detail": "No viewport meta tag found. Page will render as cramped desktop version on mobile devices."
+      },
+      {
+        "id": "https",
+        "title": "HTTPS & Security Protocol",
+        "passed": true,
+        "score": 15,
+        "detail": "Site is served over secure HTTPS protocol."
+      },
+      {
+        "id": "responsive_layout",
+        "title": "Responsive Grid & Frameworks",
+        "passed": false,
+        "score": 10,
+        "detail": "No responsive media queries or modern CSS framework detected."
+      },
+      {
+        "id": "responsive_images",
+        "title": "Responsive Image Optimization",
+        "passed": true,
+        "score": 15,
+        "detail": "No non-responsive fixed-width images on page."
+      },
+      {
+        "id": "touch_targets",
+        "title": "Interactive Touch Targets",
+        "passed": true,
+        "score": 15,
+        "detail": "Standard mobile touch target structure."
+      }
+    ],
+    "testedAt": "2026-10-21T13:05:07.847757Z"
+  },
+  {
+    "url": "https://stratdigipros.com/",
+    "isMobileFriendly": false,
+    "mobileScore": 55,
+    "speedScore": 70,
+    "status": "NEEDS_WORK",
+    "loadTimeMs": 2495,
+    "ttfbMs": 2490,
+    "stats": {
+      "scriptsCount": 0,
+      "stylesheetCount": 0,
+      "imageCount": 0,
+      "totalRequestsEstimate": 1,
+      "pageSizeBytes": 39657,
+      "pageSizeKb": 39,
+      "compressed": true
+    },
+    "checks": [
+      {
+        "id": "viewport",
+        "title": "Mobile Viewport Configuration",
+        "passed": false,
+        "score": 0,
+        "detail": "No viewport meta tag found. Page will render as cramped desktop version on mobile devices."
+      },
+      {
+        "id": "https",
+        "title": "HTTPS & Security Protocol",
+        "passed": true,
+        "score": 15,
+        "detail": "Site is served over secure HTTPS protocol."
+      },
+      {
+        "id": "responsive_layout",
+        "title": "Responsive Grid & Frameworks",
+        "passed": false,
+        "score": 10,
+        "detail": "No responsive media queries or modern CSS framework detected."
+      },
+      {
+        "id": "responsive_images",
+        "title": "Responsive Image Optimization",
+        "passed": true,
+        "score": 15,
+        "detail": "No non-responsive fixed-width images on page."
+      },
+      {
+        "id": "touch_targets",
+        "title": "Interactive Touch Targets",
+        "passed": true,
+        "score": 15,
+        "detail": "Standard mobile touch target structure."
+      }
+    ],
+    "testedAt": "2026-09-01T10:16:26.378985Z"
+  },
+  {
+    "url": "https://nexgenhealth.pk/",
+    "isMobileFriendly": true,
+    "mobileScore": 100,
+    "speedScore": 70,
+    "status": "MOBILE_FRIENDLY",
+    "loadTimeMs": 1346,
+    "ttfbMs": 1305,
+    "stats": {
+      "scriptsCount": 44,
+      "stylesheetCount": 2,
+      "imageCount": 8,
+      "totalRequestsEstimate": 55,
+      "pageSizeBytes": 95390,
+      "pageSizeKb": 93,
+      "compressed": true
+    },
+    "checks": [
+      {
+        "id": "viewport",
+        "title": "Mobile Viewport Configuration",
+        "passed": true,
+        "score": 30,
+        "detail": "Perfect mobile viewport configuration: \"width=device-width, initial-scale=1\""
+      },
+      {
+        "id": "https",
+        "title": "HTTPS & Security Protocol",
+        "passed": true,
+        "score": 15,
+        "detail": "Site is served over secure HTTPS protocol."
+      },
+      {
+        "id": "responsive_layout",
+        "title": "Responsive Grid & Frameworks",
+        "passed": true,
+        "score": 20,
+        "detail": "Fluid responsive layout detected (Powered by Tailwind CSS, Modern JS SPA Framework)"
+      },
+      {
+        "id": "responsive_images",
+        "title": "Responsive Image Optimization",
+        "passed": true,
+        "score": 15,
+        "detail": "8 out of 8 images utilize responsive attributes (srcset, max-width 100%, or fluid classes)."
+      },
+      {
+        "id": "touch_targets",
+        "title": "Interactive Touch Targets",
+        "passed": true,
+        "score": 20,
+        "detail": "Verified 57 interactive tap elements (buttons, links, inputs) for mobile touch readability."
+      }
+    ],
+    "testedAt": "2026-08-18T10:33:06.536479Z"
+  }
+]

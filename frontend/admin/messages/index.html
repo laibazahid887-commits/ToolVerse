@@ -1,0 +1,1057 @@
+{% extends "base.html" %}
+
+{% block title %}Support Inbox &amp; Customer Inquiries — ToolVerse Admin{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+    <!-- 1. Header Toolbar -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-1">
+        <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+                <h1 class="font-outfit text-2xl lg:text-3xl font-extrabold text-[#292337] dark:text-[#F4EFFA] tracking-tight">
+                    Support Inbox &amp; Inquiries
+                </h1>
+                <div id="headerUnreadBadgeContainer">
+                {% if metrics and metrics.new and metrics.new > 0 %}
+                <span id="headerUnreadBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[11px] font-mono font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    <span id="headerUnreadCount">{{ metrics.new }}</span> New Unread
+                </span>
+                {% else %}
+                <span id="headerUnreadBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-500/10 border border-slate-500/20 text-[#625B70] dark:text-[#C4BDD3] text-[11px] font-mono font-semibold">
+                    <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                    Inbox Up to Date
+                </span>
+                {% endif %}
+                </div>
+            </div>
+            <p class="text-xs text-[#625B70] dark:text-[#C4BDD3] mt-1">
+                Manage incoming customer messages from the public contact page, update statuses, and dispatch email replies.
+            </p>
+        </div>
+
+        <!-- Action Toolbar -->
+        <div class="flex items-center gap-2.5 flex-wrap shrink-0">
+            <a href="{{ url_for('user.contact') }}" target="_blank" class="btn-admin-secondary text-xs">
+                <span class="material-symbols-outlined text-sm text-[#087F8C] dark:text-[#48D9E8]">open_in_new</span>
+                <span>Public Contact Page</span>
+            </a>
+
+            <button type="button" onclick="openContactSettingsModal()" class="btn-admin-secondary text-xs flex items-center gap-1.5 cursor-pointer">
+                <span class="material-symbols-outlined text-sm text-[#087F8C] dark:text-[#48D9E8]">tune</span>
+                <span>Contact Page Settings</span>
+            </button>
+
+            <button type="button" id="refreshInboxBtn" onclick="loadInboxMessages(false)" class="btn-admin-primary text-xs flex items-center gap-1.5 cursor-pointer">
+                <span class="material-symbols-outlined text-sm" id="refreshIcon">refresh</span>
+                <span>Refresh</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- 2. KPI Summary Cards -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+        
+        <!-- KPI 1: Total Messages -->
+        <div class="admin-card p-5 relative overflow-hidden group transition-all">
+            <div class="flex items-center justify-between relative z-10">
+                <span class="text-xs font-mono font-semibold text-[#625B70] dark:text-[#C4BDD3] uppercase tracking-wider">Total Received</span>
+                <div class="w-9 h-9 rounded-xl bg-[#087F8C]/10 border border-[#087F8C]/20 text-[#087F8C] dark:text-[#48D9E8] flex items-center justify-center">
+                    <span class="material-symbols-outlined text-lg">all_inbox</span>
+                </div>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2 relative z-10">
+                <span id="kpiTotal" class="font-outfit text-3xl font-black text-[#292337] dark:text-[#F4EFFA] tracking-tight">{{ metrics.total if metrics else 0 }}</span>
+                <span class="text-[#087F8C] dark:text-[#48D9E8] text-xs font-mono font-bold">Inquiries</span>
+            </div>
+            <div class="text-[11px] text-[#625B70] dark:text-[#C4BDD3]/70 mt-1 flex items-center gap-1.5 relative z-10">
+                <span class="w-1.5 h-1.5 rounded-full bg-[#087F8C]"></span>
+                <span>All lifetime contact messages</span>
+            </div>
+        </div>
+
+        <!-- KPI 2: New Unread -->
+        <div class="admin-card p-5 relative overflow-hidden group transition-all">
+            <div class="flex items-center justify-between relative z-10">
+                <span class="text-xs font-mono font-semibold text-[#625B70] dark:text-[#C4BDD3] uppercase tracking-wider">New / Unread</span>
+                <div class="w-9 h-9 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-lg">mark_email_unread</span>
+                </div>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2 relative z-10">
+                <span id="kpiNew" class="font-outfit text-3xl font-black text-[#292337] dark:text-[#F4EFFA] tracking-tight">{{ metrics.new if metrics else 0 }}</span>
+                <span class="text-emerald-600 dark:text-emerald-400 text-xs font-mono font-bold">Awaiting Action</span>
+            </div>
+            <div class="text-[11px] text-[#625B70] dark:text-[#C4BDD3]/70 mt-1 flex items-center gap-1.5 relative z-10">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span>Requires initial response</span>
+            </div>
+        </div>
+
+        <!-- KPI 3: In Progress -->
+        <div class="admin-card p-5 relative overflow-hidden group transition-all">
+            <div class="flex items-center justify-between relative z-10">
+                <span class="text-xs font-mono font-semibold text-[#625B70] dark:text-[#C4BDD3] uppercase tracking-wider">In Progress</span>
+                <div class="w-9 h-9 rounded-xl bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-lg">pending</span>
+                </div>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2 relative z-10">
+                <span id="kpiInProgress" class="font-outfit text-3xl font-black text-[#292337] dark:text-[#F4EFFA] tracking-tight">{{ metrics.in_progress if metrics else 0 }}</span>
+                <span class="text-sky-600 dark:text-sky-400 text-xs font-mono font-bold">Investigating</span>
+            </div>
+            <div class="text-[11px] text-[#625B70] dark:text-[#C4BDD3]/70 mt-1 flex items-center gap-1.5 relative z-10">
+                <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+                <span>Under technical investigation</span>
+            </div>
+        </div>
+
+        <!-- KPI 4: Replied / Resolved -->
+        <div class="admin-card p-5 relative overflow-hidden group transition-all">
+            <div class="flex items-center justify-between relative z-10">
+                <span class="text-xs font-mono font-semibold text-[#625B70] dark:text-[#C4BDD3] uppercase tracking-wider">Replied &amp; Resolved</span>
+                <div class="w-9 h-9 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-lg">task_alt</span>
+                </div>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2 relative z-10">
+                <span id="kpiResolved" class="font-outfit text-3xl font-black text-[#292337] dark:text-[#F4EFFA] tracking-tight">{{ (metrics.replied + metrics.resolved) if metrics else 0 }}</span>
+                <span class="text-purple-600 dark:text-purple-400 text-xs font-mono font-bold">Completed</span>
+            </div>
+            <div class="text-[11px] text-[#625B70] dark:text-[#C4BDD3]/70 mt-1 flex items-center gap-1.5 relative z-10">
+                <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+                <span>Answered or closed tickets</span>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- 3. Filter Bar & Search -->
+    <div class="admin-card p-4 space-y-4">
+        <form method="GET" action="{{ url_for('admin.contact_messages') }}" id="filterForm" class="flex flex-col lg:flex-row items-stretch lg:items-center justify-between gap-3">
+            
+            <!-- Left: Status Pills -->
+            <div class="flex items-center gap-1.5 overflow-x-auto pb-1 lg:pb-0 custom-scrollbar text-xs">
+                <input type="hidden" name="status" id="statusInput" value="{{ status_filter }}"/>
+                
+                <button type="button" onclick="setStatusFilter('all')" class="px-3 py-1.5 rounded-xl font-bold transition-all {% if status_filter == 'all' or not status_filter %}bg-[#087F8C] text-white shadow-sm{% else %}bg-[#F8F5FD] text-[#625B70] hover:text-[#292337] dark:bg-[#211D30] dark:text-[#C4BDD3]{% endif %}">
+                    All <span id="pillCountAll">({{ metrics.total if metrics else 0 }})</span>
+                </button>
+
+                <button type="button" onclick="setStatusFilter('New')" class="px-3 py-1.5 rounded-xl font-bold transition-all flex items-center gap-1.5 {% if status_filter == 'New' %}bg-emerald-600 text-white shadow-sm{% else %}bg-[#F8F5FD] text-[#625B70] hover:text-[#292337] dark:bg-[#211D30] dark:text-[#C4BDD3]{% endif %}">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 {% if status_filter == 'New' %}animate-pulse{% endif %}"></span>
+                    <span>New <span id="pillCountNew">({{ metrics.new if metrics else 0 }})</span></span>
+                </button>
+
+                <button type="button" onclick="setStatusFilter('In Progress')" class="px-3 py-1.5 rounded-xl font-bold transition-all {% if status_filter == 'In Progress' %}bg-sky-600 text-white shadow-sm{% else %}bg-[#F8F5FD] text-[#625B70] hover:text-[#292337] dark:bg-[#211D30] dark:text-[#C4BDD3]{% endif %}">
+                    In Progress <span id="pillCountInProgress">({{ metrics.in_progress if metrics else 0 }})</span>
+                </button>
+
+                <button type="button" onclick="setStatusFilter('Replied')" class="px-3 py-1.5 rounded-xl font-bold transition-all {% if status_filter == 'Replied' %}bg-purple-600 text-white shadow-sm{% else %}bg-[#F8F5FD] text-[#625B70] hover:text-[#292337] dark:bg-[#211D30] dark:text-[#C4BDD3]{% endif %}">
+                    Replied <span id="pillCountReplied">({{ metrics.replied if metrics else 0 }})</span>
+                </button>
+
+                <button type="button" onclick="setStatusFilter('Resolved')" class="px-3 py-1.5 rounded-xl font-bold transition-all {% if status_filter == 'Resolved' %}bg-slate-700 text-white shadow-sm{% else %}bg-[#F8F5FD] text-[#625B70] hover:text-[#292337] dark:bg-[#211D30] dark:text-[#C4BDD3]{% endif %}">
+                    Resolved <span id="pillCountResolved">({{ metrics.resolved if metrics else 0 }})</span>
+                </button>
+            </div>
+
+            <!-- Right: Topic Filter & Search Bar -->
+            <div class="flex items-center gap-2.5 flex-wrap lg:flex-nowrap">
+                
+                <!-- Topic Filter Dropdown -->
+                <div class="relative min-w-[180px]">
+                    <select name="topic" id="topicSelect" onchange="document.getElementById('filterForm').submit()" class="w-full bg-[#F8F5FD] dark:bg-[#211D30] border border-[#E5DEF2] dark:border-[#2F293F] rounded-xl px-3 py-2 text-xs text-[#292337] dark:text-[#F4EFFA] font-medium focus:outline-none focus:border-[#087F8C]">
+                        <option value="all" {% if topic_filter == 'all' or not topic_filter %}selected{% endif %}>All Topics</option>
+                        {% for t in topics_list %}
+                        <option value="{{ t }}" {% if topic_filter == t %}selected{% endif %}>{{ t }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <!-- Search Input -->
+                <div class="relative flex-1 sm:w-64">
+                    <span class="material-symbols-outlined absolute left-3 top-2.5 text-[#8A829A] text-base">search</span>
+                    <input type="text" name="search" id="searchInput" oninput="debouncedSearch()" value="{{ search_query }}" placeholder="Search sender, email, ref..." class="w-full bg-[#F8F5FD] dark:bg-[#211D30] border border-[#E5DEF2] dark:border-[#2F293F] rounded-xl pl-9 pr-3 py-2 text-xs text-[#292337] dark:text-[#F4EFFA] focus:outline-none focus:border-[#087F8C]"/>
+                </div>
+
+                <button type="submit" class="btn-admin-primary text-xs py-2 px-3">
+                    Filter
+                </button>
+
+                {% if status_filter != 'all' or topic_filter != 'all' or search_query %}
+                <a href="{{ url_for('admin.contact_messages') }}" class="btn-admin-secondary text-xs py-2 px-3 text-rose-600 dark:text-rose-400" title="Reset all filters">
+                    <span class="material-symbols-outlined text-sm">clear_all</span>
+                </a>
+                {% endif %}
+
+            </div>
+        </form>
+    </div>
+
+    <!-- 4. Messages Table -->
+    <div class="admin-card overflow-hidden">
+        <div class="overflow-x-auto">
+            <table class="w-full text-left border-collapse text-xs">
+                <thead>
+                    <tr class="border-b border-[#E5DEF2] dark:border-[#2F293F] bg-[#FAF8FE] dark:bg-[#1A1625] text-[#8A829A] dark:text-[#8E869E] uppercase font-mono text-[10px] tracking-wider">
+                        <th class="py-3.5 px-4 font-bold">Reference / ID</th>
+                        <th class="py-3.5 px-4 font-bold">Sender &amp; Contact</th>
+                        <th class="py-3.5 px-4 font-bold">Topic / Category</th>
+                        <th class="py-3.5 px-4 font-bold">Message Preview</th>
+                        <th class="py-3.5 px-4 font-bold">Status</th>
+                        <th class="py-3.5 px-4 font-bold">Received At</th>
+                        <th class="py-3.5 px-4 font-bold text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="messagesTableBody" class="divide-y divide-[#E5DEF2] dark:divide-[#2F293F]">
+                    {% if messages and messages|length > 0 %}
+                        {% for msg in messages %}
+                        <tr class="hover:bg-[#FAF8FE] dark:hover:bg-[#241F32]/60 transition-colors group">
+                            
+                            <!-- Ref ID -->
+                            <td class="py-3.5 px-4 font-mono font-bold text-[#087F8C] dark:text-[#48D9E8] whitespace-nowrap">
+                                <a href="javascript:void(0)" onclick="openMessageDetailModal({{ msg.id }})" class="hover:underline flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm">tag</span>
+                                    <span>{{ msg.message_ref }}</span>
+                                </a>
+                            </td>
+
+                            <!-- Sender Info -->
+                            <td class="py-3.5 px-4">
+                                <div class="flex items-center gap-2.5">
+                                    <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#087F8C]/20 to-[#25B8C4]/20 border border-[#087F8C]/30 text-[#087F8C] dark:text-[#48D9E8] flex items-center justify-center font-bold text-xs shrink-0">
+                                        {{ (msg.name[:1] if msg.name else 'U')|upper }}
+                                    </div>
+                                    <div class="min-w-0">
+                                        <div class="font-bold text-[#292337] dark:text-[#F4EFFA] truncate">{{ msg.name }}</div>
+                                        <a href="mailto:{{ msg.email }}" class="text-[11px] font-mono text-[#625B70] dark:text-[#C4BDD3] hover:text-[#087F8C] truncate block">{{ msg.email }}</a>
+                                    </div>
+                                </div>
+                            </td>
+
+                            <!-- Topic -->
+                            <td class="py-3.5 px-4 whitespace-nowrap">
+                                <span class="px-2.5 py-1 rounded-lg bg-[#F0EBFA] dark:bg-[#2A233A] text-[#292337] dark:text-[#F4EFFA] border border-[#E0D7F0] dark:border-[#393248] text-[11px] font-medium">
+                                    {{ msg.topic }}
+                                </span>
+                            </td>
+
+                            <!-- Message Snippet -->
+                            <td class="py-3.5 px-4 max-w-xs xl:max-w-md">
+                                <div class="text-[#292337] dark:text-[#C4BDD3] line-clamp-2 leading-relaxed cursor-pointer" onclick="openMessageDetailModal({{ msg.id }})">
+                                    {{ msg.message }}
+                                </div>
+                                {% if msg.reply_content %}
+                                <div class="text-[10px] text-purple-600 dark:text-purple-400 mt-1 flex items-center gap-1 font-mono">
+                                    <span class="material-symbols-outlined text-xs">reply</span>
+                                    <span>Replied: {{ msg.reply_content[:40] }}...</span>
+                                </div>
+                                {% endif %}
+                            </td>
+
+                            <!-- Status Badge -->
+                            <td class="py-3.5 px-4 whitespace-nowrap">
+                                {% if msg.status == 'New' %}
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                                    New
+                                </span>
+                                {% elif msg.status == 'In Progress' %}
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 text-[11px] font-bold">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+                                    In Progress
+                                </span>
+                                {% elif msg.status == 'Replied' %}
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 text-[11px] font-bold">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+                                    Replied
+                                </span>
+                                {% elif msg.status == 'Resolved' %}
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-500/10 border border-slate-500/20 text-slate-600 dark:text-slate-400 text-[11px] font-bold">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                                    Resolved
+                                </span>
+                                {% else %}
+                                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-500/10 text-slate-500 text-[11px] font-bold">
+                                    {{ msg.status }}
+                                </span>
+                                {% endif %}
+                            </td>
+
+                            <!-- Received At -->
+                            <td class="py-3.5 px-4 text-[#8A829A] dark:text-[#8E869E] font-mono text-[11px] whitespace-nowrap">
+                                {{ msg.created_at[:16] if msg.created_at else '—' }}
+                            </td>
+
+                            <!-- Actions -->
+                            <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                                <div class="inline-flex items-center gap-1">
+                                    <button type="button" onclick="openMessageDetailModal({{ msg.id }})" class="p-1.5 rounded-lg hover:bg-[#F0EBFA] dark:hover:bg-[#2F293F] text-[#087F8C] dark:text-[#48D9E8] transition-colors" title="View details and reply">
+                                        <span class="material-symbols-outlined text-base">chat</span>
+                                    </button>
+
+                                    <button type="button" onclick="confirmDeleteMessage({{ msg.id }}, '{{ msg.message_ref }}')" class="p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 text-rose-500 transition-colors" title="Delete message">
+                                        <span class="material-symbols-outlined text-base">delete</span>
+                                    </button>
+                                </div>
+                            </td>
+                        </tr>
+                        {% endfor %}
+                    {% else %}
+                        <tr>
+                            <td colspan="7" class="py-12 text-center">
+                                <div class="max-w-sm mx-auto space-y-3">
+                                    <div class="w-12 h-12 rounded-2xl bg-[#F0EBFA] dark:bg-[#2A233A] text-[#087F8C] dark:text-[#48D9E8] mx-auto flex items-center justify-center">
+                                        <span class="material-symbols-outlined text-2xl">inbox</span>
+                                    </div>
+                                    <h3 class="font-outfit text-base font-bold text-[#292337] dark:text-[#F4EFFA]">No Support Messages Found</h3>
+                                    <p class="text-xs text-[#625B70] dark:text-[#C4BDD3]">
+                                        {% if search_query or status_filter != 'all' or topic_filter != 'all' %}
+                                        No messages match your selected filters. Try broadening your search or resetting filters.
+                                        {% else %}
+                                        Your support inbox is clear! Customer inquiries sent via the public contact page will appear here.
+                                        {% endif %}
+                                    </p>
+                                    {% if search_query or status_filter != 'all' or topic_filter != 'all' %}
+                                    <a href="{{ url_for('admin.contact_messages') }}" class="btn-admin-secondary text-xs inline-flex items-center gap-1.5 mt-2">
+                                        <span class="material-symbols-outlined text-sm">clear_all</span>
+                                        <span>Reset All Filters</span>
+                                    </a>
+                                    {% endif %}
+                                </div>
+                            </td>
+                        </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+        <!-- Pagination Controls -->
+        {% if total_pages > 1 %}
+        <div class="px-5 py-3.5 border-t border-[#E5DEF2] dark:border-[#2F293F] bg-[#FAF8FE] dark:bg-[#1A1625] flex items-center justify-between text-xs">
+            <span class="text-[#8A829A] dark:text-[#8E869E] font-mono">
+                Showing page {{ page }} of {{ total_pages }} ({{ total_count }} total inquiries)
+            </span>
+            <div class="flex items-center gap-1.5">
+                {% if page > 1 %}
+                <a href="{{ url_for('admin.contact_messages', page=page-1, status=status_filter, topic=topic_filter, search=search_query) }}" class="btn-admin-secondary text-xs py-1.5 px-3">
+                    Previous
+                </a>
+                {% endif %}
+
+                {% if page < total_pages %}
+                <a href="{{ url_for('admin.contact_messages', page=page+1, status=status_filter, topic=topic_filter, search=search_query) }}" class="btn-admin-secondary text-xs py-1.5 px-3">
+                    Next
+                </a>
+                {% endif %}
+            </div>
+        </div>
+        {% endif %}
+    </div>
+
+</div>
+
+<!-- 5. Message Detail & Email Reply Modal -->
+<div id="messageDetailModal" class="fixed inset-0 z-50 bg-[#292337]/60 dark:bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="bg-white dark:bg-[#1C1829] border border-[#E5DEF2] dark:border-[#2F293F] rounded-2xl max-w-2xl w-full max-h-[92vh] flex flex-col shadow-2xl overflow-hidden transition-all">
+        
+        <!-- Modal Header -->
+        <div class="px-6 py-4 border-b border-[#E5DEF2] dark:border-[#2F293F] flex items-center justify-between bg-[#FAF8FE] dark:bg-[#1A1625]">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-[#087F8C]/10 border border-[#087F8C]/20 text-[#087F8C] dark:text-[#48D9E8] flex items-center justify-center">
+                    <span class="material-symbols-outlined text-lg">mail</span>
+                </div>
+                <div>
+                    <h3 class="font-outfit text-base font-bold text-[#292337] dark:text-[#F4EFFA] flex items-center gap-2">
+                        <span>Customer Inquiry</span>
+                        <span id="modalRefCode" class="font-mono text-xs text-[#087F8C] dark:text-[#48D9E8] bg-[#F0EBFA] dark:bg-[#2A233A] px-2 py-0.5 rounded-md"></span>
+                    </h3>
+                    <p class="text-[11px] text-[#8A829A] dark:text-[#8E869E]" id="modalTimestamp"></p>
+                </div>
+            </div>
+            <button type="button" onclick="closeMessageDetailModal()" class="text-[#8A829A] hover:text-[#292337] dark:hover:text-[#F4EFFA] p-1.5 rounded-lg hover:bg-[#F0EBFA] dark:hover:bg-[#241F32]">
+                <span class="material-symbols-outlined text-lg">close</span>
+            </button>
+        </div>
+
+        <!-- Modal Body (Scrollable) -->
+        <div class="p-6 overflow-y-auto space-y-5 flex-1 custom-scrollbar text-xs">
+            
+            <!-- Sender Card -->
+            <div class="p-4 rounded-xl bg-[#FAF8FE] dark:bg-[#211D30] border border-[#E5DEF2] dark:border-[#2F293F] grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                    <span class="text-[10px] font-mono text-[#8A829A] uppercase block">Sender Name</span>
+                    <span class="font-bold text-[#292337] dark:text-[#F4EFFA] text-sm" id="modalSenderName"></span>
+                </div>
+                <div>
+                    <span class="text-[10px] font-mono text-[#8A829A] uppercase block">Email Address</span>
+                    <a href="#" id="modalSenderEmail" class="font-mono font-bold text-[#087F8C] dark:text-[#48D9E8] hover:underline"></a>
+                </div>
+                <div>
+                    <span class="text-[10px] font-mono text-[#8A829A] uppercase block">Topic / Category</span>
+                    <span class="font-medium text-[#292337] dark:text-[#F4EFFA]" id="modalTopic"></span>
+                </div>
+                <div>
+                    <span class="text-[10px] font-mono text-[#8A829A] uppercase block">Client Origin IP</span>
+                    <span class="font-mono text-[#625B70] dark:text-[#C4BDD3]" id="modalIp"></span>
+                </div>
+            </div>
+
+            <!-- Customer's Message Body -->
+            <div>
+                <label class="block text-[#8A829A] dark:text-[#8E869E] font-mono uppercase text-[10px] font-bold mb-1.5">Customer's Message</label>
+                <div id="modalMessageContent" class="p-4 rounded-xl bg-white dark:bg-[#151220] border border-[#E5DEF2] dark:border-[#2F293F] text-[#292337] dark:text-[#F4EFFA] text-sm leading-relaxed whitespace-pre-wrap font-sans shadow-inner"></div>
+            </div>
+
+            <!-- Status Control & Internal Admin Notes -->
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+                <div>
+                    <label class="block text-[#8A829A] dark:text-[#8E869E] font-mono uppercase text-[10px] font-bold mb-1.5">Ticket Status</label>
+                    <select id="modalStatusSelect" onchange="handleModalStatusChange()" class="w-full bg-[#FAF8FE] dark:bg-[#211D30] border border-[#E5DEF2] dark:border-[#2F293F] rounded-xl px-3 py-2 text-xs font-bold text-[#292337] dark:text-[#F4EFFA] focus:outline-none focus:border-[#087F8C]">
+                        <option value="New">🟢 New (Unread)</option>
+                        <option value="In Progress">🔵 In Progress</option>
+                        <option value="Replied">🟣 Replied</option>
+                        <option value="Resolved">⚪ Resolved</option>
+                    </select>
+                </div>
+                <div class="sm:col-span-2">
+                    <label class="block text-[#8A829A] dark:text-[#8E869E] font-mono uppercase text-[10px] font-bold mb-1.5">Internal Staff Notes (Private)</label>
+                    <div class="flex gap-2">
+                        <input type="text" id="modalAdminNotes" placeholder="e.g. Forwarded to backend lead..." class="flex-1 bg-[#FAF8FE] dark:bg-[#211D30] border border-[#E5DEF2] dark:border-[#2F293F] rounded-xl px-3 py-2 text-xs text-[#292337] dark:text-[#F4EFFA] focus:outline-none focus:border-[#087F8C]"/>
+                        <button type="button" onclick="saveAdminNotesFromModal()" class="btn-admin-secondary text-xs px-3 py-2 shrink-0">
+                            Save Note
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Previous Reply Banner (If replied) -->
+            <div id="modalPreviousReplyBox" class="hidden p-4 rounded-xl bg-purple-500/10 border border-purple-500/20 text-xs space-y-1.5">
+                <div class="flex items-center justify-between text-purple-700 dark:text-purple-400 font-bold">
+                    <span class="flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-sm">reply</span>
+                        <span>Previous Reply Sent to Customer</span>
+                    </span>
+                    <span id="modalRepliedAt" class="font-mono text-[10px]"></span>
+                </div>
+                <p id="modalPreviousReplyText" class="text-[#292337] dark:text-[#F4EFFA] whitespace-pre-wrap leading-relaxed"></p>
+            </div>
+
+            <!-- Email Reply Composer -->
+            <div class="space-y-2 pt-2 border-t border-[#E5DEF2] dark:border-[#2F293F]">
+                <div class="flex items-center justify-between">
+                    <label class="block text-[#8A829A] dark:text-[#8E869E] font-mono uppercase text-[10px] font-bold">
+                        Compose Email Reply
+                    </label>
+                    <span class="text-[10px] font-mono text-[#8A829A]">Sent via configured SMTP engine</span>
+                </div>
+
+                <textarea id="modalReplyContent" rows="4" placeholder="Write your response to the customer here. It will be emailed directly to their address..." class="w-full bg-[#FAF8FE] dark:bg-[#151220] border border-[#E5DEF2] dark:border-[#2F293F] rounded-xl p-3.5 text-xs text-[#292337] dark:text-[#F4EFFA] focus:outline-none focus:border-[#087F8C] resize-none leading-relaxed"></textarea>
+
+                <div id="replyStatusAlert" class="hidden p-3 rounded-xl text-xs font-medium"></div>
+
+                <div class="flex items-center justify-between pt-1">
+                    <span class="text-[11px] text-[#8A829A]">Status will automatically update to <strong>Replied</strong></span>
+                    <button type="button" id="sendReplyBtn" onclick="sendSupportReplyFromModal()" class="btn-admin-primary text-xs py-2.5 px-4 flex items-center gap-1.5 shadow-sm">
+                        <span class="material-symbols-outlined text-sm">send</span>
+                        <span>Send Email Reply</span>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="px-6 py-3 border-t border-[#E5DEF2] dark:border-[#2F293F] bg-[#FAF8FE] dark:bg-[#1A1625] flex items-center justify-between text-xs">
+            <button type="button" onclick="deleteCurrentOpenMessage()" class="text-rose-500 hover:text-rose-700 font-bold flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm">delete</span>
+                <span>Delete Ticket</span>
+            </button>
+            <button type="button" onclick="closeMessageDetailModal()" class="btn-admin-secondary text-xs">
+                Close
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<!-- 6. Contact Page Settings Modal -->
+<div id="contactSettingsModal" class="fixed inset-0 z-50 bg-[#292337]/60 dark:bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="bg-white dark:bg-[#1C1829] border border-[#E5DEF2] dark:border-[#2F293F] rounded-3xl max-w-md w-full max-h-[90vh] flex flex-col p-6 space-y-4 shadow-2xl overflow-hidden">
+        
+        <div class="px-6 py-4 border-b border-[#E5DEF2] dark:border-[#2F293F] flex items-center justify-between bg-[#FAF8FE] dark:bg-[#1A1625]">
+            <div class="flex items-center gap-2.5">
+                <div class="w-8 h-8 rounded-xl bg-[#087F8C]/10 border border-[#087F8C]/20 text-[#087F8C] dark:text-[#48D9E8] flex items-center justify-center">
+                    <span class="material-symbols-outlined text-lg">tune</span>
+                </div>
+                <div>
+                    <h3 class="font-outfit text-base font-bold text-[#292337] dark:text-[#F4EFFA]">
+                        Public Contact Page Settings
+                    </h3>
+                    <p class="text-[11px] text-[#8A829A] dark:text-[#8E869E]">Adjust support channels and contact page text dynamically</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeContactSettingsModal()" class="text-[#8A829A] hover:text-[#292337] dark:hover:text-[#F4EFFA] p-1.5 rounded-lg hover:bg-[#F0EBFA] dark:hover:bg-[#241F32]">
+                <span class="material-symbols-outlined text-lg">close</span>
+            </button>
+        </div>
+
+        <form id="contactSettingsForm" onsubmit="saveContactSettings(event)" class="p-6 overflow-y-auto space-y-4 flex-1 custom-scrollbar text-xs">
+            
+            <div>
+                <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1">Public Support Email Address</label>
+                <input type="email" id="setSupportEmail" name="support_email" value="{{ settings.support_email or 'admin@toolverse.com' }}" required class="w-full bg-[#FAF8FE] dark:bg-[#211D30] border border-[#E5DEF2] dark:border-[#2F293F] rounded-xl px-3.5 py-2.5 text-[#292337] dark:text-[#F4EFFA] font-mono focus:outline-none focus:border-[#087F8C]"/>
+            </div>
+
+            <div>
+                <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1">Contact Phone Number (Optional)</label>
+                <input type="text" id="setContactPhone" name="contact_phone" value="{{ settings.contact_phone or '' }}" placeholder="+1 (800) 555-TOOL" class="w-full bg-[#FAF8FE] dark:bg-[#211D30] border border-[#E5DEF2] dark:border-[#2F293F] rounded-xl px-3.5 py-2.5 text-[#292337] dark:text-[#F4EFFA] font-mono focus:outline-none focus:border-[#087F8C]"/>
+            </div>
+
+            <div>
+                <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1">Discord / Community Server Link</label>
+                <input type="url" id="setDiscord" name="community_discord_link" value="{{ settings.community_discord_link or settings.social_discord or 'https://discord.gg/toolverse' }}" placeholder="https://discord.gg/toolverse" class="w-full bg-[#FAF8FE] dark:bg-[#211D30] border border-[#E5DEF2] dark:border-[#2F293F] rounded-xl px-3.5 py-2.5 text-[#292337] dark:text-[#F4EFFA] font-mono focus:outline-none focus:border-[#087F8C]"/>
+            </div>
+
+            <div>
+                <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1">Expected Response Time Wording</label>
+                <input type="text" id="setResponseTime" name="contact_response_time" value="{{ settings.contact_response_time or 'within 2 hours' }}" placeholder="within 2 hours" class="w-full bg-[#FAF8FE] dark:bg-[#211D30] border border-[#E5DEF2] dark:border-[#2F293F] rounded-xl px-3.5 py-2.5 text-[#292337] dark:text-[#F4EFFA] font-mono focus:outline-none focus:border-[#087F8C]"/>
+            </div>
+
+            <div>
+                <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1">Support Badge Text</label>
+                <input type="text" id="setBadge" name="contact_badge" value="{{ settings.contact_badge or '24/7 Global Support' }}" placeholder="24/7 Global Support" class="w-full bg-[#FAF8FE] dark:bg-[#211D30] border border-[#E5DEF2] dark:border-[#2F293F] rounded-xl px-3.5 py-2.5 text-[#292337] dark:text-[#F4EFFA] font-mono focus:outline-none focus:border-[#087F8C]"/>
+            </div>
+
+            <div>
+                <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1">Feature Request Destination URL</label>
+                <input type="text" id="setFeatureUrl" name="feature_request_url" value="{{ settings.feature_request_url or '#contactForm' }}" placeholder="#contactForm" class="w-full bg-[#FAF8FE] dark:bg-[#211D30] border border-[#E5DEF2] dark:border-[#2F293F] rounded-xl px-3.5 py-2.5 text-[#292337] dark:text-[#F4EFFA] font-mono focus:outline-none focus:border-[#087F8C]"/>
+            </div>
+
+            <div>
+                <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1">Inquiry Topics (Comma-Separated)</label>
+                <input type="text" id="setTopics" name="contact_topics" value="{{ settings.contact_topics or 'General Support, WASM Bug Report, Developer API Integration, Enterprise Request, Billing & Orders' }}" class="w-full bg-[#FAF8FE] dark:bg-[#211D30] border border-[#E5DEF2] dark:border-[#2F293F] rounded-xl px-3.5 py-2.5 text-[#292337] dark:text-[#F4EFFA] font-mono focus:outline-none focus:border-[#087F8C]"/>
+            </div>
+
+            <div id="settingsSaveStatus" class="hidden p-3 rounded-xl text-xs font-medium"></div>
+
+            <div class="pt-3 border-t border-[#E5DEF2] dark:border-[#2F293F] flex items-center justify-end gap-2.5">
+                <button type="button" onclick="closeContactSettingsModal()" class="btn-admin-secondary text-xs">
+                    Cancel
+                </button>
+                <button type="submit" id="saveSettingsBtn" class="btn-admin-primary text-xs py-2 px-4 flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-sm">save</span>
+                    <span>Save Contact Settings</span>
+                </button>
+            </div>
+        </form>
+
+    </div>
+</div>
+
+<!-- 7. Delete Confirmation Modal -->
+<div id="deleteConfirmModal" class="fixed inset-0 z-50 bg-[#292337]/60 dark:bg-black/80 backdrop-blur-xs flex items-center justify-center p-4 hidden">
+    <div class="bg-white dark:bg-[#1C1829] border border-[#E5DEF2] dark:border-[#2F293F] rounded-2xl max-w-sm w-full p-6 space-y-4 shadow-2xl">
+        <div class="w-12 h-12 rounded-2xl bg-rose-500/10 border border-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center justify-center mx-auto">
+            <span class="material-symbols-outlined text-2xl">delete_forever</span>
+        </div>
+        <div class="text-center space-y-1">
+            <h3 class="font-outfit text-base font-bold text-[#292337] dark:text-[#F4EFFA]">Delete Message Record?</h3>
+            <p class="text-xs text-[#625B70] dark:text-[#C4BDD3]">
+                Are you sure you want to permanently delete ticket <strong id="deleteMsgRef" class="font-mono text-rose-600 dark:text-rose-400"></strong>? This action cannot be undone.
+            </p>
+        </div>
+        <div class="flex items-center gap-2.5 pt-2">
+            <button type="button" onclick="closeDeleteConfirmModal()" class="btn-admin-secondary text-xs flex-1 py-2.5">
+                Cancel
+            </button>
+            <button type="button" id="confirmDeleteBtn" onclick="executeDeleteMessage()" class="btn-admin-primary text-xs flex-1 py-2.5 bg-rose-600 hover:bg-rose-700 text-white border-transparent">
+                Confirm Delete
+            </button>
+        </div>
+    </div>
+</div>
+
+<!-- 8. Interactive Admin Scripts -->
+<script>
+    let currentOpenMessageId = null;
+    let pendingDeleteMessageId = null;
+    let searchDebounceTimer = null;
+
+    function escapeHtml(str) {
+        if (!str) return '';
+        return String(str)
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#039;');
+    }
+
+    function renderStatusBadge(status) {
+        if (status === 'New') {
+            return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[11px] font-bold">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                New
+            </span>`;
+        } else if (status === 'In Progress') {
+            return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-sky-500/10 border border-sky-500/20 text-sky-600 dark:text-sky-400 text-[11px] font-bold">
+                <span class="w-1.5 h-1.5 rounded-full bg-sky-500"></span>
+                In Progress
+            </span>`;
+        } else if (status === 'Replied') {
+            return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-purple-500/10 border border-purple-500/20 text-purple-600 dark:text-purple-400 text-[11px] font-bold">
+                <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+                Replied
+            </span>`;
+        } else if (status === 'Resolved') {
+            return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-500/10 border border-slate-500/20 text-slate-600 dark:text-slate-400 text-[11px] font-bold">
+                <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                Resolved
+            </span>`;
+        }
+        return `<span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-500/10 text-slate-500 text-[11px] font-bold">${escapeHtml(status)}</span>`;
+    }
+
+    function renderMessagesTable(messages) {
+        const tbody = document.getElementById('messagesTableBody');
+        if (!tbody) return;
+
+        if (!messages || messages.length === 0) {
+            tbody.innerHTML = `<tr>
+                <td colspan="7" class="py-12 text-center">
+                    <div class="max-w-sm mx-auto space-y-3">
+                        <div class="w-12 h-12 rounded-2xl bg-[#F0EBFA] dark:bg-[#2A233A] text-[#087F8C] dark:text-[#48D9E8] mx-auto flex items-center justify-center">
+                            <span class="material-symbols-outlined text-2xl">inbox</span>
+                        </div>
+                        <h3 class="font-outfit text-base font-bold text-[#292337] dark:text-[#F4EFFA]">No Support Messages Found</h3>
+                        <p class="text-xs text-[#625B70] dark:text-[#C4BDD3]">
+                            Your support inbox is clear! Customer inquiries sent via the public contact page will appear here.
+                        </p>
+                    </div>
+                </td>
+            </tr>`;
+            return;
+        }
+
+        let html = '';
+        messages.forEach(msg => {
+            const initial = (msg.name ? msg.name.charAt(0) : 'U').toUpperCase();
+            const dateStr = msg.created_at ? msg.created_at.substring(0, 16) : '—';
+            const replySnippet = msg.reply_content ? `
+                <div class="text-[10px] text-purple-600 dark:text-purple-400 mt-1 flex items-center gap-1 font-mono">
+                    <span class="material-symbols-outlined text-xs">reply</span>
+                    <span>Replied: ${escapeHtml(msg.reply_content.substring(0, 40))}...</span>
+                </div>
+            ` : '';
+
+            html += `
+            <tr class="hover:bg-[#FAF8FE] dark:hover:bg-[#241F32]/60 transition-colors group">
+                <td class="py-3.5 px-4 font-mono font-bold text-[#087F8C] dark:text-[#48D9E8] whitespace-nowrap">
+                    <a href="javascript:void(0)" onclick="openMessageDetailModal(${msg.id})" class="hover:underline flex items-center gap-1">
+                        <span class="material-symbols-outlined text-sm">tag</span>
+                        <span>${escapeHtml(msg.message_ref)}</span>
+                    </a>
+                </td>
+                <td class="py-3.5 px-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-8 h-8 rounded-full bg-gradient-to-tr from-[#087F8C]/20 to-[#25B8C4]/20 border border-[#087F8C]/30 text-[#087F8C] dark:text-[#48D9E8] flex items-center justify-center font-bold text-xs shrink-0">
+                            ${escapeHtml(initial)}
+                        </div>
+                        <div class="min-w-0">
+                            <div class="font-bold text-[#292337] dark:text-[#F4EFFA] truncate">${escapeHtml(msg.name)}</div>
+                            <a href="mailto:${escapeHtml(msg.email)}" class="text-[11px] font-mono text-[#625B70] dark:text-[#C4BDD3] hover:text-[#087F8C] truncate block">${escapeHtml(msg.email)}</a>
+                        </div>
+                    </div>
+                </td>
+                <td class="py-3.5 px-4 whitespace-nowrap">
+                    <span class="px-2.5 py-1 rounded-lg bg-[#F0EBFA] dark:bg-[#2A233A] text-[#292337] dark:text-[#F4EFFA] border border-[#E0D7F0] dark:border-[#393248] text-[11px] font-medium">
+                        ${escapeHtml(msg.topic)}
+                    </span>
+                </td>
+                <td class="py-3.5 px-4 max-w-xs xl:max-w-md">
+                    <div class="text-[#292337] dark:text-[#C4BDD3] line-clamp-2 leading-relaxed cursor-pointer" onclick="openMessageDetailModal(${msg.id})">
+                        ${escapeHtml(msg.message)}
+                    </div>
+                    ${replySnippet}
+                </td>
+                <td class="py-3.5 px-4 whitespace-nowrap">
+                    ${renderStatusBadge(msg.status)}
+                </td>
+                <td class="py-3.5 px-4 text-[#8A829A] dark:text-[#8E869E] font-mono text-[11px] whitespace-nowrap">
+                    ${escapeHtml(dateStr)}
+                </td>
+                <td class="py-3.5 px-4 text-right whitespace-nowrap">
+                    <div class="inline-flex items-center gap-1">
+                        <button type="button" onclick="openMessageDetailModal(${msg.id})" class="p-1.5 rounded-lg hover:bg-[#F0EBFA] dark:hover:bg-[#2F293F] text-[#087F8C] dark:text-[#48D9E8] transition-colors" title="View details and reply">
+                            <span class="material-symbols-outlined text-base">chat</span>
+                        </button>
+                        <button type="button" onclick="confirmDeleteMessage(${msg.id}, '${escapeHtml(msg.message_ref)}')" class="p-1.5 rounded-lg hover:bg-rose-50 dark:hover:bg-rose-950/40 text-rose-500 transition-colors" title="Delete message">
+                            <span class="material-symbols-outlined text-base">delete</span>
+                        </button>
+                    </div>
+                </td>
+            </tr>
+            `;
+        });
+        tbody.innerHTML = html;
+    }
+
+    async function loadInboxMessages(silent = false) {
+        const refreshIcon = document.getElementById('refreshIcon');
+        if (!silent && refreshIcon) {
+            refreshIcon.classList.add('animate-spin');
+        }
+
+        const statusInput = document.getElementById('statusInput');
+        const topicSelect = document.getElementById('topicSelect');
+        const searchInput = document.getElementById('searchInput');
+
+        const statusVal = statusInput ? statusInput.value : 'all';
+        const topicVal = topicSelect ? topicSelect.value : 'all';
+        const searchVal = searchInput ? searchInput.value.trim() : '';
+
+        const params = new URLSearchParams();
+        if (statusVal && statusVal !== 'all') params.set('status', statusVal);
+        if (topicVal && topicVal !== 'all') params.set('topic', topicVal);
+        if (searchVal) params.set('search', searchVal);
+
+        try {
+            const res = await fetch(`/admin/api/messages?${params.toString()}`);
+            if (!res.ok) throw new Error(`HTTP ${res.status}`);
+            const data = await res.json();
+            if (data.success) {
+                // Update KPI counts
+                if (data.metrics) {
+                    const m = data.metrics;
+                    const elTotal = document.getElementById('kpiTotal');
+                    const elNew = document.getElementById('kpiNew');
+                    const elInProgress = document.getElementById('kpiInProgress');
+                    const elResolved = document.getElementById('kpiResolved');
+                    if (elTotal) elTotal.innerText = m.total || 0;
+                    if (elNew) elNew.innerText = m.new || 0;
+                    if (elInProgress) elInProgress.innerText = m.in_progress || 0;
+                    if (elResolved) elResolved.innerText = (m.replied || 0) + (m.resolved || 0);
+
+                    // Update Pill Counts
+                    const pAll = document.getElementById('pillCountAll');
+                    const pNew = document.getElementById('pillCountNew');
+                    const pProg = document.getElementById('pillCountInProgress');
+                    const pRep = document.getElementById('pillCountReplied');
+                    const pRes = document.getElementById('pillCountResolved');
+                    if (pAll) pAll.innerText = `(${m.total || 0})`;
+                    if (pNew) pNew.innerText = `(${m.new || 0})`;
+                    if (pProg) pProg.innerText = `(${m.in_progress || 0})`;
+                    if (pRep) pRep.innerText = `(${m.replied || 0})`;
+                    if (pRes) pRes.innerText = `(${m.resolved || 0})`;
+
+                    // Update header badge
+                    const badgeContainer = document.getElementById('headerUnreadBadgeContainer');
+                    if (badgeContainer) {
+                        if (m.new > 0) {
+                            badgeContainer.innerHTML = `<span id="headerUnreadBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[11px] font-mono font-semibold">
+                                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                                <span id="headerUnreadCount">${m.new}</span> New Unread
+                            </span>`;
+                        } else {
+                            badgeContainer.innerHTML = `<span id="headerUnreadBadge" class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-slate-500/10 border border-slate-500/20 text-[#625B70] dark:text-[#C4BDD3] text-[11px] font-mono font-semibold">
+                                <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                                Inbox Up to Date
+                            </span>`;
+                        }
+                    }
+                }
+                renderMessagesTable(data.messages);
+            }
+        } catch (err) {
+            console.error("Failed to load inbox messages:", err);
+        } finally {
+            if (!silent && refreshIcon) {
+                setTimeout(() => refreshIcon.classList.remove('animate-spin'), 300);
+            }
+        }
+    }
+
+    function debouncedSearch() {
+        clearTimeout(searchDebounceTimer);
+        searchDebounceTimer = setTimeout(() => {
+            loadInboxMessages(true);
+        }, 350);
+    }
+
+    // Auto-poll every 12 seconds for real-time contact submissions
+    setInterval(() => {
+        if (!document.hidden && !currentOpenMessageId) {
+            loadInboxMessages(true);
+        }
+    }, 12000);
+
+    function setStatusFilter(status) {
+        document.getElementById('statusInput').value = status;
+        document.getElementById('filterForm').submit();
+    }
+
+    async function openMessageDetailModal(msgId) {
+        currentOpenMessageId = msgId;
+        const modal = document.getElementById('messageDetailModal');
+        const alertBox = document.getElementById('replyStatusAlert');
+        alertBox.classList.add('hidden');
+        document.getElementById('modalReplyContent').value = '';
+
+        try {
+            const res = await fetch(`/admin/api/messages/${msgId}`);
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                alert(data.error || "Failed to load message.");
+                return;
+            }
+
+            const m = data.message;
+            document.getElementById('modalRefCode').innerText = m.message_ref;
+            document.getElementById('modalTimestamp').innerText = `Received: ${m.created_at || 'Recently'}`;
+            document.getElementById('modalSenderName').innerText = m.name;
+            document.getElementById('modalSenderEmail').innerText = m.email;
+            document.getElementById('modalSenderEmail').href = `mailto:${m.email}`;
+            document.getElementById('modalTopic').innerText = m.topic;
+            document.getElementById('modalIp').innerText = m.ip_address || '127.0.0.1';
+            document.getElementById('modalMessageContent').innerText = m.message;
+            document.getElementById('modalStatusSelect').value = m.status;
+            document.getElementById('modalAdminNotes').value = m.admin_notes || '';
+
+            const prevReplyBox = document.getElementById('modalPreviousReplyBox');
+            if (m.reply_content) {
+                prevReplyBox.classList.remove('hidden');
+                document.getElementById('modalPreviousReplyText').innerText = m.reply_content;
+                document.getElementById('modalRepliedAt').innerText = m.replied_at ? `Replied: ${m.replied_at}` : 'Replied';
+            } else {
+                prevReplyBox.classList.add('hidden');
+            }
+
+            modal.classList.remove('hidden');
+        } catch (err) {
+            alert("Error loading message details.");
+        }
+    }
+
+    function closeMessageDetailModal() {
+        document.getElementById('messageDetailModal').classList.add('hidden');
+        currentOpenMessageId = null;
+    }
+
+    async function handleModalStatusChange() {
+        if (!currentOpenMessageId) return;
+        const newStatus = document.getElementById('modalStatusSelect').value;
+        const notes = document.getElementById('modalAdminNotes').value;
+
+        try {
+            const res = await fetch(`/admin/api/messages/${currentOpenMessageId}/status`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: newStatus, admin_notes: notes })
+            });
+            const data = await res.json();
+            if (!res.ok || !data.success) {
+                alert(data.error || "Failed to update status.");
+            }
+        } catch (err) {
+            alert("Failed to update status.");
+        }
+    }
+
+    async function saveAdminNotesFromModal() {
+        if (!currentOpenMessageId) return;
+        const newStatus = document.getElementById('modalStatusSelect').value;
+        const notes = document.getElementById('modalAdminNotes').value;
+
+        try {
+            const res = await fetch(`/admin/api/messages/${currentOpenMessageId}/status`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: newStatus, admin_notes: notes })
+            });
+            const data = await res.json();
+            if (res.ok && data.success) {
+                alert("Staff note saved successfully!");
+            } else {
+                alert(data.error || "Failed to save note.");
+            }
+        } catch (err) {
+            alert("Failed to save note.");
+        }
+    }
+
+    async function sendSupportReplyFromModal() {
+        if (!currentOpenMessageId) return;
+        const replyText = document.getElementById('modalReplyContent').value.trim();
+        const alertBox = document.getElementById('replyStatusAlert');
+        const btn = document.getElementById('sendReplyBtn');
+
+        if (!replyText) {
+            alertBox.className = "p-3 rounded-xl text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200";
+            alertBox.innerText = "Please enter reply message content.";
+            alertBox.classList.remove('hidden');
+            return;
+        }
+
+        btn.disabled = true;
+        btn.innerHTML = `<span class="material-symbols-outlined text-sm animate-spin">progress_activity</span> <span>Sending...</span>`;
+
+        try {
+            const res = await fetch(`/admin/api/messages/${currentOpenMessageId}/reply`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ reply_content: replyText })
+            });
+            const data = await res.json();
+
+            btn.disabled = false;
+            btn.innerHTML = `<span class="material-symbols-outlined text-sm">send</span> <span>Send Email Reply</span>`;
+
+            if (res.ok && data.success) {
+                alertBox.className = "p-3 rounded-xl text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200 dark:bg-emerald-950/40 dark:text-emerald-300 dark:border-emerald-800/60";
+                alertBox.innerText = data.message || "Reply delivered to customer via SMTP!";
+                alertBox.classList.remove('hidden');
+
+                document.getElementById('modalStatusSelect').value = 'Replied';
+                document.getElementById('modalPreviousReplyBox').classList.remove('hidden');
+                document.getElementById('modalPreviousReplyText').innerText = replyText;
+                document.getElementById('modalRepliedAt').innerText = "Just now";
+                document.getElementById('modalReplyContent').value = '';
+
+                setTimeout(() => {
+                    loadInboxMessages(false);
+                    closeMessageDetailModal();
+                }, 1800);
+            } else {
+                alertBox.className = "p-3.5 rounded-xl text-xs font-medium bg-rose-50 text-rose-800 border border-rose-200 dark:bg-rose-950/40 dark:text-rose-300 dark:border-rose-800/60 leading-relaxed";
+                const errorMsg = data.error || data.message || "Failed to send email reply.";
+                alertBox.innerHTML = `<div class="flex items-start gap-2">
+                    <span class="material-symbols-outlined text-base text-rose-600 dark:text-rose-400 shrink-0">error</span>
+                    <div>
+                        <div class="font-bold">Email Delivery Failed</div>
+                        <div class="text-[11px] mt-0.5">${escapeHtml(errorMsg)}</div>
+                        <div class="mt-2"><a href="/admin/settings" target="_blank" class="inline-flex items-center gap-1 font-bold text-rose-900 dark:text-rose-200 hover:underline"><span class="material-symbols-outlined text-xs">settings</span> Configure SMTP in Platform Settings</a></div>
+                    </div>
+                </div>`;
+                alertBox.classList.remove('hidden');
+            }
+        } catch (err) {
+            btn.disabled = false;
+            btn.innerHTML = `<span class="material-symbols-outlined text-sm">send</span> <span>Send Email Reply</span>`;
+            alertBox.className = "p-3 rounded-xl text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200";
+            alertBox.innerText = "Network error sending reply.";
+            alertBox.classList.remove('hidden');
+        }
+    }
+
+    function confirmDeleteMessage(msgId, refCode) {
+        pendingDeleteMessageId = msgId;
+        document.getElementById('deleteMsgRef').innerText = refCode;
+        document.getElementById('deleteConfirmModal').classList.remove('hidden');
+    }
+
+    function closeDeleteConfirmModal() {
+        document.getElementById('deleteConfirmModal').classList.add('hidden');
+        pendingDeleteMessageId = null;
+    }
+
+    function deleteCurrentOpenMessage() {
+        if (!currentOpenMessageId) return;
+        const ref = document.getElementById('modalRefCode').innerText;
+        closeMessageDetailModal();
+        confirmDeleteMessage(currentOpenMessageId, ref);
+    }
+
+    async function executeDeleteMessage() {
+        if (!pendingDeleteMessageId) return;
+        const btn = document.getElementById('confirmDeleteBtn');
+        btn.disabled = true;
+        btn.innerText = "Deleting...";
+
+        try {
+            const res = await fetch(`/admin/api/messages/${pendingDeleteMessageId}`, {
+                method: 'DELETE'
+            });
+            const data = await res.json();
+            btn.disabled = false;
+            btn.innerText = "Confirm Delete";
+
+            if (res.ok && data.success) {
+                closeDeleteConfirmModal();
+                location.reload();
+            } else {
+                alert(data.error || "Failed to delete message.");
+            }
+        } catch (err) {
+            btn.disabled = false;
+            btn.innerText = "Confirm Delete";
+            alert("Network error deleting message.");
+        }
+    }
+
+    function openContactSettingsModal() {
+        document.getElementById('settingsSaveStatus').classList.add('hidden');
+        document.getElementById('contactSettingsModal').classList.remove('hidden');
+    }
+
+    function closeContactSettingsModal() {
+        document.getElementById('contactSettingsModal').classList.add('hidden');
+    }
+
+    async function saveContactSettings(event) {
+        event.preventDefault();
+        const statusBox = document.getElementById('settingsSaveStatus');
+        const btn = document.getElementById('saveSettingsBtn');
+
+        statusBox.classList.add('hidden');
+        btn.disabled = true;
+        btn.innerHTML = `<span class="material-symbols-outlined text-sm animate-spin">progress_activity</span> <span>Saving...</span>`;
+
+        const payload = {
+            support_email: document.getElementById('setSupportEmail').value.trim(),
+            contact_phone: document.getElementById('setContactPhone').value.trim(),
+            community_discord_link: document.getElementById('setDiscord').value.trim(),
+            contact_response_time: document.getElementById('setResponseTime').value.trim(),
+            contact_badge: document.getElementById('setBadge').value.trim(),
+            feature_request_url: document.getElementById('setFeatureUrl').value.trim(),
+            contact_topics: document.getElementById('setTopics').value.trim()
+        };
+
+        try {
+            const res = await fetch('/admin/api/contact-settings/update', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+
+            btn.disabled = false;
+            btn.innerHTML = `<span class="material-symbols-outlined text-sm">save</span> <span>Save Contact Settings</span>`;
+
+            if (res.ok && data.success) {
+                statusBox.className = "p-3 rounded-xl text-xs font-medium bg-emerald-50 text-emerald-800 border border-emerald-200";
+                statusBox.innerText = "Contact page settings successfully saved and updated!";
+                statusBox.classList.remove('hidden');
+
+                setTimeout(() => {
+                    closeContactSettingsModal();
+                    location.reload();
+                }, 1200);
+            } else {
+                statusBox.className = "p-3 rounded-xl text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200";
+                statusBox.innerText = data.error || "Failed to save settings.";
+                statusBox.classList.remove('hidden');
+            }
+        } catch (err) {
+            btn.disabled = false;
+            btn.innerHTML = `<span class="material-symbols-outlined text-sm">save</span> <span>Save Contact Settings</span>`;
+            statusBox.className = "p-3 rounded-xl text-xs font-medium bg-rose-50 text-rose-700 border border-rose-200";
+            statusBox.innerText = "Network error saving settings.";
+            statusBox.classList.remove('hidden');
+        }
+    }
+</script>
+{% endblock %}
+

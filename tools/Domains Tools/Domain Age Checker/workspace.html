@@ -1,0 +1,82 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/><link href="/tool/domain-age-checker/css/style.css?v=2" rel="stylesheet"/>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-6">
+<main class="container workspace-canvas">
+<div class="glass-card">
+<!-- INPUT PANEL -->
+<div class="input-panel-header">
+<div class="panel-title">
+<svg fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20">
+<line x1="8" x2="21" y1="6" y2="6"></line>
+<line x1="8" x2="21" y1="12" y2="12"></line>
+<line x1="8" x2="21" y1="18" y2="18"></line>
+<line x1="3" x2="3.01" y1="6" y2="6"></line>
+<line x1="3" x2="3.01" y1="12" y2="12"></line>
+<line x1="3" x2="3.01" y1="18" y2="18"></line>
+</svg>
+<span>Enter upto 10 Domain (with http://)</span>
+</div>
+<div class="panel-actions">
+<button class="btn-secondary" id="clearBtn">Clear All</button>
+</div>
+</div>
+<div class="input-container">
+<textarea class="url-textarea" id="urlInput" placeholder="Enter up to 10 domain URLs..."></textarea>
+<div class="input-meta-bar">
+<span id="lineCount">0/10 URLs</span>
+<span>Tip: You can paste full URLs (https://example.com) or plain domain names (example.com)</span>
+</div>
+</div>
+<!-- ACTION TRIGGER BAR -->
+<div class="action-trigger-bar">
+<button class="btn-primary-cta" id="processBtn">
+<span class="spinner" id="btnSpinner"></span>
+<span id="btnText">Check Domain Age</span>
+<svg fill="none" height="20" stroke="currentColor" stroke-width="2.5" viewbox="0 0 24 24" width="20">
+<line x1="5" x2="19" y1="12" y2="12"></line>
+<polyline points="12 5 19 12 12 19"></polyline>
+</svg>
+</button>
+</div>
+</div>
+<!-- OUTPUT PANEL: DATA TABLE -->
+<div class="glass-card output-panel" id="outputPanel">
+<div class="output-header">
+<div class="panel-title">
+<svg fill="none" height="20" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="20">
+<rect height="18" rx="2" ry="2" width="18" x="3" y="3"></rect>
+<line x1="3" x2="21" y1="9" y2="9"></line>
+<line x1="9" x2="9" y1="21" y2="9"></line>
+</svg>
+<span>Domain Age Report Table</span>
+</div>
+</div>
+<div class="table-responsive">
+<table class="data-table">
+<thead>
+<tr>
+<th>Domain</th>
+<th>Domain Age</th>
+<th>Created Date</th>
+<th>Expiry Date</th>
+<th>Registrar</th>
+</tr>
+</thead>
+<tbody id="resultsTableBody">
+<!-- Dynamic rows injected here -->
+</tbody>
+</table>
+</div>
+</div>
+</main>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/tool/domain-age-checker/js/supabaseClient.js"></script><script src="/tool/domain-age-checker/js/app.js?v=2"></script>
+{% endblock %}

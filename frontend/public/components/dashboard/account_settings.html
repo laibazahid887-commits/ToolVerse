@@ -1,0 +1,173 @@
+<!-- Dashboard: Plan Benefits & Complete Account Profile Settings Bento Grid -->
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6 items-start">
+
+    <!-- 1. Interactive Multi-Tier Plan Selector Card -->
+    <div class="glass-card rounded-3xl p-6 sm:p-7 space-y-5 border-indigo-500/30">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200/80 dark:border-slate-800">
+            <div>
+                <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">Active Plan &amp; Quota</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Manage your ToolVerse subscription tier</p>
+            </div>
+            <span class="px-2.5 py-1 rounded-full text-xs font-mono font-black {% if (stats.plan or 'Free')|lower == 'pro' %}bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/30{% elif (stats.plan or 'Free')|lower == 'plus' %}bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/30{% else %}bg-slate-500/10 text-slate-600 dark:text-slate-400 border border-slate-500/20{% endif %}">
+                {{ (stats.plan or 'Free')|upper }}
+            </span>
+        </div>
+
+        <!-- 3-Tier Selector Buttons -->
+        <div class="space-y-3">
+            <!-- Free Tier Option -->
+            <div class="p-3.5 rounded-2xl border transition-all {% if (stats.plan or 'Free')|lower == 'free' %}border-indigo-500 bg-indigo-50/50 dark:bg-indigo-950/20 ring-1 ring-indigo-500/30{% else %}border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/30{% endif %} flex items-center justify-between">
+                <div>
+                    <div class="flex items-center gap-1.5 font-display text-xs font-bold text-slate-900 dark:text-white">
+                        <span>Free Tier</span>
+                        {% if (stats.plan or 'Free')|lower == 'free' %}
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-extrabold">ACTIVE</span>
+                        {% endif %}
+                    </div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">5 runs/day per tool • $0/mo</div>
+                </div>
+                {% if (stats.plan or 'Free')|lower != 'free' %}
+                <button type="button" onclick="cancelUserSubscription()" class="px-2.5 py-1 rounded-xl text-[11px] font-mono font-bold bg-slate-200 hover:bg-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 transition-colors cursor-pointer">
+                    Downgrade
+                </button>
+                {% endif %}
+            </div>
+
+            <!-- Plus Tier Option -->
+            <div class="p-3.5 rounded-2xl border transition-all {% if (stats.plan or 'Free')|lower == 'plus' %}border-cyan-500 bg-cyan-50/50 dark:bg-cyan-950/20 ring-1 ring-cyan-500/30{% else %}border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/30{% endif %} flex items-center justify-between">
+                <div>
+                    <div class="flex items-center gap-1.5 font-display text-xs font-bold text-slate-900 dark:text-white">
+                        <span>Plus Tier</span>
+                        {% if (stats.plan or 'Free')|lower == 'plus' %}
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-extrabold">ACTIVE</span>
+                        {% endif %}
+                    </div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">50 runs/day per tool • $4.99/mo</div>
+                </div>
+                {% if (stats.plan or 'Free')|lower != 'plus' %}
+                <button type="button" onclick="selectPlanUpgrade('Plus', 4.99)" class="px-3 py-1 rounded-xl text-[11px] font-mono font-bold bg-cyan-600 hover:bg-cyan-500 text-white shadow-sm shadow-cyan-600/20 transition-all cursor-pointer">
+                    {% if (stats.plan or 'Free')|lower == 'pro' %}Switch{% else %}Get Plus{% endif %}
+                </button>
+                {% endif %}
+            </div>
+
+            <!-- Pro Tier Option -->
+            <div class="p-3.5 rounded-2xl border transition-all {% if (stats.plan or 'Free')|lower == 'pro' %}border-purple-500 bg-purple-50/50 dark:bg-purple-950/20 ring-1 ring-purple-500/30{% else %}border-slate-200 dark:border-slate-800 bg-slate-50/50 dark:bg-slate-900/30{% endif %} flex items-center justify-between">
+                <div>
+                    <div class="flex items-center gap-1.5 font-display text-xs font-bold text-slate-900 dark:text-white">
+                        <span>Pro Unlimited</span>
+                        {% if (stats.plan or 'Free')|lower == 'pro' %}
+                        <span class="px-1.5 py-0.5 rounded text-[10px] font-mono bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 font-extrabold">ACTIVE</span>
+                        {% endif %}
+                    </div>
+                    <div class="text-[11px] text-slate-500 dark:text-slate-400 font-mono mt-0.5">Unlimited runs/day • $9.99/mo</div>
+                </div>
+                {% if (stats.plan or 'Free')|lower != 'pro' %}
+                <button type="button" onclick="selectPlanUpgrade('Pro', 9.99)" class="px-3 py-1 rounded-xl text-[11px] font-mono font-bold bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white shadow-sm shadow-purple-600/25 transition-all cursor-pointer">
+                    Upgrade Pro
+                </button>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Tier Highlights -->
+        <ul class="space-y-2 text-xs text-slate-600 dark:text-slate-300 pt-3 border-t border-slate-200/80 dark:border-slate-800/80">
+            <li class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-emerald-500 text-sm">check_circle</span>
+                <span>100% Client-Side WebAssembly Privacy</span>
+            </li>
+            <li class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-emerald-500 text-sm">check_circle</span>
+                <span>Zero Cloud Storage of Your Sensitive Files</span>
+            </li>
+            <li class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-emerald-500 text-sm">check_circle</span>
+                <span>Instant High-Speed Multithreaded Processing</span>
+            </li>
+        </ul>
+    </div>
+
+    <!-- Right Side: Forms & Preferences Column -->
+    <div class="space-y-6">
+
+        <!-- 2. Account Profile Settings Form -->
+        <div class="glass-card rounded-3xl p-6 sm:p-7 space-y-4">
+            <div class="pb-2 border-b border-slate-200/80 dark:border-slate-800">
+                <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">Profile Details</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Update your account display name</p>
+            </div>
+
+            <form id="profileForm" onsubmit="handleProfileUpdate(event)" class="space-y-3.5">
+                <div id="profileAlert" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+                <div>
+                    <label for="profName" class="block text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 mb-1">Full Name</label>
+                    <input type="text" id="profName" value="{{ user.name }}" required class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 font-mono transition-all"/>
+                </div>
+                <div>
+                    <label class="block text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 mb-1">Email Address</label>
+                    <div class="relative">
+                        <input type="email" value="{{ user.email }}" disabled class="w-full px-3.5 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 cursor-not-allowed font-mono"/>
+                        <span class="material-symbols-outlined absolute right-3 top-1/2 -translate-y-1/2 text-emerald-500 text-sm" title="Verified Account">verified</span>
+                    </div>
+                </div>
+                <button type="submit" id="saveProfBtn" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white text-xs font-bold transition-colors cursor-pointer shadow-sm">
+                    Save Profile Changes
+                </button>
+            </form>
+        </div>
+
+        <!-- 3. Change Password Security Form -->
+        <div class="glass-card rounded-3xl p-6 sm:p-7 space-y-4">
+            <div class="pb-2 border-b border-slate-200/80 dark:border-slate-800">
+                <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">Security &amp; Password</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Update your account login password</p>
+            </div>
+
+            <form id="passwordForm" onsubmit="handlePasswordUpdate(event)" class="space-y-3.5">
+                <div id="passwordAlert" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+                <div>
+                    <label for="currentPassword" class="block text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 mb-1">Current Password</label>
+                    <div class="relative">
+                        <input type="password" id="currentPassword" required placeholder="••••••••" class="w-full pl-3.5 pr-10 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 font-mono transition-all"/>
+                        <button type="button" onclick="const p = document.getElementById('currentPassword'); p.type = p.type === 'password' ? 'text' : 'password';" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none cursor-pointer">
+                            <span class="material-symbols-outlined text-base">visibility</span>
+                        </button>
+                    </div>
+                </div>
+                <div>
+                    <label for="newPassword" class="block text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 mb-1">New Password (Min 6 chars)</label>
+                    <div class="relative">
+                        <input type="password" id="newPassword" required minlength="6" placeholder="••••••••" class="w-full pl-3.5 pr-10 py-2.5 rounded-xl text-xs sm:text-sm bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 font-mono transition-all"/>
+                        <button type="button" onclick="const p = document.getElementById('newPassword'); p.type = p.type === 'password' ? 'text' : 'password';" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600 focus:outline-none cursor-pointer">
+                            <span class="material-symbols-outlined text-base">visibility</span>
+                        </button>
+                    </div>
+                </div>
+                <button type="submit" id="savePassBtn" class="w-full py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 text-white text-xs font-bold transition-colors cursor-pointer shadow-sm">
+                    Update Password
+                </button>
+            </form>
+        </div>
+
+        <!-- 4. Platform Theme & Preferences -->
+        <div class="glass-card rounded-3xl p-6 sm:p-7 space-y-4">
+            <div class="pb-2 border-b border-slate-200/80 dark:border-slate-800">
+                <h3 class="font-display text-base font-bold text-slate-900 dark:text-white">Preferences</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Appearance and platform configuration</p>
+            </div>
+
+            <div class="flex items-center justify-between">
+                <div class="space-y-0.5">
+                    <span class="text-xs font-mono font-semibold text-slate-800 dark:text-slate-200">Interface Theme</span>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400">Toggle between dark and light aesthetics</p>
+                </div>
+                <button type="button" onclick="togglePlatformTheme()" class="px-3 py-1.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-mono font-bold inline-flex items-center gap-1.5 transition-colors cursor-pointer">
+                    <span class="material-symbols-outlined text-sm">palette</span>
+                    <span>Toggle Theme</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+</div>

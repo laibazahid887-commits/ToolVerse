@@ -1,0 +1,16 @@
+{% extends "base.html" %}
+
+{% block title %}Navigation Menus Builder — ToolVerse Admin{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    {% include "admin/components/menus/header_actions.html" %}
+    {% include "admin/components/menus/menu_builder_board.html" %}
+</div>
+
+{% include "admin/components/menus/menu_modals.html" %}
+{% endblock %}
+
+{% block extra_scripts %}
+{% include "admin/components/menus/menu_scripts.html" %}
+{% endblock %}

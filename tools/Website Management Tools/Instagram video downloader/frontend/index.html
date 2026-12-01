@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Instagram Video Downloader - Download Instagram Reels & Videos HD | ToolVerse</title>
+  <meta name="description" content="Download high-quality Instagram Reels, Videos, IGTV, and MP3 audio in 1080p Full HD for free. Fast, high-performance online Instagram video downloader.">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Custom Design System CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Ambient Radial Background Blurs -->
+  <div class="ambient-blur-1"></div>
+  <div class="ambient-blur-2"></div>
+
+  <!-- ==========================================================================
+       BLOCK 1: GLOBAL NAVIGATION HEADER
+       ========================================================================== -->
+  <header class="global-header">
+    <div class="container nav-content">
+      <a href="#" class="brand-logo">
+        <div class="logo-icon">
+          <i class="fa-solid fa-code"></i>
+        </div>
+        <div class="logo-text-group">
+          <span class="brand-name">ToolVerse</span>
+          <span class="brand-sub">TIER C DEVELOPER SUITE</span>
+        </div>
+      </a>
+
+      <div class="nav-center">
+        <button class="search-trigger-btn" id="searchTrigger">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <span class="search-placeholder">Search 136+ SaaS tools...</span>
+          <span class="kbd-shortcut">ctrl + k</span>
+        </button>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-dropdown-btn">
+          <i class="fa-solid fa-layer-group"></i>
+          <span>Categories</span>
+          <i class="fa-solid fa-chevron-down arrow-icon"></i>
+        </button>
+
+        <button class="icon-btn" id="themeToggleBtn" title="Toggle Light/Dark Theme">
+          <i class="fa-regular fa-sun"></i>
+        </button>
+
+        <div class="nav-divider"></div>
+
+        <a href="#workspace" class="btn-primary btn-signup">
+          <i class="fa-solid fa-user-plus"></i>
+          <span>Sign Up</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       BLOCK 2: TOOL HERO HEADER
+       ========================================================================== -->
+  <section class="hero-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="#">Home</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <a href="#">Media Utilities</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span>Instagram Video Downloader</span>
+      </div>
+
+      <div class="hero-title-group">
+        <div class="hero-title-icon" style="background: linear-gradient(45deg, #f09433, #e6683c, #dc2743, #cc2366, #bc1888); color: white;">
+          <i class="fa-brands fa-instagram fa-2x"></i>
+        </div>
+        <h1 class="hero-title">Instagram Video Downloader</h1>
+      </div>
+
+      <p class="hero-subtitle">
+        Download Instagram Reels, Videos, IGTV, and MP3 audio in high resolution (1080p Full HD, 720p) instantly for free.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS (PRIMARY ACTION AREA)
+       ========================================================================== -->
+  <main class="container workspace-canvas" id="workspace">
+    <div class="glass-card canvas-card">
+      
+      <!-- Input Panel -->
+      <div class="input-panel">
+        <div class="url-input-wrapper">
+          <i class="fa-solid fa-link url-input-icon"></i>
+          <input 
+            type="url" 
+            id="videoUrlInput" 
+            class="url-input-field" 
+            placeholder="Paste Instagram Reel, Video, or Post URL here (e.g. https://www.instagram.com/reel/...)" 
+            autocomplete="off"
+          />
+          <div class="input-quick-actions">
+            <button class="btn-action-sm" id="pasteBtn">
+              <i class="fa-regular fa-clipboard"></i>
+              <span>Paste</span>
+            </button>
+            <button class="btn-action-sm" id="clearBtn" style="display: none;">
+              <i class="fa-solid fa-xmark"></i>
+              <span>Clear</span>
+            </button>
+          </div>
+        </div>
+
+
+      </div>
+
+      <!-- Action Trigger Bar -->
+      <div class="action-trigger-bar">
+        <button class="btn-primary btn-process" id="fetchFormatsBtn">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span id="btnText">Fetch Video Formats</span>
+          <span id="btnSpinner" class="spinner" style="display: none;"></span>
+        </button>
+      </div>
+
+      <!-- Status Alert -->
+      <div class="status-alert" id="statusAlert"></div>
+
+      <!-- Output Panel (Rendered upon successful metadata fetch) -->
+      <div class="output-panel" id="outputPanel">
+        <div class="result-grid">
+          
+          <!-- Video Preview Card -->
+          <div class="video-preview-card">
+            <div class="thumbnail-wrapper">
+              <img id="previewThumbnail" class="thumbnail-img" src="" alt="Video Thumbnail">
+              <span id="previewDuration" class="duration-badge">00:00</span>
+            </div>
+            <div class="preview-info">
+              <h3 id="previewTitle" class="video-title">Video Title</h3>
+              <div class="video-meta">
+                <span id="previewAuthor"><i class="fa-solid fa-user-gear"></i> Author</span>
+                <span id="previewPlatform" class="badge-item" style="padding: 2px 8px;">Platform</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Format Picker & Download Table -->
+          <div class="format-picker-wrapper">
+            <div class="format-section-title">
+              <i class="fa-solid fa-sliders" style="color: var(--accent-primary);"></i>
+              <span>Select Available Download Format & Resolution:</span>
+            </div>
+
+            <table class="format-table">
+              <tbody id="formatTableBody">
+                <!-- Dynamically populated rows -->
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION (BELOW THE FOLD)
+       ========================================================================== -->
+  <section class="seo-section">
+    <div class="container">
+      
+      <!-- 3 Simple Steps -->
+      <h2 class="section-title">How to Download Instagram Videos in 3 Simple Steps</h2>
+      <div class="steps-grid">
+        <div class="glass-card step-card">
+          <div class="step-number">1</div>
+          <h3 class="step-title">Copy Instagram Link</h3>
+          <p class="step-desc">Copy the URL of any Instagram video, Reel, or IGTV post from the Instagram app or browser.</p>
+        </div>
+
+        <div class="glass-card step-card">
+          <div class="step-number">2</div>
+          <h3 class="step-title">Paste & Fetch Formats</h3>
+          <p class="step-desc">Paste the copied URL into the input field above and click "Fetch Video Formats".</p>
+        </div>
+
+        <div class="glass-card step-card">
+          <div class="step-number">3</div>
+          <h3 class="step-title">Download File</h3>
+          <p class="step-desc">Select your desired quality (1080p Full HD, 720p, or MP3 Audio) and click Download!</p>
+        </div>
+      </div>
+
+      <!-- Features Grid -->
+      <h2 class="section-title">Instagram Downloader Features</h2>
+      <div class="features-grid">
+        <div class="glass-card feature-card">
+          <div class="feature-icon"><i class="fa-brands fa-instagram" style="color: #E1306C;"></i></div>
+          <h3 class="feature-title">1080p Full HD Reels</h3>
+          <p class="feature-desc">Download Instagram Reels and videos in crisp high-definition 1080p quality with original sound.</p>
+        </div>
+
+        <div class="glass-card feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-music" style="color: #EC4899;"></i></div>
+          <h3 class="feature-title">Reels MP3 Audio Extractor</h3>
+          <p class="feature-desc">Extract trending music tracks and original audio directly from any Instagram Reel as MP3.</p>
+        </div>
+
+        <div class="glass-card feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-bolt" style="color: #F59E0B;"></i></div>
+          <h3 class="feature-title">Instant Fast Download</h3>
+          <p class="feature-desc">High-speed engine retrieves and merges your Instagram download links in seconds.</p>
+        </div>
+
+        <div class="glass-card feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-shield-halved" style="color: #10B981;"></i></div>
+          <h3 class="feature-title">100% Free & Secure</h3>
+          <p class="feature-desc">No Instagram login required. Downloads are processed privately and stream directly to your device.</p>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="faq-wrapper">
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>How do I download Instagram Reels in Full HD?</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-answer">
+            Simply copy the link of the Instagram Reel, paste it into the search box above, click "Fetch Video Formats", and choose 1080p Full HD to start your download.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Can I extract MP3 audio from Instagram Reel videos?</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-answer">
+            Yes! Paste your Instagram Reel or video link, and select the "Audio Only (MP3)" option from the available format options to save the audio track.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Do I need to sign in with my Instagram account?</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-answer">
+            No! You do not need to log in or share any Instagram credentials. Our downloader works 100% anonymously for public Instagram posts and Reels.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Does this Instagram downloader work on iPhone & Android?</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-answer">
+            Yes, our web-based Instagram Video Downloader runs smoothly on all mobile devices (iOS & Android) as well as Desktop browsers.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       BLOCK 5: RELATED TOOLS CAROUSEL & FOOTER
+       ========================================================================== -->
+  <section class="related-tools-section">
+    <div class="container">
+      <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 24px;">Explore Related Instagram & Media Tools</h3>
+      <div class="carousel-container">
+        <a href="#" class="glass-card tool-card">
+          <div class="tool-card-title"><i class="fa-brands fa-instagram" style="color: #E1306C;"></i> Instagram Reel Downloader</div>
+          <div class="tool-card-desc">Download Instagram Reels videos in 1080p HD quality.</div>
+        </a>
+
+        <a href="#" class="glass-card tool-card">
+          <div class="tool-card-title"><i class="fa-solid fa-music" style="color: #EC4899;"></i> Instagram Audio Converter</div>
+          <div class="tool-card-desc">Extract MP3 audio tracks directly from Instagram Reel links.</div>
+        </a>
+
+        <a href="#" class="glass-card tool-card">
+          <div class="tool-card-title"><i class="fa-brands fa-instagram" style="color: #833AB4;"></i> IGTV & Post Downloader</div>
+          <div class="tool-card-desc">Save Instagram IGTV and video posts directly to your device.</div>
+        </a>
+
+        <a href="#" class="glass-card tool-card">
+          <div class="tool-card-title"><i class="fa-brands fa-youtube" style="color: #FF0000;"></i> YouTube Video Downloader</div>
+          <div class="tool-card-desc">Download YouTube videos and shorts in high resolution.</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Global Multi-Column Footer -->
+  <footer class="global-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="brand-logo">
+            <div class="logo-icon"><i class="fa-solid fa-code"></i></div>
+            <div class="logo-text-group">
+              <span class="brand-name">ToolVerse</span>
+              <span class="brand-sub">TIER C DEVELOPER SUITE</span>
+            </div>
+          </a>
+          <p>Online utility workspace for web developers, media creators, and productivity enthusiasts.</p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Media Tools</h4>
+          <ul class="footer-links">
+            <li><a href="#">YouTube Downloader</a></li>
+            <li><a href="#">TikTok Saver</a></li>
+            <li><a href="#">Instagram Downloader</a></li>
+            <li><a href="#">Video to MP3</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Tool Categories</h4>
+          <ul class="footer-links">
+            <li><a href="#">Text Analysis</a></li>
+            <li><a href="#">Design Studio</a></li>
+            <li><a href="#">SEO & Keywords</a></li>
+            <li><a href="#">PDF Utilities</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Company</h4>
+          <ul class="footer-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">API Access</a></li>
+            <li><a href="#">Contact Support</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 ToolVerse Workspaces. All rights reserved. Built with Python & Glassmorphism UI.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal (Ctrl+K) -->
+  <div class="search-modal-overlay" id="searchModalOverlay">
+    <div class="search-modal">
+      <div class="modal-input-box">
+        <i class="fa-solid fa-magnifying-glass" style="color: var(--text-muted);"></i>
+        <input type="text" id="modalSearchInput" placeholder="Search 136+ online tools..." autofocus />
+      </div>
+      <div class="modal-results">
+        <div class="modal-item">
+          <span><i class="fa-solid fa-video" style="color: var(--accent-primary); margin-right: 8px;"></i> Video Downloader</span>
+          <span class="badge-item">Active Tool</span>
+        </div>
+        <div class="modal-item">
+          <span><i class="fa-solid fa-music" style="color: #EC4899; margin-right: 8px;"></i> YouTube to MP3 Converter</span>
+          <span class="kbd-shortcut">Audio</span>
+        </div>
+        <div class="modal-item">
+          <span><i class="fa-brands fa-tiktok" style="color: #10B981; margin-right: 8px;"></i> TikTok Watermark Remover</span>
+          <span class="kbd-shortcut">Media</span>
+        </div>
+        <div class="modal-item">
+          <span><i class="fa-solid fa-file-pdf" style="color: #EF4444; margin-right: 8px;"></i> PDF Compressor & Merger</span>
+          <span class="kbd-shortcut">PDF</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Script -->
+  <script src="js/app.js"></script>
+</body>
+</html>

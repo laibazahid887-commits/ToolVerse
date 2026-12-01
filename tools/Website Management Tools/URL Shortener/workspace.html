@@ -1,0 +1,176 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="/tool/url-shortener/styles.css" rel="stylesheet"/>
+<style>
+  .url-shortener-card {
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(226, 232, 240, 0.85);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.03);
+  }
+  .btn-gradient-shorten {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    box-shadow: 0 4px 20px rgba(79, 70, 229, 0.35);
+    color: #ffffff;
+    transition: all 0.25s ease;
+  }
+  .btn-gradient-shorten:hover {
+    box-shadow: 0 6px 25px rgba(79, 70, 229, 0.5);
+    transform: translateY(-1px);
+  }
+  .url-input-label-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-bottom: 0.5rem;
+  }
+  .url-input-label-text {
+    font-size: 0.78rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: #475569;
+  }
+  html.dark .url-input-label-text {
+    color: #CBD5E1 !important;
+  }
+  .btn-paste-action {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    font-size: 0.78rem;
+    font-weight: 700;
+    color: #4F46E5;
+    background: #EEF2FF;
+    border: 1px solid #C7D2FE;
+    padding: 4px 12px;
+    border-radius: 9999px;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .btn-paste-action:hover {
+    background: #4F46E5;
+    color: #FFFFFF;
+  }
+  html.dark .btn-paste-action {
+    background: rgba(99, 102, 241, 0.2);
+    border-color: rgba(99, 102, 241, 0.4);
+    color: #A5B4FC;
+  }
+</style>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-8 w-full max-w-4xl mx-auto">
+  <section class="url-shortener-card space-y-6">
+  <!-- WORKSPACE CARD HEADING -->
+  <div class="tool-workspace-header">
+    <div class="tool-workspace-title">
+      <div class="tool-workspace-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+      </div>
+      <span>Fast URL Shortener & Link Tracker</span>
+    </div>
+    <div class="tool-workspace-pill">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Ready</span>
+    </div>
+  </div>
+
+    <form id="url-shorten-form" class="space-y-5">
+      
+      <!-- Input Group -->
+      <div class="space-y-2">
+        <div class="url-input-label-row">
+          <label for="long-url-input" class="url-input-label-text">
+            Destination Long URL
+          </label>
+          <div class="flex items-center gap-2">
+            <button type="button" id="paste-btn" class="btn-paste-action">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/><rect x="8" y="2" width="8" height="4" rx="1" ry="1"/></svg>
+              <span>Paste</span>
+            </button>
+            <button type="button" id="clear-btn" class="btn-paste-action text-rose-600 hover:bg-rose-600 hover:text-white" style="display: none;">
+              <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="3 6 5 6 21 6"/><path d="M19 6v14a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2V6m3 0V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/></svg>
+              <span>Clear</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="relative">
+          <input 
+            type="text" 
+            id="long-url-input" 
+            required 
+            autocomplete="off"
+            placeholder="Paste long URL (e.g. https://example.com/very-long-article-slug)" 
+            class="w-full pl-4 pr-24 py-4 bg-slate-50/80 hover:bg-white focus:bg-white border border-slate-300 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-500/10 rounded-2xl text-slate-900 placeholder-slate-400 text-sm font-semibold outline-none transition font-mono shadow-inner"
+          />
+          <span id="char-counter" class="absolute right-4 top-1/2 -translate-y-1/2 text-xs font-mono text-slate-400 font-semibold pointer-events-none">
+            0 chars
+          </span>
+        </div>
+      </div>
+
+      <!-- Error Banner -->
+      <div id="error-banner" class="hidden bg-rose-50 border border-rose-200 text-rose-800 rounded-xl p-3.5 text-xs font-semibold flex items-center gap-2">
+        <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#E11D48" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+        <span id="error-message">An error occurred.</span>
+      </div>
+
+      <!-- Action Trigger Bar -->
+      <div class="pt-2">
+        <button type="submit" id="submit-btn" class="btn-gradient-shorten w-full py-4 px-6 font-extrabold text-sm rounded-xl shadow-lg flex items-center justify-center gap-2 cursor-pointer disabled:opacity-75 min-h-[48px]">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 2v4M4.93 4.93l2.83 2.83M2 12h4M4.93 19.07l2.83-2.83M19.07 4.93l-2.83 2.83M22 12h-4M19.07 19.07l-2.83-2.83M12 12l4-4"/></svg>
+          <span>Process URL Shortener</span>
+        </button>
+      </div>
+
+    </form>
+
+    <!-- OUTPUT RESULT PANEL -->
+    <div id="output-container" class="hidden border-t border-slate-200/80 pt-6 space-y-4 animate-in fade-in duration-300">
+      
+      <div class="flex items-center justify-between">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-emerald-700 bg-emerald-50 border border-emerald-200 px-3 py-1 rounded-full flex items-center gap-1.5 shadow-2xs">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#059669" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><polyline points="9 12 11 14 15 10"/></svg>
+          <span>Processed Shortened Link</span>
+        </div>
+        <span id="clicks-badge" class="px-2.5 py-1 rounded-lg bg-indigo-50 text-indigo-700 font-bold text-xs font-mono border border-indigo-200/60">
+          0 Clicks
+        </span>
+      </div>
+
+      <div class="p-5 rounded-2xl bg-gradient-to-r from-slate-50 to-indigo-50/50 border border-slate-200 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+        <div class="space-y-1 truncate max-w-lg">
+          <div id="short-url-text" class="text-base sm:text-lg font-mono font-black text-indigo-700 underline decoration-indigo-300 select-all">
+            http://localhost:5000/s/XXXXXX
+          </div>
+          <p id="target-url-text" class="text-xs text-slate-500 truncate font-mono">
+            Target: https://example.com
+          </p>
+        </div>
+
+        <div class="flex items-center gap-2 shrink-0">
+          <button type="button" id="copy-btn" class="px-4 py-2.5 rounded-xl bg-white hover:bg-slate-100 text-slate-700 text-xs font-bold border border-slate-300 shadow-2xs flex items-center gap-1.5 cursor-pointer transition">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2.5"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+            <span>Copy Output</span>
+          </button>
+          <a id="test-link" href="#" target="_blank" title="Test Redirection Link" class="p-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white shadow-md flex items-center justify-center transition">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+          </a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/url-shortener/app.js"></script>
+{% endblock %}

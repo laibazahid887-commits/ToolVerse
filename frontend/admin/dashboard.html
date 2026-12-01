@@ -1,0 +1,427 @@
+{% extends "base.html" %}
+
+{% block title %}ToolVerse Admin Dashboard - Telemetry & Control Center{% endblock %}
+
+{% block extra_head %}
+<!-- Chart.js CDN for 60fps Butter-Smooth Canvas Telemetry -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+    /* Custom Sleek Scrollbar for Plugins list */
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 5px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: rgba(139, 108, 207, 0.05);
+        border-radius: 9999px;
+    }
+    html.dark .custom-scrollbar::-webkit-scrollbar-track {
+        background: rgba(23, 21, 34, 0.6);
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(8, 127, 140, 0.25);
+        border-radius: 9999px;
+    }
+    html.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(72, 217, 232, 0.25);
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: rgba(8, 127, 140, 0.5);
+    }
+    html.dark .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: rgba(72, 217, 232, 0.5);
+    }
+
+    /* Ambient card glow styles */
+    .glow-cyan {
+        box-shadow: 0 4px 20px -2px rgba(8, 127, 140, 0.12);
+    }
+    .glow-plum {
+        box-shadow: 0 4px 20px -2px rgba(139, 108, 207, 0.12);
+    }
+    html.dark .glow-cyan {
+        box-shadow: 0 4px 24px -2px rgba(72, 217, 232, 0.15);
+    }
+    html.dark .glow-plum {
+        box-shadow: 0 4px 24px -2px rgba(167, 139, 250, 0.15);
+    }
+
+    /* Active filter & tab button styles */
+    .timeframe-btn.active,
+    .mode-tab-btn.active {
+        background-color: #087F8C !important;
+        color: #FFFFFF !important;
+    }
+    html.dark .timeframe-btn.active,
+    html.dark .mode-tab-btn.active {
+        background-color: #087F8C !important;
+        color: #FFFFFF !important;
+        box-shadow: 0 0 12px rgba(72, 217, 232, 0.35);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+    <!-- WELCOME / STATUS HEADER & TIMEFRAME SELECTOR -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-1">
+        <div>
+            <div class="flex items-center gap-2.5 flex-wrap">
+                <h1 class="font-outfit text-2xl lg:text-3xl font-extrabold text-[#292337] dark:text-[#F4EFFA] tracking-tight">Platform Telemetry & Earnings Pulse</h1>
+                <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-[11px] font-mono font-semibold">
+                    <span class="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse"></span> Live Sync
+                </span>
+            </div>
+            <p class="text-xs text-[#625B70] dark:text-[#C4BDD3] mt-1">Real-time revenue, execution counters, and sandbox monitoring across all tools.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-2.5">
+            <!-- Global Timeframe Filter Pills (Today, Week, Month, Year, All) -->
+            <div class="flex items-center gap-1 p-1 rounded-xl bg-white dark:bg-[#211D30] border border-[#E0D7F0] dark:border-[#393248] text-xs font-mono shadow-xs" id="timeframeFilterBar">
+                <button type="button" onclick="setDashboardTimeframe('today', this)" class="timeframe-btn px-2.5 py-1 rounded-lg text-[#625B70] dark:text-[#C4BDD3] hover:text-[#292337] dark:hover:text-white transition-all">Today</button>
+                <button type="button" onclick="setDashboardTimeframe('week', this)" class="timeframe-btn px-2.5 py-1 rounded-lg text-[#625B70] dark:text-[#C4BDD3] hover:text-[#292337] dark:hover:text-white transition-all">This Week</button>
+                <button type="button" onclick="setDashboardTimeframe('month', this)" class="timeframe-btn active px-2.5 py-1 rounded-lg bg-[#087F8C] text-white font-bold transition-all shadow-sm">This Month</button>
+                <button type="button" onclick="setDashboardTimeframe('year', this)" class="timeframe-btn px-2.5 py-1 rounded-lg text-[#625B70] dark:text-[#C4BDD3] hover:text-[#292337] dark:hover:text-white transition-all">This Year</button>
+                <button type="button" onclick="setDashboardTimeframe('all', this)" class="timeframe-btn px-2.5 py-1 rounded-lg text-[#625B70] dark:text-[#C4BDD3] hover:text-[#292337] dark:hover:text-white transition-all">All-Time</button>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <button onclick="refreshTelemetryData()" id="refreshBtn" class="px-3.5 py-2 rounded-xl bg-white hover:bg-[#F0EBFA] dark:bg-[#211D30] dark:hover:bg-[#302541] border border-[#E0D7F0] dark:border-[#393248] text-[#292337] dark:text-[#F4EFFA] text-xs font-mono font-semibold transition-all inline-flex items-center gap-2 shadow-xs">
+                    <span class="material-symbols-outlined text-sm text-[#087F8C] dark:text-[#48D9E8]">refresh</span>
+                    <span>Refresh</span>
+                </button>
+                <button onclick="exportMetricsCSV()" class="px-3.5 py-2 rounded-xl bg-[#F0EBFA] hover:bg-[#EAE4F8] dark:bg-[#302541] dark:hover:bg-[#393248] border border-[#E0D7F0] dark:border-[#48D9E8]/30 text-[#087F8C] dark:text-[#48D9E8] text-xs font-mono font-semibold transition-all inline-flex items-center gap-2 shadow-xs">
+                    <span class="material-symbols-outlined text-sm">download</span>
+                    <span>CSV</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 4 KEY KPI CARDS -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        <!-- KPI 1: Total Executions -->
+        <div class="glass-card rounded-2xl p-5 relative overflow-hidden bg-white dark:bg-[#211D30] border border-[#E0D7F0] dark:border-[#393248] shadow-sm hover:border-[#25B8C4] dark:hover:border-[#48D9E8]/40 hover:-translate-y-0.5 transition-all duration-300 group">
+            <div class="absolute -right-6 -top-6 w-24 h-24 bg-[#087F8C]/10 dark:bg-[#087F8C]/20 rounded-full blur-xl group-hover:scale-125 transition-transform pointer-events-none"></div>
+            <div class="flex items-center justify-between relative z-10">
+                <span class="text-xs font-mono font-medium text-[#625B70] dark:text-[#C4BDD3]">Total Tool Executions</span>
+                <div class="w-10 h-10 rounded-xl bg-[#F0EBFA] dark:bg-[#302840] border border-[#E0D7F0] dark:border-[#393248] text-[#087F8C] dark:text-[#48D9E8] flex items-center justify-center flex-shrink-0 transition-colors group-hover:scale-105">
+                    <span class="material-symbols-outlined text-xl">monitoring</span>
+                </div>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2 relative z-10 flex-wrap">
+                <span class="font-outfit text-3xl font-black text-[#292337] dark:text-[#F4EFFA] tracking-tight" id="kpiTotalCalls">{{ stats.total_calls }}</span>
+                <span class="text-emerald-600 dark:text-emerald-400 text-xs font-mono font-bold flex items-center gap-0.5">
+                    <span class="material-symbols-outlined text-xs">arrow_upward</span> Recorded
+                </span>
+            </div>
+            <div class="text-[11px] font-mono text-[#625B70] dark:text-[#C4BDD3]/70 mt-1 relative z-10">Live executions stored in SQLite</div>
+        </div>
+
+        <!-- KPI 2: Discovered Plugins -->
+        <div class="glass-card rounded-2xl p-5 relative overflow-hidden bg-white dark:bg-[#211D30] border border-[#E0D7F0] dark:border-[#393248] shadow-sm hover:border-[#25B8C4] dark:hover:border-[#A78BFA]/40 hover:-translate-y-0.5 transition-all duration-300 group">
+            <div class="absolute -right-6 -top-6 w-24 h-24 bg-[#8B6CCF]/10 dark:bg-[#8B6CCF]/20 rounded-full blur-xl group-hover:scale-125 transition-transform pointer-events-none"></div>
+            <div class="flex items-center justify-between relative z-10">
+                <span class="text-xs font-mono font-medium text-[#625B70] dark:text-[#C4BDD3]">Discovered Plugins</span>
+                <div class="w-10 h-10 rounded-xl bg-[#F0EBFA] dark:bg-[#302840] border border-[#E0D7F0] dark:border-[#393248] text-[#8B6CCF] dark:text-[#A78BFA] flex items-center justify-center flex-shrink-0 transition-colors group-hover:scale-105">
+                    <span class="material-symbols-outlined text-xl">extension</span>
+                </div>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2 relative z-10 flex-wrap">
+                <span class="font-outfit text-3xl font-black text-[#292337] dark:text-[#F4EFFA] tracking-tight" id="kpiActiveTools">{{ stats.active_tools }}</span>
+                <span class="text-[#087F8C] dark:text-[#48D9E8] text-xs font-mono font-bold" id="kpiTotalTools">/ {{ stats.total_registered }} Active</span>
+            </div>
+            <div class="text-[11px] font-mono text-[#625B70] dark:text-[#C4BDD3]/70 mt-1 relative z-10">Discovered in <code class="text-[#087F8C] dark:text-[#48D9E8]">tools/</code> directory</div>
+        </div>
+
+        <!-- KPI 3: Paid Tools Revenue -->
+        <div class="glass-card rounded-2xl p-5 relative overflow-hidden bg-white dark:bg-[#211D30] border border-[#E0D7F0] dark:border-[#393248] shadow-sm hover:border-[#25B8C4] dark:hover:border-emerald-500/40 hover:-translate-y-0.5 transition-all duration-300 group">
+            <div class="absolute -right-6 -top-6 w-24 h-24 bg-emerald-500/10 dark:bg-emerald-500/20 rounded-full blur-xl group-hover:scale-125 transition-transform pointer-events-none"></div>
+            <div class="flex items-center justify-between relative z-10">
+                <span class="text-xs font-mono font-medium text-[#625B70] dark:text-[#C4BDD3]">Paid Tools Revenue</span>
+                <div class="w-10 h-10 rounded-xl bg-[#F0EBFA] dark:bg-[#302840] border border-[#E0D7F0] dark:border-[#393248] text-emerald-600 dark:text-emerald-400 flex items-center justify-center flex-shrink-0 transition-colors group-hover:scale-105">
+                    <span class="material-symbols-outlined text-xl">payments</span>
+                </div>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2 relative z-10 flex-wrap">
+                <span class="font-outfit text-3xl font-black text-[#292337] dark:text-[#F4EFFA] tracking-tight" id="kpiPaidRevenue">{{ stats.paid_earnings }}</span>
+                <span class="text-emerald-600 dark:text-emerald-400 text-xs font-mono font-bold flex items-center gap-0.5">
+                    <span class="material-symbols-outlined text-xs">trending_up</span> <span id="kpiPaidCount">{{ stats.paid_tools_count }}</span> Paid
+                </span>
+            </div>
+            <div class="text-[11px] font-mono text-[#625B70] dark:text-[#C4BDD3]/70 mt-1 relative z-10" id="kpiRevenueSub">Gross earnings from paid tiers</div>
+        </div>
+
+        <!-- KPI 4: Average Speed -->
+        <div class="glass-card rounded-2xl p-5 relative overflow-hidden bg-white dark:bg-[#211D30] border border-[#E0D7F0] dark:border-[#393248] shadow-sm hover:border-[#25B8C4] dark:hover:border-amber-500/40 hover:-translate-y-0.5 transition-all duration-300 group">
+            <div class="absolute -right-6 -top-6 w-24 h-24 bg-amber-500/10 dark:bg-amber-500/20 rounded-full blur-xl group-hover:scale-125 transition-transform pointer-events-none"></div>
+            <div class="flex items-center justify-between relative z-10">
+                <span class="text-xs font-mono font-medium text-[#625B70] dark:text-[#C4BDD3]">Average Speed</span>
+                <div class="w-10 h-10 rounded-xl bg-[#F0EBFA] dark:bg-[#302840] border border-[#E0D7F0] dark:border-[#393248] text-amber-500 dark:text-amber-400 flex items-center justify-center flex-shrink-0 transition-colors group-hover:scale-105">
+                    <span class="material-symbols-outlined text-xl">bolt</span>
+                </div>
+            </div>
+            <div class="mt-3 flex items-baseline gap-2 relative z-10 flex-wrap">
+                <span class="font-outfit text-3xl font-black text-[#292337] dark:text-[#F4EFFA] tracking-tight">{{ stats.avg_speed_ms }}</span>
+                <span class="text-emerald-600 dark:text-emerald-400 text-xs font-mono font-bold">Lightning</span>
+            </div>
+            <div class="text-[11px] font-mono text-[#625B70] dark:text-[#C4BDD3]/70 mt-1 relative z-10">Hardware-accelerated speed</div>
+        </div>
+    </div>
+
+    <!-- DEDICATED PAID TOOLS FINANCIAL BREAKDOWN GRID -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 sm:gap-4 p-4 sm:p-5 rounded-2xl bg-white dark:bg-[#211D30] border border-[#E0D7F0] dark:border-[#393248] shadow-sm">
+        <div class="p-3.5 sm:p-4 rounded-xl bg-[#F5F1FC] dark:bg-[#171522]/90 border border-[#E0D7F0] dark:border-[#393248] space-y-1.5 transition-all hover:border-[#25B8C4]/60 dark:hover:border-[#48D9E8]/40">
+            <div class="flex items-center justify-between text-[#625B70] dark:text-[#C4BDD3] text-xs font-mono">
+                <span>Net Earnings</span>
+                <span class="text-emerald-600 dark:text-emerald-400 font-bold" id="gridNetGrowth">Live</span>
+            </div>
+            <div class="text-xl font-bold font-outfit text-[#292337] dark:text-[#F4EFFA]" id="gridNetRevenue">{{ stats.paid_earnings }}</div>
+            <div class="text-[10px] text-[#625B70] dark:text-[#C4BDD3]/70 font-mono">Real recorded earnings</div>
+        </div>
+
+        <div class="p-3.5 sm:p-4 rounded-xl bg-[#F5F1FC] dark:bg-[#171522]/90 border border-[#E0D7F0] dark:border-[#393248] space-y-1.5 transition-all hover:border-[#25B8C4]/60 dark:hover:border-[#48D9E8]/40">
+            <div class="flex items-center justify-between text-[#625B70] dark:text-[#C4BDD3] text-xs font-mono">
+                <span>Paid Customers</span>
+                <span class="text-[#087F8C] dark:text-[#48D9E8] font-bold" id="gridCustGrowth">Real</span>
+            </div>
+            <div class="text-xl font-bold font-outfit text-[#292337] dark:text-[#F4EFFA]" id="gridPaidUsers">{{ stats.paid_users }}</div>
+            <div class="text-[10px] text-[#625B70] dark:text-[#C4BDD3]/70 font-mono">Active user accounts</div>
+        </div>
+
+        <div class="p-3.5 sm:p-4 rounded-xl bg-[#F5F1FC] dark:bg-[#171522]/90 border border-[#E0D7F0] dark:border-[#393248] space-y-1.5 transition-all hover:border-[#25B8C4]/60 dark:hover:border-[#48D9E8]/40">
+            <div class="flex items-center justify-between text-[#625B70] dark:text-[#C4BDD3] text-xs font-mono">
+                <span>Avg Revenue / Tool</span>
+                <span class="text-[#8B6CCF] dark:text-[#A78BFA] font-bold">ARPU</span>
+            </div>
+            <div class="text-xl font-bold font-outfit text-[#292337] dark:text-[#F4EFFA]" id="gridArpu">{{ stats.arpu }}</div>
+            <div class="text-[10px] text-[#625B70] dark:text-[#C4BDD3]/70 font-mono">Per active paid tool</div>
+        </div>
+
+        <div class="p-3.5 sm:p-4 rounded-xl bg-[#F5F1FC] dark:bg-[#171522]/90 border border-[#E0D7F0] dark:border-[#393248] space-y-1.5 transition-all hover:border-[#25B8C4]/60 dark:hover:border-[#48D9E8]/40">
+            <div class="flex items-center justify-between text-[#625B70] dark:text-[#C4BDD3] text-xs font-mono">
+                <span>Profit Margin</span>
+                <span class="text-emerald-600 dark:text-emerald-400 font-bold">Zero-Cloud</span>
+            </div>
+            <div class="text-xl font-bold font-outfit text-emerald-600 dark:text-emerald-400">{{ stats.profit_margin }}</div>
+            <div class="text-[10px] text-[#625B70] dark:text-[#C4BDD3]/70 font-mono">100% client-side WASM</div>
+        </div>
+    </div>
+
+    <!-- MAIN TELEMETRY CHART (8 Cols) & TOP PLUGINS LEADERBOARD (4 Cols) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-6">
+        
+        <!-- LEFT: Live Interactive Telemetry Canvas (8 Cols) -->
+        <div class="lg:col-span-8 glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-5 relative overflow-hidden bg-white dark:bg-[#211D30] border border-[#E0D7F0] dark:border-[#393248] shadow-sm">
+            
+            <!-- Top Controls & Mini Metrics -->
+            <div>
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-[#E0D7F0] dark:border-[#393248]">
+                    <div class="flex items-center gap-3">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-[#087F8C] to-[#25B8C4] text-white flex items-center justify-center shadow-md shadow-[#087F8C]/25 flex-shrink-0">
+                            <span class="material-symbols-outlined text-xl">ssid_chart</span>
+                        </div>
+                        <div>
+                            <div class="flex items-center gap-2 flex-wrap">
+                                <h2 class="font-outfit text-lg font-bold text-[#292337] dark:text-[#F4EFFA] tracking-tight" id="chartHeadingTitle">Live Execution Telemetry</h2>
+                                <span class="px-2 py-0.5 rounded-full bg-[#EAE4F8] text-[#087F8C] dark:bg-[#302541] dark:text-[#48D9E8] text-[10px] font-mono font-bold border border-[#E0D7F0] dark:border-[#48D9E8]/30" id="chartBadge">60 FPS</span>
+                            </div>
+                            <p class="text-xs text-[#625B70] dark:text-[#C4BDD3] mt-0.5" id="chartHeadingSub">Real-time throughput, latency waveform, and sandbox heap monitor</p>
+                        </div>
+                    </div>
+
+                    <!-- Filter Tabs: Calls, Revenue, Latency, Memory -->
+                    <div class="flex items-center gap-1 p-1 rounded-xl bg-[#F5F1FC] dark:bg-[#171522] border border-[#E0D7F0] dark:border-[#393248] text-xs font-mono self-start sm:self-auto">
+                        <button id="mode-calls" onclick="switchGraphMode('calls')" class="px-3 py-1.5 rounded-lg bg-[#087F8C] text-white font-bold transition-all shadow-sm">Calls</button>
+                        <button id="mode-revenue" onclick="switchGraphMode('revenue')" class="px-3 py-1.5 rounded-lg text-[#625B70] hover:text-[#292337] dark:text-[#C4BDD3] dark:hover:text-white transition-all flex items-center gap-1">
+                            <span class="text-emerald-600 dark:text-emerald-400 font-bold">$</span> Revenue
+                        </button>
+                        <button id="mode-latency" onclick="switchGraphMode('latency')" class="px-3 py-1.5 rounded-lg text-[#625B70] hover:text-[#292337] dark:text-[#C4BDD3] dark:hover:text-white transition-all">Latency</button>
+                        <button id="mode-bandwidth" onclick="switchGraphMode('bandwidth')" class="px-3 py-1.5 rounded-lg text-[#625B70] hover:text-[#292337] dark:text-[#C4BDD3] dark:hover:text-white transition-all">Memory</button>
+                    </div>
+                </div>
+
+                <!-- 4 Real-time Sub-metrics Strip -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mt-4">
+                    <div class="p-3 rounded-xl bg-[#F5F1FC] dark:bg-[#171522]/80 border border-[#E0D7F0] dark:border-[#393248]">
+                        <div class="text-[10px] font-mono uppercase tracking-wider text-[#625B70] dark:text-[#C4BDD3]">Peak Load</div>
+                        <div class="text-sm font-bold text-[#087F8C] dark:text-[#48D9E8] font-mono mt-0.5">14 runs/min</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-[#F5F1FC] dark:bg-[#171522]/80 border border-[#E0D7F0] dark:border-[#393248]">
+                        <div class="text-[10px] font-mono uppercase tracking-wider text-[#625B70] dark:text-[#C4BDD3]">Active Pipeline</div>
+                        <div class="text-sm font-bold text-emerald-600 dark:text-emerald-400 font-mono mt-0.5">31 Modules</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-[#F5F1FC] dark:bg-[#171522]/80 border border-[#E0D7F0] dark:border-[#393248]">
+                        <div class="text-[10px] font-mono uppercase tracking-wider text-[#625B70] dark:text-[#C4BDD3]">Avg Response</div>
+                        <div class="text-sm font-bold text-amber-600 dark:text-amber-400 font-mono mt-0.5">{{ stats.avg_speed_ms }}</div>
+                    </div>
+                    <div class="p-3 rounded-xl bg-[#F5F1FC] dark:bg-[#171522]/80 border border-[#E0D7F0] dark:border-[#393248]">
+                        <div class="text-[10px] font-mono uppercase tracking-wider text-[#625B70] dark:text-[#C4BDD3]">Success Rate</div>
+                        <div class="text-sm font-bold text-emerald-600 dark:text-emerald-400 font-mono mt-0.5">100.0%</div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Canvas Chart Container -->
+            <div class="relative w-full h-[260px] sm:h-[300px]">
+                <canvas id="telemetryCanvasChart"></canvas>
+            </div>
+
+            <!-- Bottom Live Stream Ticker -->
+            <div class="bg-[#F5F1FC] dark:bg-[#171522]/90 border border-[#E0D7F0] dark:border-[#393248] rounded-xl p-3 sm:p-3.5 flex flex-col sm:flex-row sm:items-center justify-between text-xs font-mono text-[#625B70] dark:text-[#C4BDD3] gap-2.5">
+                <div class="flex items-center gap-2.5 min-w-0">
+                    <span class="w-2.5 h-2.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-ping flex-shrink-0"></span>
+                    <span class="text-[#292337] dark:text-[#F4EFFA] font-semibold flex-shrink-0">Live Event Stream:</span>
+                    <span class="text-emerald-600 dark:text-emerald-400 font-bold truncate" id="liveTicker">Telemetry stream active across SQLite runtime</span>
+                </div>
+                <div class="flex items-center gap-3 text-[#625B70] dark:text-[#C4BDD3] text-[11px] flex-shrink-0">
+                    <span>Memory: <strong class="text-[#087F8C] dark:text-[#48D9E8]">12.4 MB</strong></span>
+                    <span>•</span>
+                    <span>Status: <strong class="text-emerald-600 dark:text-emerald-400">Healthy</strong></span>
+                </div>
+            </div>
+        </div>
+
+        <!-- RIGHT: Discovered Plugins Leaderboard & Search (4 Cols) -->
+        <div class="lg:col-span-4 glass-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between space-y-4 bg-white dark:bg-[#211D30] border border-[#E0D7F0] dark:border-[#393248] shadow-sm">
+            <div>
+                <!-- Title & Search Header -->
+                <div class="pb-3 border-b border-[#E0D7F0] dark:border-[#393248]">
+                    <div class="flex items-center justify-between mb-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-8 h-8 rounded-xl bg-[#F0EBFA] dark:bg-[#302840] text-[#087F8C] dark:text-[#48D9E8] flex items-center justify-center border border-[#E0D7F0] dark:border-[#393248]">
+                                <span class="material-symbols-outlined text-base">extension</span>
+                            </div>
+                            <h3 class="font-outfit text-base font-bold text-[#292337] dark:text-[#F4EFFA]">Discovered Plugins</h3>
+                        </div>
+                        <a href="{{ url_for('admin.tools_directory') }}" class="text-xs font-mono font-bold text-[#087F8C] dark:text-[#48D9E8] hover:text-[#066772] dark:hover:text-white transition-colors">Directory ({{ stats.total_registered }}) &rarr;</a>
+                    </div>
+
+                    <!-- Quick Realtime Search Box -->
+                    <div class="relative">
+                        <input 
+                            type="text" 
+                            id="pluginSearchInput" 
+                            onkeyup="filterPluginList()" 
+                            placeholder="Filter plugins by name or slug..." 
+                            class="w-full bg-[#F5F1FC] dark:bg-[#171522] border border-[#E0D7F0] dark:border-[#393248] rounded-xl px-3 py-2 pl-9 text-xs text-[#292337] dark:text-[#F4EFFA] placeholder-[#625B70] dark:placeholder-[#C4BDD3]/60 focus:outline-none focus:border-[#087F8C] dark:focus:border-[#48D9E8] font-mono transition-all"
+                        />
+                        <span class="material-symbols-outlined text-sm text-[#625B70] dark:text-[#C4BDD3]/60 absolute left-2.5 top-2.5">search</span>
+                    </div>
+                </div>
+
+                <!-- Scrollable Plugins List -->
+                <div class="mt-3.5 space-y-2 max-h-[380px] overflow-y-auto custom-scrollbar pr-1" id="pluginsListContainer">
+                    {% if tools %}
+                    {% for tool in tools %}
+                    <div 
+                        class="plugin-item p-3 rounded-xl bg-[#F5F1FC] hover:bg-[#F0EBFA] dark:bg-[#171522]/80 dark:hover:bg-[#302541]/90 border border-[#E0D7F0] dark:border-[#393248] hover:border-[#25B8C4] dark:hover:border-[#48D9E8]/40 transition-all cursor-pointer group" 
+                        data-name="{{ tool.name }}" 
+                        data-slug="{{ tool.slug }}"
+                        data-speed="{{ tool.speed or '69.82ms' }}"
+                        data-count="{{ tool.execution_count }}"
+                        data-category="{{ tool.category }}"
+                        onclick="handlePluginClick(this)"
+                    >
+                        <div class="flex items-center justify-between mb-2">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-8 h-8 rounded-xl bg-white group-hover:bg-[#EAE4F8] text-[#087F8C] dark:bg-[#211D30] dark:group-hover:bg-[#302541] dark:text-[#48D9E8] border border-[#E0D7F0] dark:border-[#393248] flex items-center justify-center transition-colors flex-shrink-0">
+                                    <span class="material-symbols-outlined text-base">{{ tool.icon or 'build' }}</span>
+                                </div>
+                                <div class="min-w-0 max-w-[150px] sm:max-w-[180px]">
+                                    <div class="font-bold text-xs text-[#292337] dark:text-[#F4EFFA] group-hover:text-[#087F8C] dark:group-hover:text-[#48D9E8] transition-colors truncate">{{ tool.name }}</div>
+                                    <div class="text-[10px] text-[#625B70] dark:text-[#C4BDD3]/70 font-mono truncate">/{{ tool.slug }}</div>
+                                </div>
+                            </div>
+                            
+                            <div class="text-right flex flex-col items-end flex-shrink-0">
+                                <div class="font-mono text-xs font-bold text-[#087F8C] dark:text-[#48D9E8]">{{ tool.execution_count }} <span class="text-[10px] text-[#625B70] dark:text-[#C4BDD3]/70">runs</span></div>
+                                {% if tool.is_active %}
+                                <span class="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">ACTIVE</span>
+                                {% else %}
+                                <span class="text-[9px] font-mono px-1.5 py-0.5 rounded-full bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">INACTIVE</span>
+                                {% endif %}
+                            </div>
+                        </div>
+
+                        <!-- Progress mini-bar indicating relative execution share -->
+                        <div class="w-full bg-[#E0D7F0] dark:bg-[#393248] h-1.5 rounded-full overflow-hidden">
+                            {% set run_count = tool.execution_count or 0 %}
+                            {% set pct = (run_count * 2) if (run_count * 2) <= 100 else 100 %}
+                            <div class="h-full bg-gradient-to-r from-[#087F8C] to-[#25B8C4] rounded-full" style="width: {{ pct }}%;"></div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                    {% else %}
+                    <div class="p-8 text-center rounded-xl bg-[#F5F1FC] dark:bg-[#171522]/80 border border-[#E0D7F0] dark:border-[#393248] space-y-2">
+                        <span class="material-symbols-outlined text-3xl text-[#625B70] dark:text-[#C4BDD3]/50">folder_open</span>
+                        <div class="text-xs font-bold text-[#292337] dark:text-[#F4EFFA]">No Plugins Discovered Yet</div>
+                        <div class="text-[11px] text-[#625B70] dark:text-[#C4BDD3]/70">Drop your tool folder into <code class="text-[#087F8C] dark:text-[#48D9E8] font-mono">tools/</code> directory to register it here.</div>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Footer Badge -->
+            <div class="p-3.5 rounded-xl bg-[#F0EBFA] dark:bg-[#171522]/90 border border-[#E0D7F0] dark:border-[#393248] flex items-center justify-between text-xs">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-[#087F8C] dark:text-[#48D9E8] text-sm">folder_managed</span>
+                    <span class="text-[#292337] dark:text-[#F4EFFA] font-mono">tools/ Directory:</span>
+                </div>
+                <span class="text-[#087F8C] dark:text-[#48D9E8] font-mono font-bold">{{ stats.total_registered or 0 }} Discovered</span>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- RICH DRILLDOWN MODAL -->
+<div id="drilldownModal" class="fixed inset-0 bg-black/70 backdrop-blur-md z-50 flex items-center justify-center hidden p-4" onclick="closeDrilldownModal()">
+    <div class="w-full max-w-lg rounded-2xl p-6 bg-white dark:bg-[#211D30] border border-[#E0D7F0] dark:border-[#393248] shadow-2xl space-y-5" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between pb-3 border-b border-[#E0D7F0] dark:border-[#393248]">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-xl bg-[#F0EBFA] dark:bg-[#302840] border border-[#E0D7F0] dark:border-[#393248] text-[#087F8C] dark:text-[#48D9E8] flex items-center justify-center">
+                    <span class="material-symbols-outlined text-xl">tune</span>
+                </div>
+                <div>
+                    <h3 class="font-outfit text-base font-bold text-[#292337] dark:text-[#F4EFFA]" id="drillToolName">Plugin Metrics</h3>
+                    <p class="text-[11px] text-[#625B70] dark:text-[#C4BDD3]/70 font-mono" id="drillToolSlug">/tool-slug</p>
+                </div>
+            </div>
+            <button onclick="closeDrilldownModal()" class="w-8 h-8 rounded-xl bg-[#F0EBFA] hover:bg-[#EAE4F8] text-[#625B70] hover:text-[#292337] dark:bg-[#171522] dark:hover:bg-[#302541] dark:text-[#C4BDD3] dark:hover:text-white flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-sm">close</span>
+            </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-[#F5F1FC] dark:bg-[#171522]/90 border border-[#E0D7F0] dark:border-[#393248]">
+                <span class="text-[#625B70] dark:text-[#C4BDD3]/70 text-[10px] uppercase font-mono tracking-wider">Average Speed</span>
+                <div class="text-emerald-600 dark:text-emerald-400 font-mono font-bold text-base mt-1" id="drillToolSpeed">0.00 ms</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#F5F1FC] dark:bg-[#171522]/90 border border-[#E0D7F0] dark:border-[#393248]">
+                <span class="text-[#625B70] dark:text-[#C4BDD3]/70 text-[10px] uppercase font-mono tracking-wider">Total Recorded Runs</span>
+                <div class="text-[#087F8C] dark:text-[#48D9E8] font-mono font-bold text-base mt-1" id="drillToolCalls">0 runs</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#F5F1FC] dark:bg-[#171522]/90 border border-[#E0D7F0] dark:border-[#393248]">
+                <span class="text-[#625B70] dark:text-[#C4BDD3]/70 text-[10px] uppercase font-mono tracking-wider">Category</span>
+                <div class="text-[#8B6CCF] dark:text-[#A78BFA] font-mono font-bold text-sm mt-1" id="drillToolCategory">General</div>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#F5F1FC] dark:bg-[#171522]/90 border border-[#E0D7F0] dark:border-[#393248]">
+                <span class="text-[#625B70] dark:text-[#C4BDD3]/70 text-[10px] uppercase font-mono tracking-wider">Sandbox Security</span>
+                <div class="text-emerald-600 dark:text-emerald-400 font-mono font-bold text-sm mt-1">100% Isolated</div>
+            </div>
+        </div>
+
+        <div class="pt-2 flex justify-end gap-2 border-t border-[#E0D7F0] dark:border-[#393248]">
+            <button onclick="closeDrilldownModal()" class="px-4 py-2 rounded-xl bg-[#F0EBFA] hover:bg-[#EAE4F8] text-[#292337] dark:bg-[#171522] dark:hover:bg-[#302541] dark:text-[#F4EFFA] text-xs font-semibold transition-colors">Close</button>
+            <a id="drillLaunchBtn" href="/all-tools" target="_blank" class="px-4 py-2 rounded-xl bg-[#087F8C] hover:bg-[#066772] text-white text-xs font-bold transition-all shadow-md shadow-[#087F8C]/25 inline-flex items-center gap-1.5">
+                <span>Launch Tool</span>
+                <span class="material-symbols-outlined text-xs">open_in_new</span>
+            </a>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/dashboard.js') }}?v=3.3.0"></script>
+{% endblock %}

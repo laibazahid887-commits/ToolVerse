@@ -1,0 +1,188 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="/tool/rgb-to-hex/style.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-6">
+<main class="main-container">
+<!-- BLOCK 2: TOOL HERO HEADER -->
+
+<!-- BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS -->
+<section class="card-wrapper">
+  <!-- WORKSPACE CARD HEADING -->
+  <div class="tool-workspace-header">
+    <div class="tool-workspace-title">
+      <div class="tool-workspace-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><path d="M12 2a10 10 0 0 1 10 10"/></svg>
+      </div>
+      <span>RGB to Hex Color Studio</span>
+    </div>
+    <div class="tool-workspace-pill">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Ready</span>
+    </div>
+  </div>
+
+<div class="swatch-box">
+<div class="color-swatch-sq" id="colorSwatch" style="background-color: #6366f1;"></div>
+<div class="swatch-info">
+<h3 id="hexTitle">#6366F1</h3>
+<span id="rgbSubTitle">rgb(99, 102, 241)</span>
+</div>
+</div>
+<div class="sliders-grid">
+<div class="slider-row">
+<label>Red (R): <span id="rVal">99</span></label>
+<input id="rSlider" max="255" min="0" type="range" value="99"/>
+</div>
+<div class="slider-row">
+<label>Green (G): <span id="gVal">102</span></label>
+<input id="gSlider" max="255" min="0" type="range" value="102"/>
+</div>
+<div class="slider-row">
+<label>Blue (B): <span id="bVal">241</span></label>
+<input id="bSlider" max="255" min="0" type="range" value="241"/>
+</div>
+<div class="slider-row">
+<label>Alpha (Opacity): <span id="aVal">1.00</span></label>
+<input id="aSlider" max="1" min="0" step="0.01" type="range" value="1"/>
+</div>
+</div>
+<div class="codes-grid">
+<div class="code-box">
+<span class="code-label">HEX Code</span>
+<div class="code-row">
+<input id="hexOut" readonly="" type="text" value="#6366F1"/>
+<button class="btn-copy" onclick="copyValue('hexOut', this)">Copy</button>
+</div>
+</div>
+<div class="code-box">
+<span class="code-label">HEX 8 (with Alpha)</span>
+<div class="code-row">
+<input id="hexAlphaOut" readonly="" type="text" value="#6366F1FF"/>
+<button class="btn-copy" onclick="copyValue('hexAlphaOut', this)">Copy</button>
+</div>
+</div>
+<div class="code-box">
+<span class="code-label">CSS RGB Code</span>
+<div class="code-row">
+<input id="rgbOut" readonly="" type="text" value="rgb(99, 102, 241)"/>
+<button class="btn-copy" onclick="copyValue('rgbOut', this)">Copy</button>
+</div>
+</div>
+<div class="code-box">
+<span class="code-label">CSS HSL Code</span>
+<div class="code-row">
+<input id="hslOut" readonly="" type="text" value="hsl(239, 84%, 67%)"/>
+<button class="btn-copy" onclick="copyValue('hslOut', this)">Copy</button>
+</div>
+</div>
+</div>
+</section>
+<!-- BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION -->
+<section class="seo-section">
+<div class="section-tag">SIMPLE WORKFLOW</div>
+<h2 class="section-h2">How to Convert RGB to Hex in 3 Steps</h2>
+<div class="steps-row">
+<div class="step-card-box">
+<div class="step-card-icon">🎛️</div>
+<span class="step-card-num">01</span>
+<h3 class="step-card-title">Adjust Color Sliders</h3>
+<p class="step-card-desc">Slide Red, Green, Blue, and Opacity values from 0 to 255 to mix your target color.</p>
+</div>
+<div class="step-card-box">
+<div class="step-card-icon">👁️</div>
+<span class="step-card-num">02</span>
+<h3 class="step-card-title">Live Swatch Preview</h3>
+<p class="step-card-desc">Watch the instant real-time color swatch update as you move controls.</p>
+</div>
+<div class="step-card-box">
+<div class="step-card-icon">📋</div>
+<span class="step-card-num">03</span>
+<h3 class="step-card-title">Copy Hex String</h3>
+<p class="step-card-desc">One-click copy formatted #HEX, HEX8, RGB, or HSL code directly to your clipboard.</p>
+</div>
+</div>
+<div style="margin-top: 4rem;">
+<div class="section-tag">ENGINE FEATURES</div>
+<h2 class="section-h2">Key Features of RGB to Hex Converter</h2>
+<div class="features-2x2">
+<div class="feature-box">
+<div class="feature-icon-sq">🎨</div>
+<div class="feature-info">
+<h4>Real-Time Color Sync</h4>
+<p>Instant bidirectional syncing between RGB sliders and Hex output text.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">📋</div>
+<div class="feature-info">
+<h4>One-Click Clipboard Copy</h4>
+<p>Quickly copy web-ready color strings for CSS, Tailwind, or Figma styling.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">🔒</div>
+<div class="feature-info">
+<h4>100% Client-Side Exec</h4>
+<p>Calculations execute instant locally without network latency or server requests.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">💻</div>
+<div class="feature-info">
+<h4>Developer Friendly</h4>
+<p>Formatted for modern CSS variables, Tailwind config, and Web design systems.</p>
+</div>
+</div>
+</div>
+</div>
+<div style="margin-top: 4rem;">
+<div class="section-tag">GOT QUESTIONS?</div>
+<h2 class="section-h2">Frequently Asked Questions</h2>
+<div class="faq-accordion-list">
+<div class="faq-card-item">
+<div class="faq-card-title">What is the difference between RGB and Hex colors? <span>+</span></div>
+<div class="faq-card-ans">RGB uses decimal numbers (0-255) for Red, Green, Blue, while Hex uses 6-character hexadecimal codes (#RRGGBB).</div>
+</div>
+</div>
+</div>
+</section>
+<!-- BLOCK 5: RELATED TOOLS CAROUSEL & FOOTER -->
+<section class="carousel-section">
+<div class="carousel-header-row">
+<h3 class="carousel-title">Related Dev &amp; Color Tools</h3>
+<a class="carousel-link" href="#">View All 136 Tools →</a>
+</div>
+<div class="carousel-cards-grid">
+<a class="mini-tool-card" href="/tool/jpg-to-svg">
+<span class="mini-tool-tag">Vector</span>
+<h4 class="mini-tool-title">JPG to SVG</h4>
+<p class="mini-tool-desc">Convert JPG images to vector SVG paths.</p>
+</a>
+<a class="mini-tool-card" href="/tool/png-to-svg">
+<span class="mini-tool-tag">Vector</span>
+<h4 class="mini-tool-title">PNG to SVG</h4>
+<p class="mini-tool-desc">Trace PNG photos into scalable vectors.</p>
+</a>
+<a class="mini-tool-card" href="/tool/png-to-ico">
+<span class="mini-tool-tag">Favicon</span>
+<h4 class="mini-tool-title">PNG to ICO</h4>
+<p class="mini-tool-desc">Generate multi-resolution ICO favicons.</p>
+</a>
+<a class="mini-tool-card" href="/tool/mb-to-kb">
+<span class="mini-tool-tag">Compress</span>
+<h4 class="mini-tool-title">MB to KB</h4>
+<p class="mini-tool-desc">Compress heavy photos to exact KB limits.</p>
+</a>
+</div>
+</section>
+</main>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/rgb-to-hex/app.js"></script>
+{% endblock %}

@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>All 136+ Tools & Utilities - ToolVerse</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Outfit:wght@600;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            letter-spacing: normal;
+            text-transform: none;
+            display: inline-block;
+            white-space: nowrap;
+            word-wrap: normal;
+            direction: ltr;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+        }
+        
+        /* Glassmorphism utilities */
+        .glass-card {
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(226, 232, 240, 0.8);
+        }
+        
+        .bg-glow-blob {
+            position: absolute;
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.15) 0%, rgba(255,255,255,0) 70%);
+            border-radius: 50%;
+            filter: blur(40px);
+            z-index: -1;
+            animation: pulse 8s infinite alternate;
+        }
+        
+        @keyframes pulse {
+            0% { transform: scale(1) translate(0, 0); opacity: 0.5; }
+            100% { transform: scale(1.1) translate(20px, 20px); opacity: 0.8; }
+        }
+
+        .hover-glow {
+            transition: all 300ms ease-in-out;
+        }
+        .hover-glow:hover {
+            box-shadow: 0 10px 40px -10px rgba(99, 102, 241, 0.25);
+            transform: translateY(-3px);
+        }
+        
+        .button-primary {
+            background: linear-gradient(135deg, #4f46e5 0%, #712ae2 100%);
+            transition: all 300ms ease-in-out;
+        }
+        .button-primary:hover {
+            transform: scale(1.02);
+            box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.4);
+        }
+        
+        .filter-btn.active {
+            background: linear-gradient(135deg, #4f46e5 0%, #712ae2 100%);
+            color: #ffffff;
+            border-color: transparent;
+            box-shadow: 0 4px 14px rgba(79, 70, 229, 0.3);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#4f46e5",
+                        "secondary": "#712ae2",
+                        "text-primary": "#0F172A",
+                        "text-muted": "#64748B",
+                        "glass-border": "rgba(226, 232, 240, 0.8)",
+                        "background": "#f8fafc",
+                    },
+                    fontFamily: {
+                        sans: ["Inter", "sans-serif"],
+                        display: ["Outfit", "sans-serif"],
+                        mono: ["JetBrains Mono", "monospace"]
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-background text-text-primary min-h-screen relative overflow-x-hidden font-sans selection:bg-indigo-600 selection:text-white">
+<!-- Global Background Elements -->
+<div class="fixed inset-0 pointer-events-none overflow-hidden z-[-1]">
+<div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-indigo-50/50 to-purple-50/50 opacity-60"></div>
+<div class="bg-glow-blob top-[-100px] left-[-100px]"></div>
+<div class="bg-glow-blob bottom-[-200px] right-[-100px]" style="animation-delay: -4s;"></div>
+</div>
+
+<!-- TopNavBar -->
+<header class="bg-white/80 backdrop-blur-lg fixed top-0 w-full z-50 shadow-xs border-b border-slate-200/80">
+<div class="flex justify-between items-center px-6 md:px-12 h-16 w-full max-w-7xl mx-auto">
+<!-- Brand -->
+<a class="flex items-center gap-2.5 group hover:scale-105 transition-all duration-300" href="home.html">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">build</span>
+</div>
+<span class="font-['Outfit'] text-xl font-bold text-slate-900 tracking-tight">ToolVerse</span>
+</a>
+<!-- Navigation Links (Desktop) -->
+<nav class="hidden md:flex items-center space-x-8">
+<a class="text-slate-600 hover:text-indigo-600 transition-colors duration-300 font-medium text-sm" href="home.html#categories">Categories</a>
+<a class="text-slate-600 hover:text-indigo-600 transition-colors duration-300 font-medium text-sm" href="pricing.html">Pricing</a>
+<a class="text-slate-600 hover:text-indigo-600 transition-colors duration-300 font-medium text-sm" href="api-docs.html">API Docs</a>
+<a class="text-slate-600 hover:text-indigo-600 transition-colors duration-300 font-medium text-sm" href="about.html">About Us</a>
+<a class="text-slate-600 hover:text-indigo-600 transition-colors duration-300 font-medium text-sm" href="contact.html">Contact</a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center space-x-4">
+<a class="hidden sm:block text-slate-600 hover:text-indigo-600 font-medium text-sm px-3 py-2 transition-colors duration-300" href="login.html">Sign In</a>
+<a class="bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-semibold text-sm px-5 py-2.5 rounded-xl hover:scale-105 transition-all duration-300 shadow-md shadow-indigo-500/25 inline-flex items-center justify-center" href="register.html">Sign Up Free</a>
+</div>
+</div>
+</header>
+
+<script>
+    let activeCat = 'all';
+
+    function setCategory(cat) {
+        activeCat = cat;
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            if (btn.getAttribute('data-cat') === cat) {
+                btn.classList.add('active');
+            } else {
+                btn.classList.remove('active');
+            }
+        });
+        applyFilters();
+    }
+
+    function applyFilters() {
+        const query = document.getElementById('dirSearch').value.toLowerCase().trim();
+        const cards = document.querySelectorAll('.dir-tool-card');
+        let visible = 0;
+
+        cards.forEach(card => {
+            const cardCat = card.getAttribute('data-category');
+            const cardText = card.innerText.toLowerCase();
+
+            const matchesCat = (activeCat === 'all' || cardCat === activeCat);
+            const matchesQuery = (!query || cardText.includes(query));
+
+            if (matchesCat && matchesQuery) {
+                card.style.display = 'flex';
+                visible++;
+            } else {
+                card.style.display = 'none';
+            }
+        });
+
+        document.getElementById('visibleCount').innerText = visible;
+        const noResults = document.getElementById('noResultsState');
+        const grid = document.getElementById('allToolsGrid');
+
+        if (visible === 0) {
+            noResults.classList.remove('hidden');
+            grid.classList.add('hidden');
+        } else {
+            noResults.classList.add('hidden');
+            grid.classList.remove('hidden');
+        }
+    }
+
+    function clearSearch() {
+        document.getElementById('dirSearch').value = '';
+        setCategory('all');
+    }
+
+    // Auto trigger on load
+    applyFilters();
+</script>
+</body></html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Website Page Snooper - Tier C Universal Tool Workspace</title>
+    <meta name="description" content="Deep-scan and inspect any website's raw & formatted HTML source code, meta tags, assets, scripts, stylesheets, and live response stream in real-time.">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <!-- App CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Ambient Background Radial Blurs -->
+    <div class="ambient-blur blur-1"></div>
+    <div class="ambient-blur blur-2"></div>
+
+    <!-- BLOCK 1: GLOBAL NAVIGATION HEADER -->
+    <header class="global-navbar">
+        <div class="nav-container">
+            <a href="#" class="brand-logo">
+                <div class="logo-icon"><i class="fa-solid fa-code font-icon"></i></div>
+                <div class="brand-text-group">
+                    <span class="logo-text">Tool<span class="logo-highlight">Verse</span></span>
+                    <span class="logo-subtext">TIER C DEVELOPER SUITE</span>
+                </div>
+            </a>
+
+            <!-- Search Trigger Bar (Ctrl+K) -->
+            <button type="button" id="global-search-btn" class="global-search-trigger">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <span>Search 136+ SaaS tools...</span>
+                <kbd>ctrl + K</kbd>
+            </button>
+
+            <!-- Right Nav Controls -->
+            <div class="nav-actions">
+                <!-- Category Dropdown -->
+                <div class="nav-dropdown">
+                    <button type="button" class="dropdown-trigger">
+                        <i class="fa-solid fa-layer-group"></i> <span>Categories</span> <i class="fa-solid fa-chevron-down"></i>
+                    </button>
+                    <div class="dropdown-content">
+                        <a href="#"><i class="fa-solid fa-file-lines text-indigo"></i> Text Analysis</a>
+                        <a href="#"><i class="fa-solid fa-palette text-violet"></i> Design Studio</a>
+                        <a href="#"><i class="fa-solid fa-key text-cyan"></i> Keywords Tools</a>
+                        <a href="#" class="active"><i class="fa-solid fa-globe text-emerald"></i> Website Management</a>
+                        <a href="#"><i class="fa-solid fa-terminal text-amber"></i> Development Tools</a>
+                    </div>
+                </div>
+
+                <button type="button" class="btn-theme-switcher" title="Toggle Theme">
+                    <i class="fa-solid fa-sun"></i>
+                </button>
+
+                <div class="nav-divider"></div>
+
+                <a href="#" class="btn-primary-nav"><i class="fa-solid fa-user-plus"></i> Sign Up</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="main-wrapper">
+
+        <!-- BLOCK 2: TOOL HERO HEADER -->
+        <section class="tool-hero-section">
+            <!-- Breadcrumbs -->
+            <nav class="breadcrumbs">
+                <a href="#">Home</a>
+                <i class="fa-solid fa-chevron-right"></i>
+                <a href="#">Website Management</a>
+                <i class="fa-solid fa-chevron-right"></i>
+                <span class="current">Website Page Snooper</span>
+            </nav>
+
+            <!-- Title & Subtitle -->
+            <div class="hero-header-box">
+                <div class="hero-icon-badge">
+                    <i class="fa-solid fa-spider"></i>
+                </div>
+                <h1 class="hero-title">Website Page Snooper</h1>
+                <p class="hero-subtitle">
+                    Deep-scan any webpage to instantly inspect, format, filter, and download full HTML source code, meta tags, assets, and live server response stream.
+                </p>
+            </div>
+        </section>
+
+        <!-- BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS (PRIMARY ACTION AREA) -->
+        <section class="workspace-canvas-card">
+            <form id="snoop-form">
+                <!-- INPUT PANEL -->
+                <div class="input-panel">
+                    <label class="panel-label"><i class="fa-solid fa-link"></i> Target Website URL</label>
+                    <div class="url-input-container">
+                        <div class="url-icon"><i class="fa-solid fa-globe"></i></div>
+                        <input 
+                            type="url" 
+                            id="url-input" 
+                            placeholder="Enter target website URL (e.g. https://wikipedia.org)..." 
+                            required 
+                            autocomplete="off"
+                        />
+                    </div>
+                </div>
+
+                <!-- ACTION TRIGGER BAR -->
+                <div class="action-trigger-bar">
+                    <button type="submit" id="submit-btn" class="btn-primary-gradient">
+                        <i class="fa-solid fa-bolt"></i>
+                        <span>Snoop Website HTML</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Alert Messages Container -->
+            <div id="alert-container"></div>
+
+            <!-- OUTPUT PANEL -->
+            <div id="results-wrapper" class="output-panel hidden">
+                <!-- HTML CODE VIEWER WORKSPACE -->
+                <div class="code-editor-card">
+                    <!-- Code Toolbar -->
+                    <div class="code-toolbar">
+                        <div class="tb-left">
+                            <span class="tb-title"><i class="fa-solid fa-file-code"></i> HTML Source Inspector</span>
+                            <span id="code-lines-badge" class="lines-count-badge">0 lines</span>
+                        </div>
+
+                        <div class="tb-controls">
+                            <!-- Raw vs Formatted Toggle -->
+                            <div class="segmented-control">
+                                <button type="button" id="btn-mode-formatted" class="seg-btn active">
+                                    <i class="fa-solid fa-wand-magic-sparkles"></i> Formatted
+                                </button>
+                                <button type="button" id="btn-mode-raw" class="seg-btn">
+                                    Raw Source
+                                </button>
+                            </div>
+
+                            <!-- Tag Filter Dropdown -->
+                            <div class="filter-dropdown">
+                                <i class="fa-solid fa-filter"></i>
+                                <select id="tag-filter-select">
+                                    <option value="all">Show All Code</option>
+                                    <option value="body">&lt;body&gt; Content Only</option>
+                                    <option value="scripts">&lt;script&gt; Tags Only</option>
+                                    <option value="styles">&lt;style&gt; / CSS Only</option>
+                                    <option value="meta">&lt;meta&gt; Tags Only</option>
+                                </select>
+                            </div>
+
+                            <!-- Word Wrap Toggle -->
+                            <button type="button" id="word-wrap-btn" class="tb-icon-btn active" title="Toggle Word Wrap">
+                                <i class="fa-solid fa-align-left"></i>
+                            </button>
+
+                            <!-- Code Search Bar -->
+                            <div class="code-search-box">
+                                <i class="fa-solid fa-magnifying-glass"></i>
+                                <input type="text" id="code-search-input" placeholder="Find in code..." />
+                                <span id="search-match-count" class="match-count-chip hidden">0</span>
+                            </div>
+
+                            <!-- Action Buttons -->
+                            <button type="button" id="copy-code-btn" class="btn-action-primary">
+                                <i class="fa-solid fa-copy"></i> Copy HTML
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Code Viewer Window -->
+                    <div id="code-editor-viewport" class="code-viewport">
+                        <table class="code-table">
+                            <tbody id="code-table-body"></tbody>
+                        </table>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION (BELOW THE FOLD) -->
+        <section class="seo-education-section">
+            
+            <!-- 3-Step Illustrated Guide -->
+            <div class="seo-block">
+                <h2 class="section-title">How to use Website Page Snooper in 3 Simple Steps</h2>
+                <div class="steps-grid">
+                    <div class="step-card">
+                        <div class="step-num">1</div>
+                        <h3>Enter Webpage URL</h3>
+                        <p>Paste any target website address into the input bar and optionally select custom User-Agents or HTTP Headers.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-num">2</div>
+                        <h3>Deep-Scan & Inspect</h3>
+                        <p>Click "Snoop Website HTML" to instantly parse formatted HTML, meta tags, heading trees, scripts, and CSS stylesheets.</p>
+                    </div>
+                    <div class="step-card">
+                        <div class="step-num">3</div>
+                        <h3>Analyze & Download</h3>
+                        <p>Search code syntax with live match counters, copy snippets, export assets as JSON, or stream live real-time updates.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 4-Card Feature Grid -->
+            <div class="seo-block">
+                <h2 class="section-title">Key Features & Benefits of Website Page Snooper</h2>
+                <div class="features-grid">
+                    <div class="feature-card">
+                        <div class="feat-icon text-indigo"><i class="fa-solid fa-wand-magic-sparkles"></i></div>
+                        <h3>Smart HTML Indenter & Formatter</h3>
+                        <p>Automatically beautifies obfuscated or minified raw HTML source code into clean, human-readable indented lines.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feat-icon text-violet"><i class="fa-solid fa-boxes-stacked"></i></div>
+                        <h3>Complete Asset & Link Extractor</h3>
+                        <p>Extracts all external scripts, CSS stylesheets, image previews, and internal/external anchor links in one click.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feat-icon text-pink"><i class="fa-solid fa-magnifying-glass"></i></div>
+                        <h3>Syntax Search & Tag Filters</h3>
+                        <p>Filter code by specific tags (<code>&lt;script&gt;</code>, <code>&lt;style&gt;</code>, <code>&lt;meta&gt;</code>, <code>&lt;body&gt;</code>) with instant keyword search and match highlighting.</p>
+                    </div>
+                    <div class="feature-card">
+                        <div class="feat-icon text-emerald"><i class="fa-solid fa-tower-broadcast"></i></div>
+                        <h3>Real-Time SSE Live Monitor</h3>
+                        <p>Stream real-time server response status, content hash change detection, and latency metrics continuously.</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Frequently Asked Questions Accordion -->
+            <div class="seo-block">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <div class="faq-accordion">
+                    <div class="faq-item active">
+                        <button type="button" class="faq-question">
+                            <span>How does Website Page Snooper fetch HTML code?</span>
+                            <i class="fa-solid fa-chevron-down faq-chevron"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Website Page Snooper uses an asynchronous Python backend powered by FastAPI and HTTPX to make real-time HTTP requests to target URLs, parsing HTML elements via BeautifulSoup.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-question">
+                            <span>Can I inspect websites protected by User-Agent checks?</span>
+                            <i class="fa-solid fa-chevron-down faq-chevron"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>Yes! Open the Advanced Settings drawer to spoof your request as Googlebot Mobile, iPhone Safari, Desktop Chrome, or add custom HTTP request headers like Authorization tokens.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-question">
+                            <span>Is my snooped data stored on external servers?</span>
+                            <i class="fa-solid fa-chevron-down faq-chevron"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>No. Website Page Snooper runs completely in real-time. All code inspections and asset extractions occur live in your browser memory without storing your web data on any external server.</p>
+                        </div>
+                    </div>
+
+                    <div class="faq-item">
+                        <button type="button" class="faq-question">
+                            <span>How does the Real-Time Live Monitor work?</span>
+                            <i class="fa-solid fa-chevron-down faq-chevron"></i>
+                        </button>
+                        <div class="faq-answer">
+                            <p>The Live Monitor establishes a Server-Sent Events (SSE) stream with the Python backend to poll the webpage at customizable intervals, immediately alerting you if the webpage content or status code changes.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- BLOCK 5: RELATED TOOLS CAROUSEL & FOOTER -->
+        <section class="related-carousel-section">
+            <div class="carousel-header">
+                <h2 class="section-title">Related Website Management & SEO Tools</h2>
+                <div class="carousel-nav-btns">
+                    <button type="button" id="carousel-prev" class="carousel-arrow"><i class="fa-solid fa-chevron-left"></i></button>
+                    <button type="button" id="carousel-next" class="carousel-arrow"><i class="fa-solid fa-chevron-right"></i></button>
+                </div>
+            </div>
+
+            <div id="carousel-track" class="carousel-track">
+                <!-- Tool Card 1 -->
+                <div class="tool-card">
+                    <div class="tool-card-icon text-indigo"><i class="fa-solid fa-chart-line"></i></div>
+                    <h3>Website SEO Score Checker</h3>
+                    <p>Audit site performance, meta tags, and mobile readiness score.</p>
+                    <a href="#" class="tool-card-link">Launch Tool <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <!-- Tool Card 2 -->
+                <div class="tool-card">
+                    <div class="tool-card-icon text-violet"><i class="fa-solid fa-tags"></i></div>
+                    <h3>Meta Tags Inspector</h3>
+                    <p>Preview OpenGraph & Twitter card previews live for social sharing.</p>
+                    <a href="#" class="tool-card-link">Launch Tool <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <!-- Tool Card 3 -->
+                <div class="tool-card">
+                    <div class="tool-card-icon text-amber"><i class="fa-solid fa-code font-icon"></i></div>
+                    <h3>JSON Viewer & Formatter</h3>
+                    <p>Format, minify, and inspect JSON trees with syntax highlighting.</p>
+                    <a href="#" class="tool-card-link">Launch Tool <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+                <!-- Tool Card 4 -->
+                <div class="tool-card">
+                    <div class="tool-card-icon text-emerald"><i class="fa-solid fa-server"></i></div>
+                    <h3>HTTP Header Analyzer</h3>
+                    <p>Inspect server response headers, security flags, and SSL certs.</p>
+                    <a href="#" class="tool-card-link">Launch Tool <i class="fa-solid fa-arrow-right"></i></a>
+                </div>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- GLOBAL FOOTER -->
+    <footer class="global-footer">
+        <div class="footer-container">
+            <div class="footer-col brand-col">
+                <div class="brand-logo">
+                    <div class="logo-icon"><i class="fa-solid fa-code font-icon"></i></div>
+                    <span class="logo-text">Tool<span class="logo-highlight">Verse</span></span>
+                </div>
+                <p class="footer-desc">
+                    Enterprise SaaS suite featuring 136 parameter-driven web tools for developers, SEO experts, and designers.
+                </p>
+            </div>
+
+            <div class="footer-col">
+                <h4>Categories</h4>
+                <ul>
+                    <li><a href="#">Text Analysis</a></li>
+                    <li><a href="#">Design Studio</a></li>
+                    <li><a href="#">Image Editing</a></li>
+                    <li><a href="#">Website Management</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Developers</h4>
+                <ul>
+                    <li><a href="#">API Documentation</a></li>
+                    <li><a href="#">Python SDK</a></li>
+                    <li><a href="#">Client WASM Modules</a></li>
+                    <li><a href="#">GitHub Repo</a></li>
+                </ul>
+            </div>
+
+            <div class="footer-col">
+                <h4>Legal & Support</h4>
+                <ul>
+                    <li><a href="#">Privacy Policy</a></li>
+                    <li><a href="#">Terms of Service</a></li>
+                    <li><a href="#">Contact Us</a></li>
+                    <li><a href="#">Status Page</a></li>
+                </ul>
+            </div>
+        </div>
+
+        <div class="footer-bottom">
+            <p>© 2026 ToolVerse Inc. Built with Tier C Component Architecture. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <!-- MODAL: REAL-TIME LIVE MONITOR (SSE STREAM) -->
+    <div id="monitor-modal" class="modal-overlay hidden">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h3><i class="fa-solid fa-tower-broadcast pulse-icon text-rose"></i> Real-Time Webpage Monitor</h3>
+                <button type="button" id="close-monitor-modal" class="modal-close-btn">&times;</button>
+            </div>
+            <div class="modal-body">
+                <div class="monitor-banner">
+                    <div>
+                        <span class="monitor-target-url" id="monitor-target-url">https://example.com</span>
+                        <div class="pulse-status-line">
+                            <span class="pulse-dot"></span> Streaming Live Data (SSE)
+                        </div>
+                    </div>
+                    <div class="change-status-chip" id="monitor-change-state">
+                        <i class="fa-solid fa-circle-check"></i> Monitoring Active
+                    </div>
+                </div>
+
+                <div class="monitor-logs-wrapper">
+                    <h4>Real-Time Stream Updates Log:</h4>
+                    <div id="monitor-logs-list" class="monitor-logs-list"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL: GLOBAL SEARCH (CTRL+K) -->
+    <div id="search-modal" class="modal-overlay hidden">
+        <div class="modal-card search-modal-card">
+            <div class="search-modal-header">
+                <i class="fa-solid fa-magnifying-glass"></i>
+                <input type="text" id="search-modal-input" placeholder="Type to search 136 tools (e.g., Plagiarism, Merge PDF, Snooper)..." />
+                <button type="button" id="close-search-modal" class="modal-close-btn">&times;</button>
+            </div>
+            <div class="search-results-list">
+                <a href="#" class="search-item active">
+                    <i class="fa-solid fa-spider text-indigo"></i>
+                    <div>
+                        <strong>Website Page Snooper</strong>
+                        <span>Inspect HTML code, meta tags, assets, and live server streams</span>
+                    </div>
+                </a>
+                <a href="#" class="search-item">
+                    <i class="fa-solid fa-file-lines text-violet"></i>
+                    <div>
+                        <strong>Plagiarism Checker</strong>
+                        <span>Deep-scan text against billions of web pages for original content</span>
+                    </div>
+                </a>
+                <a href="#" class="search-item">
+                    <i class="fa-solid fa-file-pdf text-rose"></i>
+                    <div>
+                        <strong>Merge PDF Files</strong>
+                        <span>Combine multiple PDF documents into one cohesive file</span>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Main JavaScript Application -->
+    <script src="js/app.js"></script>
+</body>
+</html>

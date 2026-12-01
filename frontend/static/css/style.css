@@ -1,0 +1,3983 @@
+
+/* ==========================================================================
+   ToolVerse Platform - Refined Modern Theme
+   Light Mode: Teal (#087F8C) + Lavender (#B8A0F5) + Soft Plum (#8B6CCF)
+               Colorful Mixed Gradient: linear-gradient(135deg, #EAE4F8 0%, #D8C9F3 35%, #DDF5F4 68%, #F5F1FC 100%)
+   Dark Mode:  Midnight Plum (#171522) + Electric Cyan (#48D9E8) + Lavender (#A78BFA)
+               Deep Gradient: linear-gradient(135deg, #171522 0%, #211D30 40%, #302541 72%, #25253B 100%)
+   ========================================================================== */
+
+:root {
+    /* --- Light Mode Design Tokens --- */
+    --bg-page-base: #F5F1FC;
+    --bg-secondary: #EAE4F8;
+    --primary-teal: #087F8C;
+    --teal-highlight: #25B8C4;
+    --lavender: #B8A0F5;
+    --soft-plum: #8B6CCF;
+    --heading-main: #292337;
+    --text-body: #625B70;
+    --card-white: #FFFFFF;
+    --card-tint: #F0EBFA;
+    --border-color: #E0D7F0;
+    --border-subtle: #EDE7F6;
+    --input-bg: #FFFFFF;
+    --input-border: #D8D0E5;
+    --hover-surface: #EAE4F8;
+    --btn-primary-text: #FFFFFF;
+
+    /* --- Dark Mode Design Tokens --- */
+    --bg-page-dark: #171522;
+    --bg-card-dark: #211D30;
+    --surface-plum-dark: #302541;
+    --accent-cyan: #48D9E8;
+    --accent-lavender: #A78BFA;
+    --heading-dark: #F4EFFA;
+    --text-body-dark: #C4BDD3;
+    --border-dark: #393248;
+    --icon-bg-dark: #302840;
+    --input-bg-dark: #211D30;
+    --input-border-dark: #49415D;
+    --hover-dark: #302840;
+    --btn-dark-text: #171522;
+
+    /* --- Theme Gradients --- */
+    --bg-page: #F5F1FC;
+    --bg-page-gradient: linear-gradient(135deg, #EAE4F8 0%, #D8C9F3 35%, #DDF5F4 68%, #F5F1FC 100%);
+    --bg-page-dark-gradient: linear-gradient(135deg, #171522 0%, #211D30 40%, #302541 72%, #25253B 100%);
+
+    /* --- Semantic Aliases (backward compatibility) --- */
+    --navy: #292337;
+    --navy-dark: #211D30;
+    --navy-light: #8B6CCF;
+    --teal: #087F8C;
+    --teal-hover: #066772;
+    --teal-light: #F0EBFA;
+    --teal-border: #E0D7F0;
+    --bg-card: #FFFFFF;
+    --text-primary: #292337;
+    --text-secondary: #625B70;
+    --text-muted: #8B6CCF;
+
+    /* --- Card Shadows & Transitions --- */
+    --shadow-card: 0 4px 16px rgba(139, 108, 207, 0.08);
+    --shadow-card-hover: 0 10px 28px rgba(107, 78, 160, 0.14);
+    --shadow-card-dark: 0 4px 16px rgba(0, 0, 0, 0.35);
+    --shadow-card-dark-hover: 0 10px 28px rgba(0, 0, 0, 0.45);
+    --card-transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease;
+}
+
+html {
+    background: #F5F1FC;
+    background: linear-gradient(135deg, #EAE4F8 0%, #D8C9F3 35%, #DDF5F4 68%, #F5F1FC 100%) !important;
+    background-color: #F5F1FC !important;
+    background-attachment: fixed !important;
+    color-scheme: light;
+}
+
+/* Disable initial transitions on load/reload */
+.preload,
+.preload * {
+    -webkit-transition: none !important;
+    -moz-transition: none !important;
+    -ms-transition: none !important;
+    -o-transition: none !important;
+    transition: none !important;
+}
+
+body {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont,
+                 'Segoe UI', Roboto, sans-serif;
+    background: #F5F1FC;
+    background: linear-gradient(135deg, #EAE4F8 0%, #D8C9F3 35%, #DDF5F4 68%, #F5F1FC 100%) !important;
+    background-color: #F5F1FC !important;
+    background-attachment: fixed !important;
+    color: #292337;
+    margin: 0;
+    padding: 0;
+    min-height: 100vh;
+}
+
+.ambient-bg {
+    position: fixed !important;
+    inset: 0 !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    pointer-events: none !important;
+    z-index: -1 !important;
+    background: #F5F1FC;
+    background: linear-gradient(135deg, #EAE4F8 0%, #D8C9F3 35%, #DDF5F4 68%, #F5F1FC 100%) !important;
+    background-color: #F5F1FC !important;
+    background-attachment: fixed !important;
+}
+
+/* ==========================================================================
+   Surfaces, Panels & Cards
+   ========================================================================== */
+
+.glass-panel {
+    background: #FFFFFF !important;
+    border: 1px solid #E0D7F0 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 12px rgba(139, 108, 207, 0.08) !important;
+}
+
+.glass-card {
+    background: #FFFFFF !important;
+    color: #292337 !important;
+    border: 1px solid #E0D7F0 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 12px rgba(139, 108, 207, 0.08) !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.glass-card:hover {
+    border-color: #25B8C4 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 20px rgba(107, 78, 160, 0.14) !important;
+}
+
+.card-surface {
+    background: #FFFFFF !important;
+    color: #292337 !important;
+    border: 1px solid #E0D7F0 !important;
+    border-radius: 10px !important;
+    box-shadow: 0 4px 12px rgba(139, 108, 207, 0.08) !important;
+}
+
+/* Tool Cards - Matched to Reference Card: 16px corners, +8px height, pill category, circular chevron */
+
+.bento-glow-card,
+.tool-card,
+.dir-tool-card,
+.tv-tool-card {
+    background: #FFFFFF !important;
+    color: #292337 !important;
+    border: 1px solid #E0D7F0 !important;
+    border-radius: 16px !important;
+    padding: 1.05rem 1.25rem 1.05rem 1.05rem !important;
+    min-height: 5.0rem !important;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    gap: 0.85rem !important;
+    box-shadow: 0 4px 12px rgba(139, 108, 207, 0.08) !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    text-decoration: none !important;
+    box-sizing: border-box !important;
+    position: relative !important;
+}
+
+.bento-glow-card:hover,
+.tool-card:hover,
+.dir-tool-card:hover,
+.tv-tool-card:hover {
+    border-color: #25B8C4 !important;
+    transform: translateY(-2px) !important;
+    box-shadow: 0 8px 20px rgba(107, 78, 160, 0.14) !important;
+}
+
+/* Bento icon badges - 12px corners & optical alignment matching reference */
+
+.bento-icon-glow {
+    width: 2.85rem !important;
+    height: 2.85rem !important;
+    border-radius: 12px !important;
+    background: #F0EBFA !important;
+    border: 1px solid #E0D7F0 !important;
+    color: #087F8C !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    box-shadow: none !important;
+    transition: all 0.25s ease !important;
+    flex-shrink: 0 !important;
+}
+
+.bento-glow-card:hover .bento-icon-glow,
+.tool-card:hover .bento-icon-glow,
+.dir-tool-card:hover .bento-icon-glow,
+.tv-tool-card:hover .bento-icon-glow {
+    background: #087F8C !important;
+    border-color: #066772 !important;
+    color: #FFFFFF !important;
+}
+
+/* Tool card typography & graceful text overflow handling */
+
+.bento-glow-card h3,
+.tool-card h3,
+.dir-tool-card h3,
+.tv-tool-card h3 {
+    font-family: 'Outfit', sans-serif !important;
+    font-size: 0.92rem !important;
+    font-weight: 700 !important;
+    line-height: 1.35 !important;
+    color: #292337 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    transition: color 0.2s ease !important;
+}
+
+.bento-glow-card:hover h3,
+.tool-card:hover h3,
+.dir-tool-card:hover h3,
+.tv-tool-card:hover h3 {
+    color: #087F8C !important;
+}
+
+/* Category Subtitle - Clean Unboxed Text with Zero Clipping */
+.bento-glow-card p,
+.tool-card p,
+.dir-tool-card p,
+.tv-tool-card p {
+    display: block !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0.2rem 0 0 0 !important;
+    font-size: 0.68rem !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.05em !important;
+    text-transform: uppercase !important;
+    color: #8B6CCF !important;
+    line-height: 1.4 !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    white-space: nowrap !important;
+    max-width: 100% !important;
+    width: 100% !important;
+    transition: color 0.2s ease !important;
+}
+
+.bento-glow-card:hover p,
+.tool-card:hover p,
+.dir-tool-card:hover p,
+.tv-tool-card:hover p {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    outline: none !important;
+    color: #087F8C !important;
+}
+
+/* Circular Arrow Button matching reference image */
+.bento-glow-card .w-7,
+.tool-card .w-7,
+.dir-tool-card .w-7,
+.dir-tool-card span.w-7,
+.tv-tool-card .w-7 {
+    width: 2.1rem !important;
+    height: 2.1rem !important;
+    min-width: 2.1rem !important;
+    border-radius: 9999px !important;
+    background: #F0EBFA !important;
+    border: 1px solid #E0D7F0 !important;
+    color: #087F8C !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: all 0.25s ease !important;
+    flex-shrink: 0 !important;
+}
+
+.bento-glow-card:hover .w-7,
+.tool-card:hover .w-7,
+.dir-tool-card:hover .w-7,
+.dir-tool-card:hover span.w-7,
+.tv-tool-card:hover .w-7 {
+    background: #087F8C !important;
+    border-color: #066772 !important;
+    color: #FFFFFF !important;
+    transform: translateX(2px) !important;
+}
+
+/* ==========================================================================
+   Typography
+   ========================================================================== */
+
+h1, h2, h3, h4, h5, h6,
+.font-display,
+.font-outfit {
+    font-family: 'Outfit', sans-serif !important;
+    color: #292337;
+    letter-spacing: -0.02em;
+}
+
+p, span, label, li {
+    color: inherit;
+}
+
+.text-navy-heading {
+    color: #292337 !important;
+}
+
+.text-secondary-label {
+    color: #625B70 !important;
+}
+
+/* ==========================================================================
+   Buttons & Interactive Elements
+   ========================================================================== */
+
+.btn-primary,
+.btn-gradient,
+.button-primary,
+.btn-teal {
+    background: #087F8C !important;
+    color: #FFFFFF !important;
+    border: none !important;
+    border-radius: 8px !important;
+    font-weight: 600;
+    padding: 0.55rem 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    box-shadow: 0 2px 4px rgba(8, 127, 140, 0.2) !important;
+    transition: all 0.2s ease !important;
+    cursor: pointer;
+}
+
+.btn-primary:hover,
+.btn-gradient:hover,
+.button-primary:hover,
+.btn-teal:hover {
+    background: #F5F1FC !important;
+    box-shadow: 0 4px 10px rgba(8, 127, 140, 0.3) !important;
+    transform: translateY(-1px);
+    color: #FFFFFF !important;
+}
+
+.btn-secondary,
+.btn-outline {
+    background: #FFFFFF !important;
+    border: 1px solid #E0D7F0 !important;
+    color: #292337 !important;
+    border-radius: 8px !important;
+    font-weight: 600;
+    padding: 0.55rem 1.25rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    transition: all 0.2s ease !important;
+    cursor: pointer;
+}
+
+.btn-secondary:hover,
+.btn-outline:hover {
+    background: #EAE4F8 !important;
+    border-color: #25B8C4 !important;
+    color: #066772 !important;
+}
+
+.cat-pill.active,
+.section-item.active,
+.tab-btn.active {
+    background: #087F8C !important;
+    color: #FFFFFF !important;
+    font-weight: 600;
+    border-color: #087F8C !important;
+    border-radius: 8px !important;
+}
+
+/* ==========================================================================
+   Form Inputs & Search Controls
+   ========================================================================== */
+
+.custom-input,
+input[type="text"],
+input[type="search"],
+input[type="number"],
+input[type="email"],
+input[type="password"],
+input[type="url"],
+input[type="date"],
+select,
+textarea {
+    background: #FFFFFF !important;
+    border: 1px solid #E0D7F0 !important;
+    color: #292337 !important;
+    border-radius: 8px !important;
+    padding: 0.6rem 0.9rem;
+    font-size: 0.875rem;
+    transition: all 0.2s ease;
+}
+
+input::placeholder,
+textarea::placeholder {
+    color: #625B70 !important;
+}
+
+.custom-input:focus,
+input:focus,
+select:focus,
+textarea:focus {
+    border-color: #25B8C4 !important;
+    box-shadow: 0 0 0 3px rgba(112, 148, 119, 0.2) !important;
+    outline: none;
+}
+
+/* Unified capsule search bar */
+
+.tv-search-capsule {
+    border-radius: 8px !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E0D7F0 !important;
+    box-shadow: 0 4px 12px rgba(139, 108, 207, 0.08) !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+.tv-search-capsule:focus-within {
+    border-color: #25B8C4 !important;
+    box-shadow: 0 0 0 3px rgba(112, 148, 119, 0.2),
+                0 8px 20px rgba(139, 108, 207, 0.14) !important;
+}
+
+/* ==========================================================================
+   Homepage Hero Search Bar & Important Category Navigation
+   ========================================================================== */
+
+.tv-hero-search-wrapper {
+    width: 100%;
+    max-width: 44rem;
+    margin-left: auto;
+    margin-right: auto;
+}
+
+.tv-hero-search-box {
+    background: #FFFFFF !important;
+    border: 1.5px solid #E0D7F0 !important;
+    border-radius: 14px !important;
+    box-shadow: 0 4px 20px -2px rgba(139, 108, 207, 0.08), 0 2px 6px -1px rgba(0, 0, 0, 0.04) !important;
+    padding: 6px 6px 6px 14px !important;
+    display: flex !important;
+    align-items: center !important;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+    position: relative !important;
+    width: 100% !important;
+    box-sizing: border-box !important;
+}
+
+.tv-hero-search-box:focus-within {
+    border-color: #25B8C4 !important;
+    box-shadow: 0 0 0 3.5px rgba(112, 148, 119, 0.2), 0 8px 24px -4px rgba(73, 107, 82, 0.16) !important;
+}
+
+.tv-hero-search-icon {
+    color: #087F8C !important;
+    font-size: 1.35rem !important;
+    margin-right: 0.5rem !important;
+    flex-shrink: 0 !important;
+    transition: color 0.2s ease !important;
+    user-select: none;
+}
+
+.tv-hero-search-box:focus-within .tv-hero-search-icon {
+    color: #066772 !important;
+}
+
+#toolSearchInput.tv-hero-search-input,
+.tv-hero-search-box #toolSearchInput,
+.tv-hero-search-box input,
+.tv-hero-search-input {
+    width: 100% !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    color: #292337 !important;
+    font-size: 0.92rem !important;
+    font-weight: 500 !important;
+    padding: 0.45rem 0.25rem !important;
+    line-height: 1.5 !important;
+    border-radius: 0 !important;
+}
+
+.tv-hero-search-box #toolSearchInput:focus,
+.tv-hero-search-box input:focus,
+.tv-hero-search-input:focus {
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+.tv-hero-search-input::placeholder {
+    color: #625B70 !important;
+    opacity: 0.85 !important;
+}
+
+.tv-hero-search-btn {
+    background: linear-gradient(135deg, #087F8C 0%, #066772 100%) !important;
+    color: #FFFFFF !important;
+    font-size: 0.82rem !important;
+    font-weight: 700 !important;
+    letter-spacing: -0.01em !important;
+    padding: 0.65rem 1.35rem !important;
+    border-radius: 9px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.35rem !important;
+    flex-shrink: 0 !important;
+    border: none !important;
+    box-shadow: 0 2px 6px rgba(8, 127, 140, 0.25) !important;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), background 0.22s ease !important;
+    text-decoration: none !important;
+    cursor: pointer !important;
+}
+
+.tv-hero-search-btn .material-symbols-outlined {
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1) !important;
+}
+
+.tv-hero-search-btn:hover {
+    background: linear-gradient(135deg, #098e9c 0%, #066772 100%) !important;
+    box-shadow: 0 6px 18px rgba(8, 127, 140, 0.45) !important;
+    transform: translateY(-2px) !important;
+    color: #FFFFFF !important;
+}
+
+.tv-hero-search-btn:hover .material-symbols-outlined {
+    transform: translateX(3px) !important;
+}
+
+.tv-hero-search-btn:active {
+    transform: translateY(0) scale(0.98) !important;
+}
+
+/* Important Categories Quick Navigation Bar */
+.tv-hero-cat-nav {
+    width: 100%;
+    position: relative;
+    overflow: hidden;
+    margin-top: 1.15rem;
+}
+
+.tv-hero-cat-scroll {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    overflow-x: auto;
+    overflow-y: hidden;
+    padding: 4px 4px 8px 4px;
+    white-space: nowrap;
+    -webkit-overflow-scrolling: touch;
+    scrollbar-width: thin;
+    scrollbar-color: #E0D7F0 transparent;
+    justify-content: flex-start;
+}
+
+@media (min-width: 900px) {
+    .tv-hero-cat-scroll {
+        flex-wrap: wrap;
+        justify-content: center;
+        overflow-x: visible;
+    }
+}
+
+.tv-hero-cat-scroll::-webkit-scrollbar {
+    height: 4px;
+}
+.tv-hero-cat-scroll::-webkit-scrollbar-track {
+    background: transparent;
+}
+.tv-hero-cat-scroll::-webkit-scrollbar-thumb {
+    background: #E0D7F0;
+    border-radius: 9999px;
+}
+
+.tv-hero-cat-tab {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 6px !important;
+    padding: 6px 13px !important;
+    border-radius: 8px !important;
+    font-size: 0.78rem !important;
+    font-weight: 600 !important;
+    letter-spacing: -0.01em !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    flex-shrink: 0 !important;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.22s cubic-bezier(0.16, 1, 0.3, 1), background-color 0.22s ease, border-color 0.22s ease, color 0.22s ease !important;
+    cursor: pointer !important;
+    background: #FFFFFF !important;
+    border: 1px solid #E0D7F0 !important;
+    color: #8B6CCF !important;
+    box-shadow: 0 1px 3px rgba(73, 107, 82, 0.05) !important;
+}
+
+.tv-hero-cat-tab:hover {
+    background: #FFFFFF !important;
+    border-color: #25B8C4 !important;
+    color: #087F8C !important;
+    box-shadow: 0 5px 16px rgba(139, 108, 207, 0.20), 0 2px 4px rgba(0, 0, 0, 0.04) !important;
+    transform: translateY(-2px) !important;
+}
+
+.tv-hero-cat-tab:active {
+    transform: translateY(0) scale(0.98) !important;
+}
+
+.tv-hero-cat-icon {
+    font-size: 1.05rem !important;
+    color: #087F8C !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    transition: transform 0.22s cubic-bezier(0.16, 1, 0.3, 1), color 0.22s ease !important;
+}
+
+.tv-hero-cat-tab:hover .tv-hero-cat-icon {
+    transform: scale(1.12) !important;
+    color: #066772 !important;
+}
+
+@media (max-width: 640px) {
+    .tv-hero-search-box {
+        padding: 4px 4px 4px 10px !important;
+        border-radius: 11px !important;
+    }
+    .tv-hero-search-input {
+        font-size: 0.82rem !important;
+        padding: 0.35rem 0.15rem !important;
+    }
+    .tv-hero-search-btn {
+        padding: 0.55rem 0.85rem !important;
+        font-size: 0.75rem !important;
+        border-radius: 8px !important;
+    }
+    .tv-hero-search-btn span:last-child {
+        display: none !important;
+    }
+    .tv-hero-cat-tab {
+        padding: 5px 10px !important;
+        font-size: 0.72rem !important;
+    }
+    .tv-hero-cat-icon {
+        font-size: 0.92rem !important;
+    }
+}
+
+/* ==========================================================================
+   Tables & Data Displays
+   ========================================================================== */
+
+table th {
+    background-color: #EAE4F8 !important;
+    color: #292337 !important;
+    border-bottom: 1px solid #E0D7F0 !important;
+    font-weight: 600 !important;
+    font-size: 0.75rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.04em !important;
+}
+
+table td {
+    border-bottom: 1px solid #E0D7F0 !important;
+    color: #292337 !important;
+}
+
+table tr:hover td {
+    background-color: #F5F1FC !important;
+}
+
+/* ==========================================================================
+   Badges & Pills
+   ========================================================================== */
+
+.badge-teal {
+    background: #EAE4F8;
+    color: #087F8C;
+    border: 1px solid #E0D7F0;
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px !important;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+.badge-navy {
+    background: #EAE4F8;
+    color: #292337;
+    border: 1px solid #E0D7F0;
+    padding: 0.2rem 0.55rem;
+    border-radius: 6px !important;
+    font-size: 0.75rem;
+    font-weight: 600;
+}
+
+/* ==========================================================================
+   Scrollbars
+   ========================================================================== */
+
+.custom-scrollbar::-webkit-scrollbar {
+    width: 6px;
+    height: 6px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-track {
+    background: #EAE4F8;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb {
+    background: #E0D7F0;
+    border-radius: 9999px;
+}
+
+.custom-scrollbar::-webkit-scrollbar-thumb:hover {
+    background: #25B8C4;
+}
+
+/* ==========================================================================
+   Layout Stability, Material Symbols & Charts
+   ========================================================================== */
+
+aside#adminSidebar {
+    width: 14rem;
+    position: fixed;
+    top: 0;
+    left: 0;
+    bottom: 0;
+    z-index: 40;
+    box-sizing: border-box;
+}
+
+.material-symbols-outlined {
+    font-family: 'Material Symbols Outlined', sans-serif;
+    font-weight: normal;
+    font-style: normal;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    letter-spacing: normal;
+    text-transform: none;
+    white-space: nowrap;
+    word-wrap: normal;
+    direction: ltr;
+    font-feature-settings: 'liga';
+    -webkit-font-feature-settings: 'liga';
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    width: 1.25em;
+    height: 1.25em;
+    max-width: 1.25em;
+    max-height: 1.25em;
+    overflow: hidden;
+    vertical-align: middle;
+    user-select: none;
+}
+
+.chart-point {
+    transition: cx 0.4s ease-out, cy 0.4s ease-out, r 0.2s ease;
+    cursor: pointer;
+}
+
+.chart-point:hover {
+    r: 7;
+    fill: #087F8C;
+}
+
+#svgPathArea,
+#svgPathLine {
+    transition: all 0.4s ease-out;
+}
+
+/* ==========================================================================
+   ToolVerse Platform Theme Enforcer (Light Theme Base)
+   ========================================================================== */
+
+html:not(.dark),
+html.light {
+    background: #F5F1FC;
+    background: linear-gradient(135deg, #EAE4F8 0%, #D8C9F3 35%, #DDF5F4 68%, #F5F1FC 100%) !important;
+    background-color: #F5F1FC !important;
+    background-attachment: fixed !important;
+    color-scheme: light !important;
+}
+
+html:not(.dark) body,
+html.light body {
+    background: #F5F1FC;
+    background: linear-gradient(135deg, #EAE4F8 0%, #D8C9F3 35%, #DDF5F4 68%, #F5F1FC 100%) !important;
+    background-color: #F5F1FC !important;
+    background-attachment: fixed !important;
+    color: #292337 !important;
+}
+
+/* Admin sidebar */
+
+aside#adminSidebar,
+#adminSidebar {
+    background: #FFFFFF !important;
+    border-right: 1px solid #E5DEF2 !important;
+    box-shadow: 0 4px 24px rgba(41, 35, 55, 0.04) !important;
+}
+
+html.dark aside#adminSidebar,
+html.dark #adminSidebar {
+    background: #1C1829 !important;
+    border-right: 1px solid #2F293F !important;
+    box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5) !important;
+}
+
+aside#adminSidebar a,
+#adminSidebar a {
+    color: #625B70 !important;
+}
+
+html.dark aside#adminSidebar a,
+html.dark #adminSidebar a {
+    color: #C4BDD3 !important;
+}
+
+aside#adminSidebar a:hover,
+#adminSidebar a:hover {
+    background-color: #F8F5FD !important;
+    color: #292337 !important;
+}
+
+html.dark aside#adminSidebar a:hover,
+html.dark #adminSidebar a:hover {
+    background-color: #241F32 !important;
+    color: #F4EFFA !important;
+}
+
+aside#adminSidebar a.active,
+#adminSidebar a.active,
+aside#adminSidebar a.bg-indigo-600\/20,
+aside#adminSidebar a[class*="bg-[#F0EBFA]"] {
+    background: #F0EBFA !important;
+    border-color: #E0D7F0 !important;
+    color: #087F8C !important;
+}
+
+html.dark aside#adminSidebar a.active,
+html.dark #adminSidebar a.active,
+html.dark aside#adminSidebar a[class*="dark:bg-[#2A233A]"] {
+    background: #2A233A !important;
+    border-color: #393248 !important;
+    color: #48D9E8 !important;
+}
+
+aside#adminSidebar a.active span,
+#adminSidebar a.active span {
+    color: #087F8C !important;
+}
+
+html.dark aside#adminSidebar a.active span,
+html.dark #adminSidebar a.active span {
+    color: #48D9E8 !important;
+}
+
+/* Admin floating top navbar */
+
+header.glass-panel {
+    background: #FFFFFF !important;
+    border: 1px solid #E0D7F0 !important;
+    box-shadow: var(--shadow-sm) !important;
+}
+
+/* Tailwind dark-background utility overrides for light mode only */
+
+html:not(.dark) [class*="bg-slate-900"],
+html:not(.dark) [class*="bg-slate-950"],
+html:not(.dark) [class*="bg-slate-800"] {
+    background-color: #FFFFFF !important;
+    border-color: #E0D7F0 !important;
+    color: #292337 !important;
+}
+
+/* Tailwind text utilities in light mode */
+
+html:not(.dark) .text-slate-400,
+html:not(.dark) .text-slate-500 {
+    color: #625B70 !important;
+}
+
+html:not(.dark) .text-slate-900,
+html:not(.dark) .text-slate-800 {
+    color: #292337 !important;
+}
+
+/* Readable text in cards for light mode */
+
+html:not(.dark) .glass-panel h1,
+html:not(.dark) .glass-panel h2,
+html:not(.dark) .glass-panel h3,
+html:not(.dark) .glass-card h1,
+html:not(.dark) .glass-card h2,
+html:not(.dark) .glass-card h3,
+html:not(.dark) .card-surface h1,
+html:not(.dark) .card-surface h2,
+html:not(.dark) .card-surface h3,
+html:not(.dark) .bento-glow-card h1,
+html:not(.dark) .bento-glow-card h2,
+html:not(.dark) .bento-glow-card h3 {
+    color: #292337 !important;
+}
+
+html:not(.dark) .glass-panel p,
+html:not(.dark) .glass-card p,
+html:not(.dark) .card-surface p,
+html:not(.dark) .bento-glow-card p {
+    color: #625B70 !important;
+}
+
+/* Modals & Dialogs (Light mode base) */
+
+.modal-box,
+#commandPalette > div,
+#nodesHealthModal > div,
+#drilldownModal > div {
+    background-color: #FFFFFF !important;
+    border: 1px solid #E0D7F0 !important;
+    box-shadow: 0 4px 16px rgba(139, 108, 207, 0.14) !important;
+    color: #292337 !important;
+    border-radius: 10px !important;
+}
+
+/* ==========================================================================
+   Subtle Corner Styling Enforcer (Modern Polished SaaS Aesthetic)
+   ========================================================================== */
+
+.glass-panel,
+.glass-card,
+.card-surface,
+.bento-glow-card,
+.workspace-canvas,
+.card-wrapper,
+.canvas-card,
+.calculator-card,
+.tool-card,
+.dir-tool-card,
+.workspace-card,
+.workspace-card-clean,
+.modal-box,
+.tv-dropdown-card,
+.stat-box,
+.result-card,
+.output-panel,
+.preview-panel,
+.swatch-box,
+.slider-row {
+    border-radius: 10px !important;
+}
+
+.tv-search-capsule,
+.filter-btn,
+.btn-primary,
+.btn-gradient,
+.button-primary,
+.btn-teal,
+.btn-secondary,
+.btn-outline,
+.btn-primary-cta,
+.btn-process,
+.btn-action-sm,
+.btn-copy-action,
+.btn-outline-glass,
+.btn-code-action,
+.btn-copy,
+.tv-btn-explore,
+.tv-theme-toggle,
+.custom-input,
+.date-picker-input,
+.form-input-glass,
+.form-textarea-glass,
+.form-select-glass,
+.url-input-field,
+.url-input-wrapper,
+.mode-tab-container,
+.mode-tab-btn,
+.tab-btn,
+input,
+select,
+textarea {
+    border-radius: 8px !important;
+}
+
+.bento-icon-glow {
+    border-radius: 8px !important;
+}
+
+.tv-cat-item,
+.cat-pill,
+.badge-teal,
+.badge-navy {
+    border-radius: 6px !important;
+}
+
+/* Universal Headings in Light Mode */
+html:not(.dark) h1,
+html:not(.dark) h2,
+html:not(.dark) h3,
+html:not(.dark) h4,
+html:not(.dark) h5,
+html:not(.dark) h6,
+html:not(.dark) .font-display,
+html:not(.dark) .font-outfit,
+html:not(.dark) .text-navy-heading {
+    color: #292337 !important;
+}
+
+/* Universal Text & Link Colors in Light Mode */
+html:not(.dark) body {
+    background: #F5F1FC;
+    background: linear-gradient(135deg, #EAE4F8 0%, #D8C9F3 35%, #DDF5F4 68%, #F5F1FC 100%) !important;
+    background-color: #F5F1FC !important;
+    background-attachment: fixed !important;
+    color: #292337 !important;
+}
+
+html:not(.dark) a:not(.btn-primary):not(.btn-gradient):not(.button-primary):not(.btn-teal):not(.tv-btn-explore):not(.active):not([class*="bg-"]):not([class*="text-white"]):not(.tv-brand) {
+    color: #087F8C;
+}
+
+html:not(.dark) a:not(.btn-primary):not(.btn-gradient):not(.button-primary):not(.btn-teal):not(.tv-btn-explore):not(.active):not([class*="bg-"]):not([class*="text-white"]):hover {
+    color: #066772;
+}
+
+/* ==========================================================================
+   Comprehensive Dark Mode System (Professional, High Contrast, Consistent)
+   ========================================================================== */
+
+html.dark {
+    background: #171522; /* fallback */
+    background: linear-gradient(135deg, #171522 0%, #211D30 40%, #302541 72%, #25253B 100%) !important;
+    background-color: #171522 !important;
+    background-attachment: fixed !important;
+    color-scheme: dark !important;
+}
+
+html.dark body {
+    background: #171522; /* fallback */
+    background: linear-gradient(135deg, #171522 0%, #211D30 40%, #302541 72%, #25253B 100%) !important;
+    background-color: #171522 !important;
+    background-attachment: fixed !important;
+    color: #F4EFFA !important;
+}
+
+html.dark .ambient-bg {
+    position: fixed !important;
+    inset: 0 !important;
+    top: 0 !important;
+    left: 0 !important;
+    right: 0 !important;
+    bottom: 0 !important;
+    pointer-events: none !important;
+    z-index: -1 !important;
+    background: #171522; /* fallback */
+    background: linear-gradient(135deg, #171522 0%, #211D30 40%, #302541 72%, #25253B 100%) !important;
+    background-color: #171522 !important;
+    background-attachment: fixed !important;
+}
+
+/* 1. Headings & Tool Names in Dark Mode (#F4EFFA High Contrast) */
+html.dark h1:not([class*="bg-white"]):not([class*="bg-slate"]):not([class*="bg-blue"]):not([class*="bg-indigo"]):not([class*="bg-emerald"]):not([class*="bg-amber"]),
+html.dark h2:not([class*="bg-white"]):not([class*="bg-slate"]):not([class*="bg-blue"]):not([class*="bg-indigo"]):not([class*="bg-emerald"]):not([class*="bg-amber"]),
+html.dark h3:not([class*="bg-white"]):not([class*="bg-slate"]):not([class*="bg-blue"]):not([class*="bg-indigo"]):not([class*="bg-emerald"]):not([class*="bg-amber"]),
+html.dark h4:not([class*="bg-white"]):not([class*="bg-slate"]):not([class*="bg-blue"]):not([class*="bg-indigo"]):not([class*="bg-emerald"]):not([class*="bg-amber"]),
+html.dark h5,
+html.dark h6,
+html.dark .font-display:not([class*="bg-white"]):not([class*="bg-slate"]):not([class*="bg-blue"]):not([class*="bg-indigo"]):not([class*="bg-emerald"]):not([class*="bg-amber"]),
+html.dark .font-outfit:not([class*="bg-white"]):not([class*="bg-slate"]):not([class*="bg-blue"]):not([class*="bg-indigo"]):not([class*="bg-emerald"]):not([class*="bg-amber"]),
+html.dark .text-navy-heading {
+    color: #F4EFFA !important;
+    -webkit-text-fill-color: #F4EFFA !important;
+}
+
+html.dark [class*="text-[#334155]"]:not([class*="bg-"]):not([class*="badge"]):not([class*="pill"]):not([class*="shelf-tool-count"]):not([class*="cat-menu-item"]),
+html.dark .text-slate-900:not([class*="bg-"]):not([class*="badge"]):not([class*="pill"]):not([class*="shelf-tool-count"]):not([class*="cat-menu-item"]),
+html.dark .text-slate-800:not([class*="bg-"]):not([class*="badge"]):not([class*="pill"]):not([class*="shelf-tool-count"]):not([class*="cat-menu-item"]),
+html.dark .text-gray-900:not([class*="bg-"]):not([class*="badge"]):not([class*="pill"]):not([class*="shelf-tool-count"]):not([class*="cat-menu-item"]),
+html.dark .text-gray-800:not([class*="bg-"]):not([class*="badge"]):not([class*="pill"]):not([class*="shelf-tool-count"]):not([class*="cat-menu-item"]) {
+    color: #F4EFFA !important;
+    -webkit-text-fill-color: #F4EFFA !important;
+}
+
+html.dark h1 span:not([class*="text-blue"]):not([class*="text-indigo"]):not([class*="text-[#2563EB]"]):not([class*="bg-"]):not([class*="badge"]):not([class*="shelf-tool-count"]):not([class*="bg-clip-text"]),
+html.dark h2 span:not([class*="text-blue"]):not([class*="text-indigo"]):not([class*="text-[#2563EB]"]):not([class*="bg-"]):not([class*="badge"]):not([class*="shelf-tool-count"]):not([class*="bg-clip-text"]) {
+    color: #F4EFFA !important;
+    -webkit-text-fill-color: #F4EFFA !important;
+}
+
+/* 2. Secondary Descriptions & Muted Text in Dark Mode (#C4BDD3) */
+html.dark p:not([class*="bg-"]):not([class*="badge"]):not([class*="pill"]):not([class*="shelf-tool-count"]),
+html.dark .text-secondary-label,
+html.dark [class*="text-[#475569]"]:not([class*="bg-"]):not([class*="badge"]):not([class*="pill"]):not([class*="shelf-tool-count"]),
+html.dark .text-slate-600:not([class*="bg-"]):not([class*="badge"]):not([class*="pill"]):not([class*="shelf-tool-count"]),
+html.dark .text-slate-500:not([class*="bg-"]):not([class*="badge"]):not([class*="pill"]):not([class*="shelf-tool-count"]),
+html.dark .text-slate-400:not([class*="bg-"]):not([class*="badge"]):not([class*="pill"]):not([class*="shelf-tool-count"]),
+html.dark .text-gray-600:not([class*="bg-"]):not([class*="badge"]):not([class*="pill"]):not([class*="shelf-tool-count"]),
+html.dark .text-gray-500:not([class*="bg-"]):not([class*="badge"]):not([class*="pill"]):not([class*="shelf-tool-count"]),
+html.dark .text-gray-400:not([class*="bg-"]):not([class*="badge"]):not([class*="pill"]):not([class*="shelf-tool-count"]) {
+    color: #C4BDD3 !important;
+}
+
+/* ==========================================================================
+   Contrast Enforcers: Theme-Consistent Badges, Labels & Backgrounds
+   Rule: Dark background = Light text; Light background = Dark text.
+   ========================================================================== */
+
+/* Light Mode: High-Contrast Dark Text on Light Badge/Surface Backgrounds */
+html:not(.dark) .bg-slate-100, html:not(.dark) [class*="bg-slate-100"]:not(.tv-hero-search-btn *),
+html:not(.dark) .bg-slate-200, html:not(.dark) [class*="bg-slate-200"],
+html:not(.dark) .bg-gray-100, html:not(.dark) [class*="bg-gray-100"],
+html:not(.dark) .bg-gray-200, html:not(.dark) [class*="bg-gray-200"] {
+    color: #292337 !important;
+    -webkit-text-fill-color: #292337 !important;
+}
+
+html:not(.dark) .bg-blue-100, html:not(.dark) [class*="bg-blue-100"],
+html:not(.dark) .bg-blue-50, html:not(.dark) [class*="bg-blue-50"],
+html:not(.dark) .bg-indigo-100, html:not(.dark) [class*="bg-indigo-100"],
+html:not(.dark) .bg-indigo-50, html:not(.dark) [class*="bg-indigo-50"] {
+    color: #087F8C !important;
+    -webkit-text-fill-color: #087F8C !important;
+}
+
+html:not(.dark) .bg-emerald-100, html:not(.dark) [class*="bg-emerald-100"],
+html:not(.dark) .bg-emerald-50, html:not(.dark) [class*="bg-emerald-50"] {
+    color: #047857 !important;
+    -webkit-text-fill-color: #047857 !important;
+}
+
+html:not(.dark) .bg-amber-100, html:not(.dark) [class*="bg-amber-100"],
+html:not(.dark) .bg-amber-50, html:not(.dark) [class*="bg-amber-50"],
+html:not(.dark) .bg-yellow-100, html:not(.dark) [class*="bg-yellow-100"] {
+    color: #B45309 !important;
+    -webkit-text-fill-color: #B45309 !important;
+}
+
+html:not(.dark) .bg-rose-100, html:not(.dark) [class*="bg-rose-100"],
+html:not(.dark) .bg-rose-50, html:not(.dark) [class*="bg-rose-50"] {
+    color: #BE123C !important;
+    -webkit-text-fill-color: #BE123C !important;
+}
+
+/* Dark Mode: High-Contrast Light Text & Midnight Plum Badges */
+html.dark .bg-slate-100, html.dark [class*="bg-slate-100"],
+html.dark .bg-slate-200, html.dark [class*="bg-slate-200"],
+html.dark .bg-gray-100, html.dark [class*="bg-gray-100"],
+html.dark .bg-gray-200, html.dark [class*="bg-gray-200"] {
+    background-color: #302840 !important;
+    border-color: #393248 !important;
+    color: #C4BDD3 !important;
+    -webkit-text-fill-color: #C4BDD3 !important;
+}
+
+html.dark .bg-blue-100, html.dark [class*="bg-blue-100"],
+html.dark .bg-blue-50, html.dark [class*="bg-blue-50"],
+html.dark .bg-indigo-100, html.dark [class*="bg-indigo-100"],
+html.dark .bg-indigo-50, html.dark [class*="bg-indigo-50"],
+html.dark .bg-cyan-100, html.dark [class*="bg-cyan-100"],
+html.dark .bg-cyan-50, html.dark [class*="bg-cyan-50"] {
+    background-color: #302840 !important;
+    border-color: #393248 !important;
+    color: #48D9E8 !important;
+    -webkit-text-fill-color: #48D9E8 !important;
+}
+
+html.dark .bg-emerald-100, html.dark [class*="bg-emerald-100"],
+html.dark .bg-emerald-50, html.dark [class*="bg-emerald-50"],
+html.dark .bg-green-100, html.dark [class*="bg-green-100"] {
+    background-color: #302840 !important;
+    border-color: #393248 !important;
+    color: #34D399 !important;
+    -webkit-text-fill-color: #34D399 !important;
+}
+
+html.dark .bg-amber-100, html.dark [class*="bg-amber-100"],
+html.dark .bg-amber-50, html.dark [class*="bg-amber-50"],
+html.dark .bg-yellow-100, html.dark [class*="bg-yellow-100"] {
+    background-color: #302840 !important;
+    border-color: #393248 !important;
+    color: #FBBF24 !important;
+    -webkit-text-fill-color: #FBBF24 !important;
+}
+
+html.dark .bg-rose-100, html.dark [class*="bg-rose-100"],
+html.dark .bg-rose-50, html.dark [class*="bg-rose-50"] {
+    background-color: #302840 !important;
+    border-color: #393248 !important;
+    color: #FB7185 !important;
+    -webkit-text-fill-color: #FB7185 !important;
+}
+
+html.dark .bg-purple-100, html.dark [class*="bg-purple-100"],
+html.dark .bg-purple-50, html.dark [class*="bg-purple-50"],
+html.dark .bg-violet-100, html.dark [class*="bg-violet-100"] {
+    background-color: #302840 !important;
+    border-color: #393248 !important;
+    color: #A78BFA !important;
+    -webkit-text-fill-color: #A78BFA !important;
+}
+
+/* Shelf tool count in dark mode */
+html.dark .shelf-tool-count {
+    background: #302840 !important;
+    border: 1px solid #393248 !important;
+    color: #48D9E8 !important;
+    -webkit-text-fill-color: #48D9E8 !important;
+}
+
+/* 3. Cards & Surfaces in Dark Mode (#211D30 surface, #393248 border) */
+html.dark .glass-panel,
+html.dark .glass-card,
+html.dark .card-surface,
+html.dark .bento-glow-card,
+html.dark .tool-card,
+html.dark .dir-tool-card,
+html.dark .workspace-canvas,
+html.dark .card-wrapper,
+html.dark .canvas-card,
+html.dark .calculator-card,
+html.dark .workspace-card,
+html.dark .workspace-card-clean,
+html.dark .modal-box,
+html.dark .stat-box,
+html.dark .result-card,
+html.dark .output-panel,
+html.dark .preview-panel,
+html.dark .faq-item,
+html.dark .swatch-box,
+html.dark .slider-row,
+html.dark #categoryDropdownMenu,
+html.dark #homeCategoryDropdownMenu,
+html.dark #commandPalette > div,
+html.dark #nodesHealthModal > div,
+html.dark #drilldownModal > div {
+    background-color: #211D30 !important;
+    background: #211D30 !important;
+    border: 1px solid #393248 !important;
+    color: #C4BDD3 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+    border-radius: 10px !important;
+}
+
+html.dark .glass-card:hover,
+html.dark .bento-glow-card:hover,
+html.dark .tool-card:hover,
+html.dark .dir-tool-card:hover,
+html.dark .card-wrapper:hover,
+html.dark .workspace-canvas:hover {
+    background-color: #302840 !important;
+    background: #302840 !important;
+    border-color: #48D9E8 !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), 0 0 16px rgba(167, 139, 250, 0.1) !important;
+    transform: translateY(-2px) !important;
+}
+
+/* 4. Tool Cards Specific Dark Mode Styling (Matched to Reference Image) */
+html.dark .bento-glow-card,
+html.dark .tool-card,
+html.dark .dir-tool-card,
+html.dark .tv-tool-card {
+    background-color: #211D30 !important;
+    background: #211D30 !important;
+    border: 1px solid #393248 !important;
+    border-radius: 16px !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+}
+
+html.dark .bento-glow-card:hover,
+html.dark .tool-card:hover,
+html.dark .dir-tool-card:hover,
+html.dark .tv-tool-card:hover {
+    background-color: #302840 !important;
+    background: #302840 !important;
+    border-color: #48D9E8 !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), 0 0 16px rgba(167, 139, 250, 0.1) !important;
+    transform: translateY(-2px) !important;
+}
+
+html.dark .bento-glow-card h3,
+html.dark .tool-card h3,
+html.dark .dir-tool-card h3,
+html.dark .tv-tool-card h3 {
+    color: #F4EFFA !important;
+    -webkit-text-fill-color: #F4EFFA !important;
+}
+
+html.dark .bento-glow-card:hover h3,
+html.dark .tool-card:hover h3,
+html.dark .dir-tool-card:hover h3,
+html.dark .tv-tool-card:hover h3 {
+    color: #48D9E8 !important;
+    -webkit-text-fill-color: #48D9E8 !important;
+}
+
+/* Category Subtitle in Dark Mode (#C4BDD3 Clean Unboxed Text) */
+html.dark .bento-glow-card p,
+html.dark .tool-card p,
+html.dark .dir-tool-card p,
+html.dark .tv-tool-card p {
+    display: block !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+    border-radius: 0 !important;
+    padding: 0 !important;
+    margin: 0.2rem 0 0 0 !important;
+    color: #C4BDD3 !important;
+    -webkit-text-fill-color: #C4BDD3 !important;
+    line-height: 1.4 !important;
+}
+
+html.dark .bento-glow-card:hover p,
+html.dark .tool-card:hover p,
+html.dark .dir-tool-card:hover p,
+html.dark .tv-tool-card:hover p {
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    outline: none !important;
+    color: #C4BDD3 !important;
+    -webkit-text-fill-color: #C4BDD3 !important;
+}
+
+/* Icon badge in dark mode (#302840 bg, #393248 border, #48D9E8 icon) */
+html.dark .bento-icon-glow {
+    border-radius: 12px !important;
+    background: #302840 !important;
+    border: 1.5px solid #393248 !important;
+    color: #48D9E8 !important;
+    box-shadow: none !important;
+}
+
+html.dark .bento-glow-card:hover .bento-icon-glow,
+html.dark .tool-card:hover .bento-icon-glow,
+html.dark .dir-tool-card:hover .bento-icon-glow,
+html.dark .tv-tool-card:hover .bento-icon-glow {
+    background: #393248 !important;
+    border-color: #48D9E8 !important;
+    color: #48D9E8 !important;
+    box-shadow: none !important;
+}
+
+/* Circular chevron button in dark mode */
+html.dark .bento-glow-card .w-7,
+html.dark .bento-glow-card .w-7.h-7,
+html.dark .tool-card .w-7,
+html.dark .tool-card .w-7.h-7,
+html.dark .dir-tool-card .w-7,
+html.dark .dir-tool-card .w-7.h-7,
+html.dark .dir-tool-card span.w-7,
+html.dark .tv-tool-card .w-7 {
+    border-radius: 9999px !important;
+    width: 2.1rem !important;
+    height: 2.1rem !important;
+    min-width: 2.1rem !important;
+    background: #302840 !important;
+    border: 1px solid #393248 !important;
+    color: #48D9E8 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+html.dark .bento-glow-card:hover .w-7,
+html.dark .bento-glow-card:hover .w-7.h-7,
+html.dark .tool-card:hover .w-7,
+html.dark .tool-card:hover .w-7.h-7,
+html.dark .dir-tool-card:hover .w-7,
+html.dark .dir-tool-card:hover .w-7.h-7,
+html.dark .dir-tool-card:hover span.w-7,
+html.dark .tv-tool-card:hover .w-7 {
+    background: #393248 !important;
+    border-color: #48D9E8 !important;
+    color: #48D9E8 !important;
+    transform: translateX(2px) !important;
+    box-shadow: none !important;
+}
+
+/* 5. Navigation & Header in Dark Mode */
+html.dark #mainNavbar {
+    background-color: rgba(23, 21, 34, 0.95) !important;
+    border-bottom: 1px solid #393248 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+}
+
+html.dark #mainNavbar .tv-brand-text {
+    color: #F4EFFA !important;
+}
+
+html.dark #mainNavbar .tv-nav-link {
+    color: #C4BDD3 !important;
+}
+
+html.dark #mainNavbar .tv-nav-link:hover {
+    color: #48D9E8 !important;
+}
+
+html.dark #mainNavbar .tv-btn-signin {
+    color: #C4BDD3 !important;
+}
+
+html.dark #mainNavbar .tv-btn-signin:hover {
+    color: #48D9E8 !important;
+}
+
+html.dark #mainNavbar .tv-dropdown-card {
+    background-color: #211D30 !important;
+    border: 1px solid #393248 !important;
+}
+
+html.dark #mainNavbar .tv-cat-item {
+    color: #F4EFFA !important;
+}
+
+html.dark #mainNavbar .tv-cat-item:hover {
+    background-color: #302840 !important;
+    color: #48D9E8 !important;
+}
+
+html.dark #mainNavbar .tv-theme-toggle {
+    background: #211D30 !important;
+    border: 1px solid #393248 !important;
+    color: #48D9E8 !important;
+}
+
+html.dark #mainNavbar .tv-theme-toggle:hover {
+    background: #302840 !important;
+    border-color: #48D9E8 !important;
+    color: #F4EFFA !important;
+}
+
+html.dark #tvMobileDrawer {
+    background-color: #211D30 !important;
+    border-bottom: 1px solid #393248 !important;
+}
+
+/* 6. Form Inputs & Search in Dark Mode */
+html.dark input[type="text"],
+html.dark input[type="search"],
+html.dark input[type="number"],
+html.dark input[type="email"],
+html.dark input[type="password"],
+html.dark input[type="url"],
+html.dark input[type="date"],
+html.dark select,
+html.dark textarea,
+html.dark .custom-input,
+html.dark .form-input-glass,
+html.dark .form-textarea-glass,
+html.dark .form-select-glass,
+html.dark .url-input-field,
+html.dark .url-input-wrapper,
+html.dark .tv-search-capsule {
+    background-color: #302541 !important;
+    border: 1px solid #393248 !important;
+    color: #F4EFFA !important;
+    border-radius: 8px !important;
+}
+
+html.dark input:focus,
+html.dark textarea:focus,
+html.dark select:focus,
+html.dark .tv-search-capsule:focus-within,
+html.dark .url-input-wrapper:focus-within {
+    border-color: #48D9E8 !important;
+    box-shadow: 0 0 0 3px rgba(72, 217, 232, 0.25) !important;
+}
+
+/* Hero Search & Category Nav in Dark Mode */
+html.dark .tv-hero-search-box {
+    background: #211D30 !important;
+    border: 1.5px solid #393248 !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.35) !important;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease !important;
+}
+
+html.dark .tv-hero-search-box:hover {
+    box-shadow: 0 10px 36px -4px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+    border-color: #4A4260 !important;
+}
+
+html.dark .tv-hero-search-box:focus-within {
+    transform: translateY(-1.5px) !important;
+    border-color: #48D9E8 !important;
+    box-shadow: 0 0 0 3.5px rgba(72, 217, 232, 0.22), 0 12px 40px -4px rgba(0, 0, 0, 0.5) !important;
+}
+
+html.dark .tv-hero-search-icon {
+    color: #48D9E8 !important;
+}
+
+html.dark #toolSearchInput.tv-hero-search-input,
+html.dark .tv-hero-search-box #toolSearchInput,
+html.dark .tv-hero-search-box input,
+html.dark .tv-hero-search-input {
+    color: #F4EFFA !important;
+    background: transparent !important;
+    background-color: transparent !important;
+    border: none !important;
+    outline: none !important;
+    box-shadow: none !important;
+}
+
+html.dark .tv-hero-search-input::placeholder,
+html.dark .tv-hero-search-box input::placeholder {
+    color: #C4BDD3 !important;
+    opacity: 0.9 !important;
+}
+
+html.dark .tv-hero-search-btn {
+    background: linear-gradient(135deg, #087F8C 0%, #066772 100%) !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(72, 217, 232, 0.35) !important;
+}
+
+html.dark .tv-hero-search-btn:hover {
+    background: linear-gradient(135deg, #8B6CCF 0%, #087F8C 100%) !important;
+    box-shadow: 0 6px 18px rgba(72, 217, 232, 0.45) !important;
+    transform: translateY(-2px) !important;
+}
+
+html.dark .tv-hero-cat-tab {
+    background: #211D30 !important;
+    border: 1px solid #393248 !important;
+    color: #C4BDD3 !important;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2) !important;
+}
+
+html.dark .tv-hero-cat-tab:hover {
+    background: #302840 !important;
+    border-color: #48D9E8 !important;
+    color: #F4EFFA !important;
+    box-shadow: 0 5px 18px rgba(0, 0, 0, 0.45) !important;
+    transform: translateY(-2px) !important;
+}
+
+html.dark .tv-hero-cat-icon {
+    color: #48D9E8 !important;
+}
+
+html.dark .tv-hero-cat-tab:hover .tv-hero-cat-icon {
+    color: #F4EFFA !important;
+    transform: scale(1.12) !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder {
+    color: #C4BDD3 !important;
+}
+
+/* Dropzone in dark mode */
+html.dark .dropzone-canvas {
+    background-color: rgba(33, 29, 48, 0.5) !important;
+    border: 2px dashed #393248 !important;
+    border-radius: 10px !important;
+}
+
+html.dark .dropzone-canvas:hover {
+    border-color: #48D9E8 !important;
+    background-color: rgba(48, 37, 65, 0.5) !important;
+}
+
+html.dark .drop-pill-tag {
+    background-color: #302840 !important;
+    border: 1px solid #393248 !important;
+    color: #C4BDD3 !important;
+}
+
+/* 7. Footer in Dark Mode */
+html.dark .tv-master-footer {
+    background-color: #171522 !important;
+    border-top: 1px solid #393248 !important;
+}
+
+html.dark .tv-master-footer .tv-footer-title,
+html.dark .tv-master-footer .tv-footer-brand {
+    color: #F4EFFA !important;
+}
+
+html.dark .tv-master-footer .tv-footer-text,
+html.dark .tv-master-footer .tv-footer-link {
+    color: #C4BDD3 !important;
+}
+
+html.dark .tv-master-footer .tv-footer-link:hover {
+    color: #48D9E8 !important;
+}
+
+html.dark .tv-master-footer .tv-footer-bottom {
+    border-top-color: #393248 !important;
+    color: #C4BDD3 !important;
+}
+
+/* 8. Links in Dark Mode (#48D9E8) */
+html.dark a:not(.btn-primary):not(.btn-gradient):not(.button-primary):not(.btn-teal):not(.tv-btn-explore):not(.active):not([class*="bg-"]):not([class*="text-white"]):not(.tv-brand):not(.tv-nav-link) {
+    color: #48D9E8;
+}
+
+html.dark a:not(.btn-primary):not(.btn-gradient):not(.button-primary):not(.btn-teal):not(.tv-btn-explore):not(.active):not([class*="bg-"]):not([class*="text-white"]):hover {
+    color: #6BE4F0;
+}
+
+/* 9. Mode tabs & Filter pills in Dark Mode */
+html.dark .mode-tab-container {
+    background: #302541 !important;
+    border: 1px solid #393248 !important;
+}
+
+html.dark .mode-tab-btn:not(.active),
+html.dark .tab-btn:not(.active) {
+    color: #C4BDD3 !important;
+}
+
+html.dark .filter-btn:not(.active) {
+    background: #211D30 !important;
+    border: 1px solid #393248 !important;
+    color: #C4BDD3 !important;
+}
+
+html.dark .filter-btn:not(.active):hover {
+    background: #302840 !important;
+    border-color: #48D9E8 !important;
+    color: #F4EFFA !important;
+}
+
+/* 10. Tables & Code in Dark Mode */
+html.dark table th {
+    background-color: #211D30 !important;
+    color: #F4EFFA !important;
+    border-bottom: 1px solid #393248 !important;
+}
+
+html.dark table td {
+    border-bottom: 1px solid #302840 !important;
+    color: #C4BDD3 !important;
+}
+
+html.dark table tr:hover td {
+    background-color: rgba(48, 37, 65, 0.35) !important;
+}
+
+html.dark pre,
+html.dark code {
+    background-color: #171522 !important;
+    border-color: #393248 !important;
+    color: #F4EFFA !important;
+}
+
+/* ==========================================================================
+   Homepage Full-Width Hero Background Image Banner Section
+   Directly BELOW the 64px fixed navbar, spanning 100% full viewport width
+   ========================================================================== */
+
+.tv-hero-section {
+    position: relative;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-top: 64px; /* Perfectly starts directly below the 64px fixed navbar */
+    border-top: none !important;
+    border-left: none !important;
+    border-right: none !important;
+    border-bottom: 1px solid #E0D7F0 !important;
+    border-radius: 0 !important;
+    overflow: hidden;
+    background-color: #F5F1FC;
+    background-image: url('/static/images/toolverse_hero_banner.jpg');
+    background-position: center center;
+    background-size: cover;
+    background-repeat: no-repeat;
+    box-shadow: 0 4px 20px rgba(139, 108, 207, 0.06);
+    padding: 0 !important;
+    margin-left: 0 !important;
+    margin-right: 0 !important;
+}
+
+.tv-hero-banner-bg {
+    position: absolute;
+    inset: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+}
+
+/* Hero Animations & Keyframes */
+@keyframes tvHeroFadeSlideUp {
+    0% {
+        opacity: 0;
+        transform: translateY(16px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes tvHeroFadeIn {
+    0% {
+        opacity: 0;
+    }
+    100% {
+        opacity: 1;
+    }
+}
+
+@keyframes tvHeroAmbientDrift {
+    0% {
+        transform: scale(1);
+    }
+    50% {
+        transform: scale(1.025);
+    }
+    100% {
+        transform: scale(1);
+    }
+}
+
+.tv-hero-banner-img {
+    width: 100%;
+    height: 100%;
+    min-width: 100%;
+    min-height: 100%;
+    object-fit: cover;
+    object-position: center;
+    display: block;
+    transform-origin: center center;
+    animation: tvHeroAmbientDrift 22s ease-in-out infinite;
+    will-change: transform;
+    transition: filter 0.25s ease;
+}
+
+/* Light Mode Only: Enhance brightness and color vibrancy */
+html:not(.dark) .tv-hero-banner-img {
+    filter: brightness(1.12) saturate(1.26) contrast(1.05) !important;
+}
+
+html.dark .tv-hero-banner-img {
+    filter: none !important;
+}
+
+.tv-hero-banner-overlay {
+    position: absolute;
+    inset: 0;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    width: 100%;
+    height: 100%;
+    animation: tvHeroFadeIn 1.2s ease-out both;
+    background: 
+        /* 1. Central Soft Plum & Lavender Scrim: enhances text contrast and definition */
+        radial-gradient(ellipse 75% 62% at 50% 38%, rgba(45, 34, 66, 0.38) 0%, rgba(81, 65, 111, 0.24) 40%, rgba(139, 108, 207, 0.12) 65%, transparent 88%),
+        /* 2. Professional Theme-Matching Gradient: Soft Plum -> Lavender -> Subtle Cyan Glow */
+        linear-gradient(135deg, rgba(81, 65, 111, 0.20) 0%, rgba(216, 201, 243, 0.15) 32%, rgba(8, 127, 140, 0.14) 72%, rgba(37, 184, 196, 0.16) 100%),
+        /* 3. Smooth bottom blend into canvas */
+        linear-gradient(to bottom, transparent 65%, rgba(245, 241, 252, 0.35) 100%);
+}
+
+/* Hero Section Staggered Entrance Animations */
+.tv-hero-section .inline-flex.rounded-full {
+    animation: tvHeroFadeSlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.05s both;
+    transition: transform 0.22s ease, box-shadow 0.22s ease, background-color 0.22s ease !important;
+}
+
+.tv-hero-section .inline-flex.rounded-full:hover {
+    transform: translateY(-1px) !important;
+    box-shadow: 0 4px 14px rgba(139, 108, 207, 0.22) !important;
+}
+
+/* Hero Section Heading & Description in Light Mode */
+html:not(.dark) .tv-hero-section h1,
+.tv-hero-section h1 {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    animation: tvHeroFadeSlideUp 0.70s cubic-bezier(0.16, 1, 0.3, 1) 0.16s both;
+    text-shadow: 
+        0 2px 4px rgba(23, 21, 34, 0.85),
+        0 4px 16px rgba(41, 35, 55, 0.70),
+        0 8px 30px rgba(81, 65, 111, 0.45) !important;
+}
+
+html:not(.dark) .tv-hero-section h1 span,
+.tv-hero-section h1 span {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    text-shadow: 
+        0 2px 4px rgba(23, 21, 34, 0.85),
+        0 4px 16px rgba(41, 35, 55, 0.70),
+        0 8px 30px rgba(81, 65, 111, 0.45) !important;
+}
+
+html:not(.dark) .tv-hero-section p,
+.tv-hero-section p {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    animation: tvHeroFadeSlideUp 0.70s cubic-bezier(0.16, 1, 0.3, 1) 0.28s both;
+    text-shadow: 
+        0 1px 3px rgba(23, 21, 34, 0.85),
+        0 3px 12px rgba(41, 35, 55, 0.70),
+        0 6px 24px rgba(81, 65, 111, 0.40) !important;
+}
+
+.tv-hero-section .tv-hero-search-wrapper {
+    animation: tvHeroFadeSlideUp 0.70s cubic-bezier(0.16, 1, 0.3, 1) 0.40s both;
+}
+
+.tv-hero-section .tv-hero-cat-nav {
+    animation: tvHeroFadeSlideUp 0.70s cubic-bezier(0.16, 1, 0.3, 1) 0.52s both;
+}
+
+/* Hero Search Bar and Interactive Controls in Light Mode */
+html:not(.dark) .tv-hero-section .tv-hero-search-box {
+    background: rgba(255, 255, 255, 0.97) !important;
+    backdrop-filter: blur(12px) !important;
+    -webkit-backdrop-filter: blur(12px) !important;
+    border: 1.5px solid #E0D7F0 !important;
+    box-shadow: 0 8px 32px -4px rgba(41, 35, 55, 0.16), 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease !important;
+}
+
+html:not(.dark) .tv-hero-section .tv-hero-search-box:hover {
+    box-shadow: 0 10px 36px -4px rgba(41, 35, 55, 0.20), 0 2px 8px rgba(0, 0, 0, 0.06) !important;
+    border-color: #C4BDD3 !important;
+}
+
+html:not(.dark) .tv-hero-section .tv-hero-search-box:focus-within {
+    transform: translateY(-1.5px) !important;
+    border-color: #25B8C4 !important;
+    box-shadow: 0 0 0 3.5px rgba(8, 127, 140, 0.22), 0 12px 40px -4px rgba(41, 35, 55, 0.24) !important;
+}
+
+html:not(.dark) .tv-hero-section .tv-hero-cat-tab {
+    background: rgba(255, 255, 255, 0.95) !important;
+    backdrop-filter: blur(8px) !important;
+    -webkit-backdrop-filter: blur(8px) !important;
+    border: 1px solid rgba(224, 215, 240, 0.9) !important;
+    box-shadow: 0 2px 8px rgba(41, 35, 55, 0.08), 0 1px 2px rgba(0, 0, 0, 0.04) !important;
+}
+
+html:not(.dark) .tv-hero-section .tv-hero-cat-tab:hover {
+    background: #FFFFFF !important;
+    border-color: #25B8C4 !important;
+    color: #087F8C !important;
+    box-shadow: 0 5px 16px rgba(139, 108, 207, 0.20), 0 2px 4px rgba(0, 0, 0, 0.04) !important;
+    transform: translateY(-2px) !important;
+}
+
+html.dark .tv-hero-section {
+    border-bottom: 1px solid #393248 !important;
+    background-color: #171522 !important;
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.45) !important;
+}
+
+html.dark .tv-hero-section .tv-hero-search-box {
+    transition: transform 0.25s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.25s ease, border-color 0.25s ease !important;
+}
+
+html.dark .tv-hero-section .tv-hero-search-box:hover {
+    box-shadow: 0 10px 36px -4px rgba(0, 0, 0, 0.5), 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+    border-color: #4A4260 !important;
+}
+
+html.dark .tv-hero-section .tv-hero-search-box:focus-within {
+    transform: translateY(-1.5px) !important;
+    border-color: #48D9E8 !important;
+    box-shadow: 0 0 0 3.5px rgba(72, 217, 232, 0.22), 0 12px 40px -4px rgba(0, 0, 0, 0.5) !important;
+}
+
+html.dark .tv-hero-banner-overlay {
+    background: 
+        radial-gradient(ellipse 65% 55% at 50% 36%, rgba(23, 21, 34, 0.65) 0%, rgba(23, 21, 34, 0.38) 55%, transparent 88%),
+        linear-gradient(135deg, rgba(23, 21, 34, 0.38) 0%, rgba(69, 51, 101, 0.24) 50%, rgba(23, 21, 34, 0.42) 100%) !important;
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+}
+
+/* Hero Section Reduced Motion Accessibility */
+@media (prefers-reduced-motion: reduce) {
+    .tv-hero-banner-img,
+    .tv-hero-banner-overlay,
+    .tv-hero-section .inline-flex.rounded-full,
+    .tv-hero-section h1,
+    .tv-hero-section p,
+    .tv-hero-section .tv-hero-search-wrapper,
+    .tv-hero-section .tv-hero-cat-nav,
+    .tv-hero-search-btn,
+    .tv-hero-search-btn .material-symbols-outlined,
+    .tv-hero-cat-tab,
+    .tv-hero-cat-icon,
+    .tv-hero-search-box {
+        animation: none !important;
+        transition: none !important;
+        transform: none !important;
+        opacity: 1 !important;
+    }
+}
+
+/* ==========================================================================
+   ToolVerse Support Banner ("Have More Questions?") Section
+   Midnight Plum + Electric Cyan theme with subtle plum-to-purple gradient,
+   restrained cyan accent, and theme-tailored interactive buttons.
+   ========================================================================== */
+
+.tv-support-section {
+    width: 100%;
+}
+
+.tv-support-card {
+    position: relative;
+    overflow: hidden;
+    border-radius: 20px;
+    padding: 2.5rem 3rem;
+    background: linear-gradient(135deg, #241E34 0%, #2D2542 55%, #182C36 100%);
+    border: 1px solid rgba(224, 215, 240, 0.22);
+    box-shadow: 0 10px 30px -5px rgba(23, 21, 34, 0.18), inset 0 1px 0 rgba(72, 217, 232, 0.15);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2rem;
+}
+
+@media (min-width: 768px) {
+    .tv-support-card {
+        flex-direction: row;
+        align-items: center;
+        gap: 2.5rem;
+    }
+}
+
+@media (max-width: 640px) {
+    .tv-support-card {
+        padding: 2rem 1.5rem;
+    }
+}
+
+.tv-support-content {
+    max-width: 38rem;
+    width: 100%;
+}
+
+.tv-support-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 9999px;
+    background: #087F8C;
+    border: 1px solid rgba(37, 184, 196, 0.4);
+    color: #FFFFFF;
+    font-size: 0.75rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    margin-bottom: 0.875rem;
+    box-shadow: 0 2px 8px rgba(8, 127, 140, 0.25);
+}
+
+.tv-support-badge .material-symbols-outlined {
+    font-size: 0.875rem;
+    line-height: 1;
+}
+
+.tv-support-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.875rem;
+    line-height: 1.2;
+    font-weight: 800;
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    letter-spacing: -0.025em;
+    margin: 0 0 0.75rem 0;
+}
+
+html:not(.dark) .tv-support-title,
+html:not(.dark) h2.tv-support-title {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+@media (min-width: 768px) {
+    .tv-support-title {
+        font-size: 2.25rem;
+    }
+}
+
+.tv-support-desc {
+    font-size: 0.9375rem;
+    line-height: 1.6;
+    color: #EAE4F8;
+    margin: 0;
+    font-weight: 400;
+}
+
+.tv-support-actions {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 1rem;
+    flex-shrink: 0;
+}
+
+@media (max-width: 640px) {
+    .tv-support-actions {
+        width: 100%;
+        flex-direction: column;
+        align-items: stretch;
+    }
+}
+
+/* Primary Button: Contact Support */
+.tv-support-btn-primary {
+    height: 46px;
+    padding: 0 1.5rem;
+    border-radius: 12px;
+    background: #087F8C;
+    color: #FFFFFF !important;
+    border: 1px solid #087F8C;
+    font-size: 0.875rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 4px 14px rgba(8, 127, 140, 0.25);
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    white-space: nowrap;
+}
+
+.tv-support-btn-primary:hover {
+    background: #066772 !important;
+    border-color: #066772 !important;
+    color: #FFFFFF !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(8, 127, 140, 0.35);
+}
+
+.tv-support-btn-primary:active {
+    transform: translateY(0);
+}
+
+.tv-support-btn-primary .material-symbols-outlined {
+    font-size: 1rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+}
+
+/* Secondary Button: Explore All Tools */
+.tv-support-btn-secondary {
+    height: 46px;
+    padding: 0 1.5rem;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.06);
+    color: #FFFFFF !important;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    font-size: 0.875rem;
+    font-weight: 700;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    text-decoration: none;
+    cursor: pointer;
+    transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+    white-space: nowrap;
+}
+
+.tv-support-btn-secondary:hover {
+    background: rgba(255, 255, 255, 0.15) !important;
+    border-color: #FFFFFF !important;
+    color: #FFFFFF !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.2);
+}
+
+.tv-support-btn-secondary:active {
+    transform: translateY(0);
+}
+
+.tv-support-btn-secondary .material-symbols-outlined {
+    font-size: 1rem;
+    line-height: 1;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: inherit;
+}
+
+@media (max-width: 640px) {
+    .tv-support-btn-primary,
+    .tv-support-btn-secondary {
+        width: 100%;
+        justify-content: center;
+    }
+}
+
+/* Support Banner — Dark Mode Enforcer */
+html.dark .tv-support-card {
+    background: linear-gradient(135deg, #211D30 0%, #2A243D 55%, #182C36 100%) !important;
+    border: 1px solid #393248 !important;
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(72, 217, 232, 0.12) !important;
+}
+
+html.dark .tv-support-badge {
+    background: #302840 !important;
+    border-color: #393248 !important;
+    color: #48D9E8 !important;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25) !important;
+}
+
+html.dark .tv-support-title,
+html.dark h2.tv-support-title {
+    color: #F4EFFA !important;
+    -webkit-text-fill-color: #F4EFFA !important;
+}
+
+html.dark .tv-support-desc {
+    color: #C4BDD3 !important;
+}
+
+html.dark .tv-support-btn-primary {
+    background: #48D9E8 !important;
+    color: #171522 !important;
+    border: 1px solid #48D9E8 !important;
+    box-shadow: 0 4px 14px rgba(72, 217, 232, 0.25) !important;
+}
+
+html.dark .tv-support-btn-primary:hover {
+    background: #36C2D1 !important;
+    border-color: #36C2D1 !important;
+    color: #171522 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 8px 22px rgba(72, 217, 232, 0.4) !important;
+}
+
+html.dark .tv-support-btn-primary .material-symbols-outlined {
+    color: #171522 !important;
+}
+
+html.dark .tv-support-btn-secondary {
+    background: rgba(48, 40, 64, 0.45) !important;
+    border: 1.5px solid #393248 !important;
+    color: #F4EFFA !important;
+}
+
+html.dark .tv-support-btn-secondary:hover {
+    background: #302840 !important;
+    border-color: #48D9E8 !important;
+    color: #48D9E8 !important;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.35) !important;
+}
+
+html.dark .tv-support-btn-secondary .material-symbols-outlined {
+    color: inherit !important;
+}
+
+/* ==========================================================================
+   Universal Platform-Wide Dark Mode Enforcer
+   Ensures consistent Dark Theme across ALL pages (Admin, Auth, User Dashboard,
+   Blog Detail, Categories, All Tools, Legal & all navbar destinations).
+   ========================================================================== */
+
+/* 1. Admin Workspace & Background */
+html.dark #adminMainContent {
+    background: transparent !important;
+}
+
+html.dark #adminSidebar,
+html.dark aside.glass-panel,
+html.dark aside#adminSidebar {
+    background-color: #211D30 !important;
+    border-color: #393248 !important;
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.45) !important;
+}
+
+html.dark header.glass-panel {
+    background-color: #211D30 !important;
+    border-color: #393248 !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3) !important;
+}
+
+/* 2. Admin & Shared Components: Tailwind dark: class overrides */
+html.dark .dark\:bg-slate-900,
+html.dark .dark\:bg-slate-900\/90,
+html.dark .dark\:bg-slate-900\/80,
+html.dark .dark\:bg-slate-900\/60,
+html.dark .dark\:bg-slate-950,
+html.dark .dark\:bg-slate-950\/80,
+html.dark .dark\:bg-slate-800,
+html.dark .dark\:bg-slate-800\/80,
+html.dark .dark\:bg-slate-800\/60,
+html.dark .dark\:bg-slate-800\/40,
+html.dark .bg-slate-900,
+html.dark .bg-slate-900\/90,
+html.dark .bg-slate-900\/80,
+html.dark .bg-slate-950,
+html.dark .bg-slate-800,
+html.dark [class*="dark:bg-slate-900"],
+html.dark [class*="dark:bg-slate-950"],
+html.dark [class*="dark:bg-slate-800"] {
+    background-color: #211D30 !important;
+}
+
+html.dark .dark\:border-slate-800,
+html.dark .dark\:border-slate-800\/80,
+html.dark .dark\:border-slate-800\/60,
+html.dark .dark\:border-slate-700,
+html.dark .dark\:border-slate-700\/80,
+html.dark .border-slate-800,
+html.dark .border-slate-700,
+html.dark [class*="dark:border-slate-800"],
+html.dark [class*="dark:border-slate-700"] {
+    border-color: #393248 !important;
+}
+
+/* 3. Admin & User Navigation Items in Dark Mode */
+html.dark #adminSidebar nav a,
+html.dark aside nav a {
+    color: #C4BDD3 !important;
+}
+
+html.dark #adminSidebar nav a:hover,
+html.dark aside nav a:hover {
+    background-color: #302840 !important;
+    color: #F4EFFA !important;
+}
+
+html.dark #adminSidebar a.bg-\[\#EAE4F8\],
+html.dark #adminSidebar a[class*="dark:bg-emerald-950"],
+html.dark #adminSidebar a.active,
+html.dark aside a.active {
+    background-color: #302840 !important;
+    border-color: #393248 !important;
+    color: #48D9E8 !important;
+}
+
+html.dark #adminSidebar a.bg-\[\#EAE4F8\] span.material-symbols-outlined,
+html.dark #adminSidebar a[class*="dark:bg-emerald-950"] span.material-symbols-outlined,
+html.dark #adminSidebar a.active span.material-symbols-outlined {
+    color: #48D9E8 !important;
+}
+
+html.dark .sidebar-badge {
+    background-color: #302840 !important;
+    border-color: #393248 !important;
+    color: #48D9E8 !important;
+}
+
+/* 4. Admin Search & Global Command Palette */
+html.dark #globalSearchInput,
+html.dark #commandPalette input,
+html.dark #paletteInput {
+    background-color: #302541 !important;
+    border: 1px solid #393248 !important;
+    color: #F4EFFA !important;
+}
+
+html.dark #globalSearchInput:focus,
+html.dark #paletteInput:focus {
+    border-color: #48D9E8 !important;
+    box-shadow: 0 0 0 3px rgba(72, 217, 232, 0.25) !important;
+}
+
+html.dark kbd {
+    background-color: #302840 !important;
+    border-color: #393248 !important;
+    color: #C4BDD3 !important;
+}
+
+/* 5. Filter Bars, Timeframe Buttons & Pills in Dark Mode */
+html.dark #timeframeFilterBar,
+html.dark .timeframe-filter-bar {
+    background-color: #302541 !important;
+    border-color: #393248 !important;
+}
+
+html.dark .timeframe-btn,
+html.dark .price-filter-pill,
+html.dark .cat-pill {
+    color: #C4BDD3 !important;
+}
+
+html.dark .timeframe-btn:hover,
+html.dark .price-filter-pill:hover,
+html.dark .cat-pill:hover {
+    color: #F4EFFA !important;
+    background-color: #302840 !important;
+}
+
+html.dark .timeframe-btn.bg-\[\#087F8C\],
+html.dark .timeframe-btn.bg-indigo-600,
+html.dark .timeframe-btn[class*="dark:bg-indigo-600"],
+html.dark .price-filter-pill.active,
+html.dark .cat-pill.active,
+html.dark .timeframe-btn.active {
+    background-color: #087F8C !important;
+    border-color: #087F8C !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 2px 8px rgba(72, 217, 232, 0.4) !important;
+}
+
+/* 6. Admin KPI Cards & Telemetry Grid */
+html.dark .glass-card {
+    background-color: #211D30 !important;
+    border: 1px solid #393248 !important;
+    color: #C4BDD3 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+}
+
+html.dark .glass-card:hover {
+    border-color: #48D9E8 !important;
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45) !important;
+}
+
+/* Icon Containers in Dark Mode (#302840 surface, #393248 border, #48D9E8 icon) */
+html.dark .glass-card .w-9.h-9,
+html.dark .glass-card .w-8.h-8,
+html.dark .glass-card .w-10.h-10,
+html.dark .dark\:bg-indigo-500\/10,
+html.dark .dark\:bg-purple-500\/10,
+html.dark .dark\:bg-emerald-500\/10,
+html.dark .dark\:bg-amber-500\/10,
+html.dark [class*="dark:bg-indigo-500"],
+html.dark [class*="dark:bg-purple-500"],
+html.dark [class*="dark:bg-emerald-500"],
+html.dark [class*="dark:bg-amber-500"] {
+    background-color: #302840 !important;
+    border-color: #393248 !important;
+    color: #48D9E8 !important;
+}
+
+html.dark .dark\:text-indigo-400,
+html.dark .dark\:text-purple-400,
+html.dark .dark\:text-indigo-300,
+html.dark .dark\:text-emerald-400,
+html.dark .dark\:text-amber-400 {
+    color: #48D9E8 !important;
+}
+
+/* KPI numbers and headings */
+html.dark #kpiTotalCalls,
+html.dark #kpiActiveTools,
+html.dark #kpiPaidRevenue,
+html.dark #gridNetRevenue,
+html.dark #gridPaidUsers {
+    color: #F4EFFA !important;
+}
+
+/* Financial sub-panels */
+html.dark .grid > .p-4.rounded-2xl {
+    background-color: #302541 !important;
+    border-color: #393248 !important;
+}
+
+/* 7. Auth Pages Single Card & Elements */
+html:not(.dark) .auth-card-single,
+html.light .auth-card-single {
+    background: #FFFFFF !important;
+    border: 1px solid #E0D7F0 !important;
+    box-shadow: 0 10px 30px -5px rgba(139, 108, 207, 0.08), 0 0 20px -5px rgba(0, 0, 0, 0.04) !important;
+    color: #292337 !important;
+}
+
+html:not(.dark) .auth-card-single h1,
+html:not(.dark) .auth-card-single h2,
+html:not(.dark) .auth-card-single h3,
+html.light .auth-card-single h1,
+html.light .auth-card-single h2,
+html.light .auth-card-single h3 {
+    color: #292337 !important;
+    -webkit-text-fill-color: #292337 !important;
+}
+
+html:not(.dark) .auth-card-single p,
+html.light .auth-card-single p,
+html:not(.dark) .auth-card-single .text-slate-500,
+html.light .auth-card-single .text-slate-500 {
+    color: #625B70 !important;
+}
+
+html:not(.dark) .auth-card-single label,
+html.light .auth-card-single label {
+    color: #292337 !important;
+    font-weight: 600 !important;
+}
+
+html:not(.dark) .auth-card-single a,
+html.light .auth-card-single a {
+    color: #087F8C !important;
+    text-decoration: none !important;
+    transition: color 0.15s ease !important;
+}
+
+html:not(.dark) .auth-card-single a:hover,
+html.light .auth-card-single a:hover {
+    color: #066772 !important;
+}
+
+html:not(.dark) .auth-input,
+html.light .auth-input {
+    background-color: #FFFFFF !important;
+    border: 1.5px solid #E0D7F0 !important;
+    color: #292337 !important;
+    -webkit-text-fill-color: #292337 !important;
+}
+
+html:not(.dark) .auth-input::placeholder,
+html.light .auth-input::placeholder,
+html:not(.dark) .auth-card-single input::placeholder,
+html.light .auth-card-single input::placeholder {
+    color: #625B70 !important;
+    opacity: 0.85 !important;
+}
+
+html:not(.dark) .auth-input:focus,
+html.light .auth-input:focus,
+html:not(.dark) .auth-card-single input:focus,
+html.light .auth-card-single input:focus {
+    background-color: #FFFFFF !important;
+    border-color: #087F8C !important;
+    box-shadow: 0 0 0 3.5px rgba(112, 148, 119, 0.22) !important;
+    outline: none !important;
+}
+
+html:not(.dark) .btn-auth-primary,
+html.light .btn-auth-primary,
+html:not(.dark) .auth-card-single button[type="submit"],
+html.light .auth-card-single button[type="submit"] {
+    background: #087F8C !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 14px rgba(8, 127, 140, 0.25) !important;
+    border: none !important;
+}
+
+html:not(.dark) .btn-auth-primary:hover,
+html.light .btn-auth-primary:hover,
+html:not(.dark) .auth-card-single button[type="submit"]:hover,
+html.light .auth-card-single button[type="submit"]:hover {
+    background: #066772 !important;
+    box-shadow: 0 6px 20px rgba(8, 127, 140, 0.35) !important;
+    color: #FFFFFF !important;
+}
+
+/* Dark Mode Authentication Card & Elements */
+html.dark .auth-card-single {
+    background: #211D30 !important;
+    border: 1px solid #393248 !important;
+    box-shadow: 0 25px 70px -15px rgba(0, 0, 0, 0.6) !important;
+    color: #C4BDD3 !important;
+}
+
+html.dark .auth-card-single h1,
+html.dark .auth-card-single h2,
+html.dark .auth-card-single h3,
+html.dark .auth-card-single .font-display {
+    color: #F4EFFA !important;
+    -webkit-text-fill-color: #F4EFFA !important;
+}
+
+html.dark .auth-card-single p,
+html.dark .auth-card-single .text-slate-500,
+html.dark .auth-card-single .text-slate-400 {
+    color: #C4BDD3 !important;
+}
+
+html.dark .auth-card-single label,
+html.dark .auth-card-single .text-slate-700,
+html.dark .auth-card-single .text-slate-300 {
+    color: #F4EFFA !important;
+    font-weight: 600 !important;
+}
+
+html.dark .auth-card-single a,
+html.dark .auth-card-single a.font-bold,
+html.dark .auth-card-single a[class*="text-indigo"],
+html.dark .auth-card-single a[class*="text-purple"] {
+    color: #48D9E8 !important;
+    text-decoration: none !important;
+}
+
+html.dark .auth-card-single a:hover,
+html.dark .auth-card-single a.font-bold:hover,
+html.dark .auth-card-single a[class*="text-indigo"]:hover,
+html.dark .auth-card-single a[class*="text-purple"]:hover {
+    color: #F4EFFA !important;
+}
+
+html.dark .auth-input {
+    background-color: #302541 !important;
+    border: 1.5px solid #393248 !important;
+    color: #F4EFFA !important;
+    -webkit-text-fill-color: #F4EFFA !important;
+}
+
+html.dark .auth-input::placeholder,
+html.dark .auth-card-single input::placeholder {
+    color: #C4BDD3 !important;
+    opacity: 0.9 !important;
+}
+
+html.dark .auth-input:focus,
+html.dark .auth-card-single input:focus {
+    background-color: #302541 !important;
+    border-color: #48D9E8 !important;
+    box-shadow: 0 0 0 3px rgba(72, 217, 232, 0.25) !important;
+    outline: none !important;
+}
+
+html.dark .auth-social-btn {
+    background: #211D30 !important;
+    border: 1px solid #393248 !important;
+    color: #F4EFFA !important;
+}
+
+html.dark .auth-social-btn:hover {
+    background: #302840 !important;
+    border-color: #48D9E8 !important;
+    color: #FFFFFF !important;
+}
+
+html.dark .btn-auth-primary,
+html.dark .auth-card-single button[type="submit"] {
+    background: #087F8C !important;
+    color: #FFFFFF !important;
+    box-shadow: 0 4px 16px rgba(72, 217, 232, 0.35) !important;
+    border: none !important;
+}
+
+html.dark .btn-auth-primary:hover,
+html.dark .auth-card-single button[type="submit"]:hover {
+    background: #066772 !important;
+    box-shadow: 0 6px 20px rgba(72, 217, 232, 0.35) !important;
+    color: #FFFFFF !important;
+}
+
+/* Icons inside auth inputs & headers */
+html.dark .auth-card-single .material-symbols-outlined {
+    color: #48D9E8 !important;
+}
+html.dark .auth-card-single .relative .material-symbols-outlined {
+    color: #C4BDD3 !important;
+}
+html.dark .auth-card-single button[type="submit"] .material-symbols-outlined {
+    color: #FFFFFF !important;
+}
+html:not(.dark) .auth-card-single .relative .material-symbols-outlined,
+html.light .auth-card-single .relative .material-symbols-outlined {
+    color: #625B70 !important;
+}
+html:not(.dark) .auth-card-single button[type="submit"] .material-symbols-outlined,
+html.light .auth-card-single button[type="submit"] .material-symbols-outlined {
+    color: #FFFFFF !important;
+}
+
+/* Explicit Override for ANY blue/indigo/purple text or bg inside auth cards */
+html.dark .auth-card-single [class*="text-indigo-"],
+html.dark .auth-card-single [class*="text-purple-"],
+html.dark .auth-card-single .dark\:text-indigo-400,
+html.dark .auth-card-single .dark\:text-indigo-300,
+html.dark .auth-card-single .dark\:text-purple-400 {
+    color: #48D9E8 !important;
+}
+
+html.dark .auth-card-single a:hover,
+html.dark .auth-card-single [class*="text-indigo-"]:hover,
+html.dark .auth-card-single [class*="text-purple-"]:hover {
+    color: #F4EFFA !important;
+}
+
+html:not(.dark) .auth-card-single [class*="text-indigo-"],
+html:not(.dark) .auth-card-single [class*="text-purple-"],
+html.light .auth-card-single [class*="text-indigo-"],
+html.light .auth-card-single [class*="text-purple-"] {
+    color: #087F8C !important;
+}
+
+html:not(.dark) .auth-card-single a:hover,
+html:not(.dark) .auth-card-single [class*="text-indigo-"]:hover,
+html:not(.dark) .auth-card-single [class*="text-purple-"]:hover {
+    color: #066772 !important;
+}
+
+/* Override any residual indigo or purple background gradients */
+.auth-card-single [class*="from-indigo-"],
+.auth-card-single [class*="from-purple-"] {
+    background: #087F8C !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+}
+.auth-card-single [class*="from-indigo-"]:hover,
+.auth-card-single [class*="from-purple-"]:hover {
+    background: #066772 !important;
+    background-image: none !important;
+    color: #FFFFFF !important;
+}
+
+/* Universal text selection styling in ToolVerse Forest Green */
+::selection {
+    background-color: #087F8C !important;
+    color: #FFFFFF !important;
+}
+::-moz-selection {
+    background-color: #087F8C !important;
+    color: #FFFFFF !important;
+}
+
+/* 8. User Dashboard Components */
+html.dark .user-profile-header,
+html.dark .user-avatar-box {
+    background: #087F8C !important;
+    color: #FFFFFF !important;
+}
+
+/* 9. Blog Detail Component Harmonization */
+html.dark .article-section-pill {
+    background: #211D30 !important;
+    border: 1px solid #393248 !important;
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+}
+
+html.dark .article-section-pill h2 {
+    color: #F4EFFA !important;
+}
+
+html.dark .article-code-card {
+    background-color: #171522 !important;
+    border: 1px solid #393248 !important;
+}
+
+html.dark .article-code-card .code-header {
+    background-color: #302541 !important;
+    border-bottom: 1px solid #393248 !important;
+    color: #C4BDD3 !important;
+}
+
+html.dark .article-code-card pre {
+    color: #E2E8F0 !important;
+}
+
+html.dark .article-code-card .copy-btn {
+    background-color: #302840 !important;
+    color: #48D9E8 !important;
+}
+
+html.dark .article-code-card .copy-btn:hover {
+    background-color: #087F8C !important;
+    color: #FFFFFF !important;
+}
+
+html.dark .feature-checklist .check-icon {
+    background-color: #302840 !important;
+    border-color: #393248 !important;
+    color: #48D9E8 !important;
+    box-shadow: none !important;
+}
+
+html.dark .bottom-cta-box {
+    background-color: #211D30 !important;
+    border: 1px solid #393248 !important;
+}
+
+html.dark .toc-pill-item {
+    background: #211D30 !important;
+    border: 1px solid #393248 !important;
+    color: #C4BDD3 !important;
+}
+
+html.dark .toc-pill-item:hover,
+html.dark .toc-pill-item.active {
+    background: #302840 !important;
+    border-color: #48D9E8 !important;
+    color: #F4EFFA !important;
+}
+
+html.dark .floating-action-pill {
+    background: rgba(33, 29, 48, 0.95) !important;
+    border: 1px solid #393248 !important;
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.5) !important;
+}
+
+/* 10. Secondary Action Buttons in Admin & Public */
+html.dark button.bg-slate-800,
+html.dark button.bg-slate-900,
+html.dark button[class*="dark:bg-slate-800"],
+html.dark a.bg-slate-800,
+html.dark a[class*="dark:bg-slate-800"] {
+    background-color: #211D30 !important;
+    border: 1px solid #393248 !important;
+    color: #F4EFFA !important;
+}
+
+html.dark button.bg-slate-800:hover,
+html.dark a.bg-slate-800:hover {
+    background-color: #302840 !important;
+    border-color: #48D9E8 !important;
+}
+
+/* ==========================================================================
+   Universal Icon Alignment, Spacing & Form Input Clearance (Tasks 1 & 3B)
+   ========================================================================== */
+
+/* 1. Vertically centered input icons */
+.relative > .material-symbols-outlined.absolute,
+.relative > span.material-symbols-outlined.absolute {
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    pointer-events: none !important;
+}
+
+/* 2. Guaranteed input text clearance for left icons */
+.auth-input,
+.relative > input.auth-input,
+.relative > input[type="text"].pl-10,
+.relative > input[type="text"].pl-11,
+.relative > input[type="text"].pl-12,
+.relative > input[type="email"].pl-10,
+.relative > input[type="email"].pl-11,
+.relative > input[type="email"].pl-12,
+.relative > input[type="password"].pl-10,
+.relative > input[type="password"].pl-11,
+.relative > input[type="password"].pl-12 {
+    padding-left: 2.85rem !important;
+}
+
+/* 3. Guaranteed input text clearance for right password toggle buttons */
+.relative > input[type="password"].pr-10,
+.relative > input[type="password"].pr-11,
+.relative > input[type="password"].pr-12,
+.relative > input.auth-input[type="password"] {
+    padding-right: 2.85rem !important;
+}
+
+/* 4. Password visibility toggle buttons centering and hit area */
+.relative > button.absolute {
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    width: 2rem !important;
+    height: 2rem !important;
+    padding: 0 !important;
+}
+.relative > button.absolute .material-symbols-outlined {
+    font-size: 1.25rem !important;
+    line-height: 1 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+}
+
+/* 5. Checkbox alignment with labels */
+input[type="checkbox"]#remember,
+input[type="checkbox"]#terms,
+input[type="checkbox"].cursor-pointer {
+    margin: 0 !important;
+    flex-shrink: 0 !important;
+    vertical-align: middle !important;
+}
+
+/* 6. Button icon alignment across all themes */
+.btn-auth-primary,
+.button-primary,
+.tv-hero-search-btn,
+.auth-social-btn,
+.home-cat-menu-item {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 0.5rem !important;
+}
+
+.btn-auth-primary .material-symbols-outlined,
+.button-primary .material-symbols-outlined,
+.tv-hero-search-btn .material-symbols-outlined,
+.auth-social-btn svg,
+.auth-social-btn .material-symbols-outlined {
+    flex-shrink: 0 !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    line-height: 1 !important;
+    vertical-align: middle !important;
+}
+
+/* ==========================================================================
+   Homepage Dark-Mode Text & Contrast Enforcer (Task 3A)
+   ========================================================================== */
+
+/* Universal Dark-Mode Headings & Contrast Enforcer */
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark h5,
+html.dark h6,
+html.dark .font-display,
+html.dark .font-outfit {
+    color: #F4EFFA !important;
+    -webkit-text-fill-color: #F4EFFA !important;
+}
+
+/* Hero Section in Dark Mode */
+html.dark .tv-hero-section h1,
+html.dark .tv-hero-section h1 span {
+    color: #F4EFFA !important;
+    -webkit-text-fill-color: #F4EFFA !important;
+    text-shadow: 0 2px 14px rgba(23, 21, 34, 0.85), 0 1px 3px rgba(0, 0, 0, 0.9) !important;
+}
+
+html.dark .tv-hero-section p {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+    text-shadow: 0 2px 12px rgba(23, 21, 34, 0.9), 0 1px 3px rgba(0, 0, 0, 0.85) !important;
+}
+
+/* Popular Tools Section on Home */
+html.dark #popular h2,
+html.dark #popular h2 span {
+    color: #F4EFFA !important;
+    -webkit-text-fill-color: #F4EFFA !important;
+}
+
+html.dark #popular p,
+html.dark #popular > div > div > p {
+    color: #C4BDD3 !important;
+}
+
+html.dark #popular > div {
+    border-bottom-color: #393248 !important;
+}
+
+/* Category Filter Dropdown on Home */
+html.dark #homeCategoryDropdownBtn {
+    background-color: #211D30 !important;
+    border-color: #393248 !important;
+    color: #F4EFFA !important;
+}
+html.dark #homeCategoryDropdownBtn:hover {
+    background-color: #302840 !important;
+    border-color: #48D9E8 !important;
+}
+
+html.dark #homeSelectedCatLabel {
+    color: #F4EFFA !important;
+}
+
+html.dark #homeSelectedCatIcon {
+    color: #48D9E8 !important;
+}
+
+html.dark #homeCatDropdownChevron {
+    color: #48D9E8 !important;
+}
+
+html.dark #homeCategoryDropdownMenu {
+    background-color: #211D30 !important;
+    border-color: #393248 !important;
+    box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5) !important;
+}
+
+html.dark #homeCategoryDropdownMenu > div:first-child {
+    border-bottom-color: #393248 !important;
+    color: #C4BDD3 !important;
+}
+
+html.dark .home-cat-menu-item {
+    color: #F4EFFA !important;
+}
+
+html.dark .home-cat-menu-item:hover {
+    background-color: #302840 !important;
+    color: #48D9E8 !important;
+}
+
+html.dark .home-cat-menu-item span.bg-slate-100 {
+    background-color: #302840 !important;
+    color: #48D9E8 !important;
+    border-color: #393248 !important;
+}
+
+/* Tool Cards Grid on Home */
+html.dark .tool-card,
+html.dark .bento-glow-card {
+    background-color: #211D30 !important;
+    border: 1px solid #393248 !important;
+}
+
+html.dark .tool-card:hover,
+html.dark .bento-glow-card:hover {
+    border-color: #48D9E8 !important;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.4) !important;
+}
+
+html.dark .tool-card h3 {
+    color: #F4EFFA !important;
+}
+
+html.dark .tool-card:hover h3 {
+    color: #48D9E8 !important;
+}
+
+html.dark .tool-card p {
+    color: #C4BDD3 !important;
+}
+
+html.dark .tool-card .bento-icon-glow {
+    background-color: #302840 !important;
+    border-color: #393248 !important;
+    color: #48D9E8 !important;
+}
+
+html.dark .tool-card:hover .bento-icon-glow {
+    background-color: #087F8C !important;
+    color: #FFFFFF !important;
+}
+
+html.dark .tool-card .w-7 {
+    background-color: #302840 !important;
+    border-color: #393248 !important;
+    color: #48D9E8 !important;
+}
+
+html.dark .tool-card:hover .w-7 {
+    background-color: #087F8C !important;
+    border-color: #087F8C !important;
+    color: #FFFFFF !important;
+}
+
+/* Glass Cards & Homepage Sections in Dark Mode */
+html.dark .glass-card {
+    background-color: #211D30 !important;
+    border-color: #393248 !important;
+    color: #F4EFFA !important;
+}
+
+html.dark .glass-card h2,
+html.dark .glass-card h3,
+html.dark .glass-card h4 {
+    color: #F4EFFA !important;
+    -webkit-text-fill-color: #F4EFFA !important;
+}
+
+html.dark .glass-card p {
+    color: #C4BDD3 !important;
+}
+
+html.dark .glass-card .border-\[\#E0D7F0\] {
+    border-color: #393248 !important;
+}
+
+/* Interactive WASM Sandbox & Console */
+html.dark #sandboxInput {
+    background-color: #302541 !important;
+    border-color: #393248 !important;
+    color: #F4EFFA !important;
+}
+
+html.dark #sandboxInput::placeholder {
+    color: #C4BDD3 !important;
+}
+
+html.dark .glass-card button[onclick^="processText"] {
+    background-color: #302541 !important;
+    border-color: #393248 !important;
+    color: #F4EFFA !important;
+}
+
+html.dark .glass-card button[onclick^="processText"]:hover {
+    background-color: #302840 !important;
+    border-color: #48D9E8 !important;
+    color: #48D9E8 !important;
+}
+
+html.dark .glass-card .bg-\[\#EAE4F8\] {
+    background-color: #302541 !important;
+    border-color: #393248 !important;
+}
+
+html.dark .glass-card .bg-\[\#F0EBFA\] {
+    background-color: #302840 !important;
+    border-color: #393248 !important;
+    color: #48D9E8 !important;
+}
+
+html.dark #metricWords,
+html.dark #metricChars,
+html.dark #metricReadTime {
+    color: #48D9E8 !important;
+}
+
+/* Category Hubs on Home */
+html.dark #categories h2,
+html.dark #categories h2 span {
+    color: #F4EFFA !important;
+    -webkit-text-fill-color: #F4EFFA !important;
+}
+
+html.dark #categories p {
+    color: #C4BDD3 !important;
+}
+
+/* FAQ Items on Home */
+html.dark .faq-item {
+    background-color: #211D30 !important;
+    border-color: #393248 !important;
+}
+
+html.dark .faq-item button {
+    color: #F4EFFA !important;
+}
+
+html.dark .faq-item button span.material-symbols-outlined {
+    color: #48D9E8 !important;
+}
+
+html.dark .faq-item .accordion-content {
+    color: #C4BDD3 !important;
+}
+
+html.dark .faq-item .accordion-content-inner {
+    border-top-color: #393248 !important;
+}
+
+/* Testimonials / Social Proof on Home */
+html.dark section.mb-20.max-w-6xl h2,
+html.dark section.mb-20.max-w-6xl h2 span {
+    color: #F4EFFA !important;
+}
+
+html.dark section.mb-20.max-w-6xl p {
+    color: #C4BDD3 !important;
+}
+
+/* Bottom CTA Box on Home */
+html.dark section.mb-20 .bg-\[\#292337\] {
+    background-color: #302541 !important;
+    border-color: #393248 !important;
+}
+
+
+
+/* ==========================================================================
+   Page Canvas Text Readability Enforcer (Teal + Lavender + Plum Palette)
+   ========================================================================== */
+
+/* Headings sitting directly on the page background canvas in Light Mode */
+html:not(.dark) main > section > div > h1:not(.glass-card *):not(.tool-card *):not(.auth-card-single *):not(.bento-glow-card *),
+html:not(.dark) main > section > div > h2:not(.glass-card *):not(.tool-card *):not(.auth-card-single *):not(.bento-glow-card *),
+html:not(.dark) main > section > h1:not(.glass-card *):not(.tool-card *):not(.auth-card-single *):not(.bento-glow-card *),
+html:not(.dark) main > section > h2:not(.glass-card *):not(.tool-card *):not(.auth-card-single *):not(.bento-glow-card *),
+html:not(.dark) #popular > div > div > h2,
+html:not(.dark) #popular > div > div > h2 span,
+html:not(.dark) #categories > div > h2,
+html:not(.dark) #categories > div > h2 span,
+html:not(.dark) section.mb-20.max-w-6xl > div.text-center > h2,
+html:not(.dark) section.mb-20.max-w-6xl > div.text-center > h2 span,
+html:not(.dark) section.mb-20.max-w-4xl > div.text-center > h2,
+html:not(.dark) section.mb-20.max-w-4xl > div.text-center > h2 span,
+html:not(.dark) .page-header h1,
+html:not(.dark) .page-header h2 {
+    color: #292337 !important;
+    -webkit-text-fill-color: #29233 !important;
+    text-shadow: none !important;
+}
+
+/* About Page CTA Banner Heading in Light Mode */
+html:not(.dark) section.bg-\[\#292337\] h2,
+html.light section.bg-\[\#292337\] h2,
+html:not(.dark) main > section.bg-\[\#292337\] > div > h2,
+html.light main > section.bg-\[\#292337\] > div > h2 {
+    color: #FFFFFF !important;
+    -webkit-text-fill-color: #FFFFFF !important;
+}
+
+/* Descriptions sitting directly on the page background canvas in Light Mode */
+html:not(.dark) main > section > div > p:not(.glass-card *):not(.tool-card *):not(.auth-card-single *):not(.bento-glow-card *),
+html:not(.dark) main > section > p:not(.glass-card *):not(.tool-card *):not(.auth-card-single *):not(.bento-glow-card *),
+html:not(.dark) #popular > div > div > p,
+html:not(.dark) #categories > div > p,
+html:not(.dark) section.mb-20.max-w-6xl > div.text-center > p,
+html:not(.dark) section.mb-20.max-w-4xl > div.text-center > p,
+html:not(.dark) .page-header p {
+    color: #625B70 !important;
+    text-shadow: none !important;
+}
+
+/* Ensure popular tools section divider is subtle in light mode */
+html:not(.dark) #popular > div.border-b {
+    border-bottom-color: #E0D7F0 !important;
+}
+
+/* Category dropdown trigger on home */
+html:not(.dark) #homeCategoryDropdownBtn {
+    background-color: #FFFFFF !important;
+    border-color: #E0D7F0 !important;
+    color: #292337 !important;
+}
+html:not(.dark) #homeSelectedCatLabel {
+    color: #292337 !important;
+}
+
+
+/* Dark-Mode Electric Cyan Button Text Contrast Enforcer */
+html.dark .btn-primary,
+html.dark .btn-gradient,
+html.dark .button-primary,
+html.dark .btn-teal,
+html.dark .btn-auth-primary,
+html.dark .tv-hero-search-btn,
+html.dark .tv-btn-explore,
+html.dark button.btn-gradient {
+    background: #48D9E8 !important;
+    color: #171522 !important;
+    font-weight: 700 !important;
+    border: none !important;
+    box-shadow: 0 4px 14px rgba(72, 217, 232, 0.3) !important;
+}
+
+html.dark .btn-primary:hover,
+html.dark .btn-gradient:hover,
+html.dark .button-primary:hover,
+html.dark .btn-teal:hover,
+html.dark .btn-auth-primary:hover,
+html.dark .tv-hero-search-btn:hover,
+html.dark .tv-btn-explore:hover,
+html.dark button.btn-gradient:hover {
+    background: #6BE4F0 !important;
+    color: #171522 !important;
+    box-shadow: 0 6px 20px rgba(72, 217, 232, 0.45) !important;
+    transform: translateY(-1px) !important;
+}
+
+html.dark .btn-primary *,
+html.dark .btn-gradient *,
+html.dark .button-primary *,
+html.dark .btn-teal *,
+html.dark .btn-auth-primary *,
+html.dark .tv-hero-search-btn *,
+html.dark .tv-btn-explore * {
+    color: #171522 !important;
+}
+
+html.dark #mainNavbar .tv-brand-icon {
+    background: #48D9E8 !important;
+    color: #171522 !important;
+}
+
+html.dark #mainNavbar .tv-brand-icon span {
+    color: #171522 !important;
+}
+
+/* Tool card hover lift & shadow refinements */
+.glass-card,
+.tool-card,
+.bento-glow-card,
+.dir-tool-card {
+    transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease !important;
+}
+
+.glass-card:hover,
+.tool-card:hover,
+.bento-glow-card:hover,
+.dir-tool-card:hover {
+    transform: translateY(-4px) !important;
+    border-color: #087F8C !important;
+    box-shadow: 0 10px 28px rgba(107, 78, 160, 0.14) !important;
+}
+
+/* ==========================================================================
+   UNIVERSAL MASTER DARK MODE READABILITY & HOVER SYSTEM
+   Theme: Midnight Plum + Electric Cyan + Lavender
+   Page: #171522 | Cards: #211D30 | Card Hover: #302840 | Borders: #393248
+   Headings: #F4EFFA | Text/Labels: #C4BDD3 | Accents/Links: #48D9E8
+   Rule: Dark background = Light text; Light background = Dark text.
+   ========================================================================== */
+
+/* 1. All Headings & Key Typography in Dark Mode */
+html.dark h1,
+html.dark h2,
+html.dark h3,
+html.dark h4,
+html.dark h5,
+html.dark h6,
+html.dark .font-display,
+html.dark .font-outfit,
+html.dark strong:not([class*="text-"]):not([class*="bg-"]):not(.btn-primary *):not(.btn-auth-primary *):not(.tv-hero-search-btn *),
+html.dark b:not([class*="text-"]):not([class*="bg-"]):not(.btn-primary *):not(.btn-auth-primary *):not(.tv-hero-search-btn *),
+html.dark dt,
+html.dark .dark\:text-white,
+html.dark .dark\:text-slate-100,
+html.dark .dark\:text-slate-200,
+html.dark .dark\:text-gray-100,
+html.dark .dark\:text-gray-200 {
+    color: #F4EFFA !important;
+    -webkit-text-fill-color: #F4EFFA !important;
+}
+
+/* 2. All Descriptions, Paragraphs, List Items & Form Labels in Dark Mode */
+html.dark p:not([class*="bg-"]):not([class*="badge"]):not([class*="pill"]):not([class*="shelf-tool-count"]):not(.btn-primary *):not(.btn-auth-primary *):not(.tv-hero-search-btn *),
+html.dark li:not([class*="bg-"]):not([class*="badge"]):not([class*="pill"]):not(.btn-primary *):not(.btn-auth-primary *):not(.tv-hero-search-btn *),
+html.dark dd,
+html.dark label,
+html.dark legend,
+html.dark .form-label,
+html.dark .input-label-text,
+html.dark .dark\:text-slate-400,
+html.dark .dark\:text-slate-500,
+html.dark .dark\:text-slate-300,
+html.dark .dark\:text-gray-400,
+html.dark .dark\:text-gray-500,
+html.dark .dark\:text-gray-300,
+html.dark [class*="text-[#625B70]"],
+html.dark [class*="text-[#475569]"],
+html.dark [class*="text-[#334155]"] {
+    color: #C4BDD3 !important;
+}
+
+/* 3. Primary Interactive Links in Dark Mode (#48D9E8 with #6BE4F0 hover) */
+html.dark a:not([class*="btn"]):not([class*="tv-btn"]):not([class*="tv-brand"]):not([class*="cat-pill"]):not([class*="timeframe-btn"]):not([class*="active"]):not([class*="bg-"]):not([class*="text-white"]):not(.tv-nav-link) {
+    color: #48D9E8 !important;
+}
+
+html.dark a:not([class*="btn"]):not([class*="tv-btn"]):not([class*="tv-brand"]):not([class*="cat-pill"]):not([class*="timeframe-btn"]):not([class*="active"]):not([class*="bg-"]):not([class*="text-white"]):not(.tv-nav-link):hover {
+    color: #6BE4F0 !important;
+}
+
+/* 4. Form Inputs, Selects, Textareas & Focus States */
+html.dark input:not([type="checkbox"]):not([type="radio"]):not([type="submit"]):not([type="button"]):not(.tv-hero-search-input),
+html.dark textarea,
+html.dark select,
+html.dark .form-input-glass,
+html.dark .form-textarea-glass,
+html.dark .form-select-glass,
+html.dark .auth-input {
+    background-color: #302541 !important;
+    border-color: #393248 !important;
+    color: #F4EFFA !important;
+}
+
+html.dark input::placeholder,
+html.dark textarea::placeholder,
+html.dark select::placeholder {
+    color: #C4BDD3 !important;
+    opacity: 0.85 !important;
+}
+
+html.dark input:focus,
+html.dark textarea:focus,
+html.dark select:focus,
+html.dark .auth-input:focus {
+    border-color: #48D9E8 !important;
+    box-shadow: 0 0 0 3px rgba(72, 217, 232, 0.25) !important;
+    outline: none !important;
+}
+
+/* 5. Admin & Public Tables Dark Mode High-Contrast Rules */
+html.dark table thead th {
+    background-color: #211D30 !important;
+    color: #F4EFFA !important;
+    border-bottom: 1px solid #393248 !important;
+}
+
+html.dark table tbody td {
+    border-bottom: 1px solid #302840 !important;
+    color: #C4BDD3 !important;
+}
+
+html.dark table tbody tr:hover td {
+    background-color: rgba(48, 40, 64, 0.45) !important;
+}
+
+html.dark table tbody td a:not([class*="btn"]):not([class*="bg-"]) {
+    color: #48D9E8 !important;
+}
+
+html.dark table tbody td a:not([class*="btn"]):not([class*="bg-"]):hover {
+    color: #6BE4F0 !important;
+}
+
+/* 6. Tool Cards & Panels Base + Hover System (Task 2) */
+html.dark .glass-card,
+html.dark .tool-card,
+html.dark .bento-glow-card,
+html.dark .dir-tool-card,
+html.dark .canvas-card,
+html.dark .workspace-canvas,
+html.dark .calculator-card,
+html.dark .card-wrapper {
+    background-color: #211D30 !important;
+    border-color: #393248 !important;
+    color: #F4EFFA !important;
+    transition: transform 250ms ease, box-shadow 250ms ease, border-color 250ms ease, background-color 250ms ease !important;
+}
+
+html.dark .glass-card:hover,
+html.dark .tool-card:hover,
+html.dark .bento-glow-card:hover,
+html.dark .dir-tool-card:hover,
+html.dark .canvas-card:hover,
+html.dark .workspace-canvas:hover,
+html.dark .calculator-card:hover,
+html.dark .card-wrapper:hover {
+    background-color: #302840 !important;
+    border-color: #48D9E8 !important;
+    box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4), 0 0 16px rgba(167, 139, 250, 0.1) !important;
+    transform: translateY(-4px) !important;
+}
+
+html.dark .tool-card:hover h3,
+html.dark .bento-glow-card:hover h3,
+html.dark .dir-tool-card:hover h3,
+html.dark .glass-card:hover h3 {
+    color: #48D9E8 !important;
+    -webkit-text-fill-color: #48D9E8 !important;
+}
+
+html.dark .tool-card:hover p,
+html.dark .bento-glow-card:hover p,
+html.dark .dir-tool-card:hover p,
+html.dark .glass-card:hover p {
+    color: #C4BDD3 !important;
+    -webkit-text-fill-color: #C4BDD3 !important;
+}
+
+/* Card Icons Base & Hover */
+html.dark .bento-icon-glow,
+html.dark [class*="bento-icon-glow"] {
+    background: #302840 !important;
+    border: 1.5px solid #393248 !important;
+    color: #48D9E8 !important;
+    box-shadow: none !important;
+}
+
+html.dark .tool-card:hover .bento-icon-glow,
+html.dark .bento-glow-card:hover .bento-icon-glow,
+html.dark .dir-tool-card:hover .bento-icon-glow,
+html.dark .glass-card:hover .bento-icon-glow {
+    background: #393248 !important;
+    border-color: #48D9E8 !important;
+    color: #48D9E8 !important;
+    box-shadow: none !important;
+}
+
+html.dark .tool-card:hover .w-7,
+html.dark .bento-glow-card:hover .w-7,
+html.dark .dir-tool-card:hover span.w-7 {
+    background: #393248 !important;
+    border-color: #48D9E8 !important;
+    color: #48D9E8 !important;
+    transform: translateX(2px) !important;
+    box-shadow: none !important;
+}
+
+/* 7. Light Mode Card Hover Polish (Soft Lavender/Teal Tint, No Plain White) */
+html:not(.dark) .glass-card:hover,
+html:not(.dark) .tool-card:hover,
+html:not(.dark) .bento-glow-card:hover,
+html:not(.dark) .dir-tool-card:hover {
+    border-color: #25B8C4 !important;
+    box-shadow: 0 10px 28px rgba(139, 108, 207, 0.14) !important;
+    transform: translateY(-4px) !important;
+}
+
+/* 8. Status & Notification Text Readability */
+html.dark .text-rose-600,
+html.dark .text-rose-700,
+html.dark .text-rose-500 {
+    color: #FB7185 !important;
+}
+
+html.dark .text-emerald-600,
+html.dark .text-emerald-700,
+html.dark .text-emerald-500 {
+    color: #34D399 !important;
+}
+
+html.dark .text-amber-600,
+html.dark .text-amber-700,
+html.dark .text-amber-500 {
+    color: #FBBF24 !important;
+}
+
+
+/* ==========================================================================
+   Pricing Page Dark Mode Text Contrast & Readability Enforcer
+   ========================================================================== */
+
+/* 1. Pro Card Glow (Tier 2 keeps white background in Dark Mode -> enforce dark text) */
+html.dark .pro-card-glow,
+html.dark .pricing-page .pro-card-glow {
+    background: #FFFFFF padding-box, linear-gradient(135deg, #087F8C, #25B8C4, #8B6CCF) border-box !important;
+}
+html.dark .pro-card-glow h3,
+html.dark .pricing-page .pro-card-glow h3 {
+    color: #292337 !important;
+    -webkit-text-fill-color: #292337 !important;
+}
+html.dark .pro-card-glow p,
+html.dark .pricing-page .pro-card-glow p {
+    color: #625B70 !important;
+    -webkit-text-fill-color: #625B70 !important;
+}
+html.dark .pro-card-glow #proPriceDisplay,
+html.dark .pro-card-glow .font-extrabold,
+html.dark .pricing-page .pro-card-glow #proPriceDisplay,
+html.dark .pricing-page .pro-card-glow .font-extrabold {
+    color: #292337 !important;
+    -webkit-text-fill-color: #292337 !important;
+}
+html.dark .pro-card-glow #proPeriodDisplay,
+html.dark .pricing-page .pro-card-glow #proPeriodDisplay {
+    color: #625B70 !important;
+    -webkit-text-fill-color: #625B70 !important;
+}
+html.dark .pro-card-glow .space-y-3,
+html.dark .pro-card-glow .space-y-3 div,
+html.dark .pro-card-glow .space-y-3 span:not(.material-symbols-outlined),
+html.dark .pricing-page .pro-card-glow .space-y-3,
+html.dark .pricing-page .pro-card-glow .space-y-3 div,
+html.dark .pricing-page .pro-card-glow .space-y-3 span:not(.material-symbols-outlined) {
+    color: #292337 !important;
+    -webkit-text-fill-color: #292337 !important;
+}
+html.dark .pro-card-glow .space-y-3 .material-symbols-outlined,
+html.dark .pricing-page .pro-card-glow .space-y-3 .material-symbols-outlined {
+    color: #087F8C !important;
+}
+html.dark .pro-card-glow .border-t,
+html.dark .pricing-page .pro-card-glow .border-t {
+    border-color: #E0D7F0 !important;
+}
+
+/* 2. Tier 1 (Free) & Tier 3 (Teams) Glass Cards in Dark Mode */
+html.dark .pricing-page .glass-card h3,
+html.dark main .glass-card h3 {
+    color: #F4EFFA !important;
+    -webkit-text-fill-color: #F4EFFA !important;
+}
+html.dark .pricing-page .glass-card p,
+html.dark main .glass-card p {
+    color: #C4BDD3 !important;
+    -webkit-text-fill-color: #C4BDD3 !important;
+}
+html.dark .pricing-page .glass-card .font-extrabold,
+html.dark .pricing-page .glass-card #teamPriceDisplay,
+html.dark main .glass-card .font-extrabold,
+html.dark main .glass-card #teamPriceDisplay {
+    color: #F4EFFA !important;
+    -webkit-text-fill-color: #F4EFFA !important;
+}
+html.dark .pricing-page .glass-card .flex.items-baseline > span:last-child,
+html.dark .pricing-page .glass-card #teamPeriodDisplay,
+html.dark main .glass-card .flex.items-baseline > span:last-child,
+html.dark main .glass-card #teamPeriodDisplay {
+    color: #C4BDD3 !important;
+    -webkit-text-fill-color: #C4BDD3 !important;
+}
+html.dark .pricing-page .glass-card .space-y-3,
+html.dark main .glass-card .space-y-3 {
+    border-color: #393248 !important;
+}
+html.dark .pricing-page .glass-card .space-y-3 div,
+html.dark .pricing-page .glass-card .space-y-3 span:not(.material-symbols-outlined),
+html.dark main .glass-card .space-y-3 div,
+html.dark main .glass-card .space-y-3 span:not(.material-symbols-outlined) {
+    color: #C4BDD3 !important;
+    -webkit-text-fill-color: #C4BDD3 !important;
+}
+html.dark .pricing-page .glass-card .space-y-3 .material-symbols-outlined,
+html.dark main .glass-card .space-y-3 .material-symbols-outlined {
+    color: #48D9E8 !important;
+}
+html.dark .pricing-page .glass-card a.border,
+html.dark main .glass-card a.border {
+    color: #F4EFFA !important;
+    border-color: #393248 !important;
+    background: transparent !important;
+}
+html.dark .pricing-page .glass-card a.border:hover,
+html.dark main .glass-card a.border:hover {
+    color: #48D9E8 !important;
+    border-color: #48D9E8 !important;
+    background: #302840 !important;
+}
+html.dark .pricing-page .glass-card .w-11,
+html.dark main .glass-card .w-11 {
+    background: #302840 !important;
+    color: #48D9E8 !important;
+}
+html.dark .pricing-page .glass-card span.rounded-full,
+html.dark main .glass-card span.rounded-full {
+    background: #302840 !important;
+    color: #A78BFA !important;
+    border: 1px solid #393248 !important;
+}
+
+/* 3. Billing Cycle Switcher Labels */
+html.dark #monthlyLabel,
+html.dark #annualLabel {
+    color: #C4BDD3 !important;
+}
+html.dark #monthlyLabel.font-bold,
+html.dark #annualLabel.font-bold {
+    color: #F4EFFA !important;
+}
+html.dark #annualLabel .rounded-full {
+    background: #302840 !important;
+    color: #48D9E8 !important;
+    border: 1px solid #393248 !important;
+}
+
+/* 4. Pricing Hero Text */
+html.dark .pricing-page h1,
+html.dark main h1 {
+    color: #F4EFFA !important;
+    -webkit-text-fill-color: #F4EFFA !important;
+}
+html.dark .pricing-page h1 span,
+html.dark main h1 span {
+    color: #48D9E8 !important;
+    -webkit-text-fill-color: #48D9E8 !important;
+}
+html.dark .pricing-page main > div > div:first-child p,
+html.dark main > div > div:first-child p {
+    color: #C4BDD3 !important;
+}
+
+/* 5. Tool-by-Tool Individual Pricing Catalog Grid */
+html.dark .pricing-page section.border-t,
+html.dark main section.border-t {
+    border-color: #393248 !important;
+}
+html.dark .pricing-page section h2,
+html.dark main section h2 {
+    color: #F4EFFA !important;
+    -webkit-text-fill-color: #F4EFFA !important;
+}
+html.dark .pricing-page section h2 span,
+html.dark main section h2 span {
+    color: #48D9E8 !important;
+    -webkit-text-fill-color: #48D9E8 !important;
+}
+html.dark .pricing-page section p,
+html.dark main section p {
+    color: #C4BDD3 !important;
+}
+html.dark .pricing-page section .inline-flex.rounded-full,
+html.dark main section .inline-flex.rounded-full {
+    background: #302840 !important;
+    border-color: #393248 !important;
+    color: #A78BFA !important;
+}
+
+/* Tool Catalog Filter Tabs */
+html.dark .pub-price-tab:not(.active) {
+    background: #211D30 !important;
+    border-color: #393248 !important;
+    color: #C4BDD3 !important;
+}
+html.dark .pub-price-tab:not(.active):hover {
+    background: #302840 !important;
+    border-color: #48D9E8 !important;
+    color: #48D9E8 !important;
+}
+html.dark .pub-price-tab.active {
+    background: #087F8C !important;
+    color: #FFFFFF !important;
+    border-color: transparent !important;
+}
+
+/* Individual Tool Cards */
+html.dark .tool-pricing-card {
+    background: #211D30 !important;
+    border-color: #393248 !important;
+}
+html.dark .tool-pricing-card:hover {
+    border-color: #48D9E8 !important;
+    background: #262038 !important;
+}
+html.dark .tool-pricing-card .w-10 {
+    background: #302840 !important;
+    color: #48D9E8 !important;
+}
+html.dark .tool-pricing-card h4 {
+    color: #F4EFFA !important;
+    -webkit-text-fill-color: #F4EFFA !important;
+}
+html.dark .tool-pricing-card:hover h4 {
+    color: #48D9E8 !important;
+    -webkit-text-fill-color: #48D9E8 !important;
+}
+html.dark .tool-pricing-card .font-mono {
+    color: #C4BDD3 !important;
+}
+html.dark .tool-pricing-card .font-extrabold {
+    color: #F4EFFA !important;
+    -webkit-text-fill-color: #F4EFFA !important;
+}
+html.dark .tool-pricing-card .border-y {
+    border-color: #393248 !important;
+}
+html.dark .tool-pricing-card span.rounded-full {
+    border-color: #393248 !important;
+    background: #302840 !important;
+    color: #48D9E8 !important;
+}
+html.dark .tool-pricing-card p {
+    color: #C4BDD3 !important;
+}
+html.dark .tool-pricing-card .space-y-1,
+html.dark .tool-pricing-card .space-y-1 span {
+    color: #C4BDD3 !important;
+}
+html.dark .tool-pricing-card .space-y-1 .material-symbols-outlined {
+    color: #48D9E8 !important;
+}
+html.dark .tool-pricing-card a[href^="/tool/"] {
+    background: #302840 !important;
+    border: 1px solid #393248 !important;
+    color: #F4EFFA !important;
+}
+html.dark .tool-pricing-card a[href^="/tool/"]:hover {
+    background: #087F8C !important;
+    border-color: #48D9E8 !important;
+    color: #FFFFFF !important;
+}
+
+/* 6. FAQ Section Cards */
+html.dark .pricing-page section.max-w-4xl .bg-white,
+html.dark main section.max-w-4xl .bg-white {
+    background-color: #211D30 !important;
+    border-color: #393248 !important;
+}
+html.dark .pricing-page section.max-w-4xl h4,
+html.dark main section.max-w-4xl h4 {
+    color: #F4EFFA !important;
+    -webkit-text-fill-color: #F4EFFA !important;
+}
+html.dark .pricing-page section.max-w-4xl p,
+html.dark main section.max-w-4xl p {
+    color: #C4BDD3 !important;
+}
+
+/* ==========================================================================
+   All Tools Page Search Bar & Category Dropdown Styling
+   ========================================================================== */
+#categoryDropdownBtn {
+    background-color: #F0EBFA;
+    border: 1px solid #E0D7F0;
+    color: #292337;
+    border-radius: 9px;
+    transition: all 0.2s ease;
+}
+#categoryDropdownBtn:hover {
+    background-color: #EAE4F8;
+    border-color: #087F8C;
+    color: #087F8C;
+}
+#categoryDropdownMenu {
+    border-radius: 14px;
+    border: 1px solid #E0D7F0;
+    box-shadow: 0 16px 36px -4px rgba(139, 108, 207, 0.16), 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+html.dark #categoryDropdownBtn {
+    background-color: #302840 !important;
+    border-color: #393248 !important;
+    color: #F4EFFA !important;
+}
+html.dark #categoryDropdownBtn:hover {
+    background-color: #393248 !important;
+    border-color: #48D9E8 !important;
+    color: #48D9E8 !important;
+}
+html.dark #catDropdownChevron {
+    color: #C4BDD3 !important;
+}
+html.dark #categoryDropdownBtn:hover #catDropdownChevron {
+    color: #48D9E8 !important;
+}
+html.dark #categoryDropdownMenu {
+    background-color: #211D30 !important;
+    border-color: #393248 !important;
+    box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5) !important;
+}
+html.dark .cat-menu-item.active,
+html.dark .cat-menu-item[class*="bg-\[\#EAE4F8\]"] {
+    background-color: #302840 !important;
+    color: #48D9E8 !important;
+}
+html.dark .cat-menu-item span.font-mono {
+    background-color: #302840 !important;
+    color: #48D9E8 !important;
+    border-color: #393248 !important;
+}
+
+/* Accessibility: Respect prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+        transform: none !important;
+    }
+}
+
+/* ==========================================================================
+   Micro-Screen Global Responsive Breakpoint (<= 380px)
+   Prevents horizontal overflow, text crowding, and modal clipping at 320px-380px
+   ========================================================================== */
+@media (max-width: 380px) {
+    html, body {
+        overflow-x: hidden !important;
+        max-width: 100vw !important;
+    }
+
+    /* Enforce word wrapping on headings and display typography */
+    h1, h2, h3, h4, h5, h6,
+    .font-display, .font-outfit {
+        word-break: break-word !important;
+        overflow-wrap: break-word !important;
+    }
+
+    /* Modal dialogs containment on micro screens */
+    .modal-dialog,
+    .modal-content,
+    [role="dialog"] > div {
+        max-width: calc(100vw - 16px) !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+
+    /* Ensure search input text fits cleanly on micro screens */
+    .tv-hero-search-input {
+        font-size: 0.8rem !important;
+        padding: 0.3rem 0.1rem !important;
+    }
+}
+
+
+
+/* ==========================================================================
+   NexGen Simple Content Typography & Collapsible Styling
+   Clean, readable, text-first article presentation matching NexGen reference
+   ========================================================================== */
+.nexgen-prose {
+    font-family: 'Inter', sans-serif;
+    color: #374151;
+    line-height: 1.85;
+}
+
+html.dark .nexgen-prose {
+    color: #C4BDD3 !important;
+}
+
+.nexgen-prose h2 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: #111827;
+    margin-top: 2rem;
+    margin-bottom: 0.75rem;
+    letter-spacing: -0.015em;
+    line-height: 1.3;
+}
+
+html.dark .nexgen-prose h2 {
+    color: #F4EFFA !important;
+}
+
+.nexgen-prose h3 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: #111827;
+    margin-top: 1.5rem;
+    margin-bottom: 0.5rem;
+    line-height: 1.35;
+}
+
+html.dark .nexgen-prose h3 {
+    color: #F4EFFA !important;
+}
+
+.nexgen-prose p {
+    font-size: 1rem;
+    line-height: 1.85;
+    margin-bottom: 1.25rem;
+    color: #374151;
+}
+
+html.dark .nexgen-prose p {
+    color: #C4BDD3 !important;
+}
+
+.nexgen-prose ul,
+.nexgen-prose ol {
+    margin: 1.25rem 0;
+    padding-left: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+}
+
+.nexgen-prose ul {
+    list-style-type: disc;
+}
+
+.nexgen-prose ol {
+    list-style-type: decimal;
+}
+
+.nexgen-prose li {
+    font-size: 0.975rem;
+    line-height: 1.75;
+    color: #374151;
+}
+
+html.dark .nexgen-prose li {
+    color: #C4BDD3 !important;
+}
+
+.nexgen-prose blockquote {
+    margin: 1.5rem 0;
+    padding: 0.75rem 1.25rem;
+    border-left: 3px solid #087F8C;
+    background: #F5F1FC;
+    border-radius: 0 0.75rem 0.75rem 0;
+    font-style: italic;
+    color: #292337;
+}
+
+html.dark .nexgen-prose blockquote {
+    background: #302541 !important;
+    border-left-color: #25B8C4 !important;
+    color: #F4EFFA !important;
+}
+
+.nexgen-prose strong {
+    font-weight: 700;
+    color: #111827;
+}
+
+html.dark .nexgen-prose strong {
+    color: #F4EFFA !important;
+}
+
+.nexgen-prose a {
+    color: #087F8C;
+    text-decoration: underline;
+    font-weight: 500;
+}
+
+html.dark .nexgen-prose a {
+    color: #48D9E8 !important;
+}
+
+/* NexGen Pill Toggle Button */
+.nexgen-pill-btn {
+    transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.nexgen-pill-btn:hover {
+    transform: translateY(-1px);
+    box-shadow: 0 4px 12px rgba(8, 127, 140, 0.15);
+}
+
+.nexgen-content-box {
+    transition: max-height 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+
+/* ==========================================================================
+   ToolVerse User Dashboard — Light Mode Theme Enforcer
+   Target: /user-dashboard & customer workspace
+   Palette:
+   - Page background: #F4F7FA
+   - Card and panel backgrounds: #FFFFFF
+   - Primary headings: #172B4D
+   - Primary buttons & active elements: #087F8C
+   - Body text: #334155
+   - Secondary text: #475569
+   - Borders and dividers: #DCE4EC
+   - Subtle hover background: #E6F5F4
+   ========================================================================== */
+body.ud-light-mode,
+html:not(.dark) body.ud-light-mode,
+html.light body.ud-light-mode {
+    background-color: #F4F7FA !important;
+    background: #F4F7FA !important;
+    color: #334155 !important;
+}
+
+html.light .ud-page-bg {
+    background-color: #F4F7FA !important;
+}
+
+html.light .ud-card-bg,
+html.light .glass-card {
+    background-color: #FFFFFF !important;
+    border-color: #DCE4EC !important;
+}
+
+html.light .ud-heading,
+html.light h1:not([class*="bg-"]),
+html.light h2:not([class*="bg-"]),
+html.light h3:not([class*="bg-"]) {
+    color: #172B4D !important;
+}
+
+html.light .ud-text-body {
+    color: #334155 !important;
+}
+
+html.light .ud-text-secondary {
+    color: #475569 !important;
+}
+
+html.light .ud-border {
+    border-color: #DCE4EC !important;
+}
+
+html.light .ud-hover:hover {
+    background-color: #E6F5F4 !important;
+}
+
+html.light .ud-btn-primary {
+    background-color: #087F8C !important;
+    color: #FFFFFF !important;
+}
+
+html.light .ud-btn-primary:hover {
+    background-color: #066772 !important;
+}

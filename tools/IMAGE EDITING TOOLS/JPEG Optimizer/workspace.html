@@ -1,0 +1,193 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="/tool/jpeg-optimizer/style.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-6">
+<main class="main-container">
+<!-- BLOCK 2: TOOL HERO HEADER -->
+
+<!-- BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS -->
+<section class="card-wrapper">
+  <!-- WORKSPACE CARD HEADING -->
+  <div class="tool-workspace-header">
+    <div class="tool-workspace-title">
+      <div class="tool-workspace-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 14h6m0 0v6m0-6L3 21m17-7h-6m0 0v6m0-6l7 7M4 10h6m0 0V4m0 6L3 3m17 7h-6m0 0V4m0 6l7-7"/></svg>
+      </div>
+      <span>JPEG Image Optimizer</span>
+    </div>
+    <div class="tool-workspace-pill">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Ready</span>
+    </div>
+  </div>
+
+<!-- INPUT PANEL: DROPZONE -->
+<div class="dropzone-canvas" id="dropzone">
+<input accept="image/jpeg,image/jpg,.jpeg,.jpg" hidden="" id="fileInput" type="file"/>
+<div class="drop-cloud-icon">☁️</div>
+<h3 class="drop-title-text">Drag &amp; Drop your JPEG image here to optimize</h3>
+<p class="drop-sub-text">or click to browse files from your computer (JPG, JPEG)</p>
+<div class="drop-pill-row">
+<span class="drop-pill-tag">🖼️ JPG / JPEG Format</span>
+<span class="drop-pill-tag">⚖️ Max 5MB</span>
+<span class="drop-pill-tag sample" id="samplePill">🚀 Try Sample Image</span>
+</div>
+</div>
+<!-- ACTION TRIGGER BAR -->
+<div class="cta-wrapper">
+<button class="btn-primary-cta" id="processBtn">
+<span>Optimize JPEG Now</span>
+<span class="hidden" id="spinner">⏳</span>
+</button>
+</div>
+<!-- OUTPUT PANEL -->
+<div class="result-card hidden" id="resultCard">
+<div class="result-header-row">
+<h3 class="result-title">Optimized JPEG Output Result</h3>
+<div class="result-actions">
+<a class="btn-action-sm success" download="optimized.jpg" href="#" id="downloadBtn">Download Optimized JPEG</a>
+</div>
+</div>
+<div class="stats-grid">
+<div class="stat-box">
+<span class="stat-label">Original Size</span>
+<span class="stat-val" id="origSizeText">0 KB</span>
+</div>
+<div class="stat-box">
+<span class="stat-label">Optimized Size</span>
+<span class="stat-val" id="optimizedSizeText">0 KB</span>
+</div>
+<div class="stat-box">
+<span class="stat-label">Space Saved</span>
+<span class="stat-val" id="savingsText">0%</span>
+</div>
+</div>
+<div class="result-preview-box">
+<img alt="Optimized JPEG Preview" id="convertedImg" src=""/>
+</div>
+</div>
+</section>
+<!-- BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION -->
+<section class="seo-section">
+<div class="section-tag">SIMPLE WORKFLOW</div>
+<h2 class="section-h2">How to Optimize JPEG Images in 3 Simple Steps</h2>
+<p class="section-sub">Shrink JPEG file sizes without compromising picture quality in seconds.</p>
+<div class="steps-row">
+<div class="step-card-box">
+<div class="step-card-icon">📁</div>
+<span class="step-card-num">01</span>
+<h3 class="step-card-title">Upload JPEG Photo</h3>
+<p class="step-card-desc">Drag and drop your JPEG photo into the interactive workspace canvas above.</p>
+</div>
+<div class="step-card-box">
+<div class="step-card-icon">🚀</div>
+<span class="step-card-num">02</span>
+<h3 class="step-card-title">Smart Python Optimization</h3>
+<p class="step-card-desc">Our Python engine strips EXIF tags, applies Huffman table optimization, and encodes progressive scans.</p>
+</div>
+<div class="step-card-box">
+<div class="step-card-icon">📥</div>
+<span class="step-card-num">03</span>
+<h3 class="step-card-title">Download Optimized File</h3>
+<p class="step-card-desc">Instantly download your lightweight JPEG ready for ultra-fast website loading.</p>
+</div>
+</div>
+<div style="margin-top: 4rem;">
+<div class="section-tag">ENGINE FEATURES</div>
+<h2 class="section-h2">Key Features &amp; Benefits of JPEG Optimizer</h2>
+<p class="section-sub">Designed for web performance engineers, SEO specialists, and webmasters.</p>
+<div class="features-2x2">
+<div class="feature-box">
+<div class="feature-icon-sq">🚀</div>
+<div class="feature-info">
+<h4>Progressive JPEG Encoding</h4>
+<p>Renders low-resolution preview scans first for superior web user experience on slow mobile networks.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">⚡</div>
+<div class="feature-info">
+<h4>EXIF Metadata Stripping</h4>
+<p>Removes unneeded camera details, location data, and thumbnails to save up to 40% byte size.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">🔒</div>
+<div class="feature-info">
+<h4>100% Privacy Guarantee</h4>
+<p>Your photos are processed securely in memory and never stored permanently on cloud servers.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">💻</div>
+<div class="feature-info">
+<h4>High Fidelity Visual Retention</h4>
+<p>Retains 100% sharp visual edges, color accuracy, and details while dramatically shrinking KB size.</p>
+</div>
+</div>
+</div>
+</div>
+<div style="margin-top: 4rem;">
+<div class="section-tag">GOT QUESTIONS?</div>
+<h2 class="section-h2">Frequently Asked Questions</h2>
+<p class="section-sub">Everything you need to know about optimizing JPEG images.</p>
+<div class="faq-accordion-list">
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">What is JPEG Optimization? <span>+</span></div>
+<div class="faq-card-ans hidden">JPEG optimization compresses the underlying quantization tables and removes invisible metadata without degrading visible image quality.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">How much file size can I save? <span>+</span></div>
+<div class="faq-card-ans hidden">Most standard JPEG images from digital cameras or stock photos see 30% to 70% reduction in file size!</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Is this JPEG Optimizer free to use? <span>+</span></div>
+<div class="faq-card-ans hidden">Yes, it is 100% free with unlimited photo optimizations and zero registration required.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Is my privacy protected? <span>+</span></div>
+<div class="faq-card-ans hidden">Yes! Images are processed in memory and immediately discarded. No files are uploaded or stored permanently.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- BLOCK 5: RELATED TOOLS CAROUSEL & FOOTER -->
+<section class="carousel-section">
+<div class="carousel-header-row">
+<h3 class="carousel-title">Related Compression Tools</h3>
+<a class="carousel-link" href="#">View All 136 Tools →</a>
+</div>
+<div class="carousel-cards-grid">
+<a class="mini-tool-card" href="/tool/compress-image-to-1mb">
+<span class="mini-tool-tag">Compress</span>
+<h4 class="mini-tool-title">Compress Image To 1MB</h4>
+<p class="mini-tool-desc">Compress photos down to under 1MB.</p>
+</a>
+<a class="mini-tool-card" href="/tool/compress-image-to-50kb">
+<span class="mini-tool-tag">Compress</span>
+<h4 class="mini-tool-title">Compress Image To 50KB</h4>
+<p class="mini-tool-desc">Compress photos down to under 50KB.</p>
+</a>
+<a class="mini-tool-card" href="/tool/convert-to-jpg">
+<span class="mini-tool-tag">Format</span>
+<h4 class="mini-tool-title">Convert To JPG</h4>
+<p class="mini-tool-desc">Convert any image format to standard JPG.</p>
+</a>
+<a class="mini-tool-card" href="/tool/crop-image">
+<span class="mini-tool-tag">Edit</span>
+<h4 class="mini-tool-title">Crop Image</h4>
+<p class="mini-tool-desc">Crop photos with custom selection handles.</p>
+</a>
+</div>
+</section>
+</main>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/jpeg-optimizer/app.js"></script><script src="/tool/jpeg-optimizer/script.js"></script>
+{% endblock %}

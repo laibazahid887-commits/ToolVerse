@@ -1,0 +1,75 @@
+<!-- Interactive WASM Calculators Interactive Widgets Sandbox -->
+<section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+
+    <!-- Age Calculator Widget -->
+    <div class="glass-card rounded-3xl p-6 sm:p-8 border border-indigo-200 bg-white/95 shadow-xl flex flex-col justify-between">
+        <div>
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-lg">calendar_month</span>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-slate-900">Age Calculator Widget</h3>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 font-bold text-[10px] uppercase">Popular</span>
+            </div>
+
+            <div class="space-y-4">
+                <div>
+                    <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Enter Date of Birth</label>
+                    <input id="dobInput" onchange="calculateAge()" type="date" value="1990-08-15" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all">
+                </div>
+
+                <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100 flex items-center justify-between">
+                    <div>
+                        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Calculated Age</div>
+                        <div id="ageYears" class="text-3xl font-extrabold text-indigo-700">35 Years</div>
+                    </div>
+                    <div class="text-right">
+                        <div id="ageMonths" class="text-xs font-semibold text-slate-600">8 Months</div>
+                        <div id="ageDays" class="text-xs font-semibold text-slate-600">12 Days</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hours Calculator Widget -->
+    <div class="glass-card rounded-3xl p-6 sm:p-8 border border-emerald-200 bg-white/95 shadow-xl flex flex-col justify-between">
+        <div>
+            <div class="flex items-center justify-between mb-4">
+                <div class="flex items-center gap-2">
+                    <div class="w-8 h-8 rounded-lg bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-lg">schedule</span>
+                    </div>
+                    <h3 class="font-display text-lg font-bold text-slate-900">Work Hours Calculator</h3>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[10px] uppercase">Work Shift</span>
+            </div>
+
+            <div class="space-y-4">
+                <div class="grid grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Shift Start Time</label>
+                        <input id="timeStart" onchange="calculateShiftHours()" type="time" value="09:00" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all">
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1.5">Shift End Time</label>
+                        <input id="timeEnd" onchange="calculateShiftHours()" type="time" value="17:30" class="w-full px-3 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-semibold text-slate-800 focus:outline-none focus:ring-2 focus:ring-emerald-500/20 focus:border-emerald-500 transition-all">
+                    </div>
+                </div>
+
+                <div class="p-4 rounded-2xl bg-emerald-50/70 border border-emerald-100 flex items-center justify-between">
+                    <div>
+                        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Total Duration</div>
+                        <div id="totalShiftDuration" class="text-3xl font-extrabold text-emerald-700">8h 30m</div>
+                    </div>
+                    <div class="text-right text-xs text-slate-500">
+                        <span>Standard 8h + 30m Overtime</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+</section>

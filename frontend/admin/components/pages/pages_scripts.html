@@ -1,0 +1,191 @@
+<!-- CMS Pages Interactive JavaScript & AJAX Handlers -->
+<script>
+    // 1. Search & Filter Redirection
+    function filterPages() {
+        const search = document.getElementById("pagesSearchInput")?.value.trim() || "";
+        const status = document.getElementById("pagesStatusFilter")?.value || "all";
+
+        let targetUrl = `/admin/pages?status=${encodeURIComponent(status)}`;
+        if (search) {
+            targetUrl += `&search=${encodeURIComponent(search)}`;
+        }
+        window.location.href = targetUrl;
+    }
+
+    function clearPagesSearch() {
+        const searchInput = document.getElementById("pagesSearchInput");
+        if (searchInput) searchInput.value = "";
+        filterPages();
+    }
+
+    // 2. Toggle Status (Published vs Draft)
+    async function togglePageStatus(pageId) {
+        try {
+            const res = await fetch(`/admin/api/pages/${pageId}/toggle-status`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" }
+            });
+            const data = await res.json();
+            if (data.success) {
+                showPagesToast(data.message || "Page status updated!", "success");
+                setTimeout(() => window.location.reload(), 450);
+            } else {
+                showPagesToast(data.error || "Failed to toggle status.", "error");
+            }
+        } catch (err) {
+            showPagesToast("Network error updating status.", "error");
+        }
+    }
+
+    // 3. Quick Edit Modal Handlers
+    function openQuickEditModal(page) {
+        if (!page) return;
+        const modal = document.getElementById("quickEditPageModal");
+        if (!modal) return;
+
+        document.getElementById("quickEditPageId").value = page.id;
+        document.getElementById("quickModalPageName").textContent = `Quick Edit: ${page.name}`;
+        document.getElementById("quickEditName").value = page.name || "";
+        document.getElementById("quickEditStatus").value = page.status || "Published";
+        
+        const titleInput = document.getElementById("quickEditTitle");
+        titleInput.value = page.title || "";
+        document.getElementById("quickTitleCount").textContent = titleInput.value.length;
+
+        const descInput = document.getElementById("quickEditMetaDesc");
+        descInput.value = page.meta_description || "";
+        document.getElementById("quickDescCount").textContent = descInput.value.length;
+
+        document.getElementById("quickEditHeroHeading").value = page.hero_heading || "";
+        document.getElementById("quickEditCtaText").value = page.cta_text || "";
+
+        const builderLink = document.getElementById("quickEditFullBuilderLink");
+        if (builderLink) {
+            builderLink.href = `/admin/page-builder?page=${encodeURIComponent(page.id)}`;
+        }
+
+        modal.classList.remove("hidden");
+        setTimeout(() => {
+            modal.classList.remove("opacity-0");
+            modal.querySelector(".glass-panel")?.classList.remove("scale-95");
+        }, 10);
+    }
+
+    function closeQuickEditModal() {
+        const modal = document.getElementById("quickEditPageModal");
+        if (!modal) return;
+        modal.classList.add("opacity-0");
+        modal.querySelector(".glass-panel")?.classList.add("scale-95");
+        setTimeout(() => {
+            modal.classList.add("hidden");
+        }, 200);
+    }
+
+    async function handleQuickPageSave(e) {
+        e.preventDefault();
+        const pageId = document.getElementById("quickEditPageId")?.value;
+        if (!pageId) return;
+
+        const payload = {
+            name: document.getElementById("quickEditName")?.value.trim(),
+            status: document.getElementById("quickEditStatus")?.value,
+            title: document.getElementById("quickEditTitle")?.value.trim(),
+            meta_description: document.getElementById("quickEditMetaDesc")?.value.trim(),
+            hero_heading: document.getElementById("quickEditHeroHeading")?.value.trim(),
+            cta_text: document.getElementById("quickEditCtaText")?.value.trim()
+        };
+
+        try {
+            const res = await fetch(`/admin/api/pages/${pageId}/quick-update`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (data.success) {
+                showPagesToast("Page settings saved successfully!", "success");
+                closeQuickEditModal();
+                setTimeout(() => window.location.reload(), 500);
+            } else {
+                showPagesToast(data.error || "Save failed.", "error");
+            }
+        } catch (err) {
+            showPagesToast("Network error saving page.", "error");
+        }
+    }
+
+    // 4. Create New Page Handlers
+    function openCreatePageModal() {
+        const modal = document.getElementById("createPageModal");
+        if (!modal) return;
+        modal.classList.remove("hidden");
+        setTimeout(() => {
+            modal.classList.remove("opacity-0");
+            modal.querySelector(".glass-panel")?.classList.remove("scale-95");
+        }, 10);
+    }
+
+    function closeCreatePageModal() {
+        const modal = document.getElementById("createPageModal");
+        if (!modal) return;
+        modal.classList.add("opacity-0");
+        modal.querySelector(".glass-panel")?.classList.add("scale-95");
+        setTimeout(() => {
+            modal.classList.add("hidden");
+            document.getElementById("createPageForm")?.reset();
+        }, 200);
+    }
+
+    async function handleCreatePageSubmit(e) {
+        e.preventDefault();
+        const payload = {
+            name: document.getElementById("newPageName")?.value.trim(),
+            slug: document.getElementById("newPageSlug")?.value.trim(),
+            title: document.getElementById("newPageTitle")?.value.trim(),
+            meta_description: document.getElementById("newPageMetaDesc")?.value.trim(),
+            status: document.getElementById("newPageStatus")?.value || "Published"
+        };
+
+        try {
+            const res = await fetch("/admin/api/pages/create", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+            if (data.success) {
+                showPagesToast(data.message || "Page created successfully!", "success");
+                closeCreatePageModal();
+                setTimeout(() => window.location.reload(), 500);
+            } else {
+                showPagesToast(data.error || "Creation failed.", "error");
+            }
+        } catch (err) {
+            showPagesToast("Network error creating page.", "error");
+        }
+    }
+
+    // 5. Toast Notification
+    function showPagesToast(message, type = "success") {
+        const toast = document.createElement("div");
+        toast.className = `fixed bottom-6 right-6 z-50 px-4 py-3 rounded-2xl text-xs font-mono font-bold shadow-2xl flex items-center gap-2 transition-all transform translate-y-4 opacity-0 ${
+            type === "success" 
+                ? "bg-emerald-950/90 text-emerald-300 border border-emerald-500/40" 
+                : "bg-rose-950/90 text-rose-300 border border-rose-500/40"
+        }`;
+        toast.innerHTML = `
+            <span class="material-symbols-outlined text-base">${type === 'success' ? 'check_circle' : 'error'}</span>
+            <span>${message}</span>
+        `;
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+            toast.classList.remove("translate-y-4", "opacity-0");
+        }, 10);
+
+        setTimeout(() => {
+            toast.classList.add("translate-y-4", "opacity-0");
+            setTimeout(() => toast.remove(), 300);
+        }, 3000);
+    }
+</script>

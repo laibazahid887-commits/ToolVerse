@@ -1,0 +1,540 @@
+<!-- Media Library Interactive JavaScript & AJAX Handlers -->
+<script>
+    let selectedMediaIds = new Set();
+    let queuedUploadFiles = [];
+
+    // Initialize View Mode on Load
+    document.addEventListener("DOMContentLoaded", function() {
+        const savedMode = localStorage.getItem("media_view_mode") || "grid";
+        setMediaViewMode(savedMode);
+    });
+
+    // ==========================================
+    // 1. VIEW MODE SWITCHER (GRID / LIST)
+    // ==========================================
+    function setMediaViewMode(mode) {
+        const gridView = document.getElementById("mediaGridView");
+        const listView = document.getElementById("mediaListView");
+        const gridBtn = document.getElementById("viewGridBtn");
+        const listBtn = document.getElementById("viewListBtn");
+
+        if (!gridView || !listView) return;
+
+        if (mode === "list") {
+            gridView.classList.add("hidden");
+            listView.classList.remove("hidden");
+            
+            listBtn.className = "px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all flex items-center gap-1 bg-indigo-600 text-white shadow-sm";
+            gridBtn.className = "px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all flex items-center gap-1 text-slate-400 hover:text-white hover:bg-slate-800/60";
+            localStorage.setItem("media_view_mode", "list");
+        } else {
+            listView.classList.add("hidden");
+            gridView.classList.remove("hidden");
+            
+            gridBtn.className = "px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all flex items-center gap-1 bg-indigo-600 text-white shadow-sm";
+            listBtn.className = "px-2.5 py-1.5 rounded-lg text-xs font-mono font-semibold transition-all flex items-center gap-1 text-slate-400 hover:text-white hover:bg-slate-800/60";
+            localStorage.setItem("media_view_mode", "grid");
+        }
+    }
+
+    // ==========================================
+    // 2. SEARCH & FILTER REDIRECTION
+    // ==========================================
+    function filterMedia() {
+        const search = document.getElementById("mediaSearchInput")?.value.trim() || "";
+        const type = document.getElementById("mediaTypeFilter")?.value || "all";
+        const sort = document.getElementById("mediaSortFilter")?.value || "newest";
+        const urlParams = new URLSearchParams(window.location.search);
+        const folder = urlParams.get("folder") || "all";
+
+        let targetUrl = `/admin/media?type=${encodeURIComponent(type)}&sort=${encodeURIComponent(sort)}&folder=${encodeURIComponent(folder)}`;
+        if (search) {
+            targetUrl += `&search=${encodeURIComponent(search)}`;
+        }
+        window.location.href = targetUrl;
+    }
+
+    function clearMediaSearch() {
+        const searchInput = document.getElementById("mediaSearchInput");
+        if (searchInput) searchInput.value = "";
+        filterMedia();
+    }
+
+    // ==========================================
+    // 3. MULTI-SELECTION & BATCH ACTIONS
+    // ==========================================
+    function handleMediaItemSelect(checkbox) {
+        const id = parseInt(checkbox.value);
+        if (checkbox.checked) {
+            selectedMediaIds.add(id);
+        } else {
+            selectedMediaIds.delete(id);
+        }
+        syncCheckboxes();
+        updateBulkDeleteButton();
+    }
+
+    function toggleSelectAllMedia(masterCheckbox) {
+        const allBoxes = document.querySelectorAll(".media-select-checkbox");
+        allBoxes.forEach(box => {
+            box.checked = masterCheckbox.checked;
+            const id = parseInt(box.value);
+            if (masterCheckbox.checked) {
+                selectedMediaIds.add(id);
+            } else {
+                selectedMediaIds.delete(id);
+            }
+        });
+        updateBulkDeleteButton();
+    }
+
+    function syncCheckboxes() {
+        const allBoxes = document.querySelectorAll(".media-select-checkbox");
+        allBoxes.forEach(box => {
+            box.checked = selectedMediaIds.has(parseInt(box.value));
+        });
+        const masterCheckbox = document.getElementById("selectAllCheckbox");
+        if (masterCheckbox && allBoxes.length > 0) {
+            masterCheckbox.checked = selectedMediaIds.size === allBoxes.length;
+        }
+    }
+
+    function updateBulkDeleteButton() {
+        const btn = document.getElementById("bulkDeleteBtn");
+        const countSpan = document.getElementById("selectedCount");
+        if (!btn || !countSpan) return;
+
+        countSpan.textContent = selectedMediaIds.size;
+        if (selectedMediaIds.size > 0) {
+            btn.classList.remove("hidden");
+            btn.classList.add("inline-flex");
+        } else {
+            btn.classList.add("hidden");
+            btn.classList.remove("inline-flex");
+        }
+    }
+
+    // ==========================================
+    // 4. UPLOAD MODAL & DRAG & DROP LOGIC
+    // ==========================================
+    function openUploadMediaModal() {
+        const modal = document.getElementById("uploadMediaModal");
+        if (!modal) return;
+        modal.classList.remove("hidden");
+        setTimeout(() => {
+            modal.classList.remove("opacity-0");
+            modal.querySelector(".glass-panel")?.classList.remove("scale-95");
+        }, 10);
+    }
+
+    function closeUploadMediaModal() {
+        const modal = document.getElementById("uploadMediaModal");
+        if (!modal) return;
+        modal.classList.add("opacity-0");
+        modal.querySelector(".glass-panel")?.classList.add("scale-95");
+        setTimeout(() => {
+            modal.classList.add("hidden");
+            resetUploadForm();
+        }, 200);
+    }
+
+    function resetUploadForm() {
+        queuedUploadFiles = [];
+        const fileInput = document.getElementById("fileInput");
+        if (fileInput) fileInput.value = "";
+        const queueContainer = document.getElementById("selectedFilesQueue");
+        if (queueContainer) {
+            queueContainer.innerHTML = "";
+            queueContainer.classList.add("hidden");
+        }
+        const progressContainer = document.getElementById("uploadProgressBarContainer");
+        if (progressContainer) progressContainer.classList.add("hidden");
+        const submitBtn = document.getElementById("submitUploadBtn");
+        if (submitBtn) submitBtn.disabled = false;
+    }
+
+    function handleDragOver(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        document.getElementById("dropZone")?.classList.add("border-indigo-500", "bg-indigo-950/20");
+    }
+
+    function handleDragLeave(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        document.getElementById("dropZone")?.classList.remove("border-indigo-500", "bg-indigo-950/20");
+    }
+
+    function handleFileDrop(e) {
+        e.preventDefault();
+        e.stopPropagation();
+        document.getElementById("dropZone")?.classList.remove("border-indigo-500", "bg-indigo-950/20");
+
+        if (e.dataTransfer && e.dataTransfer.files.length > 0) {
+            addFilesToQueue(e.dataTransfer.files);
+        }
+    }
+
+    function handleFileSelect(e) {
+        if (e.target.files && e.target.files.length > 0) {
+            addFilesToQueue(e.target.files);
+        }
+    }
+
+    function addFilesToQueue(files) {
+        for (let i = 0; i < files.length; i++) {
+            queuedUploadFiles.push(files[i]);
+        }
+        renderSelectedQueue();
+    }
+
+    function removeQueuedFile(index) {
+        queuedUploadFiles.splice(index, 1);
+        renderSelectedQueue();
+    }
+
+    function renderSelectedQueue() {
+        const queueContainer = document.getElementById("selectedFilesQueue");
+        if (!queueContainer) return;
+
+        if (queuedUploadFiles.length === 0) {
+            queueContainer.classList.add("hidden");
+            queueContainer.innerHTML = "";
+            return;
+        }
+
+        queueContainer.classList.remove("hidden");
+        queueContainer.innerHTML = queuedUploadFiles.map((file, idx) => `
+            <div class="flex items-center justify-between p-2 rounded-xl bg-slate-900 border border-slate-800 text-xs font-mono">
+                <div class="flex items-center gap-2 truncate">
+                    <span class="material-symbols-outlined text-sm text-indigo-400">attach_file</span>
+                    <span class="text-white truncate font-semibold">${file.name}</span>
+                    <span class="text-slate-400 text-[10px]">(${(file.size / 1024).toFixed(1)} KB)</span>
+                </div>
+                <button type="button" onclick="removeQueuedFile(${idx})" class="text-rose-400 hover:text-rose-300 p-1">
+                    <span class="material-symbols-outlined text-xs">close</span>
+                </button>
+            </div>
+        `).join("");
+    }
+
+    async function handleMediaUpload(e) {
+        e.preventDefault();
+        if (queuedUploadFiles.length === 0) {
+            showMediaToast("Please select at least one file to upload.", "error");
+            return;
+        }
+
+        const formData = new FormData();
+        const customFolder = document.getElementById("uploadCustomFolder")?.value.trim();
+        const selectFolder = document.getElementById("uploadFolderSelect")?.value || "General";
+        const folder = customFolder ? customFolder : selectFolder;
+        const defaultAlt = document.getElementById("uploadDefaultAlt")?.value.trim() || "";
+
+        formData.append("folder", folder);
+        formData.append("alt_text", defaultAlt);
+
+        queuedUploadFiles.forEach(file => {
+            formData.append("files[]", file);
+        });
+
+        const progressContainer = document.getElementById("uploadProgressBarContainer");
+        const progressBar = document.getElementById("uploadProgressBar");
+        const percentageText = document.getElementById("uploadPercentage");
+        const submitBtn = document.getElementById("submitUploadBtn");
+
+        progressContainer?.classList.remove("hidden");
+        if (submitBtn) submitBtn.disabled = true;
+
+        try {
+            if (progressBar) progressBar.style.width = "40%";
+            if (percentageText) percentageText.textContent = "40%";
+
+            const response = await fetch("/admin/api/media/upload", {
+                method: "POST",
+                body: formData
+            });
+
+            if (progressBar) progressBar.style.width = "90%";
+            if (percentageText) percentageText.textContent = "90%";
+
+            const result = await response.json();
+            if (result.success) {
+                if (progressBar) progressBar.style.width = "100%";
+                if (percentageText) percentageText.textContent = "100%";
+                showMediaToast(result.message || "Files uploaded successfully!", "success");
+                setTimeout(() => {
+                    window.location.reload();
+                }, 600);
+            } else {
+                showMediaToast(result.error || "Upload failed.", "error");
+                if (submitBtn) submitBtn.disabled = false;
+            }
+        } catch (err) {
+            showMediaToast("Network error while uploading.", "error");
+            if (submitBtn) submitBtn.disabled = false;
+        }
+    }
+
+    // ==========================================
+    // 5. MEDIA DETAILS & INSPECTOR MODAL
+    // ==========================================
+    async function openMediaDetailsModal(mediaId) {
+        const modal = document.getElementById("mediaDetailsModal");
+        if (!modal) return;
+
+        try {
+            const res = await fetch(`/admin/api/media/${mediaId}`);
+            const data = await res.json();
+            if (!data.success || !data.media) {
+                showMediaToast("Failed to load asset details.", "error");
+                return;
+            }
+
+            const item = data.media;
+            document.getElementById("modalMediaId").value = item.id;
+            document.getElementById("modalMediaTitle").textContent = item.original_name;
+            document.getElementById("modalMediaSubtitle").textContent = `${item.media_type.toUpperCase()} Asset &bull; ${item.formatted_size}`;
+            
+            document.getElementById("modalMediaAlt").value = item.alt_text || "";
+            document.getElementById("modalMediaCaption").value = item.caption || "";
+            document.getElementById("modalMediaFolder").value = item.folder || "General";
+
+            // Specs
+            document.getElementById("modalFileSize").textContent = item.formatted_size;
+            document.getElementById("modalFileDimensions").textContent = item.dimensions || "N/A";
+            document.getElementById("modalFileMime").textContent = item.mime_type;
+            document.getElementById("modalFileDate").textContent = item.created_at ? item.created_at.substring(0, 10) : "Recent";
+
+            // Links and Embeds
+            document.getElementById("modalDirectViewLink").href = item.file_url;
+            document.getElementById("modalUrlPreview").textContent = item.file_url;
+            document.getElementById("modalHtmlPreview").textContent = `<img src="${item.file_url}" alt="${item.alt_text || item.original_name}" loading="lazy" />`;
+            document.getElementById("modalMdPreview").textContent = `![${item.alt_text || item.original_name}](${item.file_url})`;
+
+            // Preview Canvas
+            const previewContainer = document.getElementById("modalPreviewContainer");
+            if (previewContainer) {
+                if (item.media_type === "image" || item.media_type === "svg") {
+                    previewContainer.innerHTML = `<img src="${item.file_url}" alt="${item.alt_text}" class="max-h-56 max-w-full rounded-xl object-contain shadow-lg" />`;
+                } else if (item.media_type === "video") {
+                    previewContainer.innerHTML = `
+                        <video controls class="max-h-56 max-w-full rounded-xl shadow-lg">
+                            <source src="${item.file_url}" type="${item.mime_type}">
+                            Your browser does not support video playback.
+                        </video>
+                    `;
+                } else {
+                    previewContainer.innerHTML = `
+                        <div class="text-center p-6 text-slate-400">
+                            <span class="material-symbols-outlined text-5xl text-indigo-400 mb-2">description</span>
+                            <div class="font-bold text-white text-xs">${item.original_name}</div>
+                            <div class="text-[10px]">${item.mime_type}</div>
+                        </div>
+                    `;
+                }
+            }
+
+            modal.classList.remove("hidden");
+            setTimeout(() => {
+                modal.classList.remove("opacity-0");
+                modal.querySelector(".glass-panel")?.classList.remove("scale-95");
+            }, 10);
+
+        } catch (err) {
+            showMediaToast("Failed to fetch asset.", "error");
+        }
+    }
+
+    function closeMediaDetailsModal() {
+        const modal = document.getElementById("mediaDetailsModal");
+        if (!modal) return;
+        modal.classList.add("opacity-0");
+        modal.querySelector(".glass-panel")?.classList.add("scale-95");
+        setTimeout(() => {
+            modal.classList.add("hidden");
+        }, 200);
+    }
+
+    async function saveMediaMetadata() {
+        const mediaId = document.getElementById("modalMediaId")?.value;
+        if (!mediaId) return;
+
+        const alt_text = document.getElementById("modalMediaAlt")?.value || "";
+        const caption = document.getElementById("modalMediaCaption")?.value || "";
+        const folder = document.getElementById("modalMediaFolder")?.value || "General";
+
+        try {
+            const res = await fetch(`/admin/api/media/${mediaId}`, {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ alt_text, caption, folder })
+            });
+            const data = await res.json();
+            if (data.success) {
+                showMediaToast("Metadata saved successfully!", "success");
+                setTimeout(() => window.location.reload(), 500);
+            } else {
+                showMediaToast(data.error || "Failed to update.", "error");
+            }
+        } catch (err) {
+            showMediaToast("Error saving changes.", "error");
+        }
+    }
+
+    // ==========================================
+    // 6. COPY SNIPPET HELPERS
+    // ==========================================
+    function copyModalUrl() {
+        const url = document.getElementById("modalUrlPreview")?.textContent.trim();
+        if (url) copyToClipboard(url, "Direct URL Copied!");
+    }
+
+    function copyModalHtml() {
+        const html = document.getElementById("modalHtmlPreview")?.textContent.trim();
+        if (html) copyToClipboard(html, "HTML <img> Tag Copied!");
+    }
+
+    function copyModalMarkdown() {
+        const md = document.getElementById("modalMdPreview")?.textContent.trim();
+        if (md) copyToClipboard(md, "Markdown Embed Code Copied!");
+    }
+
+    function copyToClipboard(text, message) {
+        if (!text) return;
+        if (navigator.clipboard) {
+            navigator.clipboard.writeText(text).then(() => {
+                showMediaToast(message || "Copied to clipboard!", "success");
+            }).catch(() => fallbackCopy(text, message));
+        } else {
+            fallbackCopy(text, message);
+        }
+    }
+
+    function fallbackCopy(text, message) {
+        const textArea = document.createElement("textarea");
+        textArea.value = text;
+        document.body.appendChild(textArea);
+        textArea.select();
+        try {
+            document.execCommand("copy");
+            showMediaToast(message || "Copied to clipboard!", "success");
+        } catch (err) {
+            showMediaToast("Failed to copy.", "error");
+        }
+        document.body.removeChild(textArea);
+    }
+
+    // ==========================================
+    // 7. DELETE SINGLE & BATCH OPERATIONS
+    // ==========================================
+    async function deleteCurrentModalMedia() {
+        const mediaId = document.getElementById("modalMediaId")?.value;
+        if (!mediaId) return;
+
+        if (confirm("Are you sure you want to permanently delete this media asset?")) {
+            try {
+                const res = await fetch(`/admin/api/media/${mediaId}/delete`, { method: "POST" });
+                const data = await res.json();
+                if (data.success) {
+                    showMediaToast("Asset deleted successfully!", "success");
+                    closeMediaDetailsModal();
+                    setTimeout(() => window.location.reload(), 500);
+                } else {
+                    showMediaToast(data.error || "Delete failed.", "error");
+                }
+            } catch (err) {
+                showMediaToast("Network error deleting asset.", "error");
+            }
+        }
+    }
+
+    async function confirmSingleDelete(mediaId, originalName) {
+        if (confirm(`Are you sure you want to delete '${originalName}'?`)) {
+            try {
+                const res = await fetch(`/admin/api/media/${mediaId}/delete`, { method: "POST" });
+                const data = await res.json();
+                if (data.success) {
+                    showMediaToast("Asset deleted successfully!", "success");
+                    setTimeout(() => window.location.reload(), 500);
+                } else {
+                    showMediaToast(data.error || "Delete failed.", "error");
+                }
+            } catch (err) {
+                showMediaToast("Network error deleting asset.", "error");
+            }
+        }
+    }
+
+    function openBatchDeleteModal() {
+        if (selectedMediaIds.size === 0) return;
+        const modal = document.getElementById("batchDeleteModal");
+        const countSpan = document.getElementById("batchDeleteCountText");
+        if (!modal || !countSpan) return;
+
+        countSpan.textContent = selectedMediaIds.size;
+        modal.classList.remove("hidden");
+        setTimeout(() => {
+            modal.classList.remove("opacity-0");
+            modal.querySelector(".glass-panel")?.classList.remove("scale-95");
+        }, 10);
+    }
+
+    function closeBatchDeleteModal() {
+        const modal = document.getElementById("batchDeleteModal");
+        if (!modal) return;
+        modal.classList.add("opacity-0");
+        modal.querySelector(".glass-panel")?.classList.add("scale-95");
+        setTimeout(() => {
+            modal.classList.add("hidden");
+        }, 200);
+    }
+
+    async function confirmBatchDeleteExecution() {
+        if (selectedMediaIds.size === 0) return;
+
+        try {
+            const res = await fetch("/admin/api/media/batch-delete", {
+                method: "POST",
+                headers: { "Content-Type": "application/json" },
+                body: JSON.stringify({ ids: Array.from(selectedMediaIds) })
+            });
+            const data = await res.json();
+            if (data.success) {
+                showMediaToast(data.message || "Files deleted successfully.", "success");
+                closeBatchDeleteModal();
+                setTimeout(() => window.location.reload(), 500);
+            } else {
+                showMediaToast(data.error || "Batch delete failed.", "error");
+            }
+        } catch (err) {
+            showMediaToast("Network error performing batch delete.", "error");
+        }
+    }
+
+    // ==========================================
+    // 8. NOTIFICATION TOAST HELPER
+    // ==========================================
+    function showMediaToast(message, type = "success") {
+        const toast = document.createElement("div");
+        toast.className = `fixed bottom-6 right-6 z-50 px-4 py-3 rounded-2xl text-xs font-mono font-bold shadow-2xl flex items-center gap-2 transition-all transform translate-y-4 opacity-0 ${
+            type === "success" 
+                ? "bg-emerald-950/90 text-emerald-300 border border-emerald-500/40" 
+                : "bg-rose-950/90 text-rose-300 border border-rose-500/40"
+        }`;
+        toast.innerHTML = `
+            <span class="material-symbols-outlined text-base">${type === 'success' ? 'check_circle' : 'error'}</span>
+            <span>${message}</span>
+        `;
+        document.body.appendChild(toast);
+
+        setTimeout(() => {
+            toast.classList.remove("translate-y-4", "opacity-0");
+        }, 10);
+
+        setTimeout(() => {
+            toast.classList.add("translate-y-4", "opacity-0");
+            setTimeout(() => toast.remove(), 300);
+        }, 3200);
+    }
+</script>

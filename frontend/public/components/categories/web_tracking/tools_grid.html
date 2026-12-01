@@ -1,0 +1,72 @@
+<!-- 10 Tools Grid: Web Tracking -->
+<section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-16" id="toolsGrid">
+
+    <!-- Tool 1 -->
+    <div class="tool-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="status" data-title="server status checker ping global uptime">
+        <div>
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-xl">dns</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[10px] uppercase">Live Status</span>
+            </div>
+            <h3 class="font-display text-base font-bold text-slate-900 mb-1">Server Status Checker</h3>
+            <p class="text-xs text-slate-500 leading-relaxed mb-4">Check if a website or server is down globally. Includes HTTP status code analysis.</p>
+        </div>
+        <button onclick="launchToolModal('Server Status Checker')" class="btn-gradient w-full py-2.5 rounded-xl text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1.5">
+            <span>Launch Tool</span> <span class="material-symbols-outlined text-sm">open_in_new</span>
+        </button>
+    </div>
+
+    <!-- Tool 2 -->
+    <div class="tool-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="dns" data-title="dns lookup records a cname mx txt">
+        <div>
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-10 h-10 rounded-xl bg-cyan-100 text-cyan-600 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-xl">dataset</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-cyan-100 text-cyan-700 font-bold text-[10px] uppercase">DNS Lookup</span>
+            </div>
+            <h3 class="font-display text-base font-bold text-slate-900 mb-1">DNS Records Inspector</h3>
+            <p class="text-xs text-slate-500 leading-relaxed mb-4">Query A, CNAME, MX, TXT, and NS records directly from authoritative DNS servers.</p>
+        </div>
+        <button onclick="launchToolModal('DNS Records Inspector')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+            <span>Launch Tool</span> <span class="material-symbols-outlined text-sm">open_in_new</span>
+        </button>
+    </div>
+
+    <!-- Tool 3 -->
+    <div class="tool-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="dns" data-title="ip geolocation lookup country city isp">
+        <div>
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-xl">location_on</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-700 font-bold text-[10px] uppercase">Geo IP</span>
+            </div>
+            <h3 class="font-display text-base font-bold text-slate-900 mb-1">IP Geolocation Finder</h3>
+            <p class="text-xs text-slate-500 leading-relaxed mb-4">Locate IP address country, city, ISP ASN provider, and latitude/longitude coordinates.</p>
+        </div>
+        <button onclick="launchToolModal('IP Geolocation Finder')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+            <span>Launch Tool</span> <span class="material-symbols-outlined text-sm">open_in_new</span>
+        </button>
+    </div>
+
+    <!-- Tool 4 -->
+    <div class="tool-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="port" data-title="open port scanner tcp udp security">
+        <div>
+            <div class="flex items-center justify-between mb-4">
+                <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-xl">shield</span>
+                </div>
+                <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[10px] uppercase">Port Scan</span>
+            </div>
+            <h3 class="font-display text-base font-bold text-slate-900 mb-1">Open Port Scanner</h3>
+            <p class="text-xs text-slate-500 leading-relaxed mb-4">Scan common server ports (21, 22, 80, 443, 8080) for open socket vulnerabilities.</p>
+        </div>
+        <button onclick="launchToolModal('Open Port Scanner')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+            <span>Launch Tool</span> <span class="material-symbols-outlined text-sm">open_in_new</span>
+        </button>
+    </div>
+
+</section>

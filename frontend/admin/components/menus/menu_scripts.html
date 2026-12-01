@@ -1,0 +1,377 @@
+<script>
+    // --- HELPER: UNIFIED TOAST NOTIFICATION ---
+    function notify(message, type = 'info') {
+        if (typeof window.showToast === 'function') {
+            window.showToast(message, type);
+        } else {
+            console.log(`[${type.toUpperCase()}] ${message}`);
+        }
+    }
+
+    // --- LIVE ICON PREVIEW UPDATER ---
+    function updateModalIconPreview() {
+        const iconInput = document.getElementById('menuIcon');
+        const previewBox = document.getElementById('liveIconPreviewBox');
+        if (iconInput && previewBox) {
+            previewBox.innerText = iconInput.value.trim() || 'link';
+        }
+    }
+
+    // --- QUICK PRESETS HELPER ---
+    function quickFillMenu(title, url, icon, placement) {
+        const titleInput = document.getElementById('menuTitle');
+        const urlInput = document.getElementById('menuUrl');
+        const iconInput = document.getElementById('menuIcon');
+        const placementSelect = document.getElementById('menuPlacement');
+
+        if (titleInput) titleInput.value = title;
+        if (urlInput) urlInput.value = url;
+        if (iconInput) {
+            iconInput.value = icon || 'link';
+            updateModalIconPreview();
+        }
+        if (placementSelect && placement) placementSelect.value = placement;
+        notify(`Preset loaded: "${title}"`, 'info');
+    }
+
+    function selectIconChip(iconName) {
+        const iconInput = document.getElementById('menuIcon');
+        if (iconInput) {
+            iconInput.value = iconName;
+            updateModalIconPreview();
+            notify(`Icon selected: ${iconName}`, 'info');
+        }
+    }
+
+    // --- MODAL CONTROLS ---
+    function openCreateMenuModal(defaultPlacement = 'header') {
+        const modal = document.getElementById('menuModal');
+        const form = document.getElementById('menuForm');
+        const idInput = document.getElementById('menuId');
+        const heading = document.getElementById('modalHeading');
+        const icon = document.getElementById('modalIcon');
+        const placementSelect = document.getElementById('menuPlacement');
+        const statusSelect = document.getElementById('menuStatus');
+
+        if (form) form.reset();
+        if (idInput) idInput.value = '';
+        if (heading) heading.innerText = 'Add Navigation Link';
+        if (icon) icon.innerText = 'add_link';
+        if (placementSelect && defaultPlacement) placementSelect.value = defaultPlacement;
+        if (statusSelect) statusSelect.value = '1';
+        updateModalIconPreview();
+        if (modal) modal.classList.remove('hidden');
+    }
+
+    function openEditMenuModal(data) {
+        const modal = document.getElementById('menuModal');
+        const idInput = document.getElementById('menuId');
+        const titleInput = document.getElementById('menuTitle');
+        const urlInput = document.getElementById('menuUrl');
+        const iconInput = document.getElementById('menuIcon');
+        const placementSelect = document.getElementById('menuPlacement');
+        const targetSelect = document.getElementById('menuTarget');
+        const statusSelect = document.getElementById('menuStatus');
+        const heading = document.getElementById('modalHeading');
+        const icon = document.getElementById('modalIcon');
+
+        if (idInput) idInput.value = data.id || '';
+        if (titleInput) titleInput.value = data.title || '';
+        if (urlInput) urlInput.value = data.url || '';
+        if (iconInput) {
+            iconInput.value = data.icon || 'link';
+            updateModalIconPreview();
+        }
+        if (placementSelect) placementSelect.value = data.placement || 'header';
+        if (targetSelect) targetSelect.value = data.target || '_self';
+        if (statusSelect) statusSelect.value = (data.active == '1' || data.active == 'true') ? '1' : '0';
+
+        if (heading) heading.innerText = 'Edit Navigation Link';
+        if (icon) icon.innerText = 'edit';
+        if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeMenuModal() {
+        const modal = document.getElementById('menuModal');
+        if (modal) modal.classList.add('hidden');
+    }
+
+    // --- FORM SUBMIT (CREATE OR UPDATE) ---
+    async function submitMenuForm(e) {
+        e.preventDefault();
+        const id = document.getElementById('menuId')?.value;
+        const title = document.getElementById('menuTitle')?.value.trim();
+        const url = document.getElementById('menuUrl')?.value.trim();
+        const icon = document.getElementById('menuIcon')?.value.trim() || 'link';
+        const placement = document.getElementById('menuPlacement')?.value;
+        const target = document.getElementById('menuTarget')?.value;
+        const is_active = document.getElementById('menuStatus')?.value;
+        const btn = document.getElementById('saveMenuBtn');
+
+        if (!title || !url) {
+            notify('Please provide both Title and Target URL.', 'warning');
+            return;
+        }
+
+        if (btn) {
+            btn.disabled = true;
+            btn.innerText = 'Saving...';
+        }
+
+        try {
+            const res = await fetch('/admin/api/menus/save', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({id, title, url, icon, placement, target, is_active})
+            });
+            const data = await res.json();
+            if (data.success) {
+                closeMenuModal();
+                notify(data.message || 'Menu item saved successfully!', 'success');
+                setTimeout(() => location.reload(), 300);
+            } else {
+                notify(data.error || 'Failed to save menu item', 'error');
+            }
+        } catch (err) {
+            notify('Network error while saving menu link.', 'error');
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerText = 'Save Menu Link';
+            }
+        }
+    }
+
+    // --- REAL-TIME VISIBILITY TOGGLE ---
+    async function toggleMenuStatus(menuId, triggerBtn) {
+        if (!menuId) return;
+        try {
+            const res = await fetch(`/admin/api/menus/${encodeURIComponent(menuId)}/toggle`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'}
+            });
+            const data = await res.json();
+            if (data.success) {
+                notify('Visibility updated in real time!', 'success');
+                setTimeout(() => location.reload(), 250);
+            } else {
+                notify('Failed to update status', 'error');
+            }
+        } catch (err) {
+            notify('Connection error updating status', 'error');
+        }
+    }
+
+    // --- DELETE ITEM WITH CONFIRMATION ---
+    async function deleteMenuItem(menuId, title) {
+        if (!menuId) return;
+        if (!confirm(`Are you sure you want to permanently delete "${title || 'this menu link'}"?`)) return;
+
+        try {
+            const res = await fetch(`/admin/api/menus/${encodeURIComponent(menuId)}`, {
+                method: 'DELETE'
+            });
+            const data = await res.json();
+            if (data.success) {
+                notify(`"${title || 'Menu link'}" deleted successfully!`, 'success');
+                
+                // Animate removal
+                const row = document.querySelector(`.menu-item-row[data-id="${menuId}"]`);
+                if (row) {
+                    row.style.transition = 'all 0.3s ease';
+                    row.style.opacity = '0';
+                    row.style.transform = 'scale(0.95)';
+                    setTimeout(() => {
+                        row.remove();
+                        updateSequenceBadges();
+                    }, 300);
+                } else {
+                    location.reload();
+                }
+            } else {
+                notify('Failed to delete menu link', 'error');
+            }
+        } catch (err) {
+            notify('Connection error during deletion', 'error');
+        }
+    }
+
+    // --- REORDER (UP / DOWN) ---
+    async function shiftMenuOrder(placement, menuId, direction) {
+        const container = document.querySelector(`.menu-drop-zone[data-placement="${placement}"]`);
+        if (!container) return;
+
+        const rows = Array.from(container.querySelectorAll(`.menu-item-row[data-placement="${placement}"]`));
+        const currIdx = rows.findIndex(r => r.getAttribute('data-id') == menuId);
+        if (currIdx === -1) return;
+
+        const targetIdx = currIdx + direction;
+        if (targetIdx < 0 || targetIdx >= rows.length) return;
+
+        // Perform visual DOM swap
+        const currentRow = rows[currIdx];
+        const targetRow = rows[targetIdx];
+
+        if (direction > 0) {
+            container.insertBefore(currentRow, targetRow.nextSibling);
+        } else {
+            container.insertBefore(currentRow, targetRow);
+        }
+
+        updateSequenceBadges(placement);
+
+        // Collect new ordered IDs
+        const newRows = Array.from(container.querySelectorAll(`.menu-item-row[data-placement="${placement}"]`));
+        const orderedIds = newRows.map(r => parseInt(r.getAttribute('data-id')));
+
+        try {
+            const res = await fetch('/admin/api/menus/reorder', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({placement: placement, ordered_ids: orderedIds})
+            });
+            const data = await res.json();
+            if (data.success) {
+                notify('Navigation order updated and saved!', 'success');
+            } else {
+                notify('Failed to save reordered positions.', 'error');
+            }
+        } catch (err) {
+            notify('Connection error while saving order.', 'error');
+        }
+    }
+
+    // --- UPDATE SEQUENCE NUMBERS & ARROW BUTTON STATES ---
+    function updateSequenceBadges(placement) {
+        const placements = placement ? [placement] : ['header', 'footer_quick', 'footer_legal'];
+        placements.forEach(p => {
+            const container = document.querySelector(`.menu-drop-zone[data-placement="${p}"]`);
+            if (!container) return;
+
+            const rows = Array.from(container.querySelectorAll(`.menu-item-row[data-placement="${p}"]`));
+            rows.forEach((row, idx) => {
+                const seq = row.querySelector('.sequence-badge');
+                if (seq) seq.innerText = idx + 1;
+
+                const upBtn = row.querySelector('.btn-move-up');
+                const downBtn = row.querySelector('.btn-move-down');
+
+                if (upBtn) {
+                    if (idx === 0) {
+                        upBtn.disabled = true;
+                        upBtn.classList.add('opacity-30', 'cursor-not-allowed', 'text-slate-600');
+                        upBtn.classList.remove('cursor-pointer', 'text-slate-300', 'text-slate-400');
+                    } else {
+                        upBtn.disabled = false;
+                        upBtn.classList.remove('opacity-30', 'cursor-not-allowed', 'text-slate-600');
+                        upBtn.classList.add('cursor-pointer');
+                    }
+                }
+
+                if (downBtn) {
+                    if (idx === rows.length - 1) {
+                        downBtn.disabled = true;
+                        downBtn.classList.add('opacity-30', 'cursor-not-allowed', 'text-slate-600');
+                        downBtn.classList.remove('cursor-pointer', 'text-slate-300', 'text-slate-400');
+                    } else {
+                        downBtn.disabled = false;
+                        downBtn.classList.remove('opacity-30', 'cursor-not-allowed', 'text-slate-600');
+                        downBtn.classList.add('cursor-pointer');
+                    }
+                }
+            });
+        });
+    }
+
+    // --- DRAG AND DROP REORDERING ---
+    let draggedItem = null;
+
+    function initMenuDragAndDrop() {
+        const dropZones = document.querySelectorAll('.menu-drop-zone');
+        dropZones.forEach(zone => {
+            zone.addEventListener('dragstart', e => {
+                const row = e.target.closest('.menu-item-row');
+                if (!row) return;
+                draggedItem = row;
+                row.classList.add('opacity-40', 'scale-[0.99]', 'border-indigo-500');
+                e.dataTransfer.effectAllowed = 'move';
+                e.dataTransfer.setData('text/plain', row.getAttribute('data-id'));
+            });
+
+            zone.addEventListener('dragend', e => {
+                const row = e.target.closest('.menu-item-row');
+                if (row) {
+                    row.classList.remove('opacity-40', 'scale-[0.99]', 'border-indigo-500');
+                }
+                draggedItem = null;
+                document.querySelectorAll('.menu-item-row').forEach(r => r.classList.remove('border-indigo-400', 'bg-indigo-900/20'));
+            });
+
+            zone.addEventListener('dragover', e => {
+                e.preventDefault();
+                e.dataTransfer.dropEffect = 'move';
+                const targetRow = e.target.closest('.menu-item-row');
+                if (targetRow && targetRow !== draggedItem && targetRow.parentElement === zone) {
+                    const rect = targetRow.getBoundingClientRect();
+                    const next = (e.clientY - rect.top) / (rect.bottom - rect.top) > 0.5;
+                    zone.insertBefore(draggedItem, next ? targetRow.nextSibling : targetRow);
+                }
+            });
+
+            zone.addEventListener('drop', async e => {
+                e.preventDefault();
+                if (!draggedItem) return;
+
+                const placement = zone.getAttribute('data-placement');
+                updateSequenceBadges(placement);
+
+                const rows = Array.from(zone.querySelectorAll(`.menu-item-row[data-placement="${placement}"]`));
+                const orderedIds = rows.map(r => parseInt(r.getAttribute('data-id')));
+
+                try {
+                    const res = await fetch('/admin/api/menus/reorder', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({placement: placement, ordered_ids: orderedIds})
+                    });
+                    const data = await res.json();
+                    if (data.success) {
+                        notify('Order saved to database!', 'success');
+                    } else {
+                        notify('Could not save reordered positions.', 'error');
+                    }
+                } catch (err) {
+                    notify('Network error during drag reorder.', 'error');
+                }
+            });
+        });
+    }
+
+    // --- RESET DEFAULTS ---
+    async function resetDefaultMenus() {
+        if (!confirm('Are you sure you want to reset all navigation menus back to platform defaults? Custom links will be restored.')) return;
+
+        try {
+            const res = await fetch('/admin/api/menus/reset-defaults', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'}
+            });
+            const data = await res.json();
+            if (data.success) {
+                notify('Navigation menus restored to default factory links!', 'success');
+                setTimeout(() => location.reload(), 400);
+            } else {
+                notify('Failed to reset menus', 'error');
+            }
+        } catch (err) {
+            notify('Connection error resetting menus', 'error');
+        }
+    }
+
+    // Initialize on page load
+    document.addEventListener('DOMContentLoaded', () => {
+        initMenuDragAndDrop();
+        updateSequenceBadges();
+    });
+</script>
+

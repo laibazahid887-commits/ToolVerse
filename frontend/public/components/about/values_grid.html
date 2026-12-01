@@ -1,0 +1,168 @@
+<!-- About: Core Engineering Values Grid (Speed, Privacy, Accessibility) -->
+<section class="mb-20">
+    <div class="text-center max-w-2xl mx-auto mb-14">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-100 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800 text-xs font-extrabold uppercase tracking-wider mb-4 shadow-xs">
+            <span class="material-symbols-outlined text-sm text-purple-600 dark:text-purple-400">diamond</span>
+            Guiding Principles
+        </div>
+        <h2 class="font-display text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight mb-4">
+            Our Core <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600">Engineering Values</span>
+        </h2>
+        <p class="text-slate-600 dark:text-slate-400 text-sm md:text-base leading-relaxed max-w-xl mx-auto">
+            We build software based on three unshakeable principles engineered for privacy, speed, and absolute reliability.
+        </p>
+        <div class="w-16 h-1 bg-gradient-to-r from-indigo-500 to-purple-500 rounded-full mx-auto mt-6 opacity-80"></div>
+    </div>
+
+    {% set custom_values = (page_data.sections_data.get('values') if (page_data and page_data.sections_data and page_data.sections_data.get('values')) else (page_data.sections_data.get('features') if (page_data and page_data.sections_data and page_data.sections_data.get('features')) else none)) %}
+
+    {% if custom_values and custom_values|length > 0 %}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        {% for val in custom_values %}
+        <div class="glass-card rounded-3xl p-8 flex flex-col justify-between hover:border-indigo-400 hover:shadow-2xl hover:shadow-indigo-500/15 hover:-translate-y-2 transition-all duration-300 group relative overflow-hidden bg-white/90 dark:bg-slate-900/90">
+            <div>
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-500 to-violet-600 text-white flex items-center justify-center mb-6 shadow-md shadow-indigo-500/20 group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-3xl">{{ val.icon or 'star' }}</span>
+                </div>
+                <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors mb-3">{{ val.title }}</h3>
+                <p class="text-slate-600 dark:text-slate-400 text-xs sm:text-sm leading-relaxed mb-4">
+                    {{ val.desc }}
+                </p>
+            </div>
+            {% if val.badge %}
+            <div class="pt-4 border-t border-slate-100 dark:border-slate-800">
+                <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300">
+                    <span class="material-symbols-outlined text-xs">verified</span> {{ val.badge }}
+                </span>
+            </div>
+            {% endif %}
+        </div>
+        {% endfor %}
+    </div>
+    {% else %}
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+        <!-- Value 1: Speed First -->
+        <div class="glass-card rounded-3xl p-8 flex flex-col justify-between hover:border-indigo-400 hover:shadow-2xl hover:shadow-indigo-500/15 hover:-translate-y-2 transition-all duration-300 group cursor-pointer relative overflow-hidden bg-white/90 dark:bg-slate-900/90">
+            <div class="absolute top-0 right-0 p-4">
+                <span class="px-2.5 py-1 rounded-full bg-indigo-50 dark:bg-indigo-950/60 text-indigo-700 dark:text-indigo-300 text-[10px] font-extrabold uppercase tracking-wider border border-indigo-200/80 dark:border-indigo-800/80 group-hover:bg-indigo-600 group-hover:text-white transition-colors">
+                    WASM v2.4
+                </span>
+            </div>
+
+            <div>
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-500 to-violet-600 text-white flex items-center justify-center mb-6 shadow-md shadow-indigo-500/20 group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-3xl">bolt</span>
+                </div>
+                <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors mb-3">Speed First</h3>
+                <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed mb-4">
+                    We leverage WebAssembly and JIT compilation to ensure file conversions and text operations execute instantaneously without server latency.
+                </p>
+            </div>
+
+            <div>
+                <!-- Interactive Live Benchmark Drawer -->
+                <div id="benchmarkBox1" class="hidden mb-4 p-3 rounded-xl bg-indigo-950 text-white text-xs font-mono space-y-1.5 border border-indigo-800 animate-fadeIn">
+                    <div class="flex items-center justify-between text-[11px] text-indigo-300">
+                        <span>WASM JIT Engine:</span>
+                        <span class="text-emerald-400 font-bold">READY</span>
+                    </div>
+                    <div class="w-full bg-indigo-900 rounded-full h-1.5 overflow-hidden">
+                        <div id="benchmarkBar1" class="bg-indigo-400 h-1.5 rounded-full transition-all duration-500" style="width: 0%"></div>
+                    </div>
+                    <div class="flex items-center justify-between text-[10px] text-slate-300 pt-1">
+                        <span>Execution Latency:</span>
+                        <span id="benchmarkTime1" class="text-emerald-400 font-bold">-- ms</span>
+                    </div>
+                </div>
+
+                <button onclick="runSpeedBenchmark()" class="w-full py-3 px-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-600 text-indigo-700 dark:text-indigo-300 hover:text-white text-xs font-bold transition-all border border-indigo-200/80 dark:border-indigo-800/80 flex items-center justify-between shadow-xs">
+                    <span class="flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-sm">play_arrow</span> Run WASM Benchmark
+                    </span>
+                    <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Value 2: Privacy Protected -->
+        <div class="glass-card rounded-3xl p-8 flex flex-col justify-between hover:border-purple-400 hover:shadow-2xl hover:shadow-purple-500/15 hover:-translate-y-2 transition-all duration-300 group cursor-pointer relative overflow-hidden bg-white/90 dark:bg-slate-900/90">
+            <div class="absolute top-0 right-0 p-4">
+                <span class="px-2.5 py-1 rounded-full bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 text-[10px] font-extrabold uppercase tracking-wider border border-purple-200/80 dark:border-purple-800/80 group-hover:bg-purple-600 group-hover:text-white transition-colors">
+                    Zero Uploads
+                </span>
+            </div>
+
+            <div>
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-purple-500 to-pink-600 text-white flex items-center justify-center mb-6 shadow-md shadow-purple-500/20 group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-3xl">shield_lock</span>
+                </div>
+                <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors mb-3">Privacy Protected</h3>
+                <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed mb-4">
+                    Your PDFs, images, and documents never leave your computer. Our local-first architecture guarantees 100% data sovereignty.
+                </p>
+            </div>
+
+            <div>
+                <!-- Interactive Privacy Audit Drawer -->
+                <div id="privacyBox2" class="hidden mb-4 p-3 rounded-xl bg-purple-950 text-white text-xs font-mono space-y-1.5 border border-purple-800 animate-fadeIn">
+                    <div class="flex items-center justify-between text-[11px] text-purple-300">
+                        <span>Network Requests:</span>
+                        <span class="text-emerald-400 font-bold">0 BLOCKED</span>
+                    </div>
+                    <div class="flex items-center justify-between text-[10px] text-slate-300">
+                        <span>Cloud Upload Payload:</span>
+                        <span class="text-purple-300 font-bold">0 Bytes</span>
+                    </div>
+                </div>
+
+                <button onclick="runPrivacyAudit()" class="w-full py-3 px-4 rounded-xl bg-purple-50 dark:bg-purple-950/60 hover:bg-purple-600 text-purple-700 dark:text-purple-300 hover:text-white text-xs font-bold transition-all border border-purple-200/80 dark:border-purple-800/80 flex items-center justify-between shadow-xs">
+                    <span class="flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-sm">verified_user</span> Verify Security Shield
+                    </span>
+                    <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Value 3: Always Accessible -->
+        <div class="glass-card rounded-3xl p-8 flex flex-col justify-between hover:border-emerald-400 hover:shadow-2xl hover:shadow-emerald-500/15 hover:-translate-y-2 transition-all duration-300 group cursor-pointer relative overflow-hidden bg-white/90 dark:bg-slate-900/90">
+            <div class="absolute top-0 right-0 p-4">
+                <span class="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-950/60 text-emerald-700 dark:text-emerald-300 text-[10px] font-extrabold uppercase tracking-wider border border-emerald-200/80 dark:border-emerald-800/80 group-hover:bg-emerald-600 group-hover:text-white transition-colors">
+                    100% Free
+                </span>
+            </div>
+
+            <div>
+                <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-emerald-500 to-teal-600 text-white flex items-center justify-center mb-6 shadow-md shadow-emerald-500/20 group-hover:scale-110 transition-transform">
+                    <span class="material-symbols-outlined text-3xl">all_inclusive</span>
+                </div>
+                <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white group-hover:text-emerald-600 dark:group-hover:text-emerald-400 transition-colors mb-3">Always Accessible</h3>
+                <p class="text-slate-600 dark:text-slate-400 text-xs leading-relaxed mb-4">
+                    Engineered to work seamlessly offline and across all desktop & mobile browsers. No mandatory downloads or forced paywalls.
+                </p>
+            </div>
+
+            <div>
+                <!-- Interactive Browser Compatibility Drawer -->
+                <div id="compatBox3" class="hidden mb-4 p-3 rounded-xl bg-slate-950 text-white text-xs font-mono space-y-1.5 border border-slate-800 animate-fadeIn">
+                    <div class="flex items-center justify-between text-[11px] text-emerald-400 font-bold">
+                        <span>Browser API Audit:</span>
+                        <span>PASSED (6/6)</span>
+                    </div>
+                    <div class="text-[10px] text-slate-400 flex items-center justify-between">
+                        <span>Chrome, Safari, Firefox, Edge:</span>
+                        <span class="text-emerald-400 font-bold">100% OK</span>
+                    </div>
+                </div>
+
+                <button onclick="runCompatCheck()" class="w-full py-3 px-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 hover:bg-emerald-600 text-emerald-700 dark:text-emerald-300 hover:text-white text-xs font-bold transition-all border border-emerald-200/80 dark:border-emerald-800/80 flex items-center justify-between shadow-xs">
+                    <span class="flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-sm">fact_check</span> Test Compatibility
+                    </span>
+                    <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </button>
+            </div>
+        </div>
+    </div>
+    {% endif %}
+</section>

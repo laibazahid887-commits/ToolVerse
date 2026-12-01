@@ -1,0 +1,253 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ToolVerse Control Center — Staff Registration Portal</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            500: '#25B8C4',
+                            600: '#087F8C',
+                            700: '#066772'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts & Material Symbols -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #171522;
+            background: linear-gradient(135deg, #171522 0%, #211D30 40%, #302541 72%, #25253B 100%) !important;
+            background-attachment: fixed !important;
+            color: #F4EFFA;
+        }
+        .font-display {
+            font-family: 'Outfit', sans-serif;
+        }
+        .font-mono {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        .glass-panel {
+            background: #211D30 !important;
+            border: 1px solid #393248 !important;
+            backdrop-filter: blur(24px);
+            -webkit-backdrop-filter: blur(24px);
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-4 relative overflow-y-auto selection:bg-[#087F8C] selection:text-white py-12">
+
+    <!-- Ambient Glow Circles -->
+    <div class="fixed inset-0 pointer-events-none z-0">
+        <div class="absolute top-1/4 left-1/4 w-96 h-96 bg-[#087F8C]/15 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#25B8C4]/15 rounded-full blur-3xl"></div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="w-full max-w-lg relative z-10 space-y-6">
+        
+        <!-- Header Badge & Logo -->
+        <div class="text-center space-y-3">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#302840] border border-[#393248] text-[#48D9E8] text-xs font-mono font-bold uppercase tracking-wider shadow-inner">
+                <span class="w-2 h-2 rounded-full bg-[#48D9E8] animate-pulse"></span>
+                <span>Authorized Team Onboarding</span>
+            </div>
+
+            <div class="flex items-center justify-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-[#087F8C] text-white flex items-center justify-center shadow-lg shadow-[#087F8C]/30 ring-2 ring-white/10">
+                    <span class="material-symbols-outlined text-2xl font-bold">group_add</span>
+                </div>
+                <div class="text-left">
+                    <span class="font-display text-2xl font-black text-[#F4EFFA] tracking-tight">Tool<span class="text-[#48D9E8]">Verse</span></span>
+                    <span class="block text-[10px] font-mono text-[#C4BDD3] uppercase tracking-widest font-bold">Staff Registration</span>
+                </div>
+            </div>
+
+            <p class="text-xs text-[#C4BDD3] font-mono">Create an authorized team worker or administrative account</p>
+        </div>
+
+        <!-- Glass Auth Card -->
+        <div class="glass-panel rounded-3xl p-7 sm:p-8 shadow-2xl space-y-5">
+            
+            {% if error %}
+            <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/30 text-rose-400 text-xs font-semibold flex items-center gap-2">
+                <span class="material-symbols-outlined text-base flex-shrink-0">error</span>
+                <span>{{ error }}</span>
+            </div>
+            {% endif %}
+
+            <form action="/admin/signup" method="POST" class="space-y-4">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+
+                <!-- Full Name -->
+                <div>
+                    <label for="staffName" class="block text-xs font-mono font-bold text-[#F4EFFA] mb-1.5">Staff Full Name</label>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#48D9E8] text-lg pointer-events-none">person</span>
+                        <input 
+                            type="text" 
+                            id="staffName" 
+                            name="name" 
+                            value="{{ name or '' }}" 
+                            required 
+                            placeholder="Alex Morgan" 
+                            class="w-full pl-11 pr-4 py-2.5 rounded-2xl text-xs bg-[#302541] border border-[#393248] text-[#F4EFFA] placeholder-[#C4BDD3] focus:outline-none focus:border-[#48D9E8] focus:ring-2 focus:ring-[#25B8C4]/20 font-mono transition-all"
+                        />
+                    </div>
+                </div>
+
+                <!-- Work Email -->
+                <div>
+                    <label for="staffEmail" class="block text-xs font-mono font-bold text-[#F4EFFA] mb-1.5">Staff Work Email</label>
+                    <div class="relative">
+                        <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#48D9E8] text-lg pointer-events-none">mail</span>
+                        <input 
+                            type="email" 
+                            id="staffEmail" 
+                            name="email" 
+                            value="{{ email or '' }}" 
+                            required 
+                            placeholder="member@toolverse.com" 
+                            class="w-full pl-11 pr-4 py-2.5 rounded-2xl text-xs bg-[#302541] border border-[#393248] text-[#F4EFFA] placeholder-[#C4BDD3] focus:outline-none focus:border-[#48D9E8] focus:ring-2 focus:ring-[#25B8C4]/20 font-mono transition-all"
+                        />
+                    </div>
+                </div>
+
+                <!-- Assigned Role & Team Security Key Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="staffRole" class="block text-xs font-mono font-bold text-[#F4EFFA] mb-1.5">Assigned Role</label>
+                        <div class="relative">
+                            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#48D9E8] text-base pointer-events-none">manage_accounts</span>
+                            <select 
+                                id="staffRole" 
+                                name="role" 
+                                class="w-full pl-9 pr-3 py-2.5 rounded-2xl text-xs bg-[#302541] border border-[#393248] text-[#F4EFFA] focus:outline-none focus:border-[#48D9E8] focus:ring-2 focus:ring-[#25B8C4]/20 font-mono transition-all appearance-none cursor-pointer"
+                            >
+                                <option value="worker" {% if role == 'worker' %}selected{% endif %}>🛠️ Worker / Operator</option>
+                                <option value="editor" {% if role == 'editor' %}selected{% endif %}>✍️ Content Editor</option>
+                                <option value="manager" {% if role == 'manager' %}selected{% endif %}>👔 Team Manager</option>
+                                <option value="author" {% if role == 'author' %}selected{% endif %}>📝 Blog Author</option>
+                                <option value="social media manager" {% if role == 'social media manager' %}selected{% endif %}>📣 Social Media</option>
+                                <option value="admin" {% if role == 'admin' %}selected{% endif %}>👑 Administrator</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="inviteKey" class="block text-xs font-mono font-bold text-[#F4EFFA] mb-1.5">Team Security Key</label>
+                        <div class="relative">
+                            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#48D9E8] text-base pointer-events-none">verified_user</span>
+                            <input 
+                                type="password" 
+                                id="inviteKey" 
+                                name="invite_key" 
+                                required 
+                                placeholder="TEAM2026" 
+                                class="w-full pl-9 pr-3 py-2.5 rounded-2xl text-xs bg-[#302541] border border-[#393248] text-[#F4EFFA] placeholder-[#C4BDD3] focus:outline-none focus:border-[#48D9E8] focus:ring-2 focus:ring-[#25B8C4]/20 font-mono transition-all"
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Password & Confirm Password Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label for="staffPassword" class="block text-xs font-mono font-bold text-[#F4EFFA] mb-1.5">Password</label>
+                        <div class="relative">
+                            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#48D9E8] text-base pointer-events-none">key</span>
+                            <input 
+                                type="password" 
+                                id="staffPassword" 
+                                name="password" 
+                                required 
+                                placeholder="Min 8 chars" 
+                                class="w-full pl-10 pr-9 py-2.5 rounded-2xl text-xs bg-[#302541] border border-[#393248] text-[#F4EFFA] placeholder-[#C4BDD3] focus:outline-none focus:border-[#48D9E8] focus:ring-2 focus:ring-[#25B8C4]/20 font-mono transition-all"
+                            />
+                            <button type="button" onclick="const p = document.getElementById('staffPassword'); p.type = p.type === 'password' ? 'text' : 'password';" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#C4BDD3] hover:text-[#F4EFFA] focus:outline-none cursor-pointer">
+                                <span class="material-symbols-outlined text-base">visibility</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label for="staffConfirmPassword" class="block text-xs font-mono font-bold text-[#F4EFFA] mb-1.5">Confirm Password</label>
+                        <div class="relative">
+                            <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-[#48D9E8] text-base pointer-events-none">check_circle</span>
+                            <input 
+                                type="password" 
+                                id="staffConfirmPassword" 
+                                name="confirm_password" 
+                                required 
+                                placeholder="Re-enter password" 
+                                class="w-full pl-10 pr-9 py-2.5 rounded-2xl text-xs bg-[#302541] border border-[#393248] text-[#F4EFFA] placeholder-[#C4BDD3] focus:outline-none focus:border-[#48D9E8] focus:ring-2 focus:ring-[#25B8C4]/20 font-mono transition-all"
+                            />
+                            <button type="button" onclick="const p = document.getElementById('staffConfirmPassword'); p.type = p.type === 'password' ? 'text' : 'password';" class="absolute right-2.5 top-1/2 -translate-y-1/2 text-[#C4BDD3] hover:text-[#F4EFFA] focus:outline-none cursor-pointer">
+                                <span class="material-symbols-outlined text-base">visibility</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="text-[11px] text-[#C4BDD3] font-mono flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-xs text-[#48D9E8]">info</span>
+                    <span>Password requires 8+ characters with uppercase, number & symbol.</span>
+                </div>
+
+                <div class="pt-2">
+                    <button 
+                        type="submit" 
+                        class="w-full py-3 px-4 rounded-2xl text-xs font-extrabold text-white bg-[#087F8C] hover:bg-[#066772] shadow-lg shadow-[#087F8C]/30 flex items-center justify-center gap-2 transition-all cursor-pointer active:scale-[0.98]"
+                    >
+                        <span class="material-symbols-outlined text-base">badge</span>
+                        <span>Register Staff Account</span>
+                    </button>
+                </div>
+            </form>
+
+            <!-- Pre-auth Notice & Key Hint -->
+            <div class="p-3 rounded-2xl bg-[#302541] border border-[#393248] text-[11px] font-mono text-[#C4BDD3] flex items-start gap-2">
+                <span class="material-symbols-outlined text-sm text-[#48D9E8] mt-0.5">shield</span>
+                <div>
+                    <span class="text-[#F4EFFA] font-bold">Staff Access Protocol:</span>
+                    Registration requires the Team Security Key issued by the platform administrator. Default passcode for setup: <span class="text-[#48D9E8] font-bold">TEAM2026</span>.
+                </div>
+            </div>
+
+            <!-- Login Link -->
+            <div class="text-center pt-2 border-t border-[#393248]">
+                <p class="text-xs text-[#C4BDD3] font-medium">
+                    Already an authorized team member? 
+                    <a href="/admin/login" class="text-[#48D9E8] hover:text-[#F4EFFA] font-bold underline decoration-[#48D9E8]/40 underline-offset-4 transition-colors">Access Admin Sign In &rarr;</a>
+                </p>
+            </div>
+
+        </div>
+
+        <!-- Back to Website Link -->
+        <div class="text-center">
+            <a href="/" class="text-xs text-[#C4BDD3] hover:text-[#F4EFFA] font-mono transition-colors inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm">arrow_back</span>
+                <span>Return to Public Website</span>
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>

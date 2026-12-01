@@ -1,0 +1,162 @@
+<!-- ACCESS MANAGEMENT USERS TABLE (MATCHING SCREENSHOT DESIGN) -->
+<div class="glass-card rounded-3xl p-6 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800/80 space-y-5 shadow-sm dark:shadow-2xl">
+    
+    <!-- Header & Action Controls (Integrated) -->
+    <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800/80">
+        <div>
+            <h1 class="font-outfit text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Team &amp; Roles Management</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-sans">Staff Accounts &amp; Role Permissions • System Users &amp; Role Control</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+            <div class="relative min-w-[200px]">
+                <form method="GET" action="{{ url_for('admin.team_management') }}">
+                    <input 
+                        type="text" 
+                        name="search" 
+                        value="{{ current_search or '' }}"
+                        placeholder="Search users..." 
+                        class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 pl-9 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-cyan-500 font-sans transition-all"
+                    />
+                    <span class="material-symbols-outlined text-sm text-slate-400 absolute left-2.5 top-2.5">search</span>
+                </form>
+            </div>
+
+            <a 
+                href="{{ url_for('admin.users_management') }}" 
+                class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-200 text-xs font-semibold transition-all inline-flex items-center gap-1.5 shadow-sm"
+            >
+                <span class="material-symbols-outlined text-sm">group</span>
+                <span>Switch to Users</span>
+            </a>
+
+            <button 
+                type="button" 
+                onclick="openCreateWorkerModal()" 
+                class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-600 via-sky-600 to-blue-600 hover:from-cyan-500 hover:via-sky-500 hover:to-blue-500 text-white text-xs font-semibold transition-all inline-flex items-center gap-2 shadow-lg shadow-cyan-500/25 hover:scale-[1.02] cursor-pointer"
+            >
+                <span class="material-symbols-outlined text-sm">mail</span>
+                <span>Send Invite</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Table Responsive Container -->
+    <div class="overflow-x-auto rounded-2xl border border-slate-200 dark:border-slate-800/70">
+        <table class="w-full text-left border-collapse font-sans">
+            <thead>
+                <tr class="bg-slate-50 dark:bg-slate-950/90 text-[11px] font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider border-b border-slate-200 dark:border-slate-800">
+                    <th class="py-3 px-3.5">USER</th>
+                    <th class="py-3 px-3.5">ROLE</th>
+                    <th class="py-3 px-3.5 text-center">STATUS</th>
+                    <th class="py-3 px-3.5 hidden md:table-cell">LAST LOGIN</th>
+                    <th class="py-3 px-3.5 text-right">ACTIONS</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/50 text-xs font-sans">
+                {% if team_members %}
+                    {% for m in team_members %}
+                    {% set r = (m.role or 'worker')|lower %}
+                    <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors group">
+                        
+                        <!-- USER COLUMN: Name + Subtitle Email -->
+                        <td class="py-3 px-3.5">
+                            <div>
+                                <div class="font-bold text-slate-900 dark:text-white text-xs">{{ m.name or 'Unnamed User' }}</div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400 tracking-tight">{{ m.email }}</div>
+                            </div>
+                        </td>
+
+                        <!-- ROLE COLUMN: Styled Color Pills matching screenshot -->
+                        <td class="py-3 px-3.5">
+                            {% if r in ['super admin', 'superadmin', 'owner'] %}
+                                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-purple-500/10 dark:bg-purple-950/80 text-purple-700 dark:text-purple-300 border border-purple-200 dark:border-purple-800/60 inline-flex items-center shadow-sm">
+                                    Super Admin
+                                </span>
+                            {% elif r == 'admin' %}
+                                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-emerald-500/10 dark:bg-emerald-950/80 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800/60 inline-flex items-center shadow-sm">
+                                    Admin
+                                </span>
+                            {% elif r == 'author' %}
+                                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-cyan-500/10 dark:bg-cyan-950/80 text-cyan-700 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-800/60 inline-flex items-center shadow-sm">
+                                    Author
+                                </span>
+                            {% elif r == 'editor' %}
+                                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-amber-500/10 dark:bg-amber-950/80 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/60 inline-flex items-center shadow-sm">
+                                    Editor
+                                </span>
+                            {% elif r in ['social media manager', 'smm', 'manager'] %}
+                                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-rose-500/10 dark:bg-rose-950/80 text-rose-700 dark:text-rose-300 border border-rose-200 dark:border-rose-800/60 inline-flex items-center shadow-sm">
+                                    Social Media Manager
+                                </span>
+                            {% else %}
+                                <span class="px-3 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700 inline-flex items-center shadow-sm">
+                                    {{ (m.role or 'Staff')|title }}
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <!-- STATUS COLUMN: Online / Offline Pill with Dot -->
+                        <td class="py-3 px-3.5">
+                            {% if (m.status or 'active')|lower == 'active' or loop.first %}
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-emerald-500/10 dark:bg-emerald-950/80 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-800/50 inline-flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse"></span>
+                                    <span>Online</span>
+                                </span>
+                            {% else %}
+                                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-slate-100 dark:bg-slate-800/90 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-700/60 inline-flex items-center gap-1.5">
+                                    <span class="w-1.5 h-1.5 rounded-full bg-slate-400"></span>
+                                    <span>Offline</span>
+                                </span>
+                            {% endif %}
+                        </td>
+
+                        <!-- LAST LOGIN COLUMN -->
+                        <td class="py-3 px-3.5">
+                            {% if loop.first %}
+                                <span class="text-cyan-600 dark:text-cyan-400 font-bold text-xs">Active now</span>
+                            {% elif m.last_login %}
+                                <span class="text-slate-600 dark:text-slate-400 text-xs">{{ m.last_login }}</span>
+                            {% else %}
+                                <span class="text-slate-400 dark:text-slate-500 text-xs italic">Never logged in</span>
+                            {% endif %}
+                        </td>
+
+                        <!-- ACTIONS COLUMN: Edit & Delete Buttons in rounded boxes -->
+                        <td class="py-3 px-3.5 text-right">
+                            <div class="inline-flex items-center justify-end gap-2">
+                                <!-- Edit Role Button (Pencil Icon) -->
+                                <button 
+                                    type="button" 
+                                    onclick="promptChangeRole({{ m.id }}, '{{ m.role or 'admin' }}', '{{ m.name }}')" 
+                                    class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-cyan-400 border border-slate-200 dark:border-slate-700/80 flex items-center justify-center transition-all cursor-pointer shadow-sm" 
+                                    title="Edit Role / Permissions"
+                                >
+                                    <span class="material-symbols-outlined text-sm">edit</span>
+                                </button>
+
+                                <!-- Delete Button (Trash Icon) -->
+                                <button 
+                                    type="button" 
+                                    onclick="deleteUserAccount({{ m.id }}, '{{ m.name }}')" 
+                                    class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800/90 hover:bg-rose-50 dark:hover:bg-rose-950/50 text-slate-700 dark:text-slate-300 hover:text-rose-600 dark:hover:text-rose-400 border border-slate-200 dark:border-slate-700/80 hover:border-rose-300 dark:hover:border-rose-800/50 flex items-center justify-center transition-all cursor-pointer shadow-sm" 
+                                    title="Delete User"
+                                >
+                                    <span class="material-symbols-outlined text-sm">delete</span>
+                                </button>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                {% else %}
+                    <tr>
+                        <td colspan="5" class="py-10 text-center text-slate-500 dark:text-slate-400 text-xs font-mono">
+                            No users found. Click <strong>"Send Invite"</strong> above to register staff accounts.
+                        </td>
+                    </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+</div>

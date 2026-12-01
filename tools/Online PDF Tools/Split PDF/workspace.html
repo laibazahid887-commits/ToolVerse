@@ -1,0 +1,170 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&amp;family=JetBrains+Mono:wght@400;500&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/><link href="/tool/split-pdf/css/style.css" rel="stylesheet"/>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-6">
+<section class="workspace-wrapper" id="workspace" style="max-width: 1040px; margin-left: auto; margin-right: auto; margin-bottom: 3.5rem;">
+<div class="glass-card workspace-canvas">
+<!-- File Upload Dropzone (Remains visible upon file selection) -->
+<div class="dropzone-container" id="dropzone">
+<div class="dropzone-content">
+<div class="dropzone-icon">
+<span class="material-symbols-outlined">cloud_upload</span>
+</div>
+<h2 class="dropzone-title">Select or Drop PDF File Here</h2>
+<p class="dropzone-desc">Drag and drop your multi-page document or click to browse from device</p>
+<div class="dropzone-badges-row">
+<span class="dropzone-badge-pill">
+<span>📄</span>
+<span>PDF Only</span>
+</span>
+<span class="dropzone-badge-pill">
+<span>⚖️</span>
+<span>Max 100MB</span>
+</span>
+<button class="dropzone-badge-pill sample-btn" id="samplePdfBtn" type="button">
+<span>🚀</span>
+<span>Try Sample PDF</span>
+</button>
+</div>
+</div>
+<input accept=".pdf,application/pdf" id="fileInput" type="file"/>
+</div>
+<!-- Interactive Split Studio (Reveals below dropzone) -->
+<div class="split-studio" id="splitStudio" style="display: none; margin-top: 1.75rem;">
+<!-- Document Information Status Card -->
+<div class="doc-status-card">
+<div class="doc-info-group">
+<div class="doc-icon-box">
+<span class="material-symbols-outlined">description</span>
+</div>
+<div class="doc-details">
+<h3 class="doc-title" id="docTitle">document.pdf</h3>
+<div class="doc-meta mono-font" id="docMeta">0 KB • 0 Pages</div>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 0.75rem;">
+<span class="status-badge">
+<span class="material-symbols-outlined" style="font-size: 1rem;">check_circle</span>
+<span>Ready to Split</span>
+</span>
+<button class="btn-secondary" id="clearDocBtn" style="padding: 0.45rem 0.85rem; font-size: 0.825rem; color: #EF4444;" title="Upload Different File" type="button">
+<span class="material-symbols-outlined" style="font-size: 1.1rem;">close</span>
+<span>Clear</span>
+</button>
+</div>
+</div>
+<!-- Selection & Range Controls -->
+<div id="selectionControlsArea" style="margin-top: 1.5rem;">
+<div class="selection-toolbar">
+<div class="selection-badge-count">
+<span class="material-symbols-outlined" style="font-size: 1.25rem;">check_box</span>
+<span id="selectionCounterText">Selected: 0 of 0 pages</span>
+</div>
+<div class="selection-action-btns">
+<button class="btn-pill-small" id="selectAllBtn" type="button">
+<span class="material-symbols-outlined" style="font-size: 0.9rem;">done_all</span>
+<span>Select All</span>
+</button>
+<button class="btn-pill-small" id="deselectAllBtn" type="button">
+<span class="material-symbols-outlined" style="font-size: 0.9rem;">remove_done</span>
+<span>Deselect All</span>
+</button>
+<button class="btn-pill-small" id="invertSelectionBtn" type="button">
+<span class="material-symbols-outlined" style="font-size: 0.9rem;">sync_alt</span>
+<span>Invert</span>
+</button>
+</div>
+</div>
+<!-- Range Input Field & Merge Checkbox -->
+<div class="range-config-box">
+<label for="rangeInput" style="font-size: 0.85rem; font-weight: 700; color: var(--text-primary); display: block;">
+                                Custom Range or Page Numbers:
+                            </label>
+<div class="range-input-flex">
+<input class="range-text-input" id="rangeInput" placeholder="e.g. 1-3, 5 (or click page cards below)" type="text"/>
+<button class="btn-secondary" id="applyRangeBtn" style="padding: 0.75rem 1.25rem; font-size: 0.85rem;" type="button">
+<span>Apply</span>
+</button>
+</div>
+<label class="merge-option-label">
+<input checked="" class="merge-checkbox" id="mergeOptionCheckbox" type="checkbox"/>
+<span>Merge all selected pages into a single PDF document</span>
+</label>
+</div>
+</div>
+<!-- Visual Interactive Page Thumbnails Grid -->
+<div id="visualGridWrapper">
+<div style="display: flex; align-items: center; justify-content: space-between; margin-bottom: 0.75rem;">
+<span style="font-size: 0.85rem; font-weight: 700; color: var(--text-primary);">Click pages to toggle selection:</span>
+<span style="font-size: 0.775rem; color: var(--text-muted);">Selected pages will be processed in order</span>
+</div>
+<div class="pages-grid" id="pagesGrid">
+<!-- Dynamically populated page cards -->
+</div>
+</div>
+<!-- Direct Action Trigger & Progress Animation -->
+<div class="action-trigger-bar" style="padding-top: 1.25rem; text-align: center;">
+<button class="btn-primary-cta" id="splitBtn" style="width: 100%; max-width: 360px; font-size: 1.05rem;" type="button">
+<span class="material-symbols-outlined">call_split</span>
+<span>Split PDF Document</span>
+</button>
+<div class="progress-container" id="progressContainer" style="display: none; margin-top: 1.5rem;">
+<div class="progress-bar-track">
+<div class="progress-bar-fill" id="progressBarFill"></div>
+</div>
+<div class="progress-status-text" id="progressStatusText">Analyzing page structure...</div>
+</div>
+</div>
+</div>
+<!-- Conversion Output & Download Panel -->
+<div class="output-panel" id="outputPanel" style="display: none; margin-top: 2rem;">
+<div class="glass-card result-card" style="text-align: center; padding: 2.5rem 1.5rem;">
+<div class="result-icon-box" style="margin: 0 auto 1.25rem auto;">
+<span class="material-symbols-outlined">check_circle</span>
+</div>
+<h2 class="result-title" style="font-size: 1.6rem; font-weight: 800; color: var(--text-primary); margin-bottom: 0.5rem;">
+                            PDF Split Successfully!
+                        </h2>
+<p class="result-subtitle" style="font-size: 0.95rem; color: var(--text-muted); max-width: 500px; margin: 0 auto 2rem auto;">
+                            Your pages have been extracted with full vector fidelity and clean page bounds.
+                        </p>
+<!-- Result Metrics Grid -->
+<div class="result-metrics-grid" style="display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; max-width: 580px; margin: 0 auto 2.25rem auto;">
+<div class="metric-card">
+<div class="metric-label">PAGES PROCESSED</div>
+<div class="metric-value" id="resultPagesCount">0</div>
+</div>
+<div class="metric-card">
+<div class="metric-label">OUTPUT FORMAT</div>
+<div class="metric-value mono-font" id="resultFormat" style="font-size: 1.15rem;">PDF</div>
+</div>
+<div class="metric-card">
+<div class="metric-label">TOTAL SIZE</div>
+<div class="metric-value mono-font" id="resultOutputSize" style="font-size: 1.15rem;">0 KB</div>
+</div>
+</div>
+<!-- Action Buttons -->
+<div class="result-actions" style="display: flex; align-items: center; justify-content: center; gap: 1rem; flex-wrap: wrap;">
+<button class="btn-primary-cta" id="downloadResultBtn" style="padding: 0.85rem 2rem;" type="button">
+<span class="material-symbols-outlined">download</span>
+<span>Download Split Files</span>
+</button>
+<button class="btn-secondary" id="resetStudioBtn" style="padding: 0.85rem 1.75rem;" type="button">
+<span class="material-symbols-outlined">restart_alt</span>
+<span>Split Another PDF</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/split-pdf/js/app.js"></script>
+{% endblock %}

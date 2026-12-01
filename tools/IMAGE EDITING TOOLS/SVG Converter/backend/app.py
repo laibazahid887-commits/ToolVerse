@@ -1,0 +1,66 @@
+import os
+import json
+from flask import Flask, request, jsonify, send_from_directory
+from flask_cors import CORS
+from services.converter import process_svg_convert
+
+app = Flask(__name__, static_folder='../frontend')
+CORS(app)
+
+@app.route('/')
+def index():
+    return send_from_directory(app.static_folder, 'index.html')
+
+@app.route('/health', methods=['GET'])
+@app.route('/api/health', methods=['GET'])
+def health():
+    return jsonify({
+        'status': 'ok',
+        'service': 'SVG Vector Converter API (Python)',
+    })
+
+@app.route('/api/convert', methods=['POST'])
+def convert():
+    try:
+        if 'file' not in request.files:
+            return jsonify({'success': False, 'error': 'No SVG file provided'}), 400
+
+        file = request.files['file']
+        if not file.filename:
+            return jsonify({'success': False, 'error': 'No SVG file selected'}), 400
+
+        svg_bytes = file.read()
+        if not svg_bytes:
+            return jsonify({'success': False, 'error': 'Uploaded SVG file is empty'}), 400
+
+        if len(svg_bytes) > 5 * 1024 * 1024:
+            return jsonify({'success': False, 'error': 'File size exceeds maximum 5MB limit. Please upload an SVG under 5MB.'}), 400
+
+        options = {
+            'format': request.form.get('format', 'png'),
+            'density': request.form.get('density', 300)
+        }
+
+        options_raw = request.form.get('options')
+        if options_raw:
+            try:
+                opts = json.loads(options_raw)
+                options.update(opts)
+            except Exception:
+                pass
+
+        result = process_svg_convert(svg_bytes, options)
+        return jsonify(result)
+
+    except Exception as e:
+        print("SVG Conversion error:", str(e))
+        return jsonify({'success': False, 'error': str(e) or 'SVG vector conversion failed'}), 500
+
+@app.route('/<path:path>')
+def static_files(path):
+    return send_from_directory(app.static_folder, path)
+
+if __name__ == '__main__':
+    port = int(os.environ.get('PORT', 5012))
+    print(f"SVG Converter Backend running on http://localhost:{port}")
+    app.run(host='0.0.0.0', port=port, debug=False)

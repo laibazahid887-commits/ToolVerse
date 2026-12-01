@@ -1,0 +1,48 @@
+<!-- Security: 4 Core Security Pillars -->
+<div class="lg:col-span-9 space-y-6">
+
+    <!-- Pillar 1 -->
+    <div class="glass-card rounded-3xl p-8 border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-indigo-100 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center border border-indigo-200 dark:border-indigo-800">
+            <span class="material-symbols-outlined text-2xl">memory</span>
+        </div>
+        <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">1. WebAssembly Memory Isolation</h3>
+        <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Every tool running on ToolVerse executes inside a sandboxed WebAssembly virtual machine bounded by modern browser security policies (<code class="font-mono text-indigo-600 dark:text-indigo-400">Same-Origin Isolation</code>). Memory is allocated dynamically and automatically purged when the tool tab is closed.
+        </p>
+    </div>
+
+    <!-- Pillar 2 -->
+    <div class="glass-card rounded-3xl p-8 border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-purple-100 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center border border-purple-200 dark:border-purple-800">
+            <span class="material-symbols-outlined text-2xl">gavel</span>
+        </div>
+        <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">2. Strict Content Security Policy (CSP)</h3>
+        <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Our production edge servers issue HTTP response headers enforcing zero third-party script injection, zero remote payload execution, and zero tracking pixels.
+        </p>
+    </div>
+
+    <!-- Pillar 3 -->
+    <div class="glass-card rounded-3xl p-8 border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-emerald-100 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-200 dark:border-emerald-800">
+            <span class="material-symbols-outlined text-2xl">enhanced_encryption</span>
+        </div>
+        <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">3. Hardware-Accelerated Local Cryptography</h3>
+        <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            Encryption, hash calculations (SHA-256, MD5), and key generations rely on native WebCrypto APIs, ensuring near-native performance while keeping keys completely client-side.
+        </p>
+    </div>
+
+    <!-- Pillar 4 -->
+    <div class="glass-card rounded-3xl p-8 border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-cyan-100 dark:bg-cyan-950/60 text-cyan-600 dark:text-cyan-400 flex items-center justify-center border border-cyan-200 dark:border-cyan-800">
+            <span class="material-symbols-outlined text-2xl">verified_user</span>
+        </div>
+        <h3 class="font-display text-xl font-bold text-slate-900 dark:text-white">4. Zero Permanent Storage / Ephemeral Processing</h3>
+        <p class="text-xs md:text-sm text-slate-600 dark:text-slate-400 leading-relaxed">
+            We do not use server-side database blobs or persistent cloud buckets for tool operations. Every file transformation is ephemeral, processed instantly, and discarded immediately from RAM upon output generation.
+        </p>
+    </div>
+
+</div>

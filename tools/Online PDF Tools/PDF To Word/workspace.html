@@ -1,0 +1,121 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/><link href="/tool/pdf-to-word/css/style.css" rel="stylesheet"/>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-6">
+<section class="workspace-wrapper" id="workspace" style="max-width: 1024px; margin-left: auto; margin-right: auto; margin-bottom: 3.5rem;">
+<div class="glass-card workspace-canvas">
+<!-- File Upload Dropzone -->
+<div class="dropzone-container" id="dropzone">
+<div class="dropzone-content">
+<div class="dropzone-icon">
+<span class="material-symbols-outlined">cloud_upload</span>
+</div>
+<h2 class="dropzone-title">Select or Drop PDF File Here</h2>
+<p class="dropzone-desc">Drag and drop your document or click to browse from device</p>
+<div class="dropzone-badges-row">
+<span class="dropzone-badge-pill">
+<span>📄</span>
+<span>PDF Only</span>
+</span>
+<span class="dropzone-badge-pill">
+<span>⚖️</span>
+<span>Max 100MB</span>
+</span>
+<button class="dropzone-badge-pill sample-btn" id="samplePdfBtn" type="button">
+<span>🚀</span>
+<span>Try Sample PDF</span>
+</button>
+</div>
+</div>
+<input accept=".pdf,application/pdf" id="fileInput" type="file"/>
+</div>
+<!-- Interactive Conversion Studio -->
+<div class="conversion-studio" id="conversionStudio">
+<!-- Document Information Status Card -->
+<div class="doc-status-card">
+<div class="doc-info-group">
+<div class="doc-icon-box">
+<span class="material-symbols-outlined">picture_as_pdf</span>
+</div>
+<div class="doc-details">
+<h3 class="doc-title" id="docTitle">document.pdf</h3>
+<div class="doc-meta mono-font" id="docMeta">0 Pages • 0 KB</div>
+</div>
+</div>
+<div style="display: flex; align-items: center; gap: 0.75rem;">
+<span class="status-badge">
+<span class="material-symbols-outlined" style="font-size: 1rem;">check_circle</span>
+<span>Ready to Convert</span>
+</span>
+<button class="btn-secondary" id="clearDocBtn" style="padding: 0.45rem 0.85rem; font-size: 0.825rem; color: #EF4444;" title="Upload Different File" type="button">
+<span class="material-symbols-outlined" style="font-size: 1.1rem;">close</span>
+<span>Clear</span>
+</button>
+</div>
+</div>
+<!-- Action Trigger & Progress Bar -->
+<div class="action-trigger-bar" style="padding-top: 0.5rem;">
+<button class="btn-primary-cta" id="convertBtn" style="width: 100%; max-width: 360px; font-size: 1.05rem;" type="button">
+<span class="material-symbols-outlined">description</span>
+<span>Convert to Word Document (.docx)</span>
+</button>
+<div class="progress-container" id="progressContainer">
+<div class="progress-bar-bg">
+<div class="progress-bar-fill" id="progressBarFill"></div>
+</div>
+<div class="progress-status-text" id="progressStatusText">
+                                Analyzing document typography and paragraphs...
+                            </div>
+</div>
+</div>
+</div>
+<!-- Result Success Output Panel -->
+<div class="output-panel" id="outputPanel">
+<div class="result-card">
+<div class="result-icon-badge">
+<span class="material-symbols-outlined">task_alt</span>
+</div>
+<div>
+<h3 class="result-title">Document Converted Successfully!</h3>
+<p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.25rem;">
+                                Your editable Word document is ready with all text, tables, and layouts cleanly reconstructed.
+                            </p>
+</div>
+<div class="result-summary-row">
+<div class="result-metric-box">
+<span class="result-metric-label">Pages Converted</span>
+<span class="result-metric-value mono-font" id="resultTotalPages">0</span>
+</div>
+<div class="result-metric-box">
+<span class="result-metric-label">Output Format</span>
+<span class="result-metric-value" id="resultFormat">Word (.docx)</span>
+</div>
+<div class="result-metric-box">
+<span class="result-metric-label">Converted Size</span>
+<span class="result-metric-value mono-font" id="resultOutputSize">0 KB</span>
+</div>
+</div>
+<div class="result-buttons">
+<button class="btn-primary-cta" id="downloadDocxBtn" type="button">
+<span class="material-symbols-outlined">download</span>
+<span>Download Word Document</span>
+</button>
+<button class="btn-secondary" id="resetStudioBtn" type="button">
+<span class="material-symbols-outlined">restart_alt</span>
+<span>Convert Another File</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/pdf-to-word/js/app.js"></script>
+{% endblock %}

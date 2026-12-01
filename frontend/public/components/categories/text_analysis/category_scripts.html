@@ -1,0 +1,61 @@
+<!-- Category Scripts: Text Analysis -->
+<script>
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMsg');
+        if (!toast) return;
+        toastMsg.innerText = msg;
+        toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+            toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+        }, 3000);
+    }
+
+    function analyzeSandboxText() {
+        const text = document.getElementById('sandboxInput').value.trim();
+        const words = text ? text.split(/\s+/).length : 0;
+        const chars = text.length;
+        const readTime = Math.ceil(words / 200 * 60);
+
+        document.getElementById('statWords').innerText = words.toLocaleString();
+        document.getElementById('statChars').innerText = chars.toLocaleString();
+        document.getElementById('statReadTime').innerText = words ? `${readTime} sec` : '0 sec';
+        
+        if (words > 10) {
+            document.getElementById('statReadability').innerText = "Grade 8 (Easy)";
+        } else {
+            document.getElementById('statReadability').innerText = "N/A";
+        }
+    }
+
+    function filterTools(cat) {
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.className = "filter-btn px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-medium text-xs transition-all";
+        });
+        document.getElementById(`filter-${cat}`).className = "filter-btn px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs shadow-md transition-all";
+
+        document.querySelectorAll('.tool-card').forEach(card => {
+            if (cat === 'all' || card.dataset.category === cat) {
+                card.classList.remove('hidden');
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+    }
+
+    function searchTools() {
+        const query = document.getElementById('toolSearch').value.toLowerCase().trim();
+        document.querySelectorAll('.tool-card').forEach(card => {
+            const title = card.dataset.title.toLowerCase();
+            if (title.includes(query)) {
+                card.classList.remove('hidden');
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+    }
+
+    function launchToolModal(name) {
+        showToast(`Launching ${name} in WASM Sandbox...`);
+    }
+</script>

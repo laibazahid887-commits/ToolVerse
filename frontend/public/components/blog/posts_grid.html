@@ -1,0 +1,111 @@
+<!-- Blog: 3-in-a-Row Responsive Article Grid (Matching Reference Screenshot) -->
+<section class="space-y-8">
+    <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800/80">
+        <div>
+            <h2 class="font-outfit text-2xl sm:text-3xl font-black text-slate-900 dark:text-white tracking-tight flex items-center gap-2.5">
+                <span class="material-symbols-outlined text-indigo-600 dark:text-cyan-400 text-2xl">auto_stories</span>
+                <span>Engineering & Performance Insights</span>
+            </h2>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 mt-1">
+                Practical guides, format comparisons, WebAssembly architecture, and web performance breakdowns.
+            </p>
+        </div>
+        <span class="hidden sm:inline-flex px-3 py-1 rounded-full bg-indigo-50 dark:bg-indigo-500/10 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/25 text-xs font-mono font-bold">
+            {{ posts|length }} Articles
+        </span>
+    </div>
+
+    {% if posts %}
+    <!-- 3-in-a-Row Grid Container -->
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 sm:gap-8">
+        {% for p in posts %}
+        <article class="bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800/90 hover:border-indigo-500/50 dark:hover:border-indigo-500/50 rounded-3xl p-5 sm:p-6 shadow-sm hover:shadow-xl dark:hover:shadow-2xl dark:hover:shadow-indigo-500/5 transition-all duration-300 flex flex-col justify-between group h-full">
+            
+            <div class="space-y-4">
+                <!-- 1. Top Image Thumbnail (Matching Screenshot aspect ratio & rounded border) -->
+                <div class="relative w-full aspect-[16/10] rounded-2xl overflow-hidden bg-slate-950 border border-slate-100 dark:border-slate-800 shadow-inner group-hover:scale-[1.01] transition-transform duration-500">
+                    {% if p.featured_image_url or p.featured_image %}
+                    <img src="{{ p.featured_image_url or p.featured_image }}" alt="{{ p.title }}" class="w-full h-full object-cover object-center group-hover:scale-105 transition-transform duration-700" />
+                    {% else %}
+                    <!-- Dynamic Geometric Artwork for Blog Card Thumbnail -->
+                    <div class="w-full h-full bg-gradient-to-br {{ p.cover_gradient or 'from-slate-900 via-indigo-950 to-purple-950' }} p-4 flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute -right-8 -top-8 w-32 h-32 bg-indigo-500/20 rounded-full blur-xl pointer-events-none"></div>
+                        <div class="flex items-center justify-between relative z-10">
+                            <span class="px-2.5 py-0.5 rounded-full bg-black/40 backdrop-blur-md text-white text-[10px] font-mono font-bold uppercase tracking-wider border border-white/20">
+                                {{ p.category }}
+                            </span>
+                            <span class="px-2 py-0.5 rounded-md bg-white/10 backdrop-blur-md text-white text-[10px] font-mono font-bold">
+                                {{ p.read_time or '5 min' }}
+                            </span>
+                        </div>
+                        <div class="relative z-10 flex items-center justify-center py-3">
+                            <span class="material-symbols-outlined text-3xl text-white/90 group-hover:scale-110 transition-transform">article</span>
+                        </div>
+                        <div class="relative z-10 text-[10px] font-mono text-cyan-300/90 font-bold truncate">
+                            TOOLVERSE RESEARCH
+                        </div>
+                    </div>
+                    {% endif %}
+                </div>
+
+                <!-- 2. Metadata Line: Date (Left) & Author / Team (Right) -->
+                <div class="flex items-center justify-between text-xs font-mono text-slate-500 dark:text-slate-400 pt-1">
+                    <!-- Date with Calendar Icon -->
+                    <div class="inline-flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-sm text-slate-400">calendar_today</span>
+                        <span>{{ p.published_at or 'Sep 15, 2026' }}</span>
+                    </div>
+
+                    <!-- Author / Team with Person Icon -->
+                    <div class="inline-flex items-center gap-1.5 uppercase font-bold text-slate-600 dark:text-slate-300 truncate max-w-[130px]">
+                        <span class="material-symbols-outlined text-sm text-slate-400">person</span>
+                        <span class="truncate">{{ (p.author or 'ToolVerse Team')|upper }}</span>
+                    </div>
+                </div>
+
+                <!-- 3. Bold Main Title (2-Line Clamp) -->
+                <h3 class="font-outfit text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug line-clamp-2 group-hover:text-indigo-600 dark:group-hover:text-cyan-400 transition-colors">
+                    <a href="/blog/{{ p.slug }}">
+                        {{ p.title }}
+                    </a>
+                </h3>
+
+                <!-- Excerpt description snippet -->
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 line-clamp-2 leading-relaxed">
+                    {{ p.excerpt }}
+                </p>
+            </div>
+
+            <!-- 4. Bottom Action Link: "READ FULL STORY →" (Matching Screenshot) -->
+            <div class="pt-5 mt-2 border-t border-slate-100 dark:border-slate-800/80 flex items-center justify-between">
+                <a 
+                    href="/blog/{{ p.slug }}" 
+                    class="text-xs sm:text-sm font-outfit font-extrabold uppercase tracking-wider text-slate-800 dark:text-slate-200 group-hover:text-indigo-600 dark:group-hover:text-cyan-400 transition-colors inline-flex items-center gap-2"
+                >
+                    <span>READ FULL STORY</span>
+                    <span class="material-symbols-outlined text-base group-hover:translate-x-1.5 transition-transform">arrow_forward</span>
+                </a>
+
+                {% if p.featured %}
+                <span class="w-2 h-2 rounded-full bg-amber-500" title="Featured Story"></span>
+                {% endif %}
+            </div>
+
+        </article>
+        {% endfor %}
+    </div>
+    {% else %}
+    <!-- Empty State -->
+    <div class="text-center py-20 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-3xl space-y-4 shadow-sm">
+        <div class="w-14 h-14 rounded-2xl bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-cyan-400 flex items-center justify-center mx-auto">
+            <span class="material-symbols-outlined text-3xl">search_off</span>
+        </div>
+        <h3 class="font-outfit text-xl font-bold text-slate-900 dark:text-white">No Articles Found</h3>
+        <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 max-w-sm mx-auto">Try clearing your search query or selecting a different category pill above.</p>
+        <a href="/blog" class="inline-flex items-center gap-1.5 px-5 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-mono font-bold transition-all shadow-md">
+            <span>Reset All Filters</span>
+            <span class="material-symbols-outlined text-sm">refresh</span>
+        </a>
+    </div>
+    {% endif %}
+</section>

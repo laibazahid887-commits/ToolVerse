@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Subscription Orders &amp; Payment Approvals — ToolVerse Admin{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    {% include "admin/components/subscriptions/header_actions.html" %}
+    {% include "admin/components/subscriptions/kpi_cards.html" %}
+    {% include "admin/components/subscriptions/subscriptions_table.html" %}
+</div>
+
+{% include "admin/components/subscriptions/subscription_modals.html" %}
+{% endblock %}
+
+{% block extra_scripts %}
+{% include "admin/components/subscriptions/subscriptions_scripts.html" %}
+{% endblock %}

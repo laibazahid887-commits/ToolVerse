@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+
+{% block title %}Sitemap Manager — ToolVerse Admin Control Center{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Header Banner & Action Bar -->
+    {% include "admin/components/sitemap/header_actions.html" %}
+
+    <!-- 4 KPI Metrics Cards -->
+    {% include "admin/components/sitemap/kpi_cards.html" %}
+
+    <!-- Top Two Cards: Generation Architecture (Left) & Indexing Philosophy (Right) -->
+    {% include "admin/components/sitemap/sitemap_manager_cards.html" %}
+
+    <!-- Visual URLs Table Board & Raw XML Inspector -->
+    {% include "admin/components/sitemap/sitemap_board.html" %}
+</div>
+
+<!-- Add Custom URL, Search Engine Ping & Delete Modals -->
+{% include "admin/components/sitemap/sitemap_modals.html" %}
+{% endblock %}
+
+{% block extra_scripts %}
+{% include "admin/components/sitemap/sitemap_scripts.html" %}
+{% endblock %}

@@ -1,0 +1,27 @@
+<!-- Dashboard: Quick Access Tool Suite -->
+<div class="glass-card rounded-3xl p-6 space-y-5">
+    <div class="flex items-center justify-between pb-3 border-b border-slate-200/80 dark:border-slate-800">
+        <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-amber-500">star</span>
+            <h2 class="font-display text-lg font-bold text-slate-900 dark:text-white">Quick Access Tool Suite</h2>
+        </div>
+        <span class="text-xs font-mono text-slate-500 dark:text-slate-400">{{ tools|length }} Ready</span>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+        {% for tool in tools[:6] %}
+        <a href="/tool/{{ tool.slug }}/" class="p-3.5 rounded-2xl bg-slate-50/70 dark:bg-slate-900/60 border border-slate-200/80 dark:border-slate-800 hover:border-indigo-500/40 transition-all flex items-center justify-between group">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-indigo-500/10 text-indigo-600 dark:text-indigo-400 flex items-center justify-center group-hover:scale-105 transition-transform">
+                    <span class="material-symbols-outlined text-lg">{{ tool.icon or 'build' }}</span>
+                </div>
+                <div class="min-w-0">
+                    <div class="font-bold text-xs text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors truncate">{{ tool.name }}</div>
+                    <div class="text-[10px] text-slate-500 dark:text-slate-400 font-mono truncate">{{ tool.category }}</div>
+                </div>
+            </div>
+            <span class="material-symbols-outlined text-slate-400 group-hover:text-indigo-500 text-sm group-hover:translate-x-0.5 transition-all">arrow_forward</span>
+        </a>
+        {% endfor %}
+    </div>
+</div>

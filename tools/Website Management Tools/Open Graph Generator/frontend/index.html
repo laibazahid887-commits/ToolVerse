@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Open Graph Generator - ToolVerse Workspace</title>
+  <meta name="description" content="Generate Open Graph (OG) meta tags in real-time for your website.">
+  
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  
+  <!-- CSS Stylesheet -->
+  <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="light-glass-theme">
+
+  <!-- Ambient Radial Background Blurs -->
+  <div class="ambient-blur blur-1"></div>
+  <div class="ambient-blur blur-2"></div>
+
+  <!-- Search Modal Overlay (Ctrl+K Trigger) -->
+  <div id="searchModal" class="modal-overlay hidden">
+    <div class="modal-card glass-card">
+      <div class="modal-header">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+          <circle cx="11" cy="11" r="8"></circle>
+          <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+        </svg>
+        <input type="text" id="globalSearchInput" placeholder="Search 136+ SaaS tools..." autofocus>
+        <span class="key-badge">ESC</span>
+      </div>
+      <div class="modal-results">
+        <a href="#" class="search-result-item active">
+          <span class="res-icon">🏷️</span>
+          <div>
+            <strong>Open Graph Generator</strong>
+            <small>Meta Tags Category • Active Tool</small>
+          </div>
+        </a>
+        <a href="#" class="search-result-item">
+          <span class="res-icon">🐦</span>
+          <div>
+            <strong>Twitter Card Generator</strong>
+            <small>Meta Tags Category</small>
+          </div>
+        </a>
+        <a href="#" class="search-result-item">
+          <span class="res-icon">🔍</span>
+          <div>
+            <strong>Schema Markup Generator</strong>
+            <small>SEO Category</small>
+          </div>
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- GLOBAL NAVIGATION HEADER -->
+  <header class="sticky-glass-nav">
+    <div class="nav-container max-width-container">
+      <!-- Left: Logo + Title + Subtitle -->
+      <div class="nav-left">
+        <a href="#" class="nav-logo">
+          <div class="logo-icon-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"></polyline>
+              <polyline points="8 6 2 12 8 18"></polyline>
+            </svg>
+          </div>
+          <div class="logo-text-wrap">
+            <span class="logo-title">ToolVerse</span>
+            <span class="logo-subtitle">TIER C DEVELOPER SUITE</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- Center: Search Input Bar (ctrl + K) -->
+      <div class="nav-center">
+        <button id="searchTriggerBtn" class="search-trigger-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="11" cy="11" r="8"></circle>
+            <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+          </svg>
+          <span>Search 136+ SaaS tools...</span>
+          <kbd class="ctrl-k-badge">ctrl + K</kbd>
+        </button>
+      </div>
+
+      <!-- Right: Categories + Theme Switcher + Divider + Sign Up Button -->
+      <div class="nav-right">
+        <button class="nav-btn-categories">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="icon-violet">
+            <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+            <polyline points="2 12 12 17 22 12"></polyline>
+            <polyline points="2 17 12 22 22 17"></polyline>
+          </svg>
+          <span>Categories</span>
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polyline points="6 9 12 15 18 9"></polyline>
+          </svg>
+        </button>
+
+        <button class="nav-btn-theme" title="Toggle Theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <circle cx="12" cy="12" r="5"></circle>
+            <line x1="12" y1="1" x2="12" y2="3"></line>
+            <line x1="12" y1="21" x2="12" y2="23"></line>
+            <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+            <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+            <line x1="1" y1="12" x2="3" y2="12"></line>
+            <line x1="21" y1="12" x2="23" y2="12"></line>
+            <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+            <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+          </svg>
+        </button>
+
+        <div class="nav-divider"></div>
+
+        <button class="btn-signup">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path>
+            <circle cx="8.5" cy="7" r="4"></circle>
+            <line x1="20" y1="8" x2="20" y2="14"></line>
+            <line x1="17" y1="11" x2="23" y2="11"></line>
+          </svg>
+          <span>Sign Up</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN PAGE WRAPPER -->
+  <div class="max-width-container page-layout">
+
+    <!-- BLOCK 2: TOOL HERO HEADER -->
+    <section class="tool-hero-section">
+      <nav class="breadcrumb">
+        <a href="#">Home</a>
+        <span class="slash">/</span>
+        <a href="#">Meta Tags</a>
+        <span class="slash">/</span>
+        <span class="current">Open Graph Generator</span>
+      </nav>
+
+      <div class="hero-title-wrap">
+        <div class="hero-icon-glowing">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"></path>
+            <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"></path>
+          </svg>
+        </div>
+        <h1 class="hero-title">Open Graph Generator</h1>
+      </div>
+
+      <p class="hero-subtitle">
+        Create Open Graph meta tags in real-time for your website.
+      </p>
+    </section>
+
+    <!-- BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS -->
+    <section class="workspace-canvas glass-card">
+
+      <!-- Auto-fill URL Inspector -->
+      <div class="scraper-section">
+        <form id="scrapeForm" class="scraper-form">
+          <div class="scraper-input-wrap">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="input-icon">
+              <circle cx="12" cy="12" r="10"></circle>
+              <line x1="2" y1="12" x2="22" y2="12"></line>
+              <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+            </svg>
+            <input type="url" id="scrapeUrlInput" placeholder="Auto-fill from URL e.g. https://yourwebsite.com" required>
+          </div>
+          <button type="submit" id="scrapeBtn" class="btn btn-gradient btn-md">
+            <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" id="scrapeBtnIcon">
+              <path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+            </svg>
+            <span id="scrapeBtnText">Import OG Tags</span>
+          </button>
+        </form>
+      </div>
+
+      <div class="workspace-divider"></div>
+
+      <!-- INPUT PANEL -->
+      <div class="workspace-form-grid">
+        <div class="form-col-left">
+          <div class="form-group">
+            <label for="inputTitle">Title (og:title)</label>
+            <input type="text" id="inputTitle" class="form-input-glass" placeholder="Enter page title...">
+          </div>
+
+          <div class="form-group">
+            <label for="inputSiteName">Site Name (og:site_name)</label>
+            <input type="text" id="inputSiteName" class="form-input-glass" placeholder="Enter site name...">
+          </div>
+
+          <div class="form-group">
+            <label for="inputSiteUrl">Site URL (og:url)</label>
+            <input type="text" id="inputSiteUrl" class="form-input-glass" placeholder="https://example.com">
+          </div>
+        </div>
+
+        <div class="form-col-right">
+          <div class="form-group full-height">
+            <label for="inputDescription">Description (og:description)</label>
+            <textarea id="inputDescription" class="form-textarea-glass" placeholder="Up to 10,000 characters."></textarea>
+          </div>
+        </div>
+      </div>
+
+      <!-- Dynamic Options Row -->
+      <div class="form-options-row">
+        <div class="form-group col-third">
+          <label for="selectOgType">Type (og:type)</label>
+          <select id="selectOgType" class="form-select-glass">
+            <option value="Article" selected>Article</option>
+            <option value="Website">Website</option>
+            <option value="Blog">Blog</option>
+            <option value="Book">Book</option>
+            <option value="Profile">Profile</option>
+            <option value="Product">Product</option>
+          </select>
+        </div>
+
+        <div class="form-group col-third">
+          <label for="selectNumImages">Number of Images</label>
+          <select id="selectNumImages" class="form-select-glass">
+            <option value="1" selected>1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </div>
+
+        <div class="form-group col-third-dyn" id="imageInputsContainer">
+          <!-- Dynamically generated image inputs -->
+        </div>
+      </div>
+
+      <!-- ACTION TRIGGER BAR -->
+      <div class="action-trigger-bar">
+        <button type="button" id="resetBtn" class="btn btn-outline-glass">Reset Form</button>
+        <button type="button" id="processBtn" class="btn btn-gradient-cta">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="5 3 19 12 5 21 5 3"></polygon>
+          </svg>
+          Process Open Graph Tags
+        </button>
+      </div>
+
+      <!-- RESULT CODE VIEWER -->
+      <div class="result-code-section">
+        <div class="output-header">
+          <h3 class="output-title">Result</h3>
+          <button id="copyCodeBtn" class="btn btn-code-action">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+            <span id="copyBtnText">Copy Output</span>
+          </button>
+        </div>
+
+        <div class="code-box-glass">
+          <div id="formattedCodeContainer" class="code-display-content">
+            <!-- Rendered HTML tags with precise syntax colors -->
+          </div>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION (BELOW THE FOLD) -->
+    <section class="seo-education-section">
+      <!-- 1. 3-Step Guide -->
+      <div class="seo-block">
+        <h2 class="seo-title">How to use Open Graph Generator in 3 Simple Steps</h2>
+        <div class="steps-grid">
+          <div class="step-card glass-card">
+            <div class="step-number">1</div>
+            <h3>Enter Your Webpage Metadata</h3>
+            <p>Type in your title, site name, canonical URL, description, and upload/paste your custom Open Graph image URL.</p>
+          </div>
+          <div class="step-card glass-card">
+            <div class="step-number">2</div>
+            <h3>Process Tags</h3>
+            <p>Click "Process Open Graph Tags" to instantly compile formatted meta tags.</p>
+          </div>
+          <div class="step-card glass-card">
+            <div class="step-number">3</div>
+            <h3>Copy Generated Tags</h3>
+            <p>Copy the clean HTML meta tags directly into your project's <code>&lt;head&gt;</code>.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Key Features Grid -->
+      <div class="seo-block">
+        <h2 class="seo-title">Key Features & Benefits of Open Graph Meta Tags</h2>
+        <div class="features-grid">
+          <div class="feature-card glass-card">
+            <div class="feature-icon">🚀</div>
+            <h3>Boost Click-Through Rates (CTR)</h3>
+            <p>Rich preview cards with eye-catching titles and thumbnail images significantly increase social share engagement.</p>
+          </div>
+          <div class="feature-card glass-card">
+            <div class="feature-icon">📱</div>
+            <h3>Cross-Platform Compatibility</h3>
+            <p>Ensure consistent branding across Facebook, X/Twitter, LinkedIn, Discord, iMessage, and WhatsApp previews.</p>
+          </div>
+          <div class="feature-card glass-card">
+            <div class="feature-icon">⚡</div>
+            <h3>Instant Client Processing</h3>
+            <p>Fast tag generation with zero data latency and instant live updates as you type.</p>
+          </div>
+          <div class="feature-card glass-card">
+            <div class="feature-icon">🔒</div>
+            <h3>100% Privacy Guaranteed</h3>
+            <p>All meta tag data is parsed and formatted directly in your browser. We never store your content.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. FAQ Accordion -->
+      <div class="seo-block">
+        <h2 class="seo-title">Frequently Asked Questions</h2>
+        <div class="faq-accordion">
+          <div class="faq-item glass-card">
+            <button class="faq-question">
+              <span>What are Open Graph (OG) meta tags?</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="faq-icon"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              <p>Open Graph meta tags are HTML snippet attributes introduced by Facebook that allow webmasters to control how their web pages look when shared across social networks.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button class="faq-question">
+              <span>What is the recommended Open Graph image size?</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="faq-icon"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              <p>The optimal image dimension for Open Graph images (og:image) is <strong>1200 x 630 pixels</strong> with a 1.91:1 aspect ratio.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button class="faq-question">
+              <span>How do I test my Open Graph tags live?</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="faq-icon"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              <p>After inserting the generated meta tags into your page's HTML <code>&lt;head&gt;</code>, you can use official debuggers such as Facebook Sharing Debugger or Twitter Card Validator.</p>
+            </div>
+          </div>
+
+          <div class="faq-item glass-card">
+            <button class="faq-question">
+              <span>Is this Open Graph Generator tool free to use?</span>
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="faq-icon"><polyline points="6 9 12 15 18 9"></polyline></svg>
+            </button>
+            <div class="faq-answer">
+              <p>Yes! ToolVerse Open Graph Generator is 100% free with unlimited usage.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 5: RELATED TOOLS CAROUSEL & FOOTER -->
+    <section class="related-tools-section">
+      <h2 class="seo-title">Related SEO & Meta Tag Tools</h2>
+      <div class="carousel-container">
+        <div class="tool-card glass-card">
+          <div class="tool-card-icon">🏷️</div>
+          <h3>Meta Title & Description Checker</h3>
+          <p>Analyze title tag lengths and meta description pixel widths for Google SERPs.</p>
+          <a href="#" class="tool-link">Use Tool →</a>
+        </div>
+        <div class="tool-card glass-card">
+          <div class="tool-card-icon">🐦</div>
+          <h3>Twitter Card Generator</h3>
+          <p>Generate summary and summary_large_image Twitter card meta tags effortlessly.</p>
+          <a href="#" class="tool-link">Use Tool →</a>
+        </div>
+        <div class="tool-card glass-card">
+          <div class="tool-card-icon">🔍</div>
+          <h3>JSON-LD Schema Generator</h3>
+          <p>Create structured data markups for Articles, Products, Organizations, and FAQs.</p>
+          <a href="#" class="tool-link">Use Tool →</a>
+        </div>
+        <div class="tool-card glass-card">
+          <div class="tool-card-icon">🤖</div>
+          <h3>Robots.txt & Sitemap Generator</h3>
+          <p>Build custom crawler directive files and XML sitemaps for search engine indexing.</p>
+          <a href="#" class="tool-link">Use Tool →</a>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="global-footer">
+    <div class="max-width-container footer-grid">
+      <div class="footer-col brand-col">
+        <div class="nav-logo">
+          <div class="logo-icon-box">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+              <polygon points="12 2 2 7 12 12 22 7 12 2"></polygon>
+              <polyline points="2 12 12 17 22 12"></polyline>
+              <polyline points="2 17 12 22 17 12"></polyline>
+            </svg>
+          </div>
+          <div class="logo-text-wrap">
+            <span class="logo-title">ToolVerse</span>
+            <span class="logo-subtitle">TIER C DEVELOPER SUITE</span>
+          </div>
+        </div>
+        <p class="footer-desc">The universal 136-tool enterprise SaaS suite for developers, marketers, and designers.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Meta & SEO Tools</h4>
+        <ul>
+          <li><a href="#">Open Graph Generator</a></li>
+          <li><a href="#">Twitter Card Validator</a></li>
+          <li><a href="#">Meta Description Meter</a></li>
+          <li><a href="#">Schema Markup Generator</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Platform & API</h4>
+        <ul>
+          <li><a href="#">REST API Docs</a></li>
+          <li><a href="#">WASM Core Engine</a></li>
+          <li><a href="#">Status Monitor</a></li>
+          <li><a href="#">Changelog</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal & Privacy</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">Data Security</a></li>
+          <li><a href="#">Contact Support</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom max-width-container">
+      <p>© 2026 ToolVerse Inc. All rights reserved.</p>
+    </div>
+  </footer>
+
+  <!-- JavaScript Application -->
+  <script src="js/app.js"></script>
+</body>
+</html>

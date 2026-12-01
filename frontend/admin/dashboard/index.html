@@ -1,0 +1,59 @@
+{% extends "base.html" %}
+
+{% block title %}ToolVerse Admin Dashboard - Telemetry & Control Center{% endblock %}
+
+{% block extra_head %}
+<!-- Chart.js CDN for 60fps Butter-Smooth Canvas Telemetry -->
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<style>
+    /* Custom Sleek Scrollbar for Plugins list */
+    .custom-scrollbar::-webkit-scrollbar {
+        width: 5px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: rgba(15, 23, 42, 0.4);
+        border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(99, 102, 241, 0.3);
+        border-radius: 9999px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+        background: rgba(99, 102, 241, 0.6);
+    }
+    .glow-purple {
+        box-shadow: 0 0 25px -5px rgba(124, 58, 237, 0.25);
+    }
+    .glow-indigo {
+        box-shadow: 0 0 25px -5px rgba(99, 102, 241, 0.25);
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    {% include "admin/components/dashboard/kpi_metrics.html" %}
+    {% include "admin/components/dashboard/financial_grid.html" %}
+    
+    <!-- 12-Column Responsive Telemetry & Sandbox Grid -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-stretch">
+        <div class="lg:col-span-8 flex flex-col">
+            {% include "admin/components/dashboard/revenue_chart.html" %}
+        </div>
+        <div class="lg:col-span-4 flex flex-col">
+            {% include "admin/components/dashboard/plugins_grid.html" %}
+        </div>
+    </div>
+
+    {% include "admin/components/dashboard/live_audit_stream.html" %}
+</div>
+
+{% include "admin/components/dashboard/drilldown_modal.html" %}
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+    window.INITIAL_DASHBOARD_STATS = {{ stats | tojson | safe }};
+</script>
+<script src="{{ url_for('static', filename='js/dashboard.js') }}?v=3.2.2"></script>
+{% endblock %}

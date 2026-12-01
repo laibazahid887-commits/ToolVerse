@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>URL Shortener & Link Manager - ToolVerse Pro</title>
+  <meta name="description" content="Transform long web links into clean, trackable short URLs in seconds. 100% Free with permanent links and instant redirection.">
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+
+  <!-- BLOCK 1: GLOBAL NAVIGATION HEADER -->
+  <header>
+    <div class="glass-nav">
+      <div class="nav-container">
+        
+        <!-- Brand Logo -->
+        <a href="/" class="brand">
+          <div class="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </div>
+          <div>
+            <span class="brand-title gradient-text">ToolVerse</span>
+            <span class="badge-pro">PRO</span>
+          </div>
+        </a>
+
+        <!-- Global Search Trigger (Ctrl+K) -->
+        <button id="search-trigger" class="search-btn">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#4F46E5" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span style="flex: 1; text-align: left;">Search 136+ tools...</span>
+          <span class="kbd">Ctrl K</span>
+        </button>
+
+        <!-- Navigation Actions -->
+        <div class="nav-actions">
+          
+          <!-- Category Dropdown Menu -->
+          <div class="category-dropdown-wrapper">
+            <button id="category-trigger" class="category-trigger-btn">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="7" x="3" y="3" rx="1"/><rect width="7" height="7" x="14" y="3" rx="1"/><rect width="7" height="7" x="14" y="14" rx="1"/><rect width="7" height="7" x="3" y="14" rx="1"/></svg>
+              <span>Categories</span>
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div id="category-menu" class="category-menu">
+              <div class="category-menu-header">13 Master Tool Categories</div>
+              <button class="category-item">Text Analysis</button>
+              <button class="category-item">Design Studio</button>
+              <button class="category-item">Image Editing</button>
+              <button class="category-item">Keywords Tools</button>
+              <button class="category-item">Backlink Tools</button>
+              <button class="category-item active">Website Mgmt</button>
+              <button class="category-item">Website Tracking</button>
+              <button class="category-item">Domains Tools</button>
+              <button class="category-item">Meta Tags</button>
+              <button class="category-item">Online PDF</button>
+              <button class="category-item">Development</button>
+              <button class="category-item">Calculators</button>
+              <button class="category-item">Utilities</button>
+            </div>
+          </div>
+
+          <!-- Theme Switcher -->
+          <button id="theme-toggle" class="icon-btn" title="Toggle Light/Dark Theme">
+            <span id="theme-icon">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#F59E0B" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+            </span>
+          </button>
+
+          <!-- User Auth CTA -->
+          <button class="btn-primary" style="padding: 0.5rem 1rem; font-size: 0.8rem;">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 21v-2a4 4 0 0 0-4-4H9a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+            <span>Sign In</span>
+          </button>
+        </div>
+
+      </div>
+    </div>
+  </header>
+
+  <!-- MAIN CONTAINER -->
+  <main>
+
+    <!-- BLOCK 2: TOOL HERO HEADER -->
+    <section class="hero-block">
+      <!-- Breadcrumb Navigation -->
+      <nav class="breadcrumb">
+        <a href="/">Home</a>
+        <span>&rsaquo;</span>
+        <a href="#">Website Mgmt</a>
+        <span>&rsaquo;</span>
+        <span style="color:var(--text-primary);">URL Shortener</span>
+      </nav>
+
+      <!-- Tool Title & Subtitle -->
+      <h1>
+        <span class="hero-icon">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+        </span>
+        <span class="gradient-text">URL Shortener & Link Manager</span>
+      </h1>
+      <p>Transform long, unwieldy web links into clean, trackable short URLs in seconds. Features instant WASM-speed redirection and permanent short links.</p>
+    </section>
+
+    <!-- BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS -->
+    <section class="glass-card workspace-block">
+      <form id="url-shorten-form">
+        
+        <div class="form-group">
+          <div class="form-label-row">
+            <label for="long-url-input">Destination Long URL *</label>
+            <div class="btn-row-action">
+              <button type="button" id="clear-btn" class="btn-text danger" style="display: none;">
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M19 6v14c0 1-1 2-2 2H7c-1 0-2-1-2-2V6"/><path d="M8 6V4c0-1 1-2 2-2h4c1 0 2 1 2 2v2"/></svg>
+                <span>Clear</span>
+              </button>
+            </div>
+          </div>
+          <div class="input-wrapper">
+            <input 
+              type="text" 
+              id="long-url-input" 
+              class="url-input" 
+              placeholder="Paste long URL (e.g. https://example.com/very-long-article-slug)" 
+              autocomplete="off"
+            >
+            <span id="char-counter" class="char-counter">0 chars</span>
+          </div>
+        </div>
+
+        <!-- Error Banner -->
+        <div id="error-banner" class="error-banner">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="12" y1="8" x2="12" y2="12"/><line x1="12" y1="16" x2="12.01" y2="16"/></svg>
+          <span id="error-message">An error occurred.</span>
+        </div>
+
+        <!-- Action Trigger Bar -->
+        <div class="submit-row">
+          <button type="submit" id="submit-btn" class="btn-primary">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m12 3-1.912 5.813a2 2 0 0 1-1.275 1.275L3 12l5.813 1.912a2 2 0 0 1 1.275 1.275L12 21l1.912-5.813a2 2 0 0 1 1.275-1.275L21 12l-5.813-1.912a2 2 0 0 1-1.275-1.275L12 3Z"/></svg>
+            <span>Process URL Shortener</span>
+          </button>
+        </div>
+      </form>
+
+      <!-- OUTPUT RESULT PANEL -->
+      <div id="output-container" class="output-card" style="display: none;">
+        <div class="output-header">
+          <div class="output-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+            <span>Processed Shortened Link</span>
+          </div>
+        </div>
+
+        <div class="result-box">
+          <div class="result-info">
+            <div style="display: flex; align-items: center;">
+              <span id="short-url-text" class="short-url-text">http://localhost:5005/s/XXXXXX</span>
+              <span id="clicks-badge" class="clicks-badge">0 Clicks</span>
+            </div>
+            <p id="target-url-text" class="target-url-text">Target: https://example.com</p>
+          </div>
+
+          <div class="result-actions">
+            <button id="copy-btn" class="btn-secondary">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="14" height="14" x="8" y="8" rx="2" ry="2"/><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"/></svg>
+              <span>Copy Output</span>
+            </button>
+
+            <a id="test-link" href="#" target="_blank" class="btn-icon-link" title="Test Redirection Link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION (BELOW THE FOLD) -->
+    <section class="seo-section">
+      
+      <!-- H2: 3 Simple Steps -->
+      <h2 class="section-h2">How to use URL Shortener in 3 Simple Steps</h2>
+      <div class="steps-grid">
+        <div class="glass-card step-card">
+          <div class="step-number">1</div>
+          <h3 class="step-title">Paste Long URL</h3>
+          <p class="step-desc">Enter or paste any long, complex destination web address into the input field above.</p>
+        </div>
+
+        <div class="glass-card step-card">
+          <div class="step-number">2</div>
+          <h3 class="step-title">Click Process</h3>
+          <p class="step-desc">Hit "Process URL Shortener" to create a high-speed short link instantly.</p>
+        </div>
+
+        <div class="glass-card step-card">
+          <div class="step-number">3</div>
+          <h3 class="step-title">Share & Use Anywhere</h3>
+          <p class="step-desc">Copy your short link and share it across social media, bios, emails, or websites.</p>
+        </div>
+      </div>
+
+      <!-- H2: Key Features & Benefits -->
+      <h2 class="section-h2">Key Features & Benefits</h2>
+      <div class="features-grid">
+        <div class="glass-card feature-card">
+          <div class="feature-icon-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </div>
+          <h3 class="feature-title">Lightning Fast Speed</h3>
+          <p class="feature-desc">Powered by Python FastAPI backend for instant short code generation and sub-millisecond redirection.</p>
+        </div>
+
+        <div class="glass-card feature-card">
+          <div class="feature-icon-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+          </div>
+          <h3 class="feature-title">Permanent Short Links</h3>
+          <p class="feature-desc">Short links never expire by default, allowing you to use them indefinitely in bios & marketing campaigns.</p>
+        </div>
+
+        <div class="glass-card feature-card">
+          <div class="feature-icon-wrap">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </div>
+          <h3 class="feature-title">100% Free & Secure</h3>
+          <p class="feature-desc">No accounts required and zero hidden fees. Create unlimited clean short links instantly.</p>
+        </div>
+      </div>
+
+      <!-- H2: Frequently Asked Questions -->
+      <h2 class="section-h2">Frequently Asked Questions</h2>
+      <div class="faq-container">
+        
+        <div class="glass-card faq-item active">
+          <button class="faq-question">
+            <span>How long do shortened links remain active?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>Shortened links are permanent and never expire by default, allowing you to use them long-term in videos, blogs, social bios, and print materials.</p>
+          </div>
+        </div>
+
+        <div class="glass-card faq-item">
+          <button class="faq-question">
+            <span>Is there a limit on how many URLs I can shorten?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>No! ToolVerse Pro URL Shortener is 100% free with unlimited link shortening capabilities for all users.</p>
+          </div>
+        </div>
+
+        <div class="glass-card faq-item">
+          <button class="faq-question">
+            <span>Do I need to create an account to use this tool?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+          </button>
+          <div class="faq-answer">
+            <p>No account required! You can shorten links and copy outputs right away without signing up.</p>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+
+    <!-- BLOCK 5: RELATED TOOLS CAROUSEL -->
+    <section class="carousel-section">
+      <h2 class="section-h2" style="text-align:left; font-size:1.35rem; margin-bottom:1.25rem;">Related Website Mgmt Tools</h2>
+      <div class="carousel-track">
+        
+        <a href="#" class="glass-card tool-card-mini">
+          <div class="mini-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2H2v10l9.29 9.29c.94.94 2.48.94 3.42 0l4.58-4.58c.94-.94.94-2.48 0-3.42L12 2Z"/><circle cx="7" cy="7" r="1"/></svg>
+          </div>
+          <div class="mini-title">Meta Tag Generator</div>
+          <div class="mini-desc">Create SEO head meta tags & social preview cards.</div>
+        </a>
+
+        <a href="#" class="glass-card tool-card-mini">
+          <div class="mini-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </div>
+          <div class="mini-title">Broken Link Checker</div>
+          <div class="mini-desc">Deep scan web pages for 404 dead hyperlinks.</div>
+        </a>
+
+        <a href="#" class="glass-card tool-card-mini">
+          <div class="mini-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"/><path d="M2 12h20"/></svg>
+          </div>
+          <div class="mini-title">Domain IP Lookup</div>
+          <div class="mini-desc">Fetch WHOIS data & server IP geolocation.</div>
+        </a>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BLOCK 5 (CONT): GLOBAL FOOTER -->
+  <footer>
+    <div class="footer-container">
+      
+      <div class="footer-brand">
+        <a href="/" class="brand">
+          <div class="brand-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </div>
+          <span class="brand-title gradient-text">ToolVerse Pro</span>
+        </a>
+        <p>Universal 136-tool SaaS workspace suite powering fast, WASM-driven web utility processing.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4>Popular Tools</h4>
+        <ul>
+          <li><a href="#">URL Shortener</a></li>
+          <li><a href="#">Plagiarism Checker</a></li>
+          <li><a href="#">Image Compressor</a></li>
+          <li><a href="#">JSON Formatter</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Categories</h4>
+        <ul>
+          <li><a href="#">Website Mgmt</a></li>
+          <li><a href="#">Text Analysis</a></li>
+          <li><a href="#">Image Editing</a></li>
+          <li><a href="#">Development</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Legal & API</h4>
+        <ul>
+          <li><a href="#">Privacy Policy</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">API Documentation</a></li>
+          <li><a href="#">Help Center</a></li>
+        </ul>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      <p>&copy; 2026 ToolVerse Pro Inc. All rights reserved.</p>
+      <p>Powered by Python FastAPI & WASM Engine</p>
+    </div>
+  </footer>
+
+  <!-- SEARCH MODAL OVERLAY (Ctrl+K) -->
+  <div id="search-modal" class="modal-overlay">
+    <div class="glass-card modal-card">
+      <div class="modal-header">
+        <h3 class="modal-title">Search 136+ Master Tools</h3>
+        <button id="close-search" class="close-btn">&times;</button>
+      </div>
+      <input type="text" id="search-input" class="url-input" placeholder="Search by tool name or category..." autofocus>
+      <div style="margin-top: 1rem; font-size:0.8rem; color:var(--text-muted);">
+        <p>Popular: URL Shortener, Plagiarism Checker, Merge PDF, Image Compressor</p>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

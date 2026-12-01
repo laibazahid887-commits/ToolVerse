@@ -1,0 +1,169 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="/tool/crop-image/style.css" rel="stylesheet"/>
+<style>
+  /* ToolVerse Dark Mode Adapters for Crop Workspace */
+  html.dark .card-wrapper {
+    background-color: rgba(19, 26, 46, 0.75) !important;
+    border-color: rgba(255, 255, 255, 0.09) !important;
+  }
+  html.dark .dropzone-canvas {
+    background: rgba(15, 23, 42, 0.5) !important;
+    border-color: rgba(99, 102, 241, 0.3) !important;
+  }
+  html.dark .drop-title-text {
+    color: #F8FAFC !important;
+  }
+  html.dark .drop-sub-text {
+    color: #94A3B8 !important;
+  }
+  html.dark .drop-pill-tag {
+    background: rgba(30, 41, 59, 0.8) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    color: #CBD5E1 !important;
+  }
+  html.dark .ratio-presets-row {
+    background: rgba(15, 23, 42, 0.6) !important;
+    border-color: rgba(255, 255, 255, 0.08) !important;
+  }
+  html.dark .ratio-label {
+    color: #F1F5F9 !important;
+  }
+  html.dark .ratio-btn {
+    background: rgba(30, 41, 59, 0.8) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+    color: #CBD5E1 !important;
+  }
+  html.dark .ratio-btn.active {
+    background: linear-gradient(135deg, #6366F1 0%, #8B5CF6 100%) !important;
+    color: #FFFFFF !important;
+  }
+  html.dark .result-card {
+    background: rgba(15, 23, 42, 0.65) !important;
+    border-color: rgba(255, 255, 255, 0.09) !important;
+  }
+  html.dark .result-preview-box {
+    background: rgba(10, 15, 29, 0.9) !important;
+    border-color: rgba(255, 255, 255, 0.1) !important;
+  }
+  html.dark .stat-box {
+    background: rgba(15, 23, 42, 0.8) !important;
+    border-color: rgba(255, 255, 255, 0.09) !important;
+  }
+  html.dark .stat-label {
+    color: #94A3B8 !important;
+  }
+  html.dark .btn-action-sm {
+    background: rgba(30, 41, 59, 0.8) !important;
+    border-color: rgba(255, 255, 255, 0.12) !important;
+    color: #F1F5F9 !important;
+  }
+  html.dark .btn-action-sm.success {
+    background: #10B981 !important;
+    color: #FFFFFF !important;
+  }
+</style>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="card-wrapper space-y-6">
+  <!-- WORKSPACE CARD HEADING -->
+  <div class="tool-workspace-header">
+    <div class="tool-workspace-title">
+      <div class="tool-workspace-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 2v14a2 2 0 0 0 2 2h14"/><path d="M18 22V8a2 2 0 0 0-2-2H2"/></svg>
+      </div>
+      <span>Interactive Photo & Image Cropper</span>
+    </div>
+    <div class="tool-workspace-pill">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Ready</span>
+    </div>
+  </div>
+
+  <!-- INPUT PANEL: DROPZONE -->
+  <div id="dropzone" class="dropzone-canvas">
+    <input type="file" id="fileInput" accept="image/*" hidden />
+    <div class="drop-cloud-icon">☁️</div>
+    <h3 class="drop-title-text">Drag &amp; Drop your image here to crop</h3>
+    <p class="drop-sub-text">or click to browse files from your computer (JPG, PNG, WEBP, HEIC)</p>
+    <div class="drop-pill-row">
+        <span class="drop-pill-tag">🖼️ JPG / PNG / WEBP / HEIC</span>
+        <span class="drop-pill-tag">⚖️ Max 50MB</span>
+        <span class="drop-pill-tag sample" id="samplePill">🚀 Try Sample Image</span>
+    </div>
+  </div>
+
+  <!-- INTERACTIVE VISUAL CROP WORKSPACE -->
+  <div id="cropWorkspace" class="crop-workspace hidden">
+    <div class="crop-toolbar-top">
+      <span class="crop-hint">💡 Drag crop box corners or edge handles anywhere on the photo to customize selection.</span>
+      <button id="changeImgBtn" class="btn-action-sm" type="button">🔄 Change Image</button>
+    </div>
+
+    <!-- IMAGE CANVAS & CROP BOX OVERLAY -->
+    <div class="crop-stage" id="cropStage">
+      <img id="cropTargetImg" src="" alt="Target Image to Crop" />
+      <div id="cropBox" class="crop-box">
+        <div class="crop-dim-badge" id="cropBoxBadge">0 × 0 px</div>
+        <div class="crop-handle handle-nw" data-handle="nw"></div>
+        <div class="crop-handle handle-ne" data-handle="ne"></div>
+        <div class="crop-handle handle-sw" data-handle="sw"></div>
+        <div class="crop-handle handle-se" data-handle="se"></div>
+        <div class="crop-grid-lines"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ASPECT RATIO PRESET CONTROLS -->
+  <div class="ratio-presets-row">
+    <span class="ratio-label">Selection Ratio:</span>
+    <button class="ratio-btn active" type="button" data-ratio="free">Custom Freeform</button>
+    <button class="ratio-btn" type="button" data-ratio="1:1">1:1 Square</button>
+    <button class="ratio-btn" type="button" data-ratio="16:9">16:9 Widescreen</button>
+    <button class="ratio-btn" type="button" data-ratio="9:16">9:16 Story/Reel</button>
+    <button class="ratio-btn" type="button" data-ratio="4:3">4:3 Standard</button>
+    <button class="ratio-btn" type="button" data-ratio="3:4">3:4 Portrait</button>
+  </div>
+
+  <!-- ACTION TRIGGER BAR -->
+  <div class="cta-wrapper">
+    <button id="processBtn" class="btn-primary-cta" type="button">
+      <span>Crop Image Now</span>
+      <span id="spinner" class="hidden">⏳</span>
+    </button>
+  </div>
+
+  <!-- OUTPUT PANEL -->
+  <div id="resultCard" class="result-card hidden">
+    <div class="result-header-row">
+      <h3 class="result-title font-bold text-slate-900 dark:text-white">Cropped Output Result</h3>
+      <div class="result-actions">
+        <a id="downloadBtn" class="btn-action-sm success" href="#" download="cropped_image.jpg">Download Cropped Image</a>
+      </div>
+    </div>
+    <div class="stats-grid">
+      <div class="stat-box">
+        <span class="stat-label">Original Dimensions</span>
+        <span id="origDimsText" class="stat-val">0 × 0 px</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Cropped Dimensions</span>
+        <span id="croppedDimsText" class="stat-val">0 × 0 px</span>
+      </div>
+      <div class="stat-box">
+        <span class="stat-label">Output Size</span>
+        <span id="croppedSizeText" class="stat-val">0 KB</span>
+      </div>
+    </div>
+    <div class="result-preview-box">
+      <img id="convertedImg" src="" alt="Cropped Image Preview" />
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/crop-image/app.js"></script>
+{% endblock %}

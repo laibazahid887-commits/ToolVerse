@@ -1,0 +1,183 @@
+<script>
+function filterCodeSnippets() {
+    const searchVal = document.getElementById('codeSearchInput').value.trim();
+    const urlParams = new URLSearchParams(window.location.search);
+    if (searchVal) {
+        urlParams.set('search', searchVal);
+    } else {
+        urlParams.delete('search');
+    }
+    window.location.search = urlParams.toString();
+}
+
+function togglePresetDropdown() {
+    const menu = document.getElementById('presetsMenu');
+    menu.classList.toggle('hidden');
+}
+
+// Close preset menu when clicked outside
+document.addEventListener('click', (e) => {
+    const menu = document.getElementById('presetsMenu');
+    const btn = document.getElementById('presetDropdownBtn');
+    if (menu && btn && !btn.contains(e.target) && !menu.contains(e.target)) {
+        menu.classList.add('hidden');
+    }
+});
+
+const SNIPPET_PRESETS = {
+    ga4: {
+        name: "Google Analytics 4 (GA4)",
+        placement: "head",
+        target: "all",
+        description: "Standard Google Analytics tracking tag",
+        code: `<!-- Google tag (gtag.js) -->\n<script async src="https://www.googletagmanager.com/gtag/js?id=G-YOUR_TAG_ID"><\/script>\n<script>\n  window.dataLayer = window.dataLayer || [];\n  function gtag(){dataLayer.push(arguments);}\n  gtag('js', new Date());\n\n  gtag('config', 'G-YOUR_TAG_ID');\n<\/script>`
+    },
+    gtm: {
+        name: "Google Tag Manager (GTM)",
+        placement: "head",
+        target: "all",
+        description: "Google Tag Manager Container Script",
+        code: `<!-- Google Tag Manager -->\n<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':\nnew Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],\nj=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=\n'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);\n})(window,document,'script','dataLayer','GTM-XXXXXXX');<\/script>\n<!-- End Google Tag Manager -->`
+    },
+    meta_pixel: {
+        name: "Meta (Facebook) Pixel",
+        placement: "head",
+        target: "all",
+        description: "Tracks conversions and user interactions for Meta Ads",
+        code: `<!-- Meta Pixel Code -->\n<script>\n!function(f,b,e,v,n,t,s)\n{if(f.fbq)return;n=f.fbq=function(){n.callMethod?\nn.callMethod.apply(n,arguments):n.queue.push(arguments)};\nif(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';\nn.queue=[];t=b.createElement(e);t.async=!0;\nt.src=v;s=b.getElementsByTagName(e)[0];\ns.parentNode.insertBefore(t,s)}(window, document,'script',\n'https://connect.facebook.net/en_US/fbevents.js');\nfbq('init', 'YOUR_PIXEL_ID');\nfbq('track', 'PageView');\n<\/script>`
+    },
+    chat_widget: {
+        name: "Customer Support Live Chat",
+        placement: "body_end",
+        target: "all",
+        description: "Live chat floating bubble widget hook",
+        code: `<!-- Live Chat Widget Hook -->\n<script type="text/javascript">\n  window.$crisp=[];window.CRISP_WEBSITE_ID="YOUR-WEBSITE-ID";\n  (function(){\n    d=document;s=d.createElement("script");\n    s.src="https://client.crisp.chat/l.js";\n    s.async=1;d.getElementsByTagName("head")[0].appendChild(s);\n  })();\n<\/script>`
+    },
+    custom_css: {
+        name: "Custom Global CSS Overrides",
+        placement: "custom_css",
+        target: "all",
+        description: "Direct style rule overrides for public website",
+        code: `/* ToolVerse Custom Global Styles */\n:root {\n  --custom-brand-color: #6366f1;\n}\n\n.tool-card {\n  /* Custom enhancements */\n}`
+    }
+};
+
+function applySnippetPreset(presetKey) {
+    const preset = SNIPPET_PRESETS[presetKey];
+    if (!preset) return;
+    
+    document.getElementById('presetsMenu').classList.add('hidden');
+    openNewSnippetModal();
+    
+    document.getElementById('snippetName').value = preset.name;
+    document.getElementById('snippetPlacement').value = preset.placement;
+    document.getElementById('snippetTarget').value = preset.target;
+    document.getElementById('snippetDescription').value = preset.description;
+    document.getElementById('snippetCodeContent').value = preset.code;
+}
+
+function openNewSnippetModal() {
+    document.getElementById('snippetId').value = '';
+    document.getElementById('snippetName').value = '';
+    document.getElementById('snippetPlacement').value = 'head';
+    document.getElementById('snippetTarget').value = 'all';
+    document.getElementById('snippetDescription').value = '';
+    document.getElementById('snippetCodeContent').value = '';
+    document.getElementById('snippetIsActive').checked = true;
+    document.getElementById('modalSnippetTitle').innerText = 'New Code Injection Snippet';
+    document.getElementById('codeSnippetModal').classList.remove('hidden');
+}
+
+window.openCreateSnippetModal = openNewSnippetModal;
+
+function closeSnippetModal() {
+    document.getElementById('codeSnippetModal').classList.add('hidden');
+}
+
+function editSnippet(btn) {
+    const d = btn.dataset;
+    const contentEl = document.getElementById(`codeSnippetContent-${d.id}`);
+    const codeContent = contentEl ? contentEl.innerText : '';
+
+    document.getElementById('snippetId').value = d.id;
+    document.getElementById('snippetName').value = d.name;
+    document.getElementById('snippetPlacement').value = d.placement;
+    document.getElementById('snippetTarget').value = d.target;
+    document.getElementById('snippetDescription').value = d.description || '';
+    document.getElementById('snippetCodeContent').value = codeContent;
+    document.getElementById('snippetIsActive').checked = d.active === '1';
+    document.getElementById('modalSnippetTitle').innerText = 'Edit Code Snippet';
+    document.getElementById('codeSnippetModal').classList.remove('hidden');
+}
+
+async function submitSnippetForm(e) {
+    e.preventDefault();
+    const id = document.getElementById('snippetId').value;
+    const name = document.getElementById('snippetName').value.trim();
+    const placement = document.getElementById('snippetPlacement').value;
+    const target_pages = document.getElementById('snippetTarget').value;
+    const description = document.getElementById('snippetDescription').value.trim();
+    const code_content = document.getElementById('snippetCodeContent').value;
+    const is_active = document.getElementById('snippetIsActive').checked ? 1 : 0;
+
+    try {
+        const res = await fetch('/admin/api/code-injector/save', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ id, name, placement, target_pages, description, code_content, is_active })
+        });
+        const data = await res.json();
+        if (data.success) {
+            showToast('Code snippet saved successfully!', 'success');
+            closeSnippetModal();
+            setTimeout(() => window.location.reload(), 400);
+        } else {
+            showToast(data.error || 'Failed to save snippet', 'error');
+        }
+    } catch(err) {
+        showToast('Network error while saving snippet', 'error');
+    }
+}
+
+async function toggleSnippetStatus(snippetId) {
+    try {
+        const res = await fetch(`/admin/api/code-injector/${snippetId}/toggle`, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' }
+        });
+        const data = await res.json();
+        if (data.success) {
+            showToast('Snippet active state updated!', 'success');
+            setTimeout(() => window.location.reload(), 300);
+        } else {
+            showToast(data.error || 'Failed to toggle status', 'error');
+        }
+    } catch(err) {
+        showToast('Error toggling snippet state', 'error');
+    }
+}
+
+async function deleteSnippet(snippetId, snippetName) {
+    if (!confirm(`Are you sure you want to permanently delete "${snippetName}"?`)) return;
+    try {
+        const res = await fetch(`/admin/api/code-injector/${snippetId}`, {
+            method: 'DELETE'
+        });
+        const data = await res.json();
+        if (data.success) {
+            showToast('Snippet deleted successfully!', 'success');
+            setTimeout(() => window.location.reload(), 300);
+        }
+    } catch(err) {
+        showToast('Error deleting snippet', 'error');
+    }
+}
+
+function copySnippetCode(snippetId) {
+    const el = document.getElementById(`codeSnippetContent-${snippetId}`);
+    if (!el) return;
+    navigator.clipboard.writeText(el.innerText).then(() => {
+        showToast('Code copied to clipboard!', 'success');
+    });
+}
+</script>

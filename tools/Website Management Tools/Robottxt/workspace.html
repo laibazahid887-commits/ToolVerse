@@ -1,0 +1,281 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet"/>
+<link href="/tool/robottxt/style.css" rel="stylesheet"/>
+<style>
+  .glass-card {
+    background: rgba(255, 255, 255, 0.90);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    border: 1px solid rgba(226, 232, 240, 0.85);
+    border-radius: 1.5rem;
+    box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.03);
+  }
+  .white-input {
+    background: #ffffff;
+    border: 1px solid #cbd5e1;
+    transition: all 0.2s ease;
+  }
+  .white-input:focus {
+    border-color: #4f46e5;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+  }
+  .btn-indigo-gradient {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    box-shadow: 0 4px 20px rgba(79, 70, 229, 0.35);
+    color: #ffffff;
+    transition: all 0.25s ease;
+  }
+  .btn-indigo-gradient:hover {
+    box-shadow: 0 6px 25px rgba(79, 70, 229, 0.5);
+    transform: translateY(-1px);
+  }
+</style>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-8 w-full max-w-5xl mx-auto">
+
+  <!-- Main Config Form Card -->
+  <div class="glass-card p-6 sm:p-8 space-y-6">
+  <!-- WORKSPACE CARD HEADING -->
+  <div class="tool-workspace-header">
+    <div class="tool-workspace-title">
+      <div class="tool-workspace-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <span>Robots.txt Generator & Validator</span>
+    </div>
+    <div class="tool-workspace-pill">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Ready</span>
+    </div>
+  </div>
+
+    
+    <!-- Form Header -->
+    <div class="border-b border-slate-200/80 pb-5 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div>
+        <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="sliders" class="w-5 h-5 text-indigo-600"></i>
+          <span>Robots.txt Parameters</span>
+        </h2>
+        <p class="text-xs text-slate-500 mt-0.5">
+          Customize crawler access rules, crawl delay, sitemap, and directory paths.
+        </p>
+      </div>
+      <div class="flex items-center gap-2">
+        <button type="button" id="reset-btn" class="px-3.5 py-2 rounded-xl border border-slate-300 text-slate-600 hover:text-slate-900 hover:bg-slate-100 text-xs font-semibold flex items-center gap-1.5 transition cursor-pointer">
+          <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-slate-500"></i>
+          <span>Reset</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Top Row: Default Access & Crawl Delay -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+      <!-- Default Access -->
+      <div class="flex flex-col gap-2">
+        <label class="text-xs font-bold text-slate-800 flex items-center justify-between">
+          <span class="flex items-center gap-1.5">
+            <i data-lucide="globe" class="w-4 h-4 text-indigo-600"></i>
+            <span>Default - All Robots are</span>
+          </span>
+          <span class="text-[11px] text-indigo-600 font-bold">Global Rule</span>
+        </label>
+        <select id="default-access-select" class="white-input w-full px-4 py-3 rounded-xl text-sm font-semibold text-slate-800 cursor-pointer shadow-sm">
+          <option value="allow">Allowed</option>
+          <option value="disallow">Refused</option>
+        </select>
+      </div>
+
+      <!-- Crawl Delay -->
+      <div class="flex flex-col gap-2">
+        <label class="text-xs font-bold text-slate-800 flex items-center justify-between">
+          <span class="flex items-center gap-1.5">
+            <i data-lucide="clock" class="w-4 h-4 text-indigo-600"></i>
+            <span>Crawl-Delay</span>
+          </span>
+          <span class="text-[11px] text-slate-500 font-normal">Request Interval</span>
+        </label>
+        <select id="crawl-delay-select" class="white-input w-full px-4 py-3 rounded-xl text-sm font-semibold text-slate-800 cursor-pointer shadow-sm">
+          <option value="none">No Delay</option>
+          <option value="5">5 Seconds</option>
+          <option value="10">10 Seconds</option>
+          <option value="20" selected>20 Seconds</option>
+          <option value="30">30 Seconds</option>
+          <option value="60">60 Seconds</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- Sitemap URL Input -->
+    <div>
+      <div class="flex items-center justify-between mb-2">
+        <label class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+          <i data-lucide="file-check" class="w-4 h-4 text-indigo-600"></i>
+          <span>Sitemap: (leave blank if you don't have)</span>
+        </label>
+        <span class="text-[11px] text-slate-400 font-mono">http:// or https://</span>
+      </div>
+      <input 
+        type="url" 
+        id="sitemap-url-input" 
+        value="" 
+        placeholder="https://www.example.com/sitemap.xml" 
+        class="white-input w-full px-4 py-3 rounded-xl text-sm font-mono placeholder:font-sans placeholder-slate-400 shadow-sm"
+      />
+    </div>
+
+    <!-- Search Engine Robots Grid -->
+    <div class="border-t border-slate-200/80 pt-6">
+      <div class="flex items-center justify-between mb-4">
+        <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+          <i data-lucide="bot" class="w-5 h-5 text-indigo-600"></i>
+          <span>Search Robots Rules</span>
+        </h3>
+        <span class="text-xs text-slate-500">Configure individual bot access overrides</span>
+      </div>
+      <div id="search-robots-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
+        <!-- 15 bots rendered dynamically by app.js -->
+      </div>
+    </div>
+
+    <!-- Directory Lists (Restricted & Allowed) -->
+    <div class="border-t border-slate-200/80 pt-6 space-y-6">
+      
+      <!-- Restricted Directories -->
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+          <label class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+            <i data-lucide="folder-minus" class="w-4 h-4 text-rose-500"></i>
+            <span>Restricted Directories (Disallow)</span>
+          </label>
+          <span class="text-[11px] text-slate-500 font-medium">
+            The path is relative to root and must contain a trailing slash "/"
+          </span>
+        </div>
+        <form id="add-restricted-form" class="flex items-center gap-2">
+          <input 
+            type="text" 
+            id="restricted-input" 
+            placeholder="/cgi-bin/" 
+            class="white-input flex-1 px-3.5 py-2.5 rounded-xl text-sm font-mono placeholder:font-sans placeholder-slate-400 shadow-sm"
+          />
+          <button type="submit" title="Add Restricted Directory" class="w-10 h-10 rounded-xl bg-slate-900 text-white hover:bg-slate-800 flex items-center justify-center transition shadow-sm shrink-0 cursor-pointer">
+            <i data-lucide="plus" class="w-5 h-5"></i>
+          </button>
+        </form>
+        <div id="restricted-tags-container" class="flex flex-wrap gap-2 mt-3"></div>
+      </div>
+
+      <!-- Allowed Directories -->
+      <div>
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+          <label class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+            <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+            <span>Allowed Directories (Explicit Allow)</span>
+          </label>
+          <span class="text-[11px] text-slate-500 font-medium">
+            Specify directories to explicitly allow crawlers to access
+          </span>
+        </div>
+        <form id="add-allowed-form" class="flex items-center gap-2">
+          <input 
+            type="text" 
+            id="allowed-input" 
+            placeholder="/public/assets/" 
+            class="white-input flex-1 px-3.5 py-2.5 rounded-xl text-sm font-mono placeholder:font-sans placeholder-slate-400 shadow-sm"
+          />
+          <button type="submit" title="Add Allowed Directory" class="w-10 h-10 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 flex items-center justify-center transition shadow-sm shrink-0 cursor-pointer">
+            <i data-lucide="plus" class="w-5 h-5"></i>
+          </button>
+        </form>
+        <div id="allowed-tags-container" class="flex flex-wrap gap-2 mt-3"></div>
+      </div>
+
+      <!-- Directory Error Msg -->
+      <div id="directory-error-msg" class="hidden items-center gap-2 text-xs text-rose-600 bg-rose-50 border border-rose-100 p-2.5 rounded-xl">
+        <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+        <span id="directory-error-text"></span>
+      </div>
+
+    </div>
+
+    <!-- Form Action Buttons -->
+    <div class="pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-center gap-4">
+      <button type="button" id="create-robots-btn" class="w-full sm:w-auto px-8 py-3.5 rounded-xl btn-indigo-gradient font-extrabold text-base shadow-lg flex items-center justify-center gap-2 cursor-pointer">
+        <i data-lucide="shield-check" class="w-5 h-5"></i>
+        <span>Create Robots.txt</span>
+      </button>
+      <button type="button" id="reset-bottom-btn" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 font-bold text-base transition flex items-center justify-center gap-2 cursor-pointer border border-slate-200">
+        <i data-lucide="refresh-cw" class="w-4 h-4 text-slate-600"></i>
+        <span>Reset</span>
+      </button>
+    </div>
+
+  </div>
+
+  <!-- Result Output Panel -->
+  <div id="robots-result-panel" class="glass-card p-6 sm:p-8 scroll-mt-24">
+    
+    <!-- Output Header -->
+    <div class="flex items-center justify-between mb-4">
+      <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+        <i data-lucide="file-code" class="w-5 h-5 text-indigo-600"></i>
+        <span>Result</span>
+      </h2>
+      <div class="flex items-center gap-2">
+        <div id="syntax-health-badge" class="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border bg-emerald-50 text-emerald-700 border-emerald-200">
+          <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+          <span id="syntax-health-text">Valid Syntax</span>
+        </div>
+        <button type="button" id="toggle-theme-btn" title="Toggle Code View Theme" class="p-1.5 rounded-lg border border-slate-200 text-slate-500 hover:text-slate-800 bg-white cursor-pointer">
+          <i data-lucide="sun" class="w-4 h-4"></i>
+        </button>
+      </div>
+    </div>
+
+    <!-- Code Box -->
+    <div id="code-container" class="rounded-2xl border transition-all overflow-hidden shadow-xl bg-[#1E293B] border-slate-800 text-slate-100">
+      <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900/60 border-b border-slate-700/50 text-xs font-mono text-slate-400">
+        <span class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+          <span class="ml-2 font-semibold text-slate-300">robots.txt</span>
+        </span>
+        <span>UTF-8 Plain Text</span>
+      </div>
+      <div class="p-5 overflow-x-auto min-h-[220px]">
+        <pre id="output-code" class="font-mono text-sm leading-relaxed whitespace-pre-wrap selection:bg-indigo-500 selection:text-white"></pre>
+      </div>
+      <div id="warning-box" class="px-5 py-2.5 bg-amber-950/40 border-t border-amber-800/40 text-xs text-amber-300 hidden flex items-start gap-2">
+        <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0 text-amber-400 mt-0.5"></i>
+        <div id="warning-text" class="space-y-1"></div>
+      </div>
+    </div>
+
+    <!-- Action Buttons Bar -->
+    <div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
+      <button type="button" id="export-file-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl btn-indigo-gradient text-white font-bold text-sm shadow-md transition flex items-center justify-center gap-2 cursor-pointer">
+        <i data-lucide="download" class="w-4 h-4"></i>
+        <span>Export Robots.txt</span>
+      </button>
+      <button type="button" id="copy-clipboard-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-white hover:bg-slate-100 text-slate-800 font-bold text-sm shadow-sm transition border border-slate-300 flex items-center justify-center gap-2 cursor-pointer">
+        <i data-lucide="copy" class="w-4 h-4 text-indigo-600"></i>
+        <span id="copy-btn-text">Copy To Clipboard</span>
+      </button>
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+<script src="/tool/robottxt/app.js"></script>
+{% endblock %}

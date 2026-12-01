@@ -1,0 +1,25 @@
+<!-- Blog Detail: Floating Left Action Sidebar (Desktop) -->
+<aside class="floating-action-pill">
+    <!-- Clap Button -->
+    <button onclick="handleClap()" class="w-9 h-9 rounded-full flex items-center justify-center text-slate-300 hover:text-white hover:bg-cyan-500/20 transition-colors relative group cursor-pointer" title="Applaud this story">
+        <span class="text-base group-hover:scale-125 transition-transform">👏</span>
+    </button>
+    <span id="clapCountText" class="text-[10px] font-mono font-bold text-cyan-400">148</span>
+
+    <div class="w-4 h-[1px] bg-slate-800"></div>
+
+    <!-- Copy Link Button -->
+    <button onclick="copyArticleUrl()" class="w-9 h-9 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-indigo-500/20 transition-colors cursor-pointer" title="Copy Article Link">
+        <span class="material-symbols-outlined text-sm">link</span>
+    </button>
+
+    <!-- Share on X -->
+    <a href="https://twitter.com/intent/tweet?text={{ post.title }}&url={{ request.url }}" target="_blank" class="w-9 h-9 rounded-full flex items-center justify-center text-slate-400 hover:text-white hover:bg-cyan-500/20 transition-colors" title="Share on X">
+        <span class="text-xs font-bold font-sans">𝕏</span>
+    </a>
+
+    <!-- Bookmark Save Button -->
+    <button onclick="toggleBookmark(this)" class="w-9 h-9 rounded-full flex items-center justify-center text-slate-400 hover:text-amber-400 hover:bg-amber-500/20 transition-colors cursor-pointer" title="Bookmark Story">
+        <span class="material-symbols-outlined text-sm">bookmark</span>
+    </button>
+</aside>

@@ -1,0 +1,173 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="/tool/png-to-ico/style.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-6">
+<main class="main-container">
+<!-- BLOCK 2: TOOL HERO HEADER -->
+
+<!-- BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS -->
+<section class="card-wrapper">
+  <!-- WORKSPACE CARD HEADING -->
+  <div class="tool-workspace-header">
+    <div class="tool-workspace-title">
+      <div class="tool-workspace-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      </div>
+      <span>PNG to ICO Converter</span>
+    </div>
+    <div class="tool-workspace-pill">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Ready</span>
+    </div>
+  </div>
+
+<div class="dropzone-canvas" id="dropzone">
+<input accept="image/png" hidden="" id="fileInput" type="file"/>
+<div class="drop-cloud-icon">☁️</div>
+<h3 class="drop-title-text">Drag &amp; Drop your PNG logo here</h3>
+<p class="drop-sub-text">or click to browse files from your computer</p>
+<div class="drop-pill-row">
+<span class="drop-pill-tag">🖼️ PNG Logo Only</span>
+<span class="drop-pill-tag">⚖️ Max 5MB</span>
+<span class="drop-pill-tag">📐 Multi-Size Pack (16-256px)</span>
+</div>
+</div>
+<div class="cta-wrapper">
+<button class="btn-primary-cta" id="processBtn">
+<span>Generate ICO Favicon</span>
+<span class="hidden" id="spinner">⏳</span>
+</button>
+</div>
+<div class="result-card hidden" id="outputCard">
+<div class="result-header-row">
+<h3 class="result-title">ICO Favicon Generated</h3>
+<a class="btn-action-sm success" href="#" id="downloadBtn">Download ICO File</a>
+</div>
+<div class="stats-grid">
+<div class="stat-box">
+<span class="stat-label">Original Size</span>
+<span class="stat-val" id="origSizeText">0 KB</span>
+</div>
+<div class="stat-box">
+<span class="stat-label">ICO Package Size</span>
+<span class="stat-val" id="icoSizeText">0 KB</span>
+</div>
+</div>
+<div class="result-preview-box">
+<img alt="ICO Preview" id="icoPreview" src=""/>
+</div>
+</div>
+</section>
+<!-- BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION -->
+<section class="seo-section">
+<div class="section-tag">SIMPLE WORKFLOW</div>
+<h2 class="section-h2">How to Generate ICO Favicon in 3 Steps</h2>
+<div class="steps-row">
+<div class="step-card-box">
+<div class="step-card-icon">🖼️</div>
+<span class="step-card-num">01</span>
+<h3 class="step-card-title">Upload PNG Logo</h3>
+<p class="step-card-desc">Drag and drop your high-res square PNG logo with transparent background.</p>
+</div>
+<div class="step-card-box">
+<div class="step-card-icon">⚡</div>
+<span class="step-card-num">02</span>
+<h3 class="step-card-title">Multi-Size Pack Build</h3>
+<p class="step-card-desc">Our WASM engine packs 16x16, 32x32, 48x48, 64x64, 128x128 &amp; 256x256 layers inside one ICO file.</p>
+</div>
+<div class="step-card-box">
+<div class="step-card-icon">📥</div>
+<span class="step-card-num">03</span>
+<h3 class="step-card-title">Download favicon.ico</h3>
+<p class="step-card-desc">Download your favicon.ico ready for website headers or desktop application icons.</p>
+</div>
+</div>
+<div style="margin-top: 4rem;">
+<div class="section-tag">ENGINE FEATURES</div>
+<h2 class="section-h2">Key Features of PNG to ICO Generator</h2>
+<div class="features-2x2">
+<div class="feature-box">
+<div class="feature-icon-sq">📐</div>
+<div class="feature-info">
+<h4>Multi Resolution Packing</h4>
+<p>Embeds 6 resolution sizes into a single .ico file for seamless browser &amp; OS scaling.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">✨</div>
+<div class="feature-info">
+<h4>Alpha Channel Transparency</h4>
+<p>Preserves full PNG transparency gradients without jagged edges.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">🔒</div>
+<div class="feature-info">
+<h4>100% Client-Side Privacy</h4>
+<p>Favicon generation executes directly inside your browser without cloud uploads.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">🌐</div>
+<div class="feature-info">
+<h4>Universal Browser Compatibility</h4>
+<p>Produces standard ICO files compatible with Chrome, Safari, Firefox, Edge, and iOS/Android.</p>
+</div>
+</div>
+</div>
+</div>
+<div style="margin-top: 4rem;">
+<div class="section-tag">GOT QUESTIONS?</div>
+<h2 class="section-h2">Frequently Asked Questions</h2>
+<div class="faq-accordion-list">
+<div class="faq-card-item">
+<div class="faq-card-title">What is the ideal PNG size for converting to ICO? <span>+</span></div>
+<div class="faq-card-ans">A 512x512 transparent PNG image delivers the crispest multi-size favicon results.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title">Where should I place the favicon.ico on my website? <span>+</span></div>
+<div class="faq-card-ans">Place `favicon.ico` in your web server root directory and reference it in your HTML `<head>` tag.</head></div>
+</div>
+</div>
+</div>
+</section>
+<!-- BLOCK 5: RELATED TOOLS CAROUSEL & FOOTER -->
+<section class="carousel-section">
+<div class="carousel-header-row">
+<h3 class="carousel-title">Related Favicon &amp; Image Tools</h3>
+<a class="carousel-link" href="#">View All 136 Tools →</a>
+</div>
+<div class="carousel-cards-grid">
+<a class="mini-tool-card" href="/tool/png-to-svg">
+<span class="mini-tool-tag">Vector</span>
+<h4 class="mini-tool-title">PNG to SVG</h4>
+<p class="mini-tool-desc">Trace PNG photos into scalable vectors.</p>
+</a>
+<a class="mini-tool-card" href="/tool/jpg-to-svg">
+<span class="mini-tool-tag">Vector</span>
+<h4 class="mini-tool-title">JPG to SVG</h4>
+<p class="mini-tool-desc">Convert JPG images to vector SVG paths.</p>
+</a>
+<a class="mini-tool-card" href="/tool/svg-to-png">
+<span class="mini-tool-tag">Raster</span>
+<h4 class="mini-tool-title">SVG to PNG</h4>
+<p class="mini-tool-desc">Rasterize SVG vector files to HD PNG images.</p>
+</a>
+<a class="mini-tool-card" href="/tool/mb-to-kb">
+<span class="mini-tool-tag">Compress</span>
+<h4 class="mini-tool-title">MB to KB</h4>
+<p class="mini-tool-desc">Compress heavy photos to exact KB limits.</p>
+</a>
+</div>
+</section>
+</main>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/png-to-ico/app.js"></script>
+{% endblock %}

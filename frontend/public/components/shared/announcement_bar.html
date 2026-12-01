@@ -1,0 +1,9 @@
+<!-- Top Announcement Banner (Controlled dynamically via Platform Settings) -->
+{% if site_settings and site_settings.enable_announcement in ['1', 'true', True, 1] and site_settings.announcement_text %}
+<div class="fixed top-0 left-0 right-0 z-[100000] bg-gradient-to-r from-indigo-900/95 via-purple-900/95 to-indigo-900/95 border-b border-indigo-500/30 text-white text-[11px] sm:text-xs font-mono py-1.5 px-4 text-center flex items-center justify-center gap-2 shadow-sm">
+    <span>{{ site_settings.announcement_text }}</span>
+    {% if site_settings.announcement_link %}
+    <a href="{{ site_settings.announcement_link }}" class="font-bold underline text-indigo-300 hover:text-white transition-colors">Learn More &rarr;</a>
+    {% endif %}
+</div>
+{% endif %}

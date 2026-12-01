@@ -1,0 +1,193 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="/tool/resize-image-to-20kb/style.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-6">
+<main class="main-container">
+<!-- BLOCK 2: TOOL HERO HEADER -->
+
+<!-- BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS -->
+<section class="card-wrapper">
+  <!-- WORKSPACE CARD HEADING -->
+  <div class="tool-workspace-header">
+    <div class="tool-workspace-title">
+      <div class="tool-workspace-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="16" y1="14" x2="16" y2="18"/><path d="M16 10h.01"/><path d="M12 10h.01"/><path d="M8 10h.01"/><path d="M12 14h.01"/><path d="M8 14h.01"/><path d="M12 18h.01"/><path d="M8 18h.01"/></svg>
+      </div>
+      <span>Resize Image to 20KB Converter</span>
+    </div>
+    <div class="tool-workspace-pill">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Ready</span>
+    </div>
+  </div>
+
+<!-- INPUT PANEL: DROPZONE -->
+<div class="dropzone-canvas" id="dropzone">
+<input accept=".jpg,.jpeg,.png,.webp,image/*" hidden="" id="fileInput" type="file"/>
+<div class="drop-cloud-icon">☁️</div>
+<h3 class="drop-title-text">Drag &amp; Drop your image here</h3>
+<p class="drop-sub-text">or click to browse files from your computer</p>
+<div class="drop-pill-row">
+<span class="drop-pill-tag">🖼️ JPG / PNG / WEBP</span>
+<span class="drop-pill-tag">🎯 Target ≤ 20KB</span>
+<span class="drop-pill-tag sample" id="samplePill">🚀 Try Sample Image</span>
+</div>
+</div>
+<!-- ACTION TRIGGER BAR -->
+<div class="cta-wrapper">
+<button class="btn-primary-cta" id="processBtn">
+<span>Resize Image to 20KB</span>
+<span class="hidden" id="spinner">⏳</span>
+</button>
+</div>
+<!-- OUTPUT PANEL -->
+<div class="result-card hidden" id="resultCard">
+<div class="result-header-row">
+<h3 class="result-title">Resized Image Result</h3>
+<div class="result-actions">
+<a class="btn-action-sm success" download="resized_20kb.jpg" href="#" id="downloadBtn">Download 20KB Image</a>
+</div>
+</div>
+<div class="stats-grid">
+<div class="stat-box">
+<span class="stat-label">Original Size</span>
+<span class="stat-val" id="origSizeText">0 KB</span>
+</div>
+<div class="stat-box">
+<span class="stat-label">Resized Size</span>
+<span class="stat-val" id="compressedSizeText">0 KB</span>
+</div>
+<div class="stat-box">
+<span class="stat-label">Size Savings</span>
+<span class="stat-val" id="savingsText">0%</span>
+</div>
+</div>
+<div class="result-preview-box">
+<img alt="Resized Image Preview" id="convertedImg" src=""/>
+</div>
+</div>
+</section>
+<!-- BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION -->
+<section class="seo-section">
+<div class="section-tag">SIMPLE WORKFLOW</div>
+<h2 class="section-h2">How to Resize Image to 20KB in 3 Steps</h2>
+<p class="section-sub">Shrink heavy image files down to strict 20KB upload limits for online application forms and portals.</p>
+<div class="steps-row">
+<div class="step-card-box">
+<div class="step-card-icon">📁</div>
+<span class="step-card-num">01</span>
+<h3 class="step-card-title">Upload Image</h3>
+<p class="step-card-desc">Drag and drop your JPEG, PNG, or WEBP photo into the dropzone canvas above.</p>
+</div>
+<div class="step-card-box">
+<div class="step-card-icon">⚡</div>
+<span class="step-card-num">02</span>
+<h3 class="step-card-title">Smart Target Scaling</h3>
+<p class="step-card-desc">Our high-speed Python Pillow engine dynamically optimizes image quality to achieve ≤ 20KB.</p>
+</div>
+<div class="step-card-box">
+<div class="step-card-icon">📥</div>
+<span class="step-card-num">03</span>
+<h3 class="step-card-title">Download 20KB Photo</h3>
+<p class="step-card-desc">Instantly download your lightweight image ready for immediate online submission.</p>
+</div>
+</div>
+<div style="margin-top: 4rem;">
+<div class="section-tag">ENGINE FEATURES</div>
+<h2 class="section-h2">Key Features &amp; Benefits of Resize Image to 20KB</h2>
+<p class="section-sub">Engineered for job applicants, students, and digital creators.</p>
+<div class="features-2x2">
+<div class="feature-box">
+<div class="feature-icon-sq">📐</div>
+<div class="feature-info">
+<h4>Strict 20KB Target Limit</h4>
+<p>Ensures your output image file stays strictly within the 20KB threshold required by exam and admission portals.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">⚡</div>
+<div class="feature-info">
+<h4>Fast Python Compression</h4>
+<p>Multi-step iterative search optimizes resolution and quantization matrices in milliseconds.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">🔒</div>
+<div class="feature-info">
+<h4>100% Privacy Guarantee</h4>
+<p>Your photos stay on your device and are processed securely without permanent cloud storage.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">💻</div>
+<div class="feature-info">
+<h4>Preserves Visual Sharpness</h4>
+<p>Advanced Lanczos resampling maintains clear signatures and portrait details even at 20KB.</p>
+</div>
+</div>
+</div>
+</div>
+<div style="margin-top: 4rem;">
+<div class="section-tag">GOT QUESTIONS?</div>
+<h2 class="section-h2">Frequently Asked Questions</h2>
+<p class="section-sub">Everything you need to know about resizing images to 20KB.</p>
+<div class="faq-accordion-list">
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">How does the 20KB image resizer work? <span>+</span></div>
+<div class="faq-card-ans hidden">Our tool analyzes your image and applies progressive encoding and dimension scaling until the file size is under 20KB.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Is this image resizer free? <span>+</span></div>
+<div class="faq-card-ans hidden">Yes, it is 100% free with unlimited image compressions and no watermarks added.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Will my photo lose clarity at 20KB? <span>+</span></div>
+<div class="faq-card-ans hidden">Our engine uses high-quality Lanczos resampling to keep signatures and facial features readable while meeting the 20KB limit.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Are my uploaded files stored on your server? <span>+</span></div>
+<div class="faq-card-ans hidden">No, all files are processed securely in temporary memory and never stored permanently.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- BLOCK 5: RELATED TOOLS CAROUSEL & FOOTER -->
+<section class="carousel-section">
+<div class="carousel-header-row">
+<h3 class="carousel-title">Related Image &amp; File Tools</h3>
+<a class="carousel-link" href="#">View All 136 Tools →</a>
+</div>
+<div class="carousel-cards-grid">
+<a class="mini-tool-card" href="/tool/reduce-image-size-in-kb">
+<span class="mini-tool-tag">Compress</span>
+<h4 class="mini-tool-title">Reduce Image Size in KB</h4>
+<p class="mini-tool-desc">Reduce photo size in KB.</p>
+</a>
+<a class="mini-tool-card" href="/tool/compress-image-to-10kb">
+<span class="mini-tool-tag">Compress</span>
+<h4 class="mini-tool-title">Compress Image To 10KB</h4>
+<p class="mini-tool-desc">Compress photos under 10KB limit.</p>
+</a>
+<a class="mini-tool-card" href="/tool/compress-jpeg-to-30kb">
+<span class="mini-tool-tag">Compress</span>
+<h4 class="mini-tool-title">Compress JPEG to 30KB</h4>
+<p class="mini-tool-desc">Compress JPEG photos to 30KB limit.</p>
+</a>
+<a class="mini-tool-card" href="/tool/mb-to-kb">
+<span class="mini-tool-tag">Compress</span>
+<h4 class="mini-tool-title">MB to KB</h4>
+<p class="mini-tool-desc">Compress heavy photos to custom KB limits.</p>
+</a>
+</div>
+</section>
+</main>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/resize-image-to-20kb/app.js"></script>
+{% endblock %}

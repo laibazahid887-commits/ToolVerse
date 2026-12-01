@@ -1,0 +1,364 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="/tool/credit-card-generator/style.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-6">
+<main class="main-container">
+<!-- BLOCK 2: TOOL HERO HEADER -->
+
+<!-- BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS -->
+<section class="card-wrapper">
+  <!-- WORKSPACE CARD HEADING -->
+  <div class="tool-workspace-header">
+    <div class="tool-workspace-title">
+      <div class="tool-workspace-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      </div>
+      <span>Test Credit Card Generator</span>
+    </div>
+    <div class="tool-workspace-pill">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Ready</span>
+    </div>
+  </div>
+
+<!-- TOP 3-BUTTON MODE SWITCHER TAB BAR -->
+<div class="mode-tab-row">
+<div class="mode-tab-container" style="max-width: 680px;">
+<button class="mode-tab-btn active" data-mode="basic" id="tabBasic" type="button">
+<span>🔹 Basic Card</span>
+</button>
+<button class="mode-tab-btn" data-mode="advanced" id="tabAdvanced" type="button">
+<span>⚡ Advanced Card</span>
+</button>
+<button class="mode-tab-btn" data-mode="custom" id="tabCustom" type="button">
+<span>🛠️ Custom Card</span>
+</button>
+</div>
+</div>
+<!-- AUTO MODE INPUT WORKSPACE (BASIC & ADVANCED) -->
+<div class="calc-input-grid" id="autoInputsPanel" style="grid-template-columns: 1fr 1fr; margin-top: 1.5rem;">
+<div class="input-group-box">
+<label class="input-label-text" for="brandInput">Select Card Brand Network:</label>
+<select class="date-picker-input" id="brandInput">
+<option value="visa">Visa 💳</option>
+<option value="mastercard">Mastercard 💳</option>
+<option value="amex">American Express 💳</option>
+<option value="discover">Discover 💳</option>
+<option value="jcb">JCB 💳</option>
+</select>
+</div>
+<div class="input-group-box">
+<label class="input-label-text" for="countInput">Quantity of Test Cards:</label>
+<select class="date-picker-input" id="countInput">
+<option value="1">1 Card</option>
+<option value="5">5 Cards</option>
+<option value="10">10 Cards</option>
+</select>
+</div>
+</div>
+<!-- CUSTOM MODE FULL OPTIONS WORKSPACE (SHOWN ONLY IN CUSTOM MODE) -->
+<div class="calc-input-grid hidden" id="customInputsPanel" style="grid-template-columns: repeat(3, 1fr); margin-top: 1.5rem;">
+<div class="input-group-box">
+<label class="input-label-text" for="customBrandInput">Custom Card Network:</label>
+<select class="date-picker-input" id="customBrandInput">
+<option value="visa">Visa 💳</option>
+<option value="mastercard">Mastercard 💳</option>
+<option value="amex">American Express 💳</option>
+<option value="discover">Discover 💳</option>
+<option value="jcb">JCB 💳</option>
+</select>
+</div>
+<div class="input-group-box">
+<label class="input-label-text" for="customCardTypeInput">Custom Card Type:</label>
+<select class="date-picker-input" id="customCardTypeInput">
+<option value="Credit Card">Credit Card</option>
+<option value="Debit Card">Debit Card</option>
+<option value="Prepaid Card">Prepaid Card</option>
+<option value="Virtual Corporate Card">Virtual Corporate Card</option>
+</select>
+</div>
+<div class="input-group-box">
+<label class="input-label-text" for="customBankInput">Custom Issuing Bank:</label>
+<select class="date-picker-input" id="customBankInput">
+<option value="JPMorgan Chase Bank">JPMorgan Chase Bank</option>
+<option value="Bank of America">Bank of America</option>
+<option value="Citibank">Citibank</option>
+<option value="Wells Fargo">Wells Fargo</option>
+<option value="Capital One">Capital One</option>
+<option value="Barclays Bank">Barclays Bank</option>
+<option value="HSBC Global">HSBC Global</option>
+<option value="TD Bank">TD Bank</option>
+</select>
+</div>
+<div class="input-group-box" style="grid-column: span 2;">
+<label class="input-label-text" for="customCardNumInput">Custom Card Number (Leave empty to auto-generate valid Luhn):</label>
+<input class="date-picker-input" id="customCardNumInput" placeholder="e.g. 4532 8912 3456 7890" type="text"/>
+</div>
+<div class="input-group-box">
+<label class="input-label-text" for="customNameInput">Custom Cardholder Name:</label>
+<input class="date-picker-input" id="customNameInput" placeholder="e.g. JOHN DOE" type="text" value="JOHN DOE"/>
+</div>
+<div class="input-group-box">
+<label class="input-label-text" for="customExpMonth">Expiry Month:</label>
+<select class="date-picker-input" id="customExpMonth">
+<option value="01">01 - Jan</option><option value="02">02 - Feb</option>
+<option value="03">03 - Mar</option><option value="04">04 - Apr</option>
+<option value="05">05 - May</option><option value="06">06 - Jun</option>
+<option value="07">07 - Jul</option><option value="08">08 - Aug</option>
+<option value="09">09 - Sep</option><option value="10">10 - Oct</option>
+<option value="11">11 - Nov</option><option selected="" value="12">12 - Dec</option>
+</select>
+</div>
+<div class="input-group-box">
+<label class="input-label-text" for="customExpYear">Expiry Year:</label>
+<select class="date-picker-input" id="customExpYear">
+<option value="26">2026</option><option value="27">2027</option>
+<option selected="" value="28">2028</option><option value="29">2029</option>
+<option value="30">2030</option><option value="31">2031</option>
+</select>
+</div>
+<div class="input-group-box">
+<label class="input-label-text" for="customCvvInput">Custom CVV / CVC Code:</label>
+<input class="date-picker-input" id="customCvvInput" maxlength="4" placeholder="e.g. 382" type="text" value="382"/>
+</div>
+<div class="input-group-box">
+<label class="input-label-text" for="customPinInput">Custom ATM PIN Code:</label>
+<input class="date-picker-input" id="customPinInput" maxlength="4" placeholder="e.g. 1234" type="text" value="1234"/>
+</div>
+<div class="input-group-box">
+<label class="input-label-text" for="customCurrencyInput">Account Currency:</label>
+<select class="date-picker-input" id="customCurrencyInput">
+<option value="$">USD ($)</option>
+<option value="€">EUR (€)</option>
+<option value="£">GBP (£)</option>
+<option value="Rs">PKR (Rs)</option>
+</select>
+</div>
+<div class="input-group-box">
+<label class="input-label-text" for="customBalanceInput">Custom Available Balance:</label>
+<input class="date-picker-input" id="customBalanceInput" placeholder="e.g. 15000" type="text" value="15000"/>
+</div>
+<div class="input-group-box" style="grid-column: span 3;">
+<label class="input-label-text" for="customAddressInput">Custom Billing Address:</label>
+<input class="date-picker-input" id="customAddressInput" placeholder="e.g. 742 Evergreen Terrace, Springfield, OR 97477" type="text" value="742 Evergreen Terrace, Springfield, OR 97477"/>
+</div>
+</div>
+<!-- ACTION TRIGGER BAR -->
+<div class="cta-wrapper">
+<button class="btn-primary-cta" id="processBtn">
+<span>Generate Test Credit Card</span>
+<span class="hidden" id="spinner">⏳</span>
+</button>
+</div>
+<!-- OUTPUT PANEL -->
+<div class="result-card hidden" id="resultCard">
+<div class="result-header-row">
+<h3 class="result-title">Generated Test Credit Card</h3>
+<span class="nav-badge-pill" id="modeBadge" style="font-size: 0.85rem; padding: 0.35rem 0.85rem; background: #EEF2FF; color: #4F46E5; border-color: #C7D2FE;">BASIC MODE</span>
+</div>
+<!-- REALISTIC VISUAL CREDIT CARD COMPONENT -->
+<div class="visual-credit-card" id="visualCreditCard">
+<div class="card-chip">⚡ CHIP</div>
+<div class="card-brand-label" id="visualBrandText">VISA</div>
+<div class="card-number-display" id="visualNumberText">4532 •••• •••• 8912</div>
+<div class="card-footer-row">
+<div>
+<span class="card-footer-lbl">CARDHOLDER NAME</span>
+<div class="card-footer-val" id="visualHolderText">ALEXANDER WRIGHT</div>
+</div>
+<div>
+<span class="card-footer-lbl">EXPIRES</span>
+<div class="card-footer-val" id="visualExpText">08/29</div>
+</div>
+<div>
+<span class="card-footer-lbl">CVV/CVC</span>
+<div class="card-footer-val" id="visualCvvText">382</div>
+</div>
+</div>
+</div>
+<!-- BASIC STATS BREAKDOWN GRID -->
+<div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); margin-top: 1.5rem;">
+<div class="stat-box">
+<span class="stat-label">Card Number</span>
+<span class="stat-val" id="rawNumberText" style="font-size: 0.95rem;">-</span>
+</div>
+<div class="stat-box">
+<span class="stat-label">Expiry Date</span>
+<span class="stat-val" id="expText" style="font-size: 0.95rem;">-</span>
+</div>
+<div class="stat-box">
+<span class="stat-label">CVV Code</span>
+<span class="stat-val" id="cvvText" style="font-size: 0.95rem;">-</span>
+</div>
+<div class="stat-box">
+<span class="stat-label">Luhn Checksum</span>
+<span class="stat-val" id="luhnStatusText" style="font-size: 0.95rem; color: #10B981;">Valid ✓</span>
+</div>
+</div>
+<!-- ADVANCED / CUSTOM MODE EXTRA DETAILS PANEL -->
+<div class="hidden" id="advancedDetailsPanel" style="margin-top: 1.5rem; background: white; border: 1px solid var(--card-border); border-radius: 16px; padding: 1.5rem;">
+<h4 style="font-size: 1rem; font-weight: 800; margin-bottom: 1rem; color: #4F46E5;">⚡ Card Details &amp; Credentials</h4>
+<div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); margin-bottom: 0;">
+<div class="stat-box">
+<span class="stat-label">Issuing Bank</span>
+<span class="stat-val" id="bankText" style="font-size: 0.95rem;">-</span>
+</div>
+<div class="stat-box">
+<span class="stat-label">Card Type</span>
+<span class="stat-val" id="cardTypeText" style="font-size: 0.95rem;">-</span>
+</div>
+<div class="stat-box">
+<span class="stat-label">ATM PIN</span>
+<span class="stat-val" id="pinText" style="font-size: 0.95rem;">-</span>
+</div>
+<div class="stat-box">
+<span class="stat-label">3D-Secure OTP</span>
+<span class="stat-val" id="otpText" style="font-size: 0.95rem;">-</span>
+</div>
+</div>
+<div class="stats-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 1rem; margin-bottom: 0;">
+<div class="stat-box">
+<span class="stat-label">Billing Address</span>
+<span class="stat-val" id="addressText" style="font-size: 0.9rem;">-</span>
+</div>
+<div class="stat-box">
+<span class="stat-label">Available Balance</span>
+<span class="stat-val" id="balanceText" style="font-size: 0.95rem; color: #10B981;">-</span>
+</div>
+<div class="stat-box">
+<span class="stat-label">Credit Limit</span>
+<span class="stat-val" id="limitText" style="font-size: 0.95rem;">-</span>
+</div>
+</div>
+</div>
+<!-- BATCH CARDS CONTAINER (IF QUANTITY > 1) -->
+<div class="hidden" id="batchContainer" style="margin-top: 1.5rem;">
+<h4 style="font-size: 1rem; font-weight: 800; margin-bottom: 0.85rem; color: var(--text-dark);">Additional Generated Test Cards:</h4>
+<div id="batchCardsGrid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem;"></div>
+</div>
+</div>
+</section>
+<!-- BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION -->
+<section class="seo-section">
+<div class="section-tag">SIMPLE WORKFLOW</div>
+<h2 class="section-h2">How to Generate Test Credit Cards in 3 Simple Steps</h2>
+<p class="section-sub">Generate 100% valid dummy credit cards for developer testing.</p>
+<div class="steps-row">
+<div class="step-card-box">
+<div class="step-card-icon">💳</div>
+<span class="step-card-num">01</span>
+<h3 class="step-card-title">Choose Basic, Advanced, or Custom</h3>
+<p class="step-card-desc">Click Basic, Advanced, or Custom mode tabs at the top of the workspace canvas.</p>
+</div>
+<div class="step-card-box">
+<div class="step-card-icon">⚡</div>
+<span class="step-card-num">02</span>
+<h3 class="step-card-title">Click Generate</h3>
+<p class="step-card-desc">Our Python engine computes true Luhn checksum digits and generates complete card metadata.</p>
+</div>
+<div class="step-card-box">
+<div class="step-card-icon">📋</div>
+<span class="step-card-num">03</span>
+<h3 class="step-card-title">Test Payment Gateway</h3>
+<p class="step-card-desc">Copy card details to test Stripe, PayPal, Braintree, or custom checkout sandbox environments.</p>
+</div>
+</div>
+<div style="margin-top: 4rem;">
+<div class="section-tag">ENGINE FEATURES</div>
+<h2 class="section-h2">Key Features &amp; Benefits of Credit Card Generator</h2>
+<p class="section-sub">Built for developers, QA engineers, payment integrators, and software testers.</p>
+<div class="features-2x2">
+<div class="feature-box">
+<div class="feature-icon-sq">💳</div>
+<div class="feature-info">
+<h4>100% Luhn Algorithm Valid</h4>
+<p>Passes all client-side and server-side Luhn formula (ISO/IEC 7812) validation tests.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">⚡</div>
+<div class="feature-info">
+<h4>Basic, Advanced &amp; Custom Modes</h4>
+<p>Generate random cards or enter your own custom card details to preview and test.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">🔒</div>
+<div class="feature-info">
+<h4>100% Safe Dummy Data</h4>
+<p>Generated numbers contain no real money, bank accounts, or financial transactions.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">💻</div>
+<div class="feature-info">
+<h4>Multi-Brand Network Support</h4>
+<p>Supports 16-digit Visa, Mastercard, Discover, JCB, and 15-digit American Express formats.</p>
+</div>
+</div>
+</div>
+</div>
+<div style="margin-top: 4rem;">
+<div class="section-tag">GOT QUESTIONS?</div>
+<h2 class="section-h2">Frequently Asked Questions</h2>
+<p class="section-sub">Everything you need to know about test credit card generation.</p>
+<div class="faq-accordion-list">
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">How does Custom Mode work? <span>+</span></div>
+<div class="faq-card-ans hidden">In Custom Mode, you can manually select or type your custom card brand, card type, card number, cardholder name, expiry month/year, CVV, PIN, bank name, balance, and billing address options!</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Are these credit card numbers real? <span>+</span></div>
+<div class="faq-card-ans hidden">No! These are fake dummy test numbers generated using standard mathematical formulas. They cannot be used to purchase real goods.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Will these card numbers pass Luhn validation? <span>+</span></div>
+<div class="faq-card-ans hidden">Yes! Every generated card number strictly complies with the Luhn MOD 10 algorithm used by real payment systems.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Is this Credit Card Generator free? <span>+</span></div>
+<div class="faq-card-ans hidden">Yes, it is 100% free with unlimited test card generations and zero registration required.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- BLOCK 5: RELATED TOOLS CAROUSEL & FOOTER -->
+<section class="carousel-section">
+<div class="carousel-header-row">
+<h3 class="carousel-title">Related Developer &amp; Utility Tools</h3>
+<a class="carousel-link" href="#">View All 136 Tools →</a>
+</div>
+<div class="carousel-cards-grid">
+<a class="mini-tool-card" href="/tool/fake-name-generator">
+<span class="mini-tool-tag">Generator</span>
+<h4 class="mini-tool-title">Fake Name Generator</h4>
+<p class="mini-tool-desc">Generate realistic random fake names.</p>
+</a>
+<a class="mini-tool-card" href="/tool/hours-calculator">
+<span class="mini-tool-tag">Calculator</span>
+<h4 class="mini-tool-title">Hours Calculator</h4>
+<p class="mini-tool-desc">Calculate total worked hours &amp; decimal hours.</p>
+</a>
+<a class="mini-tool-card" href="/tool/age-calculator">
+<span class="mini-tool-tag">Calculator</span>
+<h4 class="mini-tool-title">Age Calculator</h4>
+<p class="mini-tool-desc">Calculate exact age in years, months, and days.</p>
+</a>
+<a class="mini-tool-card" href="/tool/favicon-generator">
+<span class="mini-tool-tag">Design</span>
+<h4 class="mini-tool-title">Favicon Generator</h4>
+<p class="mini-tool-desc">Generate multi-size favicon packages.</p>
+</a>
+</div>
+</section>
+</main>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/credit-card-generator/app.js"></script><script src="/tool/credit-card-generator/script.js"></script>
+{% endblock %}

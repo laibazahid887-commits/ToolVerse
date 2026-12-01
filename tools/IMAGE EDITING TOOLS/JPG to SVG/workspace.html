@@ -1,0 +1,178 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="/tool/jpg-to-svg/style.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-6">
+<main class="main-container">
+<!-- BLOCK 2: TOOL HERO HEADER -->
+
+<!-- BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS -->
+<section class="card-wrapper">
+  <!-- WORKSPACE CARD HEADING -->
+  <div class="tool-workspace-header">
+    <div class="tool-workspace-title">
+      <div class="tool-workspace-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      </div>
+      <span>JPG to SVG Converter</span>
+    </div>
+    <div class="tool-workspace-pill">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Ready</span>
+    </div>
+  </div>
+
+<!-- INPUT PANEL: DROPZONE -->
+<div class="dropzone-canvas" id="dropzone">
+<input accept=".jpg,.jpeg,image/jpeg" hidden="" id="fileInput" type="file"/>
+<div class="drop-cloud-icon">☁️</div>
+<h3 class="drop-title-text">Drag &amp; Drop your JPG image here</h3>
+<p class="drop-sub-text">or click to browse files from your computer</p>
+<div class="drop-pill-row">
+<span class="drop-pill-tag">🖼️ JPG / JPEG Only</span>
+<span class="drop-pill-tag">⚖️ Max 5MB</span>
+<span class="drop-pill-tag sample" id="samplePill">🚀 Try Sample Image</span>
+</div>
+</div>
+<!-- ACTION TRIGGER BAR -->
+<div class="cta-wrapper">
+<button class="btn-primary-cta" id="processBtn">
+<span>Convert JPG to SVG</span>
+<span class="hidden" id="spinner">⏳</span>
+</button>
+</div>
+<!-- OUTPUT PANEL -->
+<div class="result-card hidden" id="resultCard">
+<div class="result-header-row">
+<h3 class="result-title">Generated Vector SVG Result</h3>
+<div class="result-actions">
+<button class="btn-action-sm" id="viewCodeBtn">Copy Code</button>
+<button class="btn-action-sm success" id="downloadBtn">Download SVG File</button>
+</div>
+</div>
+<div class="result-preview-box" id="svgContainer"></div>
+</div>
+</section>
+<!-- BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION -->
+<section class="seo-section">
+<div class="section-tag">SIMPLE WORKFLOW</div>
+<h2 class="section-h2">How to use JPG to SVG in 3 Simple Steps</h2>
+<p class="section-sub">Convert raster JPEG photos to resolution-independent vector graphics seamlessly.</p>
+<div class="steps-row">
+<div class="step-card-box">
+<div class="step-card-icon">📁</div>
+<span class="step-card-num">01</span>
+<h3 class="step-card-title">Upload JPG Photo</h3>
+<p class="step-card-desc">Drag and drop your JPG or JPEG file into the secure dropzone canvas above.</p>
+</div>
+<div class="step-card-box">
+<div class="step-card-icon">⚡</div>
+<span class="step-card-num">02</span>
+<h3 class="step-card-title">Auto Vector Trace</h3>
+<p class="step-card-desc">Our high-speed WASM vector engine auto-traces your photo contours into smooth paths.</p>
+</div>
+<div class="step-card-box">
+<div class="step-card-icon">📥</div>
+<span class="step-card-num">03</span>
+<h3 class="step-card-title">Download SVG</h3>
+<p class="step-card-desc">Instantly download your crisp, scalable SVG file ready for Web, Print, or Design Studio.</p>
+</div>
+</div>
+<div style="margin-top: 4rem;">
+<div class="section-tag">ENGINE FEATURES</div>
+<h2 class="section-h2">Key Features &amp; Benefits of JPG to SVG</h2>
+<p class="section-sub">Engineered for designers, web developers, and digital publishers.</p>
+<div class="features-2x2">
+<div class="feature-box">
+<div class="feature-icon-sq">📐</div>
+<div class="feature-info">
+<h4>Infinite Resolution Scale</h4>
+<p>SVGs scale to any screen size or billboard print without pixelation or quality loss.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">⚡</div>
+<div class="feature-info">
+<h4>Fast Local Processing</h4>
+<p>Ultra-fast client-side curve tracing algorithm executes in milliseconds.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">🔒</div>
+<div class="feature-info">
+<h4>100% Privacy Guarantee</h4>
+<p>Your photos stay on your device and are never uploaded or stored on external servers.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">💻</div>
+<div class="feature-info">
+<h4>Clean SVG Output Code</h4>
+<p>Generates clean standard SVG markup compatible with Illustrator, Figma, and Web browsers.</p>
+</div>
+</div>
+</div>
+</div>
+<div style="margin-top: 4rem;">
+<div class="section-tag">GOT QUESTIONS?</div>
+<h2 class="section-h2">Frequently Asked Questions</h2>
+<p class="section-sub">Everything you need to know about JPG to SVG vector conversion.</p>
+<div class="faq-accordion-list">
+<div class="faq-card-item">
+<div class="faq-card-title">Is this JPG to SVG converter 100% free? <span>+</span></div>
+<div class="faq-card-ans">Yes, it is 100% free with unlimited conversions and zero registration required.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title">Are my uploaded files safe and private? <span>+</span></div>
+<div class="faq-card-ans">Absolutely. All processing happens locally in your browser memory via WebAssembly.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title">Will the SVG image lose quality when resized? <span>+</span></div>
+<div class="faq-card-ans">No, vector SVG graphics are resolution-independent and never lose sharpness at any scale.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title">What design software supports these SVG files? <span>+</span></div>
+<div class="faq-card-ans">The generated SVGs are compatible with Adobe Illustrator, Figma, Inkscape, Sketch, Canva, and HTML5.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- BLOCK 5: RELATED TOOLS CAROUSEL & FOOTER -->
+<section class="carousel-section">
+<div class="carousel-header-row">
+<h3 class="carousel-title">Related Image &amp; File Tools</h3>
+<a class="carousel-link" href="#">View All 136 Tools →</a>
+</div>
+<div class="carousel-cards-grid">
+<a class="mini-tool-card" href="/tool/png-to-svg">
+<span class="mini-tool-tag">Vector</span>
+<h4 class="mini-tool-title">PNG to SVG</h4>
+<p class="mini-tool-desc">Trace transparent PNG logos to vector SVG paths.</p>
+</a>
+<a class="mini-tool-card" href="/tool/svg-to-png">
+<span class="mini-tool-tag">Raster</span>
+<h4 class="mini-tool-title">SVG to PNG</h4>
+<p class="mini-tool-desc">Rasterize SVG vector files to HD PNG images.</p>
+</a>
+<a class="mini-tool-card" href="/tool/png-to-ico">
+<span class="mini-tool-tag">Favicon</span>
+<h4 class="mini-tool-title">PNG to ICO</h4>
+<p class="mini-tool-desc">Generate multi-size ICO favicons from PNG.</p>
+</a>
+<a class="mini-tool-card" href="/tool/mb-to-kb">
+<span class="mini-tool-tag">Compress</span>
+<h4 class="mini-tool-title">MB to KB</h4>
+<p class="mini-tool-desc">Compress heavy photos to exact KB limits.</p>
+</a>
+</div>
+</section>
+</main>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/jpg-to-svg/app.js"></script>
+{% endblock %}

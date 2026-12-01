@@ -1,0 +1,137 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="/tool/twitter-card-generator/style.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&amp;family=Fira+Code:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-6">
+<main class="workspace-main-container">
+<!-- Workspace Form Panel (Grid Table Layout with Centered Labels) -->
+<section class="glass-card form-panel-card">
+  <!-- WORKSPACE CARD HEADING -->
+  <div class="tool-workspace-header">
+    <div class="tool-workspace-title">
+      <div class="tool-workspace-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      </div>
+      <span>Twitter Card Meta Tag Studio</span>
+    </div>
+    <div class="tool-workspace-pill">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Ready</span>
+    </div>
+  </div>
+
+<div class="card-header-bar">
+<h2 class="card-heading">Multi-Field HTML Head Form</h2>
+<span class="section-pill">Input Panel</span>
+</div>
+<div class="form-table-container">
+<!-- Row 1: Type | Site Username | App Name / Title -->
+<div class="grid-3">
+<div class="form-group text-center">
+<label class="label-centered" for="card-type">Type</label>
+<select id="card-type">
+<option value="summary_large_image">Summary with Large Image</option>
+<option value="summary">Summary</option>
+<option value="app">App Card</option>
+<option value="player">Player Card</option>
+</select>
+</div>
+<div class="form-group text-center">
+<label class="label-centered" for="site-handle">Site Username</label>
+<input id="site-handle" placeholder="@" type="text" value="@"/>
+</div>
+<div class="form-group text-center">
+<label class="label-centered" for="primary-title" id="primary-title-label">App Name</label>
+<input id="primary-title" placeholder="App Name / Title" type="text"/>
+</div>
+</div>
+<!-- Row 2: Summary Fields (Creator Username | Image URL) -->
+<div class="grid-2" id="summary-fields-row">
+<div class="form-group text-center">
+<label class="label-centered" for="creator-handle">Creator Username</label>
+<input id="creator-handle" placeholder="@author" type="text"/>
+</div>
+<div class="form-group text-center">
+<label class="label-centered" for="image-url">Image URL</label>
+<input id="image-url" placeholder="https://example.com/image.jpg" type="text"/>
+</div>
+</div>
+<!-- Row 2: App Card Specific Fields (iPhone App ID | iPad App ID | Google Play App ID) -->
+<div class="grid-3 hidden" id="app-fields-row">
+<div class="form-group text-center">
+<label class="label-centered" for="app-iphone-id">iPhone App ID</label>
+<input id="app-iphone-id" placeholder="123456789" type="text"/>
+</div>
+<div class="form-group text-center">
+<label class="label-centered" for="app-ipad-id">iPad App ID</label>
+<input id="app-ipad-id" placeholder="123456789" type="text"/>
+</div>
+<div class="form-group text-center">
+<label class="label-centered" for="app-googleplay-id">Google Play App ID</label>
+<input id="app-googleplay-id" placeholder="com.example.app" type="text"/>
+</div>
+</div>
+<!-- Row 3: App Country (Full Width Row) -->
+<div class="form-group text-center hidden" id="app-country-row">
+<label class="label-centered" for="app-country">App Country (If Not Available in US Store)</label>
+<input id="app-country" placeholder="US" type="text"/>
+</div>
+<!-- Row 2: Player Card Specific Fields -->
+<div class="grid-3 hidden" id="player-fields-row">
+<div class="form-group text-center">
+<label class="label-centered" for="player-url">Player URL</label>
+<input id="player-url" placeholder="https://..." type="text" value=""/>
+</div>
+<div class="form-group text-center">
+<label class="label-centered" for="player-width">Player Width</label>
+<input id="player-width" placeholder="640" type="text" value=""/>
+</div>
+<div class="form-group text-center">
+<label class="label-centered" for="player-height">Player Height</label>
+<input id="player-height" placeholder="360" type="text" value=""/>
+</div>
+</div>
+<!-- Row 4: Description (Full Width Row) -->
+<div class="form-group text-center">
+<label class="label-centered" for="card-description">Description</label>
+<textarea id="card-description" placeholder="Provide a clear description for your webpage or article." rows="5"></textarea>
+</div>
+</div>
+<!-- Action Trigger Bar -->
+<div class="action-trigger-bar">
+<button class="btn btn-indigo-gradient btn-full" id="btn-process-card">
+<span>Process Twitter Card Meta Tags</span>
+<svg class="icon-sm" fill="none" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><line x1="5" x2="19" y1="12" y2="12"></line><polyline points="12 5 19 12 12 19"></polyline></svg>
+</button>
+</div>
+</section>
+<!-- Output Panel: Result Code Viewer Box -->
+<section class="glass-card code-result-card">
+<div class="card-header-bar">
+<h2 class="card-heading">Copyable HTML Code Box</h2>
+<span class="section-pill code">Output Panel</span>
+</div>
+<div class="code-editor-frame">
+<div class="code-top-bar">
+<span class="code-lang-label">HTML Meta Tags Code Output</span>
+</div>
+<pre class="code-pre"><code id="code-output"></code></pre>
+</div>
+<!-- Instant Action Buttons -->
+<div class="code-action-bar">
+<button class="btn btn-indigo-gradient" id="btn-copy">
+<svg class="icon-sm" fill="none" id="copy-icon" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24"><rect height="13" rx="2" ry="2" width="13" x="9" y="9"></rect><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path></svg>
+<span id="copy-text">Copy Output</span>
+</button>
+</div>
+</section>
+</main>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/twitter-card-generator/app.js"></script>
+{% endblock %}

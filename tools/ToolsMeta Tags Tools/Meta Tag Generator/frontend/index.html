@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Meta Tag Generator - Free Online SEO & OpenGraph Tag Creator | ToolVerse</title>
+  <meta name="description" content="Generate SEO-optimized title, description, OpenGraph, and Twitter card HTML meta tags for your website for free with live Google snippet preview." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- BLOCK 1: GLOBAL NAVIGATION HEADER -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <div class="nav-brand-box">
+          <div class="nav-logo-icon">&lt;&gt;</div>
+          <div class="nav-brand-text-box">
+            <span class="nav-brand-name">ToolVerse</span>
+            <span class="nav-brand-subtitle">TIER C DEVELOPER SUITE</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-center">
+        <div class="nav-search-pill">
+          <span class="search-icon" style="color: #94A3B8; font-size: 0.95rem;">🔍</span>
+          <input type="text" placeholder="Search 136+ SaaS tools..." class="nav-search-input" />
+          <kbd class="kbd-shortcut">ctrl + K</kbd>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <button class="nav-categories-btn">
+          <span class="cat-icon">🥞</span>
+          <span>Categories</span>
+          <span class="chevron-down" style="font-size: 0.75rem; margin-left: 2px;">▼</span>
+        </button>
+
+        <button class="nav-theme-toggle" title="Toggle Theme">
+          <span>☀️</span>
+        </button>
+
+        <div class="nav-divider-v"></div>
+
+        <button class="nav-signup-btn">
+          <span style="font-size: 0.95rem;">👤+</span>
+          <span>Sign Up</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- MAIN 5-BLOCK CONTAINER -->
+  <main class="main-container">
+
+    <!-- BLOCK 2: TOOL HERO HEADER -->
+    <header class="hero-section">
+      <div class="breadcrumbs">
+        <a href="/">Home</a> &gt; <a href="/">SEO Tools</a> &gt; <span>Meta Tag Generator</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="hero-icon-inline">🏷️</span>
+        <span>Free Meta Tag Generator</span>
+      </h1>
+      <p class="hero-subtitle">Create SEO title, meta description, OpenGraph, Twitter cards, and indexing tags with live Google Search snippet preview.</p>
+
+      <div class="trust-badges">
+        <span class="trust-badge">⚡ 100% Free</span>
+        <span class="trust-badge purple">🚀 Live Google Snippet Preview</span>
+        <span class="trust-badge">🔒 100% Private Client-Side</span>
+      </div>
+    </header>
+
+    <!-- BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS -->
+    <section class="card-wrapper">
+
+      <!-- INPUT WORKSPACE GRID -->
+      <div class="calc-input-grid" style="grid-template-columns: 1fr 1fr; gap: 1.5rem;">
+        <div class="input-group-box">
+          <div style="display: flex; justify-content: space-between;">
+            <label class="input-label-text" for="siteTitle">Site Title (Recommended max 60 chars):</label>
+            <span id="titleCounter" style="font-size: 0.78rem; font-weight: 700; color: #6366F1;">0 / 60</span>
+          </div>
+          <input type="text" id="siteTitle" class="date-picker-input" placeholder="e.g. ToolVerse - Free Online Developer & SEO Tools" />
+        </div>
+
+        <div class="input-group-box">
+          <label class="input-label-text" for="siteUrl">Website URL:</label>
+          <input type="text" id="siteUrl" class="date-picker-input" placeholder="e.g. https://mywebsite.com" />
+        </div>
+
+        <div class="input-group-box" style="grid-column: 1 / -1;">
+          <div style="display: flex; justify-content: space-between;">
+            <label class="input-label-text" for="metaDesc">Meta Description (Recommended max 160 chars):</label>
+            <span id="descCounter" style="font-size: 0.78rem; font-weight: 700; color: #6366F1;">0 / 160</span>
+          </div>
+          <textarea id="metaDesc" class="date-picker-input" rows="3" placeholder="e.g. High performance online file converters and developer tools for instant productivity."></textarea>
+        </div>
+
+        <div class="input-group-box">
+          <label class="input-label-text" for="metaKeywords">Keywords (Comma separated):</label>
+          <input type="text" id="metaKeywords" class="date-picker-input" placeholder="e.g. seo, meta tags, converter, developer tools" />
+        </div>
+
+        <div class="input-group-box">
+          <label class="input-label-text" for="ogImage">OpenGraph Image URL (1200x630):</label>
+          <input type="text" id="ogImage" class="date-picker-input" placeholder="e.g. https://mywebsite.com/og-banner.png" />
+        </div>
+      </div>
+
+      <!-- LIVE GOOGLE SEARCH SNIPPET PREVIEW CARD -->
+      <div style="margin-top: 2rem; background: #FFFFFF; border: 1.5px solid #E2E8F0; border-radius: 20px; padding: 1.5rem; box-shadow: 0 4px 12px rgba(0,0,0,0.03);">
+        <h4 style="font-size: 0.85rem; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #64748B; margin-bottom: 0.85rem;">Google Search Snippet Live Preview</h4>
+        <div style="font-family: Arial, sans-serif;">
+          <div id="previewUrl" style="font-size: 0.85rem; color: #202124; line-height: 1.3;">https://mywebsite.com</div>
+          <div id="previewTitle" style="font-size: 1.25rem; color: #1a0dab; font-weight: 400; line-height: 1.3; margin-top: 0.2rem; cursor: pointer; text-decoration: none;">ToolVerse - Free Online Developer & SEO Tools</div>
+          <div id="previewDesc" style="font-size: 0.88rem; color: #4d5156; line-height: 1.5; margin-top: 0.25rem;">High performance online file converters and developer tools for instant productivity.</div>
+        </div>
+      </div>
+
+      <!-- ACTION TRIGGER BAR -->
+      <div class="cta-wrapper">
+        <button id="processBtn" class="btn-primary-cta">
+          <span>Generate Meta Tags</span>
+          <span id="spinner" class="hidden">⏳</span>
+        </button>
+      </div>
+
+      <!-- OUTPUT PANEL -->
+      <div id="resultCard" class="result-card hidden">
+        <div class="result-header-row">
+          <h3 class="result-title">Generated HTML Meta Tags</h3>
+          <button id="copyBtn" class="btn-copy-action">
+            <span>📋 Copy Meta Tags</span>
+          </button>
+        </div>
+
+        <div class="input-group-box">
+          <textarea id="outputArea" class="date-picker-input" rows="10" readonly style="background: white; font-family: monospace; font-size: 0.95rem; font-weight: 600; color: #4F46E5; line-height: 1.7;"></textarea>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION -->
+    <section class="seo-section">
+      <div class="section-tag">SIMPLE WORKFLOW</div>
+      <h2 class="section-h2">How to Generate Meta Tags in 3 Simple Steps</h2>
+      <p class="section-sub">Create SEO metadata for search engine indexing and social media cards.</p>
+
+      <div class="steps-row">
+        <div class="step-card-box">
+          <div class="step-card-icon">🏷️</div>
+          <span class="step-card-num">01</span>
+          <h3 class="step-card-title">Fill Site Info</h3>
+          <p class="step-card-desc">Enter your website title, description, URL, keywords, and OpenGraph image URL.</p>
+        </div>
+        <div class="step-card-box">
+          <div class="step-card-icon">⚡</div>
+          <span class="step-card-num">02</span>
+          <h3 class="step-card-title">Click Generate</h3>
+          <p class="step-card-desc">Our engine formats HTML meta tags and displays live Google snippet preview.</p>
+        </div>
+        <div class="step-card-box">
+          <div class="step-card-icon">📋</div>
+          <span class="step-card-num">03</span>
+          <h3 class="step-card-title">Copy HTML Code</h3>
+          <p class="step-card-desc">Click Copy Meta Tags button and paste generated code inside your HTML &lt;head&gt; tag.</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 4rem;">
+        <div class="section-tag">ENGINE FEATURES</div>
+        <h2 class="section-h2">Key Features & Benefits of Meta Tag Generator</h2>
+        <p class="section-sub">Built for web developers, SEO professionals, and site owners.</p>
+
+        <div class="features-2x2">
+          <div class="feature-box">
+            <div class="feature-icon-sq">🏷️</div>
+            <div class="feature-info">
+              <h4>OpenGraph & Twitter Cards</h4>
+              <p>Generates Facebook OpenGraph and Twitter Summary Card tags for rich social media sharing.</p>
+            </div>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon-sq">⚡</div>
+            <div class="feature-info">
+              <h4>Google Search Snippet Preview</h4>
+              <p>Live visual preview showing how your title and description will look in Google SERPs.</p>
+            </div>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon-sq">🔒</div>
+            <div class="feature-info">
+              <h4>100% Private Client Processing</h4>
+              <p>Your website metadata is generated securely in memory without logging any data.</p>
+            </div>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon-sq">💻</div>
+            <div class="feature-info">
+              <h4>Character Length Counters</h4>
+              <p>Real-time character counters ensuring title (60 chars) and meta description (160 chars) SEO compliance.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 4rem;">
+        <div class="section-tag">GOT QUESTIONS?</div>
+        <h2 class="section-h2">Frequently Asked Questions</h2>
+        <p class="section-sub">Everything you need to know about meta tags and SEO optimization.</p>
+
+        <div class="faq-accordion-list">
+          <div class="faq-card-item">
+            <div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">What are Meta Tags in HTML? <span>+</span></div>
+            <div class="faq-card-ans hidden">Meta tags are snippets of code inside the HTML &lt;head&gt; tag that tell search engines and social platforms important details about a webpage.</div>
+          </div>
+          <div class="faq-card-item">
+            <div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Where do I paste the generated meta tags? <span>+</span></div>
+            <div class="faq-card-ans hidden">Copy the generated code and paste it between the &lt;head&gt; and &lt;/head&gt; tags of your website's HTML file.</div>
+          </div>
+          <div class="faq-card-item">
+            <div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Is this Meta Tag Generator free? <span>+</span></div>
+            <div class="faq-card-ans hidden">Yes, it is 100% free with unlimited generation and no registration required.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 5: RELATED TOOLS CAROUSEL & FOOTER -->
+    <section class="carousel-section">
+      <div class="carousel-header-row">
+        <h3 class="carousel-title">Related SEO & Developer Tools</h3>
+        <a href="#" class="carousel-link">View All 136 Tools &rarr;</a>
+      </div>
+
+      <div class="carousel-cards-grid">
+        <a href="/all-tools" class="mini-tool-card">
+          <span class="mini-tool-tag">SEO Tool</span>
+          <h4 class="mini-tool-title">Backlink Checker</h4>
+          <p class="mini-tool-desc">Check website backlinks and domain authority.</p>
+        </a>
+        <a href="/tool/json-viewer" class="mini-tool-card">
+          <span class="mini-tool-tag">Developer Tool</span>
+          <h4 class="mini-tool-title">JSON Viewer</h4>
+          <p class="mini-tool-desc">View and inspect interactive JSON tree data.</p>
+        </a>
+        <a href="/tool/binary-to-text" class="mini-tool-card">
+          <span class="mini-tool-tag">Text Tool</span>
+          <h4 class="mini-tool-title">Binary To Text</h4>
+          <p class="mini-tool-desc">Decode binary 0s and 1s back into plain text.</p>
+        </a>
+        <a href="/tool/text-to-binary" class="mini-tool-card">
+          <span class="mini-tool-tag">Text Tool</span>
+          <h4 class="mini-tool-title">Text To Binary</h4>
+          <p class="mini-tool-desc">Convert plain text into binary 0s and 1s.</p>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="global-footer-clean">
+    <div class="footer-inner-grid">
+      <div>
+        <h4 class="footer-brand-title">ToolVerse</h4>
+        <p class="footer-brand-desc">Enterprise-grade single tool workspace ecosystem powering 136 free online file conversion and utility tools.</p>
+      </div>
+      <div>
+        <h5 class="footer-col-title">SEO Tools</h5>
+        <div class="footer-col-links">
+          <a href="/all-tools">Meta Tag Generator</a>
+          <a href="/tool/website-seo-score-checker">Backlink Checker</a>
+          <a href="/all-tools">JSON Viewer</a>
+        </div>
+      </div>
+      <div>
+        <h5 class="footer-col-title">Generators</h5>
+        <div class="footer-col-links">
+          <a href="/all-tools">Credit Card Generator</a>
+          <a href="/all-tools">Fake Name Generator</a>
+        </div>
+      </div>
+      <div>
+        <h5 class="footer-col-title">Company</h5>
+        <div class="footer-col-links">
+          <a href="#">Privacy Guarantee</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">API Documentation</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-copyright-row">
+      <span>&copy; 2026 ToolVerse Inc. All rights reserved.</span>
+      <span>100% Private Client-Side & Fast Python Processing Engine</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

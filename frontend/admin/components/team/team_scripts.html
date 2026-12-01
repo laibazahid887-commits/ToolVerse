@@ -1,0 +1,317 @@
+<script>
+    // --- ROLE PERMISSIONS MATRIX DATA ---
+    const initialRolePermissions = {{ role_permissions|tojson|safe if role_permissions else '{}' }};
+    const allRealSections = [
+        'dashboard', 'tools', 'categories', 'pages', 'menus',
+        'users', 'team', 'blog', 'sitemap', 'code_injector',
+        'redirects', 'media', 'settings'
+    ];
+
+    let rolePermissionsState = {
+        'admin': initialRolePermissions['admin'] || [
+            'dashboard', 'tools', 'categories', 'pages', 'menus',
+            'users', 'team', 'blog', 'sitemap', 'code_injector',
+            'redirects', 'media'
+        ],
+        'editor': initialRolePermissions['editor'] || [
+            'dashboard', 'tools', 'categories', 'pages', 'blog', 'media'
+        ],
+        'author': initialRolePermissions['author'] || [
+            'dashboard', 'categories', 'blog', 'media'
+        ],
+        'social media manager': initialRolePermissions['social media manager'] || [
+            'dashboard', 'blog', 'media', 'pages'
+        ],
+        'super admin': initialRolePermissions['super admin'] || allRealSections,
+        'worker': initialRolePermissions['worker'] || [
+            'dashboard', 'tools', 'pages'
+        ]
+    };
+
+    let currentActiveRole = 'admin';
+
+    // --- IN-APP TOAST NOTIFICATION POPUP (NO BROWSER ALERT) ---
+    function showToast(message, type = 'success') {
+        const container = document.getElementById('inAppToastContainer');
+        if (!container) return;
+
+        const toast = document.createElement('div');
+        toast.className = `pointer-events-auto transform translate-y-2 opacity-0 transition-all duration-300 flex items-center gap-3 p-4 rounded-2xl shadow-2xl border backdrop-blur-xl text-xs font-mono font-semibold ${
+            type === 'success' 
+                ? 'bg-emerald-950/90 dark:bg-emerald-950/95 text-emerald-200 border-emerald-500/40 shadow-emerald-950/50' 
+                : type === 'error'
+                ? 'bg-rose-950/90 dark:bg-rose-950/95 text-rose-200 border-rose-500/40 shadow-rose-950/50'
+                : 'bg-slate-900/90 text-cyan-200 border-cyan-500/40 shadow-cyan-950/50'
+        }`;
+
+        const icon = type === 'success' ? 'check_circle' : type === 'error' ? 'error' : 'info';
+        const iconColor = type === 'success' ? 'text-emerald-400' : type === 'error' ? 'text-rose-400' : 'text-cyan-400';
+
+        toast.innerHTML = `
+            <span class="material-symbols-outlined text-lg ${iconColor} flex-shrink-0">${icon}</span>
+            <div class="flex-1 font-sans text-xs">${message}</div>
+            <button onclick="this.parentElement.remove()" class="text-slate-400 hover:text-white transition-colors cursor-pointer p-0.5">
+                <span class="material-symbols-outlined text-sm">close</span>
+            </button>
+        `;
+
+        container.appendChild(toast);
+
+        // Animate in
+        requestAnimationFrame(() => {
+            toast.classList.remove('translate-y-2', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+        });
+
+        // Auto remove after 3.5s
+        setTimeout(() => {
+            toast.classList.add('opacity-0', 'translate-y-2');
+            setTimeout(() => toast.remove(), 300);
+        }, 3500);
+    }
+
+    // --- TAB SWITCHER FOR ROLES ---
+    function switchRoleTab(roleName) {
+        currentActiveRole = roleName.toLowerCase();
+        
+        // Update active tab buttons styles
+        document.querySelectorAll('.role-tab-btn').forEach(btn => {
+            btn.classList.remove('bg-cyan-600', 'dark:bg-cyan-500', 'text-white', 'dark:text-slate-950', 'shadow-md', 'shadow-cyan-500/20');
+            btn.classList.add('bg-slate-100', 'dark:bg-slate-800/70', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700/60');
+        });
+
+        const activeBtn = document.getElementById(`tab-role-${currentActiveRole}`);
+        if (activeBtn) {
+            activeBtn.classList.remove('bg-slate-100', 'dark:bg-slate-800/70', 'text-slate-700', 'dark:text-slate-300', 'border', 'border-slate-200', 'dark:border-slate-700/60');
+            activeBtn.classList.add('bg-cyan-600', 'dark:bg-cyan-500', 'text-white', 'dark:text-slate-950', 'shadow-md', 'shadow-cyan-500/20');
+        }
+
+        // Update active role label at bottom
+        const label = document.getElementById('activeRoleLabel');
+        if (label) {
+            label.innerText = currentActiveRole.replace(/\b\w/g, l => l.toUpperCase());
+        }
+
+        // Check/uncheck checkboxes according to active role's permissions
+        const perms = rolePermissionsState[currentActiveRole] || [];
+        const checkboxes = document.querySelectorAll('input[name="perm_section"]');
+        checkboxes.forEach(cb => {
+            cb.checked = perms.includes(cb.value);
+        });
+    }
+
+    // --- SELECT ALL / DESELECT ALL ---
+    function selectAllPermissions(status) {
+        const checkboxes = document.querySelectorAll('input[name="perm_section"]');
+        checkboxes.forEach(cb => {
+            cb.checked = status;
+        });
+        if (status) {
+            rolePermissionsState[currentActiveRole] = Array.from(checkboxes).map(c => c.value);
+        } else {
+            rolePermissionsState[currentActiveRole] = [];
+        }
+    }
+
+    // --- SAVE ROLE PERMISSIONS ---
+    async function saveRolePermissions() {
+        const checkboxes = document.querySelectorAll('input[name="perm_section"]:checked');
+        const selected = Array.from(checkboxes).map(c => c.value);
+        rolePermissionsState[currentActiveRole] = selected;
+
+        const btn = document.getElementById('saveRolePermissionsBtn');
+        if (btn) {
+            btn.disabled = true;
+            btn.innerHTML = '<span class="material-symbols-outlined text-sm animate-spin">sync</span> Saving...';
+        }
+
+        try {
+            const res = await fetch('/admin/api/roles/permissions/save', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({
+                    role: currentActiveRole,
+                    permissions: selected
+                })
+            });
+            const data = await res.json();
+            if (data.success) {
+                const roleTitle = currentActiveRole.replace(/\b\w/g, l => l.toUpperCase());
+                showToast(`Role permissions for "${roleTitle}" successfully saved and updated!`, 'success');
+            } else {
+                showToast(data.error || 'Failed to save permissions', 'error');
+            }
+        } catch (err) {
+            showToast('Connection error while saving permissions.', 'error');
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = '<span class="material-symbols-outlined text-sm">save</span><span>Save Role Permissions</span>';
+            }
+        }
+    }
+
+    // --- IN-APP CHANGE ROLE MODAL CONTROLS ---
+    function promptChangeRole(userId, currentRole, userName) {
+        const modal = document.getElementById('changeRoleModal');
+        const idInput = document.getElementById('changeRoleUserId');
+        const nameEl = document.getElementById('changeRoleUserName');
+        const selectEl = document.getElementById('changeRoleSelect');
+
+        if (idInput) idInput.value = userId;
+        if (nameEl) nameEl.innerText = userName || 'User';
+        if (selectEl) {
+            selectEl.value = (currentRole || 'admin').toLowerCase();
+        }
+
+        if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeChangeRoleModal() {
+        const modal = document.getElementById('changeRoleModal');
+        if (modal) modal.classList.add('hidden');
+    }
+
+    async function submitChangeRole() {
+        const userId = document.getElementById('changeRoleUserId')?.value;
+        const newRole = document.getElementById('changeRoleSelect')?.value;
+        const btn = document.getElementById('submitChangeRoleBtn');
+
+        if (!userId || !newRole) return;
+
+        if (btn) {
+            btn.disabled = true;
+            btn.innerText = 'Updating...';
+        }
+
+        try {
+            const res = await fetch(`/admin/api/users/${encodeURIComponent(userId)}/role`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({role: newRole})
+            });
+            const data = await res.json();
+            if (data.success) {
+                showToast('User role updated successfully!', 'success');
+                closeChangeRoleModal();
+                setTimeout(() => location.reload(), 600);
+            } else {
+                showToast(data.error || 'Failed to update user role', 'error');
+            }
+        } catch (err) {
+            showToast('Error updating user role', 'error');
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerText = 'Update Role';
+            }
+        }
+    }
+
+    // --- IN-APP DELETE CONFIRMATION MODAL CONTROLS ---
+    function deleteUserAccount(userId, userName) {
+        const modal = document.getElementById('deleteConfirmModal');
+        const targetIdInput = document.getElementById('deleteTargetUserId');
+        const targetNameEl = document.getElementById('deleteTargetUserName');
+
+        if (targetIdInput) targetIdInput.value = userId;
+        if (targetNameEl) targetNameEl.innerText = `"${userName}"`;
+
+        if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeDeleteConfirmModal() {
+        const modal = document.getElementById('deleteConfirmModal');
+        if (modal) modal.classList.add('hidden');
+    }
+
+    async function confirmDeleteUserSubmit() {
+        const userId = document.getElementById('deleteTargetUserId')?.value;
+        const btn = document.getElementById('confirmDeleteUserBtn');
+        if (!userId) return;
+
+        if (btn) {
+            btn.disabled = true;
+            btn.innerText = 'Deleting...';
+        }
+
+        try {
+            const res = await fetch(`/admin/api/users/${encodeURIComponent(userId)}`, {
+                method: 'DELETE'
+            });
+            const data = await res.json();
+            if (data.success) {
+                showToast('User account successfully deleted.', 'success');
+                closeDeleteConfirmModal();
+                setTimeout(() => location.reload(), 600);
+            } else {
+                showToast(data.error || 'Failed to delete user', 'error');
+            }
+        } catch (err) {
+            showToast('Error deleting user account', 'error');
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerHTML = '<span class="material-symbols-outlined text-sm">delete</span><span>Delete Account</span>';
+            }
+        }
+    }
+
+    // --- WORKER CREATION MODAL ---
+    function openCreateWorkerModal() {
+        const modal = document.getElementById('createWorkerModal');
+        if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeCreateWorkerModal() {
+        const modal = document.getElementById('createWorkerModal');
+        if (modal) modal.classList.add('hidden');
+    }
+
+    async function submitCreateWorker(e) {
+        e.preventDefault();
+        const name = document.getElementById('workerName')?.value.trim();
+        const email = document.getElementById('workerEmail')?.value.trim();
+        const password = document.getElementById('workerPassword')?.value.trim();
+        const role = document.getElementById('workerRole')?.value;
+        const btn = document.getElementById('saveWorkerBtn');
+
+        if (!name || !email || !password) {
+            showToast('Please fill out all required fields.', 'error');
+            return;
+        }
+
+        if (btn) {
+            btn.disabled = true;
+            btn.innerText = 'Sending...';
+        }
+
+        try {
+            const res = await fetch('/admin/api/workers/create', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({name, email, password, role})
+            });
+            const data = await res.json();
+            if (data.success) {
+                showToast(`User "${name}" successfully registered!`, 'success');
+                closeCreateWorkerModal();
+                setTimeout(() => location.reload(), 600);
+            } else {
+                showToast(data.error || 'Failed to create account', 'error');
+            }
+        } catch (err) {
+            showToast('Connection error while creating worker.', 'error');
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerText = 'Send Invite';
+            }
+        }
+    }
+
+    // Initialize initial active tab
+    document.addEventListener('DOMContentLoaded', () => {
+        switchRoleTab('admin');
+    });
+</script>

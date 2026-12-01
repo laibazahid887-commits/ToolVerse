@@ -1,0 +1,465 @@
+# Google Stitch & AI UI Prompts: Tier A & Tier B Screens
+
+This document contains copy-paste ready UI generation prompts for **Google Stitch** (or v0.dev, Bolt.new, Cursor UI) to design all **Tier A (11 Core Platform Screens)** and **Tier B (13 Category Hub Screens)** for the Next-Gen Web Tools Platform.
+
+---
+
+## Master System Context (Include in Stitch / AI Context)
+
+Before generating individual screens, pass the following global design system rules to Stitch:
+
+```text
+GLOBAL DESIGN SYSTEM INSTRUCTIONS:
+- Architecture: Modern Interactive Light Theme Glassmorphic SaaS Aesthetic.
+- Primary Theme: Soft Slate Ice background (#F8FAFC) with subtle indigo/violet radial gradients (#EEF2FF to #F3E8FF), translucent pure white glass cards (rgba(255,255,255,0.85)), crisp borders (rgba(226,232,240,0.8)), and backdrop-blur(16px).
+- Primary Accent: Electric Indigo (#4F46E5) to Royal Violet (#7C3AED) vibrant gradients with dynamic hover glow shadows (rgba(99,102,241,0.25)).
+- Text & Neutral Colors: Deep Slate Navy (#0F172A) headings, Slate Charcoal (#334155) body text, Muted Grey-Slate (#64748B) secondary text, Crisp Light Slate dividers (#E2E8F0).
+- Typography: Inter or Outfit font family, clean tracking, distinct font weights (SemiBold headings, Regular body).
+- Component Styling: Rounded corners (rounded-2xl for cards, rounded-xl for buttons), smooth transitions (transition-all duration-300), dynamic elevation shadows on interactive hover states.
+- Layout: Fully responsive (Mobile 375px, Tablet 768px, Desktop 1280px+), clean flex/grid alignment, non-intrusive ad placeholder slots.
+```
+
+---
+
+# PART 1: Tier A — Core Platform & Navigation Screens (11 Screens)
+
+---
+
+### SCR-001: Home / Master Landing Page (`/`)
+
+```text
+Create a modern, high-converting Home / Landing Page for an online utility web tools platform housing 136 tools.
+
+Visual & Layout Requirements:
+- Global Header: Translucent fixed header with logo ("ToolVerse"), search bar trigger (Ctrl+K), category dropdown menu, dark/light theme toggle switch, and "Sign In / Sign Up" buttons.
+- Hero Section: Large centered title "136+ Free Online Tools for Content, SEO, PDF & Design", subtitle explaining instant browser WASM processing, and a prominent interactive central search bar with live auto-complete dropdown showing matching tool icons and categories.
+- Popular Tools Section: Responsive grid (4 columns on desktop, 1 on mobile) of interactive glassmorphic cards for trending tools (Plagiarism Checker, PDF to Word, Image Compressor, Article Rewriter, AI Detector, Remove BG). Each card has an icon, tool title, 1-line description, "Free" badge, and hover arrow.
+- Category Quick Grid: 13 category cards with custom gradient icons, tool count pill badges (e.g. "19 Tools"), and hover glow.
+- Recent Activity / History Bar: Floating bottom banner showing user's recently accessed tools with quick resume buttons.
+- Features Section: 3-column grid highlighting "Instant Client-Side Speed", "Zero Server Uploads", and "100% Free Forever".
+- Global Footer: Multi-column links for categories, API documentation, pricing, privacy policy, and social links.
+
+Design Style: Soft Light Slate #F8FAFC background, white backdrop-blur glass cards, vibrant interactive indigo buttons (#4F46E5).
+```
+
+---
+
+### SCR-002: User Login / Sign In (`/login`)
+
+```text
+Design a sleek, modern User Login Screen for a SaaS utility web platform.
+
+Visual & Layout Requirements:
+- Split-Screen Layout: Left side features a dark glassmorphic showcase panel with animated micro-graphic illustrating secure API access, history sync, and multi-device access. Right side contains the central authentication form.
+- Form Elements:
+  - Header with logo, "Welcome Back", and subtitle "Sign in to access saved files & high-volume API keys".
+  - One-click OAuth login buttons: "Continue with Google" and "Continue with GitHub" with brand icons and glass borders.
+  - Divider with text "OR CONTINUE WITH EMAIL".
+  - Floating label input fields for Email Address and Password with a toggle show/hide password eye icon.
+  - "Remember Me" checkbox and "Forgot Password?" text link.
+  - Primary CTA button: "Sign In to Account" with full width, gradient fill, and hover glow.
+  - Footer link: "Don't have an account? Sign Up free".
+- Aesthetics: Translucent pure white glass card container, soft light slate background (#F8FAFC), vibrant indigo focus borders & hover glow.
+```
+
+---
+
+### SCR-003: User Registration / Sign Up (`/register`)
+
+```text
+Design a clean, conversion-focused User Registration / Account Creation Screen.
+
+Visual & Layout Requirements:
+- Centered Glass Card Modal Container on a soft light slate glassmorphic background (#F8FAFC) with vibrant ambient radial gradient blurs.
+- Header: Logo, main title "Create Your Free Account", and subtitle "Unlock unlimited batch file conversions & 1,000 free API requests/mo".
+- Plan Selection Toggle: Two interactive pill tabs at the top: "Free Plan ($0/mo)" vs "Pro Plan ($9/mo)" with a highlighted border.
+- Form Inputs:
+  - Full Name input field with user icon.
+  - Email Address input field with envelope icon.
+  - Password input field with strength meter bar (Weak / Fair / Strong indicator).
+  - Confirm Password input field.
+- Agreement Checkbox: "I agree to the Terms of Service and Privacy Policy".
+- Primary Action Button: Large gradient button "Create Free Account & Start Building".
+- Alternative OAuth: Google & GitHub quick sign-up buttons below divider.
+- Navigation Link: "Already have an account? Log In".
+```
+
+---
+
+### SCR-004: Password Reset / Recovery (`/forgot-password`)
+
+```text
+Design a clean, minimal Password Recovery / Reset Screen.
+
+Visual & Layout Requirements:
+- Centered Glassmorphic Form Card: Compact layout with focus on simplicity and security trust badges.
+- Header: Shield/Key visual icon with glowing indigo halo, title "Reset Your Password", subtitle "Enter your registered email and we'll send a 6-digit verification code".
+- Step 1 View (Email Request):
+  - Email address input box with validation check icon.
+  - CTA Button: "Send Verification Code".
+- Step 2 View (OTP Verification):
+  - 6 individual numeric OTP input boxes with auto-focus movement.
+  - Resend code timer countdown ("Resend in 0:45").
+- Step 3 View (New Password):
+  - New Password & Confirm Password input fields with real-time match validation checkmarks.
+  - CTA Button: "Update Password & Log In".
+- Back Link: Left arrow link "Return to Login Page".
+- Design Style: Soft light slate backdrop (#F8FAFC), crisp white glass card container, deep slate text (#0F172A), clear status feedback colors (Green for success, Indigo for actions).
+```
+
+---
+
+### SCR-005: User Account & API Dashboard (`/dashboard`)
+
+```text
+Design an enterprise-grade User Account & API Management Dashboard screen.
+
+Visual & Layout Requirements:
+- Left Sidebar Navigation: Logo at top, navigation links for "Overview", "Saved Files & History", "API Key Manager", "Quota & Billing", and "Account Settings". Active link highlighted with gradient pill and indicator bar.
+- Top Bar: Page title "Dashboard Overview", global search input, notification bell with active ping dot, dark/light theme switcher, and user avatar profile menu.
+- Summary Metric Cards (4 Grid Cards):
+  - "Total Tool Executions": e.g. "1,248" with +12% growth badge.
+  - "Files Generated": e.g. "342 PDFs & Images".
+  - "API Quota Used": e.g. "4,250 / 10,000 requests" with visual progress bar (42%).
+  - "Current Plan": "Pro Tier ($9/mo)" with "Manage Plan" link.
+- Recent Files & Project History Table:
+  - Data table listing File Name, Tool Category, Format, Date Created, File Size, and Quick Action buttons (Download, Share, Delete).
+- API Keys Section:
+  - Masked API key row (`sk_live_...9a4f`), "Copy Key" button, "Regenerate" button, and usage analytics mini bar chart.
+- Aesthetics: Sleek light slate layout (#F8FAFC), white glassmorphic data cards, crisp borders, responsive sidebar drawer for mobile viewports.
+```
+
+---
+
+### SCR-006: Pricing & Subscription Plans (`/pricing`)
+
+```text
+Design a high-converting Pricing & Subscription Plans Page for a web tools SaaS platform.
+
+Visual & Layout Requirements:
+- Header: Centered title "Simple, Transparent Pricing", subtitle "Choose the plan that fits your workflow. Upgrade or cancel anytime.", and a Billing Cycle Toggle ("Monthly" vs "Annual - Save 20%").
+- 3-Column Plan Card Layout:
+  1. Free Plan ($0/month): "For Casual Users" — 136 tools accessible, standard file processing, 100 MB max file size, standard speed, banner ads included. CTA: "Get Started Free".
+  2. Pro Plan ($9/month) [POPULAR BADGE & GLOW BORDER]: "For Power Users & Freelancers" — Unlimited batch processing, 2 GB file upload limit, 10x WASM processing speed, Zero Ads, Priority API Access (10,000 requests/mo). CTA: "Upgrade to Pro".
+  3. Enterprise Plan ($29/month): "For Teams & Developers" — Unlimited API requests, dedicated server endpoints, team workspace sharing, custom domain webhooks, 24/7 priority support. CTA: "Contact Sales".
+- Feature Comparison Matrix Table: Detailed checkmark matrix listing 20+ features across Free, Pro, and Enterprise tiers.
+- FAQ Accordion Section: 5 common billing questions with collapsible answer panels.
+- Guarantee Badge: "30-Day Money Back Guarantee - No Questions Asked".
+```
+
+---
+
+### SCR-007: API Documentation Portal (`/docs/api`)
+
+```text
+Design a developer-first REST API Documentation Portal screen.
+
+Visual & Layout Requirements:
+- 3-Pane Layout Architecture:
+  - Pane 1 (Left Sidebar): Navigation tree listing API Overview, Authentication, Rate Limits, and Endpoint Groups (Text Tools API, Image API, PDF API, SEO Crawlers API).
+  - Pane 2 (Center Content): Deep technical documentation, endpoint path badges (`POST /api/v1/pdf/merge`, `POST /api/v1/ai/summarize`), header parameters table, request body JSON schemas, and response status codes (200, 400, 429, 500).
+  - Pane 3 (Right Panel): Interactive live code runner & snippet generator tabs (cURL, JavaScript / Fetch, Python / Requests, PHP, Go). Includes a copy code button and "Try It Out" test console.
+- Interactive Endpoint Tester: Input box for API key, request payload JSON editor, and "Execute Request" button with live status code and formatted response JSON syntax highlight box.
+- Aesthetics: Interactive light theme, contrast dark slate syntax blocks (#0F172A) with monospace font (`JetBrains Mono` or `Fira Code`), distinct HTTP verb color badges (POST green, GET blue, DELETE red).
+```
+
+---
+
+### SCR-008: About Us (`/about`)
+
+```text
+Design a modern, inspiring About Us page for a global online utility tools platform.
+
+Visual & Layout Requirements:
+- Hero Section: Heading "Empowering Millions with Free, Privacy-First Online Tools", paragraph describing the platform's mission to replace clunky, ad-heavy legacy websites with lightning-fast WebAssembly client-side tools.
+- Live Performance Metrics Counter Grid (4 Columns):
+  - "136+" Tools Available
+  - "50M+" Files Converted Annually
+  - "100%" Privacy (Local Browser Execution)
+  - "99.99%" Platform Uptime
+- Core Values Grid (3 Glass Cards):
+  - "Speed First": Instant client-side WebAssembly computation without unnecessary server roundtrips.
+  - "Privacy Protected": Files never leave your device for client-side tools.
+  - "Always Accessible": Free access for everyone, everywhere.
+- Technical Architecture Showcase: Diagram visual illustrating Client-Side WASM execution vs Cloud Microservices.
+- Call to Action Section: "Ready to supercharge your workflow?" with primary CTA "Explore All 136 Tools".
+- Design Style: Soft light slate background (#F8FAFC), ambient purple/indigo radial blur spots, clean high-contrast typographic hierarchy (#0F172A).
+```
+
+---
+
+### SCR-009: Contact Us & Support Desk (`/contact`)
+
+```text
+Design an interactive Contact Us & Support Desk screen.
+
+Visual & Layout Requirements:
+- Top Grid (3 Quick Contact Glass Cards):
+  - Card 1: "Technical Support" (Email response within 2 hours)
+  - Card 2: "API & Enterprise Sales" (Schedule a call button)
+  - Card 3: "Report a Bug / Tool Feedback" (Instant feedback form link)
+- Main Content Area (2 Columns):
+  - Left Column (Interactive Ticket Form): Category dropdown (General Inquiry, Bug Report, Feature Request, Billing), Name, Email Address, Tool Name Dropdown, Subject, Detailed Description textarea, file attachment drag-and-drop zone, and CTA button "Submit Support Ticket".
+  - Right Column (FAQ Accordion): Top 6 quick questions with searchable filter bar ("How do client-side conversions work?", "Where are my files stored?", "How to upgrade API tier?").
+- Live System Status Banner: Green pulse dot "All 136 tools operational — 100% status".
+- Aesthetics: Translucent glass backdrop, clear input fields, responsive mobile stacking layout.
+```
+
+---
+
+### SCR-010: Privacy Policy (`/privacy`)
+
+```text
+Design a clean, readable, legal document screen for Privacy Policy compliant with GDPR & CCPA.
+
+Visual & Layout Requirements:
+- Header: Title "Privacy Policy", last updated date badge ("Last Updated: August 2026"), and quick jump table of contents anchor menu.
+- Sticky Table of Contents (Left Sidebar): Anchors for "1. Overview", "2. Client-Side Data Processing", "3. File Retention Policy", "4. Cookies & Analytics", "5. Third-Party Services", "6. Your GDPR Rights", "7. Contact Privacy Officer".
+- Main Text Area (Center Reading Panel):
+  - Highlight Callout Box at top: "Key Takeaway: For client-side tools (PDF, Image Resize, Case Converter), your files and data NEVER leave your browser and are NEVER uploaded to any server."
+  - Well-formatted typography with clear H2/H3 headings, bullet points, highlighted key legal phrases, and clean paragraph line-heights.
+- Print & Download Bar: "Download PDF Version" button and "Print Document" icon.
+- Design Style: Clean light slate reader view (#F8FAFC), deep slate headings & text (#0F172A), crisp white glass card container.
+```
+
+---
+
+### SCR-011: Terms of Service (`/terms`)
+
+```text
+Design a professional Terms of Service legal document page.
+
+Visual & Layout Requirements:
+- Header: Title "Terms of Service", badge ("Effective Date: August 2026"), search box within document text.
+- Navigation Sidebar: Table of contents links to "1. Acceptance of Terms", "2. Acceptable Use Policy", "3. API Rate Limits & Quotas", "4. Intellectual Property Rights", "5. Limitation of Liability", "6. Account Termination", "7. Governing Law".
+- Content Reader Panel:
+  - Important Alert Box (Warning Style): "Notice regarding automated web scraping and unauthorized API abuse."
+  - Clean typography layout, clear section numbering, readable line lengths (max 80 characters per line for optimal reading UX).
+- Action Bar: "I Accept Terms" confirmation indicator for logged-in users, and PDF export trigger.
+- Footer Legal Links: Privacy Policy, Cookie Settings, Security Audit Compliance.
+```
+
+---
+
+# PART 2: Tier B — Category Hub Screens (13 Hub Pages)
+
+---
+
+### CAT-001: Text Analysis Tools Hub (`/category/text-analysis`)
+
+```text
+Design a dedicated Category Hub Screen for "Text Analysis Tools" housing 19 specialized tools.
+
+Visual & Layout Requirements:
+- Category Hero Header: Large icon (Text / Edit Sparkle icon), Title "Text Analysis & AI Writing Tools", Subtitle "Plagiarism checking, AI detection, paraphrasing, grammar review, and text conversion suite.", and live category stat badge "19 Active Tools".
+- Filter & Search Bar: Real-time search input ("Search text tools..."), filter tabs ("All (19)", "AI Writing", "Converters", "Editors"), and sorting dropdown ("Most Popular", "Alphabetical", "Newest").
+- 19 Tool Cards Grid (4 Columns Desktop, 2 Tablet, 1 Mobile):
+  - Cards for: Plagiarism Checker, Article Rewriter, Free Grammar Checker, Paraphrasing Tool, Uppercase To Lowercase, Image To Text, Text To Image, JPG To Word, Small Text Generator, Online Text Editor, Speech To Text, AI Content Detector, Text Summarizer, OCR, Image Translator, Citation Generator, Invisible Character, AI Writer, AI Humanizer.
+  - Card Features: Tool icon, bold title, 2-line description, execution type tag ("Client-Side Instant" or "AI Powered"), popular star rating, and "Launch Tool" arrow button.
+- Category SEO & Guide Section: Below grid H2 "Why Use Our Free Text Tools?", explanatory text, and FAQ accordion.
+- Non-Intrusive Banner Slot: Clean horizontal sponsorship banner placement.
+```
+
+---
+
+### CAT-002: Design Studio Hub (`/category/design-studio`)
+
+```text
+Design a creative, visual Category Hub Screen for "Design Studio Tools" housing 8 graphic tools.
+
+Visual & Layout Requirements:
+- Visual Hero Banner: Gradient background overlay, Title "Design Studio & Visual Creator Suite", Subtitle "Create logos, resumes, flyers, posters, business cards, memes, and custom graphics in browser.", Badge "8 Design Tools".
+- Category Search & Preset Quick Tags: Filter tags for "Branding", "Print Ready", "Social Media", "Memes".
+- 8 Featured Visual Tool Cards (3 Columns Layout with large preview graphic slots):
+  - Cards for: Logo Maker, Resume Builder, Flyer Maker, Poster Maker, Invitation Maker, Business Card Maker, Meme Generator, Emojis.
+  - Card Features: Interactive hover preview frame, tool icon, title, description, badge ("Vector Export SVG", "PDF Export", "Meme Canvas"), and prominent primary CTA "Open Studio Canvas".
+- Template Showcase Carousel: Horizontal scrolling carousel showing pre-made templates for Resumes, Logos, and Flyers.
+- Design System Specs: Vibrant accent colors (Violet & Magenta gradients), soft light slate glass backdrop (#F8FAFC).
+```
+
+---
+
+### CAT-003: Image Editing Tools Hub (`/category/image-editing`)
+
+```text
+Design a high-density, fast Category Hub Screen for "Image Editing Tools" housing 39 tools.
+
+Visual & Layout Requirements:
+- Category Hero Header: Camera/Image icon, Title "Image Editing & Format Converter Suite", Subtitle "Compress, resize, crop, convert formats (PNG, JPG, SVG, WEBP, HEIC, AVIF), and run AI face detection.", Badge "39 Tools Available".
+- Sub-Category Quick Tabs:
+  - "Compressors (12)"
+  - "Converters (20)"
+  - "Resizers (5)"
+  - "AI & Utilities (2)"
+- Real-Time Search Bar with instant client-side card filtering.
+- 39 Tool Cards Grid (4 Columns):
+  - Includes dedicated cards for Image Compressor, Reverse Image Search, Favicon Generator, Photo Resizer In KB, HEIC to JPG, WEBP to PNG, SVG Converter, Face Shape Detector, AI Image Detector, and preset compression tools (Compress to 50KB, 20KB, 100KB, 200KB, 1MB).
+  - Card Details: Custom format pill badges (e.g. `HEIC -> JPG`), "Zero Upload / 100% Private WASM" indicator, speed badge ("Instant").
+- Batch Processing Banner: Callout box "Need to process 100+ images at once? Try our Pro Batch Image Converter".
+```
+
+---
+
+### CAT-004: Keywords Tools Hub (`/category/keywords`)
+
+```text
+Design a clean, data-focused Category Hub Screen for "Keywords Tools" housing 4 SEO research tools.
+
+Visual & Layout Requirements:
+- Hero Section: Search/Chart icon, Title "Keyword Research & SERP Tracking Tools", Subtitle "Analyze keyword position, check keyword density, generate long-tail suggestions, and evaluate keyword difficulty.", Badge "4 SEO Tools".
+- 4 Large Interactive Tool Hub Cards (2x2 Grid Layout):
+  1. Keyword Position Checker: Subtitle "Track ranking positions across Google, Bing, Yahoo", preview metric metric graphic.
+  2. Keywords Density Checker: Subtitle "Parse 1-word, 2-word, 3-word density ratios", sample frequency table.
+  3. Long Tail Keyword Suggestion Tool: Subtitle "Generate 500+ long-tail search terms from seed keyword".
+  4. Keyword Difficulty Checker: Subtitle "Evaluate SERP competition score (0-100)".
+- SERP Keyword Tips Section: 3-column SEO guidance cards ("How to find low-hanging keywords", "Optimal keyword density ratios").
+- Aesthetics: Sleek light slate layout (#F8FAFC), subtle green/cyan SEO success metrics, clean white glass cards.
+```
+
+---
+
+### CAT-005: Backlink Tools Hub (`/category/backlinks`)
+
+```text
+Design a specialized Category Hub Screen for "Backlink Tools" housing 2 backlink tools.
+
+Visual & Layout Requirements:
+- Hero Header: Link/Chain icon, Title "Backlink Analysis & Link Building Tools", Subtitle "Audit domain backlink profiles, track referring domains, dofollow ratios, and submit directory pings.", Badge "2 Dedicated Tools".
+- 2 Primary Feature Tool Cards (Side-by-side Large Grid):
+  - Tool Card 1: "Backlink Checker" — Features Domain search input mock, referring domain breakdown preview, dofollow vs nofollow chart graphic, and CTA button "Analyze Backlinks Now".
+  - Tool Card 2: "Backlink Maker" — Features Automated directory submission progress logger graphic, instant index ping status, and CTA button "Generate Backlinks Free".
+- Educational SEO Guide: "Why Backlinks Matter for Google Ranking", link building best practices guide, and FAQ accordion.
+- Design Style: Light glass backdrop (#F8FAFC), glowing cyan accent highlights (#06B6D4), rounded-2xl white glass cards.
+```
+
+---
+
+### CAT-006: Website Management Tools Hub (`/category/website-management`)
+
+```text
+Design a feature-rich Category Hub Screen for "Website Management Tools" housing 18 webmaster tools.
+
+Visual & Layout Requirements:
+- Category Hero Header: Server/Settings icon, Title "Website Management & Technical SEO Tools", Subtitle "Complete audit, speed testing, XML sitemap creation, robots.txt generation, and link tools.", Badge "18 Tools".
+- Filter Sub-Tabs: "All (18)", "SEO Audits", "Generators", "Speed & Performance", "Video Downloaders".
+- 18 Tool Cards Grid (3 Columns Layout):
+  - Cards for: Website SEO Score Checker, Online Ping Website Tool, Page Speed Test, Website Page Snooper, XML Sitemap Generator, Open Graph Checker, Open Graph Generator, Twitter Card Generator, Mobile Friendly Test, Video Downloader, Facebook Video Downloader, Instagram Video Downloader, Tik Tok Video Downloader, Robots.txt Generator, URL Shortener, HTML Viewer, PTCL Speed Test, Code Beautifier & Formatter.
+  - Card Details: Tool icon, title, 2-line capability description, performance tag ("Fast Server Scraper", "Instant Generator"), and launch button.
+- Sticky Sidebar Ad Unit: Clean vertical ad placement unit on desktop layout.
+```
+
+---
+
+### CAT-007: Website Tracking Tools Hub (`/category/website-tracking`)
+
+```text
+Design a clean, utility-focused Category Hub Screen for "Website Tracking Tools" housing 10 network & tracking tools.
+
+Visual & Layout Requirements:
+- Hero Header: Globe/Radar icon, Title "Website Tracking & Server Diagnostics Tools", Subtitle "Check server HTTP status, Google cache, Page Authority, indexation, redirect chains, and GEO IP location.", Badge "10 Network Tools".
+- 10 Tool Cards Grid (3 Columns Layout):
+  - Cards for: Check Server Status, Google Cache Checker, Page Authority Checker, Google Index Checker, Alexa Rank Checker, Redirect Checker, Find Facebook ID, GEO IP Locator, What Is My Browser, Is It Down Right Now.
+  - Card Features: Status ping indicator (Green dot for online status tools), tool title, capability overview, and "Run Test" CTA button.
+- Network Diagnostic Quick Widget: Embedded top bar allowing quick input of domain/IP to run instant ping check.
+- Aesthetics: Soft light slate background (#F8FAFC), white glassmorphism cards, glowing green (#10B981) and indigo status indicators.
+```
+
+---
+
+### CAT-008: Domains Tools Hub (`/category/domains`)
+
+```text
+Design an enterprise-grade Category Hub Screen for "Domains Tools" housing 6 domain lookup tools.
+
+Visual & Layout Requirements:
+- Hero Banner: Globe/Shield icon, Title "Domain Analysis & WHOIS Inspection Tools", Subtitle "Check domain age, domain authority, hosting provider, spam score, and bulk domain metrics.", Badge "6 Domain Tools".
+- Universal Bulk Search Box at Top: Multi-domain domain textarea input box ("Enter up to 20 domains to analyze at once...") with "Run Bulk Inspection" primary button.
+- 6 Detailed Tool Cards Grid (2 Columns Layout with rich previews):
+  1. Domain Age Checker (WHOIS creation date, age in years/days preview).
+  2. Domain Authority Checker (DA score meter 0-100 graphic).
+  3. Domain Hosting Checker (Web host ISP & nameserver detection).
+  4. Bulk Domain Rating Checker (CSV exportable multi-domain DR table).
+  5. Index Pages Checker (Google indexed pages counter).
+  6. Spam Score Checker (Spam penalty risk indicator meter).
+- Design System Specs: Soft light slate backdrop (#F8FAFC), indigo glow borders, crisp white glass cards.
+```
+
+---
+
+### CAT-009: Meta Tags Tools Hub (`/category/meta-tags`)
+
+```text
+Design a focused Category Hub Screen for "Meta Tags Tools" housing 2 meta tag management tools.
+
+Visual & Layout Requirements:
+- Hero Section: Tag/Code icon, Title "Meta Tags Analyzer & Generator Tools", Subtitle "Audit existing webpage meta tags or generate search-optimized HTML head tags for SEO & social sharing.", Badge "2 Dedicated Tools".
+- 2 Large Hero Tool Cards Grid (Side-by-Side):
+  - Card 1: "Meta Tags Analyzer" — Features URL crawler input bar, title/description length status meters, Open Graph preview mockup, and CTA "Analyze Meta Tags".
+  - Card 2: "Meta Tag Generator" — Features Form generator fields (Title, Description, Keywords, Robots, OG Image), instant code copy box, and CTA "Generate Meta Tags".
+- Meta Tag Best Practices Checklist: H2 "Meta Tag SEO Guidelines" with interactive checklist (Title length 50-60 chars, Meta description 150-160 chars).
+- Aesthetics: Translucent white glass backdrop, soft light slate theme (#F8FAFC), indigo primary button triggers with dynamic hover glow.
+```
+
+---
+
+### CAT-010: Online PDF Tools Hub (`/category/pdf-tools`)
+
+```text
+Design a clean, powerful Category Hub Screen for "Online PDF Tools" housing 21 PDF tools.
+
+Visual & Layout Requirements:
+- Hero Banner: PDF File icon with red accent gradient glow, Title "Online PDF Tools Studio", Subtitle "Merge, split, compress, rotate, lock, unlock, and convert PDF to Word, Excel, JPG, PPT & ZIP. 100% Client-Side Privacy.", Badge "21 PDF Tools".
+- Category Filter Pills: "All (21)", "Converters (8)", "Compressors (9)", "Edit & Security (4)".
+- 21 Tool Cards Grid (4 Columns Layout):
+  - Includes cards for: Merge PDF, Rotate PDF, Unlock PDF, Lock PDF, PDF To Word, Word To PDF, PDF To JPG, PowerPoint To PDF, Compress PDF, Excel To PDF, Split PDF, PDF to ZIP, and preset compression tools (Compress PDF to 50KB, 100KB, 150KB, 200KB, 300KB, 500KB, 1MB, 2MB, Resize to 200KB).
+  - Card Features: Tool icon, bold title, format badge (`PDF -> DOCX`), "100% Private WASM (No Upload)" trust badge, and launch arrow button.
+- Security & Privacy Trust Guarantee Banner: "Your files never leave your browser. All PDF manipulations are executed locally using WebAssembly."
+```
+
+---
+
+### CAT-011: Development Tools Hub (`/category/development`)
+
+```text
+Design a developer-centric Category Hub Screen for "Development Tools" featuring JSON viewer & code utilities.
+
+Visual & Layout Requirements:
+- Hero Section: Code Bracket icon, Title "Developer & Code Utilities", Subtitle "Format, validate, beautify, inspect, and minify JSON and code structures in real-time.", Badge "Development Suite".
+- Featured Main Tool Card: "JSON Viewer & Formatter" — Prominent 2-column showcase card featuring tree view diagram graphic, syntax error locator, JSON minifier/beautifier tabs, and CTA "Launch JSON Viewer".
+- Developer Utility Toolbar Links: Quick links to HTML Viewer, Code Beautifier, Text to Binary, and Binary to Text converters.
+- Aesthetics: Interactive light theme layout (#F8FAFC), monospace font elements, syntax highlighted code previews on dark slate canvas (#0F172A), white glass cards.
+```
+
+---
+
+### CAT-012: Online Calculators Hub (`/category/calculators`)
+
+```text
+Design a clean, responsive Category Hub Screen for "Online Calculators" housing age & hours calculators.
+
+Visual & Layout Requirements:
+- Hero Header: Calculator/Clock icon, Title "Online Calculators Suite", Subtitle "Calculate exact age down to seconds or compute total work timecard hours.", Badge "2 Active Calculators".
+- 2 Featured Calculator Cards (Side-by-side Large Grid Layout):
+  - Card 1: "Age Calculator" — DOB date picker graphic, live age breakdown preview (Years, Months, Days, Hours, Seconds), and CTA "Calculate Age".
+  - Card 2: "Hours Calculator" — Timecard start/end time inputs graphic, break deduction counter, total pay accumulator preview, and CTA "Calculate Hours".
+- Formula & Usage Info Block: How the calculations work, leap year logic, and break time rules.
+- Aesthetics: Minimal soft light slate styling (#F8FAFC), clean typography (#0F172A), vibrant interactive indigo CTA buttons.
+```
+
+---
+
+### CAT-013: Other Utility Tools Hub (`/category/utilities`)
+
+```text
+Design a versatile Category Hub Screen for "Other Utility Tools" housing 4 converter and generator tools.
+
+Visual & Layout Requirements:
+- Hero Header: Wrench/Sparkle icon, Title "Miscellaneous Utility Tools Suite", Subtitle "Generate test data, credit card numbers for staging, fake identities, and convert binary strings.", Badge "4 Utility Tools".
+- 4 Tool Cards Grid (2x2 Layout):
+  1. Credit Card Generator (Luhn-algorithm test card numbers generator preview).
+  2. Fake Name Generator (Random developer mock identity generator preview).
+  3. Text To Binary (ASCII text to 8-bit binary string converter).
+  4. Binary To Text (Binary string to text decoder).
+- Safety Disclaimer Callout Box: "Note: Generated credit card numbers are strictly for developer staging and testing environments (Luhn algorithm compliant)."
+- Design System Specs: Soft light slate backdrop (#F8FAFC), translucent white glass cards, crisp deep slate (#0F172A) and indigo text styling.
+```

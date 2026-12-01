@@ -1,0 +1,220 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="/tool/fake-name-generator/style.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-6">
+<main class="main-container">
+<!-- BLOCK 2: TOOL HERO HEADER -->
+
+<!-- BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS -->
+<section class="card-wrapper">
+  <!-- WORKSPACE CARD HEADING -->
+  <div class="tool-workspace-header">
+    <div class="tool-workspace-title">
+      <div class="tool-workspace-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      </div>
+      <span>Identity & Name Generator</span>
+    </div>
+    <div class="tool-workspace-pill">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Ready</span>
+    </div>
+  </div>
+
+<!-- INPUT WORKSPACE -->
+<div class="calc-input-grid" style="grid-template-columns: repeat(3, 1fr);">
+<div class="input-group-box">
+<label class="input-label-text" for="genderInput">Select Gender:</label>
+<select class="date-picker-input" id="genderInput">
+<option value="random">Random Gender</option>
+<option value="male">Male</option>
+<option value="female">Female</option>
+</select>
+</div>
+<div class="input-group-box">
+<label class="input-label-text" for="countryInput">Select Country / Nationality:</label>
+<select class="date-picker-input" id="countryInput">
+<option value="US">United States 🇺🇸</option>
+<option value="UK">United Kingdom 🇬🇧</option>
+<option value="CA">Canada 🇨🇦</option>
+<option value="AU">Australia 🇦🇺</option>
+<option value="DE">Germany 🇩🇪</option>
+<option value="FR">France 🇫🇷</option>
+<option value="ES">Spain 🇪🇸</option>
+<option value="IT">Italy 🇮🇹</option>
+</select>
+</div>
+<div class="input-group-box">
+<label class="input-label-text" for="countInput">Quantity of Names:</label>
+<select class="date-picker-input" id="countInput">
+<option value="1">1 Name</option>
+<option value="5">5 Names</option>
+<option value="10">10 Names</option>
+<option value="20">20 Names</option>
+</select>
+</div>
+</div>
+<!-- ACTION TRIGGER BAR -->
+<div class="cta-wrapper">
+<button class="btn-primary-cta" id="processBtn">
+<span>Generate Fake Name</span>
+<span class="hidden" id="spinner">⏳</span>
+</button>
+</div>
+<!-- OUTPUT PANEL -->
+<div class="result-card hidden" id="resultCard">
+<div class="result-header-row">
+<h3 class="result-title">Generated Name Result</h3>
+<span class="nav-badge-pill" id="countryBadge" style="font-size: 0.85rem; padding: 0.35rem 0.85rem;">US 🇺🇸</span>
+</div>
+<!-- HERO NAME DISPLAY BADGE -->
+<div class="hero-age-box">
+<span class="hero-age-label" id="genderLabelText">GENERATED NAME</span>
+<span class="hero-age-val" id="heroNameVal">Alexander Wright</span>
+</div>
+<!-- STATS GRID FOR MAIN NAME BREAKDOWN -->
+<div class="stats-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 1.5rem;">
+<div class="stat-box">
+<span class="stat-label">First Name</span>
+<span class="stat-val" id="firstNameText">Alexander</span>
+</div>
+<div class="stat-box">
+<span class="stat-label">Last Name</span>
+<span class="stat-val" id="lastNameText">Wright</span>
+</div>
+<div class="stat-box">
+<span class="stat-label">Gender</span>
+<span class="stat-val" id="genderText">Male</span>
+</div>
+</div>
+<!-- BATCH NAMES CONTAINER (IF QUANTITY > 1) -->
+<div class="hidden" id="batchContainer" style="margin-top: 1.5rem;">
+<h4 style="font-size: 1rem; font-weight: 800; margin-bottom: 0.85rem; color: var(--text-dark);">Additional Generated Names:</h4>
+<div id="batchNamesGrid" style="display: grid; grid-template-columns: repeat(2, 1fr); gap: 0.85rem;"></div>
+</div>
+</div>
+</section>
+<!-- BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION -->
+<section class="seo-section">
+<div class="section-tag">SIMPLE WORKFLOW</div>
+<h2 class="section-h2">How to Generate Fake Names in 3 Simple Steps</h2>
+<p class="section-sub">Generate realistic random names for stories, games, and software testing.</p>
+<div class="steps-row">
+<div class="step-card-box">
+<div class="step-card-icon">👤</div>
+<span class="step-card-num">01</span>
+<h3 class="step-card-title">Select Gender &amp; Region</h3>
+<p class="step-card-desc">Choose Male, Female, or Random gender and select your preferred nationality.</p>
+</div>
+<div class="step-card-box">
+<div class="step-card-icon">⚡</div>
+<span class="step-card-num">02</span>
+<h3 class="step-card-title">Click Generate</h3>
+<p class="step-card-desc">Our Python engine instantly creates realistic full names with first and last name breakdowns.</p>
+</div>
+<div class="step-card-box">
+<div class="step-card-icon">📋</div>
+<span class="step-card-num">03</span>
+<h3 class="step-card-title">Use Generated Names</h3>
+<p class="step-card-desc">Copy and use generated names for characters, game avatars, QA testing, and privacy protection.</p>
+</div>
+</div>
+<div style="margin-top: 4rem;">
+<div class="section-tag">ENGINE FEATURES</div>
+<h2 class="section-h2">Key Features &amp; Benefits of Fake Name Generator</h2>
+<p class="section-sub">Designed for writers, developers, game designers, and privacy seekers.</p>
+<div class="features-2x2">
+<div class="feature-box">
+<div class="feature-icon-sq">👤</div>
+<div class="feature-info">
+<h4>Realistic Localized Names</h4>
+<p>Generates names matching real-world cultural naming patterns for multiple countries.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">⚡</div>
+<div class="feature-info">
+<h4>Single or Batch Generation</h4>
+<p>Generate 1 name or up to 20 names at once in a single click.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">🔒</div>
+<div class="feature-info">
+<h4>100% Privacy Guarantee</h4>
+<p>Protect your online identity on public forums and unverified website signups.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">💻</div>
+<div class="feature-info">
+<h4>Character &amp; Story Writing</h4>
+<p>Perfect for authors, screenwriters, and game developers needing realistic character names.</p>
+</div>
+</div>
+</div>
+</div>
+<div style="margin-top: 4rem;">
+<div class="section-tag">GOT QUESTIONS?</div>
+<h2 class="section-h2">Frequently Asked Questions</h2>
+<p class="section-sub">Everything you need to know about generating fake names.</p>
+<div class="faq-accordion-list">
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Are these generated names real people? <span>+</span></div>
+<div class="faq-card-ans hidden">No! All generated names are randomly combined first and last names intended purely for testing, gaming, or writing.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Can I generate multiple names at once? <span>+</span></div>
+<div class="faq-card-ans hidden">Yes! Use the Quantity dropdown to generate up to 20 names in a single click.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Is this Fake Name Generator tool free to use? <span>+</span></div>
+<div class="faq-card-ans hidden">Yes, it is 100% free with unlimited name generations and zero registration required.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Is my personal data saved? <span>+</span></div>
+<div class="faq-card-ans hidden">No! Names are generated randomly in memory and never stored on any server.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- BLOCK 5: RELATED TOOLS CAROUSEL & FOOTER -->
+<section class="carousel-section">
+<div class="carousel-header-row">
+<h3 class="carousel-title">Related Generators &amp; Utility Tools</h3>
+<a class="carousel-link" href="#">View All 136 Tools →</a>
+</div>
+<div class="carousel-cards-grid">
+<a class="mini-tool-card" href="/tool/hours-calculator">
+<span class="mini-tool-tag">Calculator</span>
+<h4 class="mini-tool-title">Hours Calculator</h4>
+<p class="mini-tool-desc">Calculate total worked hours &amp; decimal hours.</p>
+</a>
+<a class="mini-tool-card" href="/tool/age-calculator">
+<span class="mini-tool-tag">Calculator</span>
+<h4 class="mini-tool-title">Age Calculator</h4>
+<p class="mini-tool-desc">Calculate exact age in years, months, and days.</p>
+</a>
+<a class="mini-tool-card" href="/tool/compress-pdf-to-100kb">
+<span class="mini-tool-tag">Document</span>
+<h4 class="mini-tool-title">Compress PDF to 100KB</h4>
+<p class="mini-tool-desc">Compress heavy PDF files under 100KB.</p>
+</a>
+<a class="mini-tool-card" href="/tool/favicon-generator">
+<span class="mini-tool-tag">Design</span>
+<h4 class="mini-tool-title">Favicon Generator</h4>
+<p class="mini-tool-desc">Generate multi-size favicon packages.</p>
+</a>
+</div>
+</section>
+</main>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/fake-name-generator/app.js"></script><script src="/tool/fake-name-generator/script.js"></script>
+{% endblock %}

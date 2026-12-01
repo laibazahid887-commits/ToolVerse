@@ -1,0 +1,43 @@
+<!-- TOP BAR WITH COMMAND PALETTE -->
+<header class="glass-panel p-3 sm:p-3.5 rounded-2xl bg-white/95 dark:bg-[#1B1728]/95 border border-[#E0D7F0] dark:border-[#393248] backdrop-blur-md shadow-sm dark:shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 w-full">
+    <!-- Left: Mobile Menu Button & Search Bar -->
+    <div class="flex items-center gap-2.5 flex-1 max-w-xl">
+        <!-- Mobile Sidebar Toggle Hamburger Button -->
+        <button onclick="toggleMobileAdminSidebar(true)" class="p-2 sm:p-2.5 rounded-xl bg-[#F0EBFA] hover:bg-[#EAE4F8] border border-[#E0D7F0] text-[#292337] dark:bg-[#211D30] dark:hover:bg-[#302541] dark:border-[#393248] dark:text-[#F4EFFA] md:hidden flex items-center justify-center flex-shrink-0 transition-colors" title="Open Navigation Menu">
+            <span class="material-symbols-outlined text-xl text-[#087F8C] dark:text-[#48D9E8]">menu</span>
+        </button>
+
+        <!-- Search & Quick Navigation Input -->
+        <div class="relative flex-1">
+            <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#625B70] dark:text-[#C4BDD3]/60 text-lg">search</span>
+            <input type="text" id="globalSearchInput" onfocus="openCommandPalette()" onclick="openCommandPalette()" placeholder="Search tools, categories, settings, logs... (Ctrl+K)" class="w-full bg-[#F5F1FC] hover:bg-white focus:bg-white dark:bg-[#211D30] dark:hover:bg-[#211D30] dark:focus:bg-[#171522] border border-[#E0D7F0] dark:border-[#393248] rounded-xl pl-10 pr-12 sm:pr-16 py-2 text-xs text-[#292337] dark:text-[#F4EFFA] placeholder:text-[#625B70] dark:placeholder:text-[#C4BDD3]/60 focus:outline-none focus:border-[#087F8C] dark:focus:border-[#48D9E8] focus:ring-1 focus:ring-[#25B8C4] transition-all font-mono cursor-pointer" readonly/>
+            <kbd class="hidden sm:inline-block absolute right-3 top-1/2 -translate-y-1/2 px-1.5 py-0.5 rounded bg-[#EAE4F8] text-[10px] font-mono text-[#625B70] border border-[#E0D7F0] dark:bg-[#302840] dark:text-[#C4BDD3] dark:border-[#393248]">⌘K</kbd>
+        </div>
+    </div>
+
+    <!-- Status Indicators & Actions -->
+    <div class="flex items-center gap-2 sm:gap-2.5 flex-wrap justify-between sm:justify-end">
+        <button onclick="openNodesHealthModal()" class="px-3 py-1.5 rounded-full bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[11px] sm:text-xs font-mono font-bold flex items-center gap-1.5 transition-all">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse"></span>
+            <span>{{ active_tools_count }} Active Plugins</span>
+        </button>
+
+        <a href="{{ url_for('user.public_tools_directory') }}" target="_blank" class="px-3 sm:px-3.5 py-1.5 rounded-xl bg-[#F0EBFA] hover:bg-[#EAE4F8] text-[#292337] hover:text-[#087F8C] dark:bg-[#211D30] dark:hover:bg-[#302541] dark:text-[#F4EFFA] dark:hover:text-[#48D9E8] text-[11px] sm:text-xs font-bold transition-all flex items-center gap-1.5 border border-[#E0D7F0] dark:border-[#393248]">
+            <span class="material-symbols-outlined text-xs sm:text-sm text-[#087F8C] dark:text-[#48D9E8]">open_in_new</span>
+            <span>Public Site</span>
+        </a>
+
+        <!-- Admin Theme Toggle Switcher Button -->
+        <button id="adminThemeToggleBtn" onclick="toggleAdminTheme()" class="p-2 rounded-xl bg-[#F0EBFA] hover:bg-[#EAE4F8] text-[#292337] dark:bg-[#211D30] dark:hover:bg-[#302541] dark:text-amber-400 hover:text-[#087F8C] dark:hover:text-amber-300 transition-all border border-[#E0D7F0] dark:border-[#393248] flex items-center justify-center" title="Toggle Light / Dark Theme">
+            <span class="material-symbols-outlined text-base hidden dark:inline-block" id="adminThemeIconDark">light_mode</span>
+            <span class="material-symbols-outlined text-base inline-block dark:hidden text-[#087F8C]" id="adminThemeIconLight">dark_mode</span>
+        </button>
+
+        {% if active_page == 'dashboard' %}
+        <button id="refreshBtn" onclick="refreshTelemetryData()" class="p-2 rounded-xl bg-[#F0EBFA] hover:bg-[#EAE4F8] text-[#625B70] hover:text-[#087F8C] dark:bg-[#211D30] dark:hover:bg-[#302541] dark:text-[#C4BDD3] dark:hover:text-[#48D9E8] transition-all border border-[#E0D7F0] dark:border-[#393248] flex items-center justify-center" title="Refresh Live Telemetry">
+            <span class="material-symbols-outlined text-base">refresh</span>
+        </button>
+        {% endif %}
+    </div>
+</header>
+

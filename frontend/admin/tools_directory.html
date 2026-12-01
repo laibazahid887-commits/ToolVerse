@@ -1,0 +1,321 @@
+{% extends "base.html" %}
+
+{% block title %}ToolVerse Admin - Tools Registry & Pricing Manager{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Header Controls -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-1">
+        <div>
+            <h1 class="font-outfit text-2xl lg:text-3xl font-extrabold text-[#292337] dark:text-[#F4EFFA] tracking-tight">Tools Registry & Pricing Manager</h1>
+            <p class="text-xs text-[#625B70] dark:text-[#C4BDD3] mt-1">Manage all {{ tools_data.total }} tools, live execution status, and configure pricing tiers (Free, Freemium, Pro).</p>
+        </div>
+        <div class="flex items-center gap-2.5 flex-wrap">
+            <button id="rescanBtn" onclick="rescanToolsDirectory()" class="btn-admin-secondary">
+                <span class="material-symbols-outlined text-sm text-[#087F8C] dark:text-[#48D9E8]">autorenew</span>
+                <span>Rescan /tools</span>
+            </button>
+            <a href="/pricing" target="_blank" class="btn-admin-primary">
+                <span class="material-symbols-outlined text-sm">payments</span>
+                <span>View Public Pricing Grid</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Filter & Category Pills + Pricing Filter Card -->
+    <div class="admin-card p-4 sm:p-5 space-y-4">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+            <!-- Search Bar -->
+            <div class="relative flex-1 max-w-md">
+                <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#625B70] dark:text-[#C4BDD3]/60 text-sm">search</span>
+                <input type="text" id="toolSearchInput" oninput="handleSearch(event)" value="{{ current_search }}" placeholder="Search by tool name, slug, category, price..." class="admin-input pl-10 pr-4 font-mono"/>
+            </div>
+
+            <!-- Pricing Tier Filter Pills -->
+            <div class="flex items-center gap-2 overflow-x-auto custom-scrollbar pb-1 text-xs">
+                <button onclick="filterPriceType('all', this)" class="price-filter-pill admin-filter-pill active">All Tiers</button>
+                <button onclick="filterPriceType('Free', this)" class="price-filter-pill admin-filter-pill">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Free ($0)
+                </button>
+                <button onclick="filterPriceType('Freemium', this)" class="price-filter-pill admin-filter-pill">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Freemium
+                </button>
+                <button onclick="filterPriceType('Pro', this)" class="price-filter-pill admin-filter-pill">
+                    <span class="w-1.5 h-1.5 rounded-full bg-[#8B6CCF] dark:bg-[#A78BFA]"></span> Pro Paid
+                </button>
+            </div>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto custom-scrollbar pb-1 text-xs pt-3 border-t border-[#E0D7F0] dark:border-[#393248]">
+            <button onclick="filterCategory('all', this)" class="cat-pill admin-filter-pill {% if current_category == 'all' %}active{% endif %}">
+                All Categories ({{ tools_data.total }})
+            </button>
+            {% for cat in categories %}
+            <button onclick="filterCategory('{{ cat.name }}', this)" class="cat-pill admin-filter-pill {% if current_category == cat.name %}active{% endif %}">
+                <span class="material-symbols-outlined text-xs">{{ cat.icon }}</span>
+                <span>{{ cat.name }} ({{ cat.tool_count }})</span>
+            </button>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Tools Database Table with Pricing Controls -->
+    <div class="admin-card overflow-hidden">
+        <div class="overflow-x-auto custom-scrollbar">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th class="hidden sm:table-cell w-16">Plugin ID</th>
+                        <th>Tool Name &amp; Slug</th>
+                        <th class="hidden md:table-cell">Category Hub</th>
+                        <th>Pricing Model</th>
+                        <th class="hidden lg:table-cell">Avg Speed</th>
+                        <th class="text-center">Status</th>
+                        <th class="text-center hidden sm:table-cell">Visibility</th>
+                        <th class="text-right">Actions</th>
+                    </tr>
+                </thead>
+                <tbody id="toolsTableBody">
+                    {% if tools_data.tools %}
+                    {% for t in tools_data.tools %}
+                    <tr class="group">
+                        <td class="font-mono text-[#625B70] dark:text-[#C4BDD3]/70 text-[11px] hidden sm:table-cell">{{ t.id }}</td>
+                        <td>
+                            <div class="flex items-center gap-2.5">
+                                <div class="admin-icon-badge">
+                                    <span class="material-symbols-outlined text-base">{{ t.icon or 'build' }}</span>
+                                </div>
+                                <div class="min-w-0 max-w-[200px] sm:max-w-[240px]">
+                                    <div class="font-bold text-[#292337] dark:text-[#F4EFFA] group-hover:text-[#087F8C] dark:group-hover:text-[#48D9E8] transition-colors flex items-center gap-1.5 truncate">
+                                        <span class="truncate">{{ t.name }}</span>
+                                        {% if t.is_featured %}
+                                        <span class="px-1.5 py-0.5 rounded bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20 text-[9px] font-mono font-bold flex-shrink-0">POPULAR</span>
+                                        {% endif %}
+                                    </div>
+                                    <div class="text-[10px] text-[#625B70] dark:text-[#C4BDD3]/70 font-mono truncate">/{{ t.slug }} • v{{ t.version or '1.0.0' }}</div>
+                                </div>
+                            </div>
+                        </td>
+                        <td class="text-[#292337] dark:text-[#F4EFFA] font-medium hidden md:table-cell">{{ t.category }}</td>
+                        
+                        <!-- Pricing Model Column with Instant 1-Click Edit -->
+                        <td>
+                            <button 
+                                type="button"
+                                data-tool-id="{{ t.id }}"
+                                data-tool-name="{{ t.name or '' }}"
+                                data-tool-price-type="{{ t.price_type or 'Free' }}"
+                                data-tool-price="{{ t.price or '$0' }}"
+                                data-tool-period="{{ t.price_period or 'free' }}"
+                                data-tool-features="{{ t.price_features or '' }}"
+                                data-tool-featured="{% if t.is_featured %}true{% else %}false{% endif %}"
+                                onclick="openPricingModal(this.dataset.toolId, this.dataset.toolName, this.dataset.toolPriceType, this.dataset.toolPrice, this.dataset.toolPeriod, this.dataset.toolFeatures, this.dataset.toolFeatured === 'true')" 
+                                class="group/price flex items-center gap-1.5 px-2.5 py-1 rounded-xl border text-left cursor-pointer transition-all {% if t.price_type == 'Pro' %}bg-[#F0EBFA] border-[#8B6CCF]/30 text-[#8B6CCF] dark:bg-[#302541] dark:border-[#A78BFA]/30 dark:text-[#A78BFA]{% elif t.price_type == 'Freemium' %}bg-amber-500/10 border-amber-500/25 text-amber-600 dark:text-amber-400{% else %}bg-emerald-500/10 border-emerald-500/20 text-emerald-600 dark:text-emerald-400{% endif %}" 
+                                title="Click to Change Price"
+                            >
+                                <span class="font-mono font-bold">{{ t.price }}</span>
+                                <span class="text-[10px] opacity-80 font-sans">({{ t.price_type }})</span>
+                                <span class="material-symbols-outlined text-xs opacity-0 group-hover/price:opacity-100 transition-opacity">edit</span>
+                            </button>
+                        </td>
+
+                        <td class="font-mono text-emerald-600 dark:text-emerald-400 font-bold hidden lg:table-cell">{{ t.speed }}</td>
+                        <td class="text-center">
+                            <button type="button" onclick="toggleToolActive('{{ t.id }}')" class="px-2.5 py-1 rounded-full font-mono text-[10px] font-bold border transition-all cursor-pointer {% if t.is_active %}bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/25 hover:bg-emerald-500/20{% else %}bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/25 hover:bg-rose-500/20{% endif %}">
+                                {{ 'ACTIVE' if t.is_active else 'INACTIVE' }}
+                            </button>
+                        </td>
+                        <td class="text-center hidden sm:table-cell">
+                            <button type="button" onclick="toggleToolVisible('{{ t.id }}')" class="p-1 rounded-lg text-xs transition-colors cursor-pointer {% if t.is_visible %}text-[#087F8C] dark:text-[#48D9E8] hover:scale-110{% else %}text-[#625B70] dark:text-[#C4BDD3]/50 hover:text-[#292337]{% endif %}" title="{{ 'Visible to Users' if t.is_visible else 'Hidden from Users' }}">
+                                <span class="material-symbols-outlined text-base">{{ 'visibility' if t.is_visible else 'visibility_off' }}</span>
+                            </button>
+                        </td>
+                        <td class="text-right">
+                            <div class="inline-flex items-center justify-end gap-1 flex-wrap">
+                                <button 
+                                    type="button"
+                                    data-tool-id="{{ t.id }}"
+                                    data-tool-name="{{ t.name or '' }}"
+                                    data-tool-price-type="{{ t.price_type or 'Free' }}"
+                                    data-tool-price="{{ t.price or '$0' }}"
+                                    data-tool-period="{{ t.price_period or 'free' }}"
+                                    data-tool-features="{{ t.price_features or '' }}"
+                                    data-tool-featured="{% if t.is_featured %}true{% else %}false{% endif %}"
+                                    onclick="openPricingModal(this.dataset.toolId, this.dataset.toolName, this.dataset.toolPriceType, this.dataset.toolPrice, this.dataset.toolPeriod, this.dataset.toolFeatures, this.dataset.toolFeatured === 'true')" 
+                                    class="p-1.5 rounded-lg bg-[#F0EBFA] hover:bg-[#EAE4F8] text-[#087F8C] dark:bg-[#302541] dark:hover:bg-[#393248] dark:text-[#48D9E8] transition-colors cursor-pointer border border-[#E0D7F0] dark:border-[#393248]" 
+                                    title="Set Tool Price & Features"
+                                >
+                                    <span class="material-symbols-outlined text-sm">payments</span>
+                                </button>
+                                <button 
+                                    type="button"
+                                    data-tool-id="{{ t.id }}"
+                                    data-tool-name="{{ t.name or '' }}"
+                                    data-tool-desc="{{ t.description or '' }}"
+                                    data-tool-cat="{{ t.category or '' }}"
+                                    data-tool-icon="{{ t.icon or 'build' }}"
+                                    onclick="openEditToolModal(this.dataset.toolId, this.dataset.toolName, this.dataset.toolDesc, this.dataset.toolCat, this.dataset.toolIcon)" 
+                                    class="p-1.5 rounded-lg bg-[#F0EBFA] hover:bg-[#EAE4F8] text-[#292337] dark:bg-[#302541] dark:hover:bg-[#393248] dark:text-[#F4EFFA] transition-colors cursor-pointer border border-[#E0D7F0] dark:border-[#393248]" 
+                                    title="Edit Tool Info"
+                                >
+                                    <span class="material-symbols-outlined text-sm">edit</span>
+                                </button>
+                                <a href="/tool/{{ t.slug }}" target="_blank" class="p-1.5 rounded-lg bg-[#F0EBFA] hover:bg-[#EAE4F8] text-[#625B70] hover:text-[#087F8C] dark:bg-[#302541] dark:hover:bg-[#393248] dark:text-[#C4BDD3] dark:hover:text-[#48D9E8] transition-colors inline-block border border-[#E0D7F0] dark:border-[#393248]" title="Open Public Page">
+                                    <span class="material-symbols-outlined text-sm">open_in_new</span>
+                                </a>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endfor %}
+                    {% else %}
+                    <tr>
+                        <td colspan="8" class="py-16 px-4 text-center">
+                            <div class="flex flex-col items-center justify-center space-y-3 text-[#625B70] dark:text-[#C4BDD3]">
+                                <div class="w-14 h-14 rounded-2xl bg-[#F0EBFA] dark:bg-[#302840] border border-[#E0D7F0] dark:border-[#393248] flex items-center justify-center text-[#087F8C] dark:text-[#48D9E8]">
+                                    <span class="material-symbols-outlined text-3xl">build_circle</span>
+                                </div>
+                                <div class="font-bold text-base text-[#292337] dark:text-[#F4EFFA]">No Python Tools in Registry</div>
+                            </div>
+                        </td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>
+
+<!-- QUICK TOOL PRICING MODAL -->
+<div id="toolPricingModal" class="admin-modal-backdrop hidden" onclick="closePricingModal()">
+    <div class="admin-modal-box max-w-md w-full p-6 space-y-5 my-auto" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between pb-3 border-b border-[#E0D7F0] dark:border-[#393248]">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-[#F0EBFA] text-[#087F8C] dark:bg-[#302840] dark:text-[#48D9E8] border border-[#E0D7F0] dark:border-[#393248] flex items-center justify-center">
+                    <span class="material-symbols-outlined text-lg">payments</span>
+                </div>
+                <div>
+                    <h3 class="font-outfit text-base font-bold text-[#292337] dark:text-[#F4EFFA]">Set Tool Pricing & Tier</h3>
+                    <p id="pricingToolTitle" class="text-xs text-[#625B70] dark:text-[#C4BDD3] font-mono">Tool Name</p>
+                </div>
+            </div>
+            <button onclick="closePricingModal()" class="w-8 h-8 rounded-xl bg-[#F0EBFA] hover:bg-[#EAE4F8] text-[#625B70] hover:text-[#292337] dark:bg-[#171522] dark:hover:bg-[#302541] dark:text-[#C4BDD3] dark:hover:text-white flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-sm">close</span>
+            </button>
+        </div>
+
+        <form onsubmit="saveToolPricing(event)" class="space-y-4 text-xs">
+            <input type="hidden" id="pricingToolId"/>
+
+            <!-- Pricing Model Type -->
+            <div>
+                <label class="block text-[#625B70] dark:text-[#C4BDD3] mb-1.5 font-mono">Pricing Model Tier</label>
+                <div class="grid grid-cols-3 gap-2">
+                    <label class="cursor-pointer">
+                        <input type="radio" name="modalPriceType" value="Free" onchange="updatePricingFormState('Free')" class="peer sr-only"/>
+                        <div class="p-2.5 rounded-xl border border-[#E0D7F0] dark:border-[#393248] bg-[#F5F1FC] dark:bg-[#171522] text-center peer-checked:bg-emerald-500/10 peer-checked:border-emerald-500 peer-checked:text-emerald-600 dark:peer-checked:text-emerald-400 font-bold transition-all text-xs">
+                            Free ($0)
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="modalPriceType" value="Freemium" onchange="updatePricingFormState('Freemium')" class="peer sr-only"/>
+                        <div class="p-2.5 rounded-xl border border-[#E0D7F0] dark:border-[#393248] bg-[#F5F1FC] dark:bg-[#171522] text-center peer-checked:bg-amber-500/10 peer-checked:border-amber-500 peer-checked:text-amber-600 dark:peer-checked:text-amber-400 font-bold transition-all text-xs">
+                            Freemium
+                        </div>
+                    </label>
+                    <label class="cursor-pointer">
+                        <input type="radio" name="modalPriceType" value="Pro" onchange="updatePricingFormState('Pro')" class="peer sr-only"/>
+                        <div class="p-2.5 rounded-xl border border-[#E0D7F0] dark:border-[#393248] bg-[#F5F1FC] dark:bg-[#171522] text-center peer-checked:bg-[#8B6CCF]/15 peer-checked:border-[#8B6CCF] peer-checked:text-[#8B6CCF] dark:peer-checked:text-[#A78BFA] font-bold transition-all text-xs">
+                            Pro Paid
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <!-- Price & Billing Cycle -->
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-[#625B70] dark:text-[#C4BDD3] mb-1 font-mono">Price (e.g. $0, $4.99, $9, $19)</label>
+                    <input type="text" id="pricingPriceVal" required placeholder="$9" class="admin-input font-mono"/>
+                </div>
+                <div>
+                    <label class="block text-[#625B70] dark:text-[#C4BDD3] mb-1 font-mono">Billing Period</label>
+                    <select id="pricingPeriodVal" class="admin-select font-mono">
+                        <option value="free">free (No charge)</option>
+                        <option value="/mo">/ month (/mo)</option>
+                        <option value="/yr">/ year (/yr)</option>
+                        <option value="one-time">One-time payment</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Features / Included Perks -->
+            <div>
+                <label class="block text-[#625B70] dark:text-[#C4BDD3] mb-1 font-mono">Included Features & Perks (comma or newlines)</label>
+                <textarea id="pricingFeaturesVal" rows="3" class="admin-textarea" placeholder="Unlimited runs, Batch processing, HD export, API access"></textarea>
+            </div>
+
+            <!-- Featured / Popular Ribbon Toggle -->
+            <div class="flex items-center justify-between p-3.5 rounded-xl bg-[#F5F1FC] dark:bg-[#171522] border border-[#E0D7F0] dark:border-[#393248]">
+                <div>
+                    <div class="font-bold text-[#292337] dark:text-[#F4EFFA]">Highlight as Featured / Popular</div>
+                    <div class="text-[10px] text-[#625B70] dark:text-[#C4BDD3]">Shows glowing border and 'POPULAR' ribbon on public pricing grid</div>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="checkbox" id="pricingIsFeatured" class="sr-only peer"/>
+                    <div class="w-10 h-5 bg-[#E0D7F0] dark:bg-[#393248] peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#087F8C]"></div>
+                </label>
+            </div>
+
+            <div class="flex justify-end gap-2 pt-2 border-t border-[#E0D7F0] dark:border-[#393248]">
+                <button type="button" onclick="closePricingModal()" class="btn-admin-secondary">Cancel</button>
+                <button type="submit" class="btn-admin-primary">Save Pricing</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- EDIT TOOL CONFIG MODAL -->
+<div id="editToolModal" class="admin-modal-backdrop hidden" onclick="closeEditToolModal()">
+    <div class="admin-modal-box max-w-xl w-full p-6 space-y-5 my-auto" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between pb-3 border-b border-[#E0D7F0] dark:border-[#393248]">
+            <h3 class="font-outfit text-base font-bold text-[#292337] dark:text-[#F4EFFA]">Edit Tool Configuration</h3>
+            <button onclick="closeEditToolModal()" class="w-8 h-8 rounded-xl bg-[#F0EBFA] hover:bg-[#EAE4F8] text-[#625B70] hover:text-[#292337] dark:bg-[#171522] dark:hover:bg-[#302541] dark:text-[#C4BDD3] dark:hover:text-white flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-sm">close</span>
+            </button>
+        </div>
+        <form onsubmit="saveEditTool(event)" class="space-y-4 text-xs">
+            <div>
+                <label class="block text-[#625B70] dark:text-[#C4BDD3] mb-1 font-mono">Tool Display Name</label>
+                <input type="text" id="editToolName" required class="admin-input"/>
+            </div>
+            <div>
+                <label class="block text-[#625B70] dark:text-[#C4BDD3] mb-1 font-mono">Description</label>
+                <textarea id="editToolDesc" rows="3" class="admin-textarea"></textarea>
+            </div>
+            <div class="grid grid-cols-2 gap-3">
+                <div>
+                    <label class="block text-[#625B70] dark:text-[#C4BDD3] mb-1 font-mono">Category Hub</label>
+                    <select id="editToolCategory" class="admin-select">
+                        {% for cat in categories %}
+                        <option value="{{ cat.name }}">{{ cat.name }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[#625B70] dark:text-[#C4BDD3] mb-1 font-mono">Material Icon</label>
+                    <input type="text" id="editToolIcon" class="admin-input font-mono"/>
+                </div>
+            </div>
+            <div class="flex justify-end gap-2 pt-2 border-t border-[#E0D7F0] dark:border-[#393248]">
+                <button type="button" onclick="closeEditToolModal()" class="btn-admin-secondary">Cancel</button>
+                <button type="submit" class="btn-admin-primary">Save Changes</button>
+            </div>
+        </form>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/tools.js') }}?v=1.1.0"></script>
+{% endblock %}

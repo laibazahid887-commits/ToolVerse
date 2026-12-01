@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>{{ page_data.title if (page_data and page_data.title) else 'All Tools & Utilities Directory — Complete Catalog | Tool Shopee' }}</title>
+    <meta name="description" content="{{ page_data.meta_description if (page_data and page_data.meta_description) else 'Explore our complete directory of fast on-device utilities across categories with instant search.' }}"/>
+    <meta name="keywords" content="{{ page_data.keywords if (page_data and page_data.keywords) else 'tools directory, all utilities, online converters, calculators' }}"/>
+    <!-- Common Head Meta, Fonts & Styles -->
+    {% include "public/components/shared/head_meta.html" %}
+</head>
+<body class="light-mesh-gradient min-h-screen text-slate-900 flex flex-col font-['Inter'] antialiased relative" data-current-category="{{ current_category or 'all' }}">
+
+    <!-- Top Announcement Bar (Dynamic Settings) -->
+    {% include "public/components/shared/announcement_bar.html" %}
+
+    <!-- Ambient Glowing Radial Background -->
+    {% include "public/components/shared/ambient_bg.html" %}
+
+    <!-- Global Top Navigation Header -->
+    {% include "public/header.html" %}
+
+    <!-- Main Tools Directory Canvas -->
+    <main class="relative z-10 pt-28 pb-20 flex-grow max-w-[1600px] mx-auto px-3 sm:px-6 lg:px-8 w-full">
+
+        <!-- 1. Hero & Search Bar Component -->
+        {% include "public/components/all_tools/hero_search.html" %}
+
+        <!-- 2. Main 2-Column Layout: Shelves (Left) + Sidebar Widgets (Right) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            <!-- Left Main Area: Category Shelves -->
+            {% include "public/components/all_tools/shelves_grid.html" %}
+
+            <!-- Right Sticky Sidebar: Popular Tools, Discover More & Categories -->
+            {% include "public/components/all_tools/sidebar_widgets.html" %}
+        </div>
+
+    </main>
+
+    <!-- Global Footer -->
+    {% include "public/footer.html" %}
+
+    <!-- Scripts & Back-to-Top Interaction -->
+    {% include "public/components/all_tools/all_tools_scripts.html" %}
+
+</body>
+</html>

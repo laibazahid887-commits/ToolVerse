@@ -1,0 +1,61 @@
+<!-- Dashboard: Recent Tool Runs Activity Table -->
+<div class="glass-card rounded-3xl p-6 space-y-5">
+    <div class="flex items-center justify-between pb-3 border-b border-slate-200/80 dark:border-slate-800">
+        <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-indigo-500">history</span>
+            <h2 class="font-display text-lg font-bold text-slate-900 dark:text-white">Recent Tool Activity</h2>
+        </div>
+        <a href="/all-tools" class="text-xs font-mono font-bold text-indigo-600 dark:text-indigo-400 hover:underline">Explore All (68) &rarr;</a>
+    </div>
+
+    {% if recent_runs %}
+    <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+            <thead>
+                <tr class="text-slate-400 font-mono uppercase text-[10px] border-b border-slate-200 dark:border-slate-800">
+                    <th class="pb-2.5 font-semibold">Tool</th>
+                    <th class="pb-2.5 font-semibold">Category</th>
+                    <th class="pb-2.5 font-semibold">Execution Date</th>
+                    <th class="pb-2.5 font-semibold text-right">Action</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/80">
+                {% for item in recent_runs %}
+                <tr class="hover:bg-slate-50/60 dark:hover:bg-slate-800/40 transition-colors">
+                    <td class="py-3">
+                        <div class="flex items-center gap-2.5">
+                            <div class="w-7 h-7 rounded-lg bg-indigo-500/10 text-indigo-500 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-sm">{{ item.icon or 'build' }}</span>
+                            </div>
+                            <span class="font-bold text-slate-800 dark:text-slate-200">{{ item.name or item.tool_id }}</span>
+                        </div>
+                    </td>
+                    <td class="py-3">
+                        <span class="px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-400 font-mono text-[10px]">{{ item.category or 'Utility' }}</span>
+                    </td>
+                    <td class="py-3 font-mono text-slate-500 dark:text-slate-400">{{ item.run_date }}</td>
+                    <td class="py-3 text-right">
+                        <a href="/tool/{{ item.slug or item.tool_id }}/" class="px-3 py-1 rounded-xl bg-indigo-500/10 hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 font-mono font-bold text-[11px] transition-colors inline-flex items-center gap-1">
+                            <span>Launch</span>
+                            <span class="material-symbols-outlined text-xs">open_in_new</span>
+                        </a>
+                    </td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+    {% else %}
+    <div class="py-10 text-center space-y-3">
+        <div class="w-12 h-12 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center mx-auto">
+            <span class="material-symbols-outlined text-2xl">rocket_launch</span>
+        </div>
+        <p class="text-sm font-semibold text-slate-700 dark:text-slate-300">No Tool Executions Recorded Yet</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">Launch any utility from the directory to start building your private on-device activity history.</p>
+        <a href="/all-tools" class="inline-flex items-center gap-2 px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs shadow-md shadow-indigo-500/20 hover:bg-indigo-500 transition-all mt-2">
+            <span>Browse 68+ Tools</span>
+            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+        </a>
+    </div>
+    {% endif %}
+</div>

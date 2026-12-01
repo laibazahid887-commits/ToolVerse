@@ -1,0 +1,494 @@
+<!-- ADMIN SIDEBAR (MOBILE OFF-CANVAS DRAWER & DESKTOP COLLAPSIBLE RAIL) -->
+<aside id="adminSidebar" class="flex flex-col justify-between p-3.5 z-40 fixed h-full top-0 left-0 bg-white dark:bg-[#1C1829] border-r border-[#E5DEF2] dark:border-[#2F293F] shadow-[0_4px_24px_rgba(41,35,55,0.04)] dark:shadow-[0_4px_30px_rgba(0,0,0,0.5)] transition-all duration-300 w-60 select-none -translate-x-full md:translate-x-0">
+    
+    <!-- TOP SECTION: BRAND HEADER & NAVIGATION -->
+    <div class="flex flex-col flex-1 min-h-0 space-y-3.5">
+        
+        <!-- Brand Header & Toggle Button -->
+        <div class="flex items-center justify-between px-1.5 py-1 sidebar-header-box transition-all shrink-0">
+            <a href="{{ url_for('admin.dashboard') }}" class="flex items-center gap-2.5 group min-w-0">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-[#087F8C] to-[#25B8C4] flex items-center justify-center text-white shadow-md shadow-[#087F8C]/25 group-hover:scale-105 transition-transform flex-shrink-0">
+                    <span class="material-symbols-outlined text-lg font-bold">build</span>
+                </div>
+                <div class="min-w-0 sidebar-label-text">
+                    <div class="font-outfit text-sm font-black tracking-tight text-[#292337] dark:text-[#F4EFFA] flex items-center gap-1.5">
+                        ToolVerse <span class="px-1.5 py-0.5 rounded-md bg-[#F0EBFA] text-[#087F8C] border border-[#E0D7F0] dark:bg-[#2A233A] dark:text-[#48D9E8] dark:border-[#48D9E8]/30 text-[8px] font-mono font-extrabold uppercase">ADMIN</span>
+                    </div>
+                    <div class="text-[9px] font-mono text-[#8A829A] dark:text-[#8E869E] truncate">Control Center</div>
+                </div>
+            </a>
+
+            <!-- Desktop Collapse/Expand Toggle Button -->
+            <button onclick="toggleAdminSidebar()" id="sidebarCollapseBtn" title="Toggle Icon-Only Mode" class="hidden md:flex p-1.5 rounded-lg bg-[#F8F5FD] hover:bg-[#F0EBFA] text-[#625B70] hover:text-[#087F8C] dark:bg-[#241F32] dark:hover:bg-[#2F2840] dark:text-[#A79EB7] dark:hover:text-[#48D9E8] border border-[#E5DEF2] dark:border-[#2F293F] transition-all items-center justify-center flex-shrink-0">
+                <span class="material-symbols-outlined text-base" id="sidebarCollapseIcon">chevron_left</span>
+            </button>
+
+            <!-- Mobile Close Button (Visible only on mobile) -->
+            <button onclick="toggleMobileAdminSidebar(false)" class="flex md:hidden p-1.5 rounded-lg bg-[#F8F5FD] hover:bg-[#F0EBFA] text-[#625B70] hover:text-[#087F8C] dark:bg-[#241F32] dark:text-[#A79EB7] dark:hover:text-white border border-[#E5DEF2] dark:border-[#2F293F]" title="Close Menu">
+                <span class="material-symbols-outlined text-base">close</span>
+            </button>
+        </div>
+
+        <!-- Scrollable Navigation List with Categorized Sections -->
+        <nav class="flex-1 overflow-y-auto custom-scrollbar space-y-4 pr-1 -mr-1 font-medium text-xs">
+            
+            <!-- SECTION 1: OVERVIEW -->
+            <div class="space-y-1">
+                <div class="sidebar-section-title px-3 pt-1 pb-1 text-[10px] font-mono font-bold tracking-wider text-[#8A829A] dark:text-[#8E869E] uppercase">
+                    Overview
+                </div>
+
+                <!-- Nav 1: Dashboard -->
+                <div class="relative group">
+                    <a href="{{ url_for('admin.dashboard') }}" class="nav-item-link relative flex items-center justify-between px-3 py-2 rounded-xl transition-all {% if active_page == 'dashboard' %}bg-[#F0EBFA] dark:bg-[#2A233A] text-[#087F8C] dark:text-[#48D9E8] font-bold shadow-xs{% else %}text-[#625B70] hover:text-[#292337] hover:bg-[#F8F5FD] dark:text-[#C4BDD3] dark:hover:text-[#F4EFFA] dark:hover:bg-[#241F32]{% endif %}">
+                        {% if active_page == 'dashboard' %}
+                        <span class="active-indicator-bar absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-[#087F8C] dark:bg-[#48D9E8]"></span>
+                        {% endif %}
+                        <div class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-lg {% if active_page == 'dashboard' %}text-[#087F8C] dark:text-[#48D9E8]{% else %}text-[#8A829A] group-hover:text-[#087F8C] dark:text-[#8E869E] dark:group-hover:text-[#48D9E8]{% endif %} flex-shrink-0">dashboard</span>
+                            <span class="sidebar-label-text truncate">Dashboard</span>
+                        </div>
+                        {% if active_page == 'dashboard' %}
+                        <span class="w-1.5 h-1.5 rounded-full bg-[#087F8C] dark:bg-[#48D9E8] animate-pulse sidebar-badge"></span>
+                        {% endif %}
+                    </a>
+                    <div class="sidebar-tooltip absolute left-14 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-[#292337] dark:bg-[#110E1A] text-white text-[11px] font-bold whitespace-nowrap opacity-0 pointer-events-none transition-all duration-150 border border-[#393248] shadow-xl z-50">
+                        Dashboard
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 2: CATALOG & CONTENT -->
+            <div class="space-y-1">
+                <div class="sidebar-section-title px-3 pt-2 pb-1 text-[10px] font-mono font-bold tracking-wider text-[#8A829A] dark:text-[#8E869E] uppercase">
+                    Catalog &amp; Content
+                </div>
+
+                <!-- Nav 2: Tools Directory -->
+                <div class="relative group">
+                    <a href="{{ url_for('admin.tools_directory') }}" class="nav-item-link relative flex items-center justify-between px-3 py-2 rounded-xl transition-all {% if active_page == 'tools' %}bg-[#F0EBFA] dark:bg-[#2A233A] text-[#087F8C] dark:text-[#48D9E8] font-bold shadow-xs{% else %}text-[#625B70] hover:text-[#292337] hover:bg-[#F8F5FD] dark:text-[#C4BDD3] dark:hover:text-[#F4EFFA] dark:hover:bg-[#241F32]{% endif %}">
+                        {% if active_page == 'tools' %}
+                        <span class="active-indicator-bar absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-[#087F8C] dark:bg-[#48D9E8]"></span>
+                        {% endif %}
+                        <div class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-lg {% if active_page == 'tools' %}text-[#087F8C] dark:text-[#48D9E8]{% else %}text-[#8A829A] group-hover:text-[#087F8C] dark:text-[#8E869E] dark:group-hover:text-[#48D9E8]{% endif %} flex-shrink-0">build</span>
+                            <span class="sidebar-label-text truncate">Tools Directory</span>
+                        </div>
+                        {% if total_tools %}
+                        <span class="sidebar-badge px-2 py-0.5 rounded-full bg-[#F0EBFA] text-[#087F8C] border border-[#E0D7F0] dark:bg-[#241F32] dark:text-[#48D9E8] dark:border-[#2F293F] font-mono text-[9px] font-bold">{{ total_tools }}</span>
+                        {% endif %}
+                    </a>
+                    <div class="sidebar-tooltip absolute left-14 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-[#292337] dark:bg-[#110E1A] text-white text-[11px] font-bold whitespace-nowrap opacity-0 pointer-events-none transition-all duration-150 border border-[#393248] shadow-xl z-50">
+                        Tools Directory
+                    </div>
+                </div>
+
+                <!-- Nav 3: Categories -->
+                <div class="relative group">
+                    <a href="{{ url_for('admin.categories') }}" class="nav-item-link relative flex items-center justify-between px-3 py-2 rounded-xl transition-all {% if active_page == 'categories' %}bg-[#F0EBFA] dark:bg-[#2A233A] text-[#087F8C] dark:text-[#48D9E8] font-bold shadow-xs{% else %}text-[#625B70] hover:text-[#292337] hover:bg-[#F8F5FD] dark:text-[#C4BDD3] dark:hover:text-[#F4EFFA] dark:hover:bg-[#241F32]{% endif %}">
+                        {% if active_page == 'categories' %}
+                        <span class="active-indicator-bar absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-[#087F8C] dark:bg-[#48D9E8]"></span>
+                        {% endif %}
+                        <div class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-lg {% if active_page == 'categories' %}text-[#087F8C] dark:text-[#48D9E8]{% else %}text-[#8A829A] group-hover:text-[#087F8C] dark:text-[#8E869E] dark:group-hover:text-[#48D9E8]{% endif %} flex-shrink-0">folder</span>
+                            <span class="sidebar-label-text truncate">Categories</span>
+                        </div>
+                        {% if total_categories %}
+                        <span class="sidebar-badge px-2 py-0.5 rounded-full bg-[#F0EBFA] text-[#087F8C] border border-[#E0D7F0] dark:bg-[#241F32] dark:text-[#48D9E8] dark:border-[#2F293F] font-mono text-[9px] font-bold">{{ total_categories }}</span>
+                        {% endif %}
+                    </a>
+                    <div class="sidebar-tooltip absolute left-14 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-[#292337] dark:bg-[#110E1A] text-white text-[11px] font-bold whitespace-nowrap opacity-0 pointer-events-none transition-all duration-150 border border-[#393248] shadow-xl z-50">
+                        Categories
+                    </div>
+                </div>
+
+                <!-- Nav 4: Public Pages -->
+                <div class="relative group">
+                    <a href="{{ url_for('admin.page_builder') }}" class="nav-item-link relative flex items-center justify-between px-3 py-2 rounded-xl transition-all {% if active_page == 'pages' %}bg-[#F0EBFA] dark:bg-[#2A233A] text-[#087F8C] dark:text-[#48D9E8] font-bold shadow-xs{% else %}text-[#625B70] hover:text-[#292337] hover:bg-[#F8F5FD] dark:text-[#C4BDD3] dark:hover:text-[#F4EFFA] dark:hover:bg-[#241F32]{% endif %}">
+                        {% if active_page == 'pages' %}
+                        <span class="active-indicator-bar absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-[#087F8C] dark:bg-[#48D9E8]"></span>
+                        {% endif %}
+                        <div class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-lg {% if active_page == 'pages' %}text-[#087F8C] dark:text-[#48D9E8]{% else %}text-[#8A829A] group-hover:text-[#087F8C] dark:text-[#8E869E] dark:group-hover:text-[#48D9E8]{% endif %} flex-shrink-0">description</span>
+                            <span class="sidebar-label-text truncate">Public Pages</span>
+                        </div>
+                        {% if total_pages %}
+                        <span class="sidebar-badge px-2 py-0.5 rounded-full bg-[#F0EBFA] text-[#087F8C] border border-[#E0D7F0] dark:bg-[#241F32] dark:text-[#48D9E8] dark:border-[#2F293F] font-mono text-[9px] font-bold">{{ total_pages }}</span>
+                        {% endif %}
+                    </a>
+                    <div class="sidebar-tooltip absolute left-14 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-[#292337] dark:bg-[#110E1A] text-white text-[11px] font-bold whitespace-nowrap opacity-0 pointer-events-none transition-all duration-150 border border-[#393248] shadow-xl z-50">
+                        Public Pages
+                    </div>
+                </div>
+
+                <!-- Nav 5: Blog Posts -->
+                <div class="relative group">
+                    <a href="{{ url_for('admin.blog_management') }}" class="nav-item-link relative flex items-center justify-between px-3 py-2 rounded-xl transition-all {% if active_page == 'blog' %}bg-[#F0EBFA] dark:bg-[#2A233A] text-[#087F8C] dark:text-[#48D9E8] font-bold shadow-xs{% else %}text-[#625B70] hover:text-[#292337] hover:bg-[#F8F5FD] dark:text-[#C4BDD3] dark:hover:text-[#F4EFFA] dark:hover:bg-[#241F32]{% endif %}">
+                        {% if active_page == 'blog' %}
+                        <span class="active-indicator-bar absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-[#087F8C] dark:bg-[#48D9E8]"></span>
+                        {% endif %}
+                        <div class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-lg {% if active_page == 'blog' %}text-[#087F8C] dark:text-[#48D9E8]{% else %}text-[#8A829A] group-hover:text-[#087F8C] dark:text-[#8E869E] dark:group-hover:text-[#48D9E8]{% endif %} flex-shrink-0">article</span>
+                            <span class="sidebar-label-text truncate">Blog Posts</span>
+                        </div>
+                        <span class="sidebar-badge px-2 py-0.5 rounded-full bg-[#F0EBFA] text-[#087F8C] border border-[#E0D7F0] dark:bg-[#241F32] dark:text-[#48D9E8] dark:border-[#2F293F] font-mono text-[9px] font-bold">{{ total_blog_posts|default(3) }}</span>
+                    </a>
+                    <div class="sidebar-tooltip absolute left-14 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-[#292337] dark:bg-[#110E1A] text-white text-[11px] font-bold whitespace-nowrap opacity-0 pointer-events-none transition-all duration-150 border border-[#393248] shadow-xl z-50">
+                        Blog Posts
+                    </div>
+                </div>
+
+                <!-- Nav 6: Media Library -->
+                <div class="relative group">
+                    <a href="{{ url_for('admin.media_management') }}" class="nav-item-link relative flex items-center justify-between px-3 py-2 rounded-xl transition-all {% if active_page == 'media' %}bg-[#F0EBFA] dark:bg-[#2A233A] text-[#087F8C] dark:text-[#48D9E8] font-bold shadow-xs{% else %}text-[#625B70] hover:text-[#292337] hover:bg-[#F8F5FD] dark:text-[#C4BDD3] dark:hover:text-[#F4EFFA] dark:hover:bg-[#241F32]{% endif %}">
+                        {% if active_page == 'media' %}
+                        <span class="active-indicator-bar absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-[#087F8C] dark:bg-[#48D9E8]"></span>
+                        {% endif %}
+                        <div class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-lg {% if active_page == 'media' %}text-[#087F8C] dark:text-[#48D9E8]{% else %}text-[#8A829A] group-hover:text-[#087F8C] dark:text-[#8E869E] dark:group-hover:text-[#48D9E8]{% endif %} flex-shrink-0">perm_media</span>
+                            <span class="sidebar-label-text truncate">Media Library</span>
+                        </div>
+                    </a>
+                    <div class="sidebar-tooltip absolute left-14 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-[#292337] dark:bg-[#110E1A] text-white text-[11px] font-bold whitespace-nowrap opacity-0 pointer-events-none transition-all duration-150 border border-[#393248] shadow-xl z-50">
+                        Media Library
+                    </div>
+                </div>
+
+                <!-- Nav 7: Navigation Menus -->
+                <div class="relative group">
+                    <a href="{{ url_for('admin.menus_management') }}" class="nav-item-link relative flex items-center justify-between px-3 py-2 rounded-xl transition-all {% if active_page == 'menus' %}bg-[#F0EBFA] dark:bg-[#2A233A] text-[#087F8C] dark:text-[#48D9E8] font-bold shadow-xs{% else %}text-[#625B70] hover:text-[#292337] hover:bg-[#F8F5FD] dark:text-[#C4BDD3] dark:hover:text-[#F4EFFA] dark:hover:bg-[#241F32]{% endif %}">
+                        {% if active_page == 'menus' %}
+                        <span class="active-indicator-bar absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-[#087F8C] dark:bg-[#48D9E8]"></span>
+                        {% endif %}
+                        <div class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-lg {% if active_page == 'menus' %}text-[#087F8C] dark:text-[#48D9E8]{% else %}text-[#8A829A] group-hover:text-[#087F8C] dark:text-[#8E869E] dark:group-hover:text-[#48D9E8]{% endif %} flex-shrink-0">menu_open</span>
+                            <span class="sidebar-label-text truncate">Navigation Menus</span>
+                        </div>
+                    </a>
+                    <div class="sidebar-tooltip absolute left-14 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-[#292337] dark:bg-[#110E1A] text-white text-[11px] font-bold whitespace-nowrap opacity-0 pointer-events-none transition-all duration-150 border border-[#393248] shadow-xl z-50">
+                        Navigation Menus
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 3: ACCESS & COMMERCE -->
+            <div class="space-y-1">
+                <div class="sidebar-section-title px-3 pt-2 pb-1 text-[10px] font-mono font-bold tracking-wider text-[#8A829A] dark:text-[#8E869E] uppercase">
+                    Access &amp; Commerce
+                </div>
+
+                <!-- Nav 8: Customers & Users -->
+                <div class="relative group">
+                    <a href="{{ url_for('admin.users_management') }}" class="nav-item-link relative flex items-center justify-between px-3 py-2 rounded-xl transition-all {% if active_page == 'users' %}bg-[#F0EBFA] dark:bg-[#2A233A] text-[#087F8C] dark:text-[#48D9E8] font-bold shadow-xs{% else %}text-[#625B70] hover:text-[#292337] hover:bg-[#F8F5FD] dark:text-[#C4BDD3] dark:hover:text-[#F4EFFA] dark:hover:bg-[#241F32]{% endif %}">
+                        {% if active_page == 'users' %}
+                        <span class="active-indicator-bar absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-[#087F8C] dark:bg-[#48D9E8]"></span>
+                        {% endif %}
+                        <div class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-lg {% if active_page == 'users' %}text-[#087F8C] dark:text-[#48D9E8]{% else %}text-[#8A829A] group-hover:text-[#087F8C] dark:text-[#8E869E] dark:group-hover:text-[#48D9E8]{% endif %} flex-shrink-0">group</span>
+                            <span class="sidebar-label-text truncate">Customers &amp; Users</span>
+                        </div>
+                    </a>
+                    <div class="sidebar-tooltip absolute left-14 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-[#292337] dark:bg-[#110E1A] text-white text-[11px] font-bold whitespace-nowrap opacity-0 pointer-events-none transition-all duration-150 border border-[#393248] shadow-xl z-50">
+                        Customers &amp; Users
+                    </div>
+                </div>
+
+                <!-- Nav 9: Purchases & Subscription Orders -->
+                <div class="relative group">
+                    <a href="{{ url_for('admin.subscription_orders') }}" class="nav-item-link relative flex items-center justify-between px-3 py-2 rounded-xl transition-all {% if active_page in ['subscription_orders', 'subscriptions'] %}bg-[#F0EBFA] dark:bg-[#2A233A] text-[#087F8C] dark:text-[#48D9E8] font-bold shadow-xs{% else %}text-[#625B70] hover:text-[#292337] hover:bg-[#F8F5FD] dark:text-[#C4BDD3] dark:hover:text-[#F4EFFA] dark:hover:bg-[#241F32]{% endif %}">
+                        {% if active_page in ['subscription_orders', 'subscriptions'] %}
+                        <span class="active-indicator-bar absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-[#087F8C] dark:bg-[#48D9E8]"></span>
+                        {% endif %}
+                        <div class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-lg {% if active_page in ['subscription_orders', 'subscriptions'] %}text-[#087F8C] dark:text-[#48D9E8]{% else %}text-[#8A829A] group-hover:text-[#087F8C] dark:text-[#8E869E] dark:group-hover:text-[#48D9E8]{% endif %} flex-shrink-0">receipt_long</span>
+                            <span class="sidebar-label-text truncate">Purchases &amp; Orders</span>
+                        </div>
+                        {% if pending_orders_count and pending_orders_count > 0 %}
+                        <span class="sidebar-badge px-2 py-0.5 rounded-full bg-amber-500/15 text-amber-600 dark:text-amber-400 border border-amber-500/30 font-mono text-[9px] font-bold flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>{{ pending_orders_count }}
+                        </span>
+                        {% endif %}
+                    </a>
+                    <div class="sidebar-tooltip absolute left-14 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-[#292337] dark:bg-[#110E1A] text-white text-[11px] font-bold whitespace-nowrap opacity-0 pointer-events-none transition-all duration-150 border border-[#393248] shadow-xl z-50">
+                        Purchases &amp; Orders
+                    </div>
+                </div>
+
+                <!-- Nav: Support Inbox / Messages -->
+                <div class="relative group">
+                    <a href="{{ url_for('admin.contact_messages') }}" class="nav-item-link relative flex items-center justify-between px-3 py-2 rounded-xl transition-all {% if active_page in ['messages', 'support', 'contact_messages'] %}bg-[#F0EBFA] dark:bg-[#2A233A] text-[#087F8C] dark:text-[#48D9E8] font-bold shadow-xs{% else %}text-[#625B70] hover:text-[#292337] hover:bg-[#F8F5FD] dark:text-[#C4BDD3] dark:hover:text-[#F4EFFA] dark:hover:bg-[#241F32]{% endif %}">
+                        {% if active_page in ['messages', 'support', 'contact_messages'] %}
+                        <span class="active-indicator-bar absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-[#087F8C] dark:bg-[#48D9E8]"></span>
+                        {% endif %}
+                        <div class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-lg {% if active_page in ['messages', 'support', 'contact_messages'] %}text-[#087F8C] dark:text-[#48D9E8]{% else %}text-[#8A829A] group-hover:text-[#087F8C] dark:text-[#8E869E] dark:group-hover:text-[#48D9E8]{% endif %} flex-shrink-0">mark_email_unread</span>
+                            <span class="sidebar-label-text truncate">Support Inbox</span>
+                        </div>
+                        {% if new_messages_count and new_messages_count > 0 %}
+                        <span class="sidebar-badge px-2 py-0.5 rounded-full bg-emerald-500/15 text-emerald-700 dark:text-emerald-400 border border-emerald-500/30 font-mono text-[9px] font-bold flex items-center gap-1">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>{{ new_messages_count }}
+                        </span>
+                        {% endif %}
+                    </a>
+                    <div class="sidebar-tooltip absolute left-14 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-[#292337] dark:bg-[#110E1A] text-white text-[11px] font-bold whitespace-nowrap opacity-0 pointer-events-none transition-all duration-150 border border-[#393248] shadow-xl z-50">
+                        Support Inbox
+                    </div>
+                </div>
+
+                <!-- Nav 10: Plans & Pricing -->
+                <div class="relative group">
+                    <a href="{{ url_for('admin.subscriptions_management') }}" class="nav-item-link relative flex items-center justify-between px-3 py-2 rounded-xl transition-all {% if active_page == 'pricing' %}bg-[#F0EBFA] dark:bg-[#2A233A] text-[#087F8C] dark:text-[#48D9E8] font-bold shadow-xs{% else %}text-[#625B70] hover:text-[#292337] hover:bg-[#F8F5FD] dark:text-[#C4BDD3] dark:hover:text-[#F4EFFA] dark:hover:bg-[#241F32]{% endif %}">
+                        {% if active_page == 'pricing' %}
+                        <span class="active-indicator-bar absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-[#087F8C] dark:bg-[#48D9E8]"></span>
+                        {% endif %}
+                        <div class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-lg {% if active_page == 'pricing' %}text-[#087F8C] dark:text-[#48D9E8]{% else %}text-[#8A829A] group-hover:text-[#087F8C] dark:text-[#8E869E] dark:group-hover:text-[#48D9E8]{% endif %} flex-shrink-0">payments</span>
+                            <span class="sidebar-label-text truncate">Plans &amp; Pricing</span>
+                        </div>
+                    </a>
+                    <div class="sidebar-tooltip absolute left-14 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-[#292337] dark:bg-[#110E1A] text-white text-[11px] font-bold whitespace-nowrap opacity-0 pointer-events-none transition-all duration-150 border border-[#393248] shadow-xl z-50">
+                        Plans &amp; Pricing
+                    </div>
+                </div>
+
+                <!-- Nav 11: Team & Roles -->
+                <div class="relative group">
+                    <a href="{{ url_for('admin.team_management') }}" class="nav-item-link relative flex items-center justify-between px-3 py-2 rounded-xl transition-all {% if active_page == 'team' %}bg-[#F0EBFA] dark:bg-[#2A233A] text-[#087F8C] dark:text-[#48D9E8] font-bold shadow-xs{% else %}text-[#625B70] hover:text-[#292337] hover:bg-[#F8F5FD] dark:text-[#C4BDD3] dark:hover:text-[#F4EFFA] dark:hover:bg-[#241F32]{% endif %}">
+                        {% if active_page == 'team' %}
+                        <span class="active-indicator-bar absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-[#087F8C] dark:bg-[#48D9E8]"></span>
+                        {% endif %}
+                        <div class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-lg {% if active_page == 'team' %}text-[#087F8C] dark:text-[#48D9E8]{% else %}text-[#8A829A] group-hover:text-[#087F8C] dark:text-[#8E869E] dark:group-hover:text-[#48D9E8]{% endif %} flex-shrink-0">badge</span>
+                            <span class="sidebar-label-text truncate">Team &amp; Roles</span>
+                        </div>
+                    </a>
+                    <div class="sidebar-tooltip absolute left-14 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-[#292337] dark:bg-[#110E1A] text-white text-[11px] font-bold whitespace-nowrap opacity-0 pointer-events-none transition-all duration-150 border border-[#393248] shadow-xl z-50">
+                        Team &amp; Roles
+                    </div>
+                </div>
+            </div>
+
+            <!-- SECTION 4: SEO & SYSTEM -->
+            <div class="space-y-1">
+                <div class="sidebar-section-title px-3 pt-2 pb-1 text-[10px] font-mono font-bold tracking-wider text-[#8A829A] dark:text-[#8E869E] uppercase">
+                    SEO &amp; System
+                </div>
+
+                <!-- Nav 11: SEO Studio -->
+                <div class="relative group">
+                    <a href="{{ url_for('admin.seo_management') }}" class="nav-item-link relative flex items-center justify-between px-3 py-2 rounded-xl transition-all {% if active_page == 'seo' %}bg-[#F0EBFA] dark:bg-[#2A233A] text-[#087F8C] dark:text-[#48D9E8] font-bold shadow-xs{% else %}text-[#625B70] hover:text-[#292337] hover:bg-[#F8F5FD] dark:text-[#C4BDD3] dark:hover:text-[#F4EFFA] dark:hover:bg-[#241F32]{% endif %}">
+                        {% if active_page == 'seo' %}
+                        <span class="active-indicator-bar absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-[#087F8C] dark:bg-[#48D9E8]"></span>
+                        {% endif %}
+                        <div class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-lg {% if active_page == 'seo' %}text-[#087F8C] dark:text-[#48D9E8]{% else %}text-[#8A829A] group-hover:text-[#087F8C] dark:text-[#8E869E] dark:group-hover:text-[#48D9E8]{% endif %} flex-shrink-0">travel_explore</span>
+                            <span class="sidebar-label-text truncate">SEO Studio</span>
+                        </div>
+                    </a>
+                    <div class="sidebar-tooltip absolute left-14 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-[#292337] dark:bg-[#110E1A] text-white text-[11px] font-bold whitespace-nowrap opacity-0 pointer-events-none transition-all duration-150 border border-[#393248] shadow-xl z-50">
+                        SEO Studio
+                    </div>
+                </div>
+
+                <!-- Nav 12: XML Sitemap Matrix -->
+                <div class="relative group">
+                    <a href="{{ url_for('admin.sitemap_management') }}" class="nav-item-link relative flex items-center justify-between px-3 py-2 rounded-xl transition-all {% if active_page == 'sitemap' %}bg-[#F0EBFA] dark:bg-[#2A233A] text-[#087F8C] dark:text-[#48D9E8] font-bold shadow-xs{% else %}text-[#625B70] hover:text-[#292337] hover:bg-[#F8F5FD] dark:text-[#C4BDD3] dark:hover:text-[#F4EFFA] dark:hover:bg-[#241F32]{% endif %}">
+                        {% if active_page == 'sitemap' %}
+                        <span class="active-indicator-bar absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-[#087F8C] dark:bg-[#48D9E8]"></span>
+                        {% endif %}
+                        <div class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-lg {% if active_page == 'sitemap' %}text-[#087F8C] dark:text-[#48D9E8]{% else %}text-[#8A829A] group-hover:text-[#087F8C] dark:text-[#8E869E] dark:group-hover:text-[#48D9E8]{% endif %} flex-shrink-0">account_tree</span>
+                            <span class="sidebar-label-text truncate">Sitemap Matrix</span>
+                        </div>
+                    </a>
+                    <div class="sidebar-tooltip absolute left-14 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-[#292337] dark:bg-[#110E1A] text-white text-[11px] font-bold whitespace-nowrap opacity-0 pointer-events-none transition-all duration-150 border border-[#393248] shadow-xl z-50">
+                        Sitemap Matrix
+                    </div>
+                </div>
+
+                <!-- Nav 13: URL Redirects -->
+                <div class="relative group">
+                    <a href="{{ url_for('admin.redirects_management') }}" class="nav-item-link relative flex items-center justify-between px-3 py-2 rounded-xl transition-all {% if active_page == 'redirects' %}bg-[#F0EBFA] dark:bg-[#2A233A] text-[#087F8C] dark:text-[#48D9E8] font-bold shadow-xs{% else %}text-[#625B70] hover:text-[#292337] hover:bg-[#F8F5FD] dark:text-[#C4BDD3] dark:hover:text-[#F4EFFA] dark:hover:bg-[#241F32]{% endif %}">
+                        {% if active_page == 'redirects' %}
+                        <span class="active-indicator-bar absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-[#087F8C] dark:bg-[#48D9E8]"></span>
+                        {% endif %}
+                        <div class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-lg {% if active_page == 'redirects' %}text-[#087F8C] dark:text-[#48D9E8]{% else %}text-[#8A829A] group-hover:text-[#087F8C] dark:text-[#8E869E] dark:group-hover:text-[#48D9E8]{% endif %} flex-shrink-0">alt_route</span>
+                            <span class="sidebar-label-text truncate">URL Redirects</span>
+                        </div>
+                    </a>
+                    <div class="sidebar-tooltip absolute left-14 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-[#292337] dark:bg-[#110E1A] text-white text-[11px] font-bold whitespace-nowrap opacity-0 pointer-events-none transition-all duration-150 border border-[#393248] shadow-xl z-50">
+                        URL Redirects
+                    </div>
+                </div>
+
+                <!-- Nav 14: Code Injector -->
+                <div class="relative group">
+                    <a href="{{ url_for('admin.code_injector_management') }}" class="nav-item-link relative flex items-center justify-between px-3 py-2 rounded-xl transition-all {% if active_page == 'code_injector' %}bg-[#F0EBFA] dark:bg-[#2A233A] text-[#087F8C] dark:text-[#48D9E8] font-bold shadow-xs{% else %}text-[#625B70] hover:text-[#292337] hover:bg-[#F8F5FD] dark:text-[#C4BDD3] dark:hover:text-[#F4EFFA] dark:hover:bg-[#241F32]{% endif %}">
+                        {% if active_page == 'code_injector' %}
+                        <span class="active-indicator-bar absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-[#087F8C] dark:bg-[#48D9E8]"></span>
+                        {% endif %}
+                        <div class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-lg {% if active_page == 'code_injector' %}text-[#087F8C] dark:text-[#48D9E8]{% else %}text-[#8A829A] group-hover:text-[#087F8C] dark:text-[#8E869E] dark:group-hover:text-[#48D9E8]{% endif %} flex-shrink-0">code</span>
+                            <span class="sidebar-label-text truncate">Code Injector</span>
+                        </div>
+                    </a>
+                    <div class="sidebar-tooltip absolute left-14 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-[#292337] dark:bg-[#110E1A] text-white text-[11px] font-bold whitespace-nowrap opacity-0 pointer-events-none transition-all duration-150 border border-[#393248] shadow-xl z-50">
+                        Code Injector
+                    </div>
+                </div>
+
+                <!-- Nav 15: Platform Settings -->
+                <div class="relative group">
+                    <a href="{{ url_for('admin.settings_management') }}" class="nav-item-link relative flex items-center justify-between px-3 py-2 rounded-xl transition-all {% if active_page == 'settings' %}bg-[#F0EBFA] dark:bg-[#2A233A] text-[#087F8C] dark:text-[#48D9E8] font-bold shadow-xs{% else %}text-[#625B70] hover:text-[#292337] hover:bg-[#F8F5FD] dark:text-[#C4BDD3] dark:hover:text-[#F4EFFA] dark:hover:bg-[#241F32]{% endif %}">
+                        {% if active_page == 'settings' %}
+                        <span class="active-indicator-bar absolute left-0 top-1.5 bottom-1.5 w-1 rounded-r-full bg-[#087F8C] dark:bg-[#48D9E8]"></span>
+                        {% endif %}
+                        <div class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-lg {% if active_page == 'settings' %}text-[#087F8C] dark:text-[#48D9E8]{% else %}text-[#8A829A] group-hover:text-[#087F8C] dark:text-[#8E869E] dark:group-hover:text-[#48D9E8]{% endif %} flex-shrink-0">settings</span>
+                            <span class="sidebar-label-text truncate">Platform Settings</span>
+                        </div>
+                    </a>
+                    <div class="sidebar-tooltip absolute left-14 top-1/2 -translate-y-1/2 px-2.5 py-1 rounded-lg bg-[#292337] dark:bg-[#110E1A] text-white text-[11px] font-bold whitespace-nowrap opacity-0 pointer-events-none transition-all duration-150 border border-[#393248] shadow-xl z-50">
+                        Platform Settings
+                    </div>
+                </div>
+            </div>
+
+        </nav>
+    </div>
+
+    <!-- BOTTOM SECTION: ADMIN USER PROFILE & LOGOUT -->
+    <div class="pt-3 border-t border-[#E5DEF2] dark:border-[#2F293F] shrink-0">
+        <div class="sidebar-profile-box flex items-center justify-between p-2 rounded-xl bg-[#F8F5FD] dark:bg-[#241F32] border border-[#E5DEF2] dark:border-[#2F293F] group transition-all">
+            <div class="flex items-center gap-2.5 min-w-0">
+                <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-[#087F8C] to-[#25B8C4] flex items-center justify-center text-white text-[11px] font-bold shadow-sm relative flex-shrink-0">
+                    AD
+                    <span class="absolute -bottom-0.5 -right-0.5 w-2 h-2 rounded-full bg-emerald-400 border border-white dark:border-[#211D30]"></span>
+                </div>
+                <div class="min-w-0 sidebar-user-info sidebar-label-text">
+                    <div class="text-[11px] font-bold text-[#292337] dark:text-[#F4EFFA] truncate">Alex Dev</div>
+                    <div class="text-[9px] text-[#8A829A] dark:text-[#8E869E] font-mono truncate">Super Admin</div>
+                </div>
+            </div>
+            <a href="{{ url_for('admin.admin_logout') }}" class="p-1.5 rounded-lg text-[#625B70] hover:text-rose-600 hover:bg-rose-500/10 dark:text-[#C4BDD3] dark:hover:text-rose-400 transition-colors flex-shrink-0" title="Logout Session">
+                <span class="material-symbols-outlined text-base">logout</span>
+            </a>
+        </div>
+    </div>
+</aside>
+
+<!-- SIDEBAR RESPONSIVENESS SCRIPT & STYLES -->
+<style>
+/* Desktop Collapsed Icon-Only Mode Styles (>= 768px) */
+@media (min-width: 768px) {
+    aside.sidebar-collapsed {
+        width: 64px !important;
+        padding-left: 8px !important;
+        padding-right: 8px !important;
+    }
+    aside.sidebar-collapsed .sidebar-header-box {
+        flex-direction: column !important;
+        gap: 8px !important;
+        align-items: center !important;
+        justify-content: center !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+    }
+    aside.sidebar-collapsed .sidebar-label-text,
+    aside.sidebar-collapsed .sidebar-badge,
+    aside.sidebar-collapsed .sidebar-section-title,
+    aside.sidebar-collapsed .sidebar-user-info {
+        display: none !important;
+    }
+    aside.sidebar-collapsed a.nav-item-link {
+        justify-content: center !important;
+        padding-left: 0 !important;
+        padding-right: 0 !important;
+        width: 44px !important;
+        height: 40px !important;
+        margin-left: auto !important;
+        margin-right: auto !important;
+    }
+    aside.sidebar-collapsed a.nav-item-link span.active-indicator-bar {
+        left: 2px !important;
+    }
+    aside.sidebar-collapsed .sidebar-profile-box {
+        justify-content: center !important;
+        padding: 6px !important;
+    }
+    aside.sidebar-collapsed .sidebar-profile-box a {
+        display: none !important;
+    }
+    aside.sidebar-collapsed .group:hover .sidebar-tooltip {
+        opacity: 1 !important;
+        pointer-events: auto !important;
+    }
+    main.content-expanded {
+        margin-left: 64px !important;
+    }
+}
+
+/* Mobile Off-Canvas Drawer Styles (< 768px) */
+@media (max-width: 767px) {
+    aside#adminSidebar {
+        width: 270px !important;
+        transform: translateX(-100%) !important;
+        z-index: 50 !important;
+    }
+    aside#adminSidebar.mobile-open {
+        transform: translateX(0) !important;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.75) !important;
+    }
+    main#adminMainContent {
+        margin-left: 0 !important;
+        width: 100% !important;
+    }
+}
+</style>
+
+<script>
+function toggleAdminSidebar() {
+    const sidebar = document.getElementById('adminSidebar');
+    const mainContent = document.getElementById('adminMainContent');
+    const icon = document.getElementById('sidebarCollapseIcon');
+    
+    const isCollapsed = sidebar.classList.toggle('sidebar-collapsed');
+    if (mainContent) {
+        mainContent.classList.toggle('content-expanded', isCollapsed);
+    }
+    
+    if (icon) {
+        icon.innerText = isCollapsed ? 'chevron_right' : 'chevron_left';
+    }
+    localStorage.setItem('adminSidebarCollapsed', isCollapsed ? 'true' : 'false');
+}
+
+function toggleMobileAdminSidebar(open) {
+    const sidebar = document.getElementById('adminSidebar');
+    const backdrop = document.getElementById('adminSidebarBackdrop');
+    if (!sidebar) return;
+
+    if (open) {
+        sidebar.classList.add('mobile-open');
+        if (backdrop) backdrop.classList.remove('hidden');
+    } else {
+        sidebar.classList.remove('mobile-open');
+        if (backdrop) backdrop.classList.add('hidden');
+    }
+}
+
+// Auto-restore state on desktop load
+document.addEventListener('DOMContentLoaded', () => {
+    if (window.innerWidth >= 768) {
+        if (localStorage.getItem('adminSidebarCollapsed') === 'true') {
+            const sidebar = document.getElementById('adminSidebar');
+            const mainContent = document.getElementById('adminMainContent');
+            const icon = document.getElementById('sidebarCollapseIcon');
+            if (sidebar) sidebar.classList.add('sidebar-collapsed');
+            if (mainContent) mainContent.classList.add('content-expanded');
+            if (icon) icon.innerText = 'chevron_right';
+        }
+    }
+});
+</script>

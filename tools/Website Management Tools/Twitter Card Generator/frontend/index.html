@@ -1,0 +1,401 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Twitter Card Generator — Universal Meta Tag Tool Workspace</title>
+  <meta name="description" content="Generate Twitter Card meta tags for websites, mobile apps, and video media in real-time.">
+  <link rel="stylesheet" href="style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Fira+Code:wght@400;500;600&display=swap" rel="stylesheet">
+</head>
+<body>
+
+  <!-- Ambient Radial Background Glows -->
+  <div class="ambient-glow glow-1"></div>
+  <div class="ambient-glow glow-2"></div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" class="toast-container"></div>
+
+  <!-- 1. GLOBAL NAVIGATION HEADER -->
+  <header class="global-navbar">
+    <div class="navbar-container">
+      <!-- Left: Logo -->
+      <a href="#" class="brand-logo">
+        <div class="logo-icon-badge">
+          <svg class="logo-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+        </div>
+        <div class="brand-text-wrap">
+          <span class="brand-title">ToolVerse</span>
+          <span class="brand-subtitle-accent">TIER C DEVELOPER SUITE</span>
+        </div>
+      </a>
+
+      <!-- Center: Search Trigger Bar -->
+      <div class="nav-center">
+        <button id="btn-search-trigger" class="search-trigger-btn">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span>Search 136+ SaaS tools...</span>
+          <kbd class="kbd-shortcut">ctrl + k</kbd>
+        </button>
+      </div>
+
+      <!-- Right: Categories, Theme Toggle & Sign Up -->
+      <div class="nav-actions">
+        <button id="btn-categories-trigger" class="btn btn-nav-ghost">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/></svg>
+          <span>Categories</span>
+          <svg class="icon-xs" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+
+        <button id="btn-theme-toggle" class="icon-btn-round" title="Toggle Theme">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M4.93 19.07l1.41-1.41M17.66 6.34l1.41-1.41"/></svg>
+        </button>
+
+        <span class="nav-divider"></span>
+
+        <button class="btn btn-indigo-gradient btn-signup">
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="8.5" cy="7" r="4"/><line x1="20" y1="8" x2="20" y2="14"/><line x1="17" y1="11" x2="23" y2="11"/></svg>
+          <span>Sign Up</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 2. TOOL HERO HEADER (CENTER ALIGNED) -->
+  <section class="hero-header-section hero-centered">
+    <div class="hero-container">
+      <!-- Breadcrumb Navigation -->
+      <nav class="breadcrumb-nav breadcrumb-centered">
+        <a href="#">Home</a>
+        <span class="crumb-sep">/</span>
+        <a href="#">Meta Tags Category</a>
+        <span class="crumb-sep">/</span>
+        <span class="crumb-current">Twitter Card Generator</span>
+      </nav>
+
+      <!-- Tool Title & Glowing Icon (Centered) -->
+      <div class="hero-title-wrap hero-title-centered">
+        <div class="glowing-hero-icon">
+          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+        </div>
+        <div class="hero-text-centered">
+          <h1 class="hero-title">Twitter Card Generator</h1>
+          <p class="hero-subtitle">Generate and inspect Twitter Card meta tags for websites, mobile apps, and video media in real-time.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. INTERACTIVE TOOL WORKSPACE CANVAS (PRIMARY ACTION AREA) -->
+  <main class="workspace-main-container">
+
+    <!-- Workspace Form Panel (Grid Table Layout with Centered Labels) -->
+    <section class="glass-card form-panel-card">
+      <div class="card-header-bar">
+        <h2 class="card-heading">Multi-Field HTML Head Form</h2>
+        <span class="section-pill">Input Panel</span>
+      </div>
+
+      <div class="form-table-container">
+        <!-- Row 1: Type | Site Username | App Name / Title -->
+        <div class="grid-3">
+          <div class="form-group text-center">
+            <label for="card-type" class="label-centered">Type</label>
+            <select id="card-type">
+              <option value="summary_large_image">Summary with Large Image</option>
+              <option value="summary">Summary</option>
+              <option value="app">App Card</option>
+              <option value="player">Player Card</option>
+            </select>
+          </div>
+
+          <div class="form-group text-center">
+            <label for="site-handle" class="label-centered">Site Username</label>
+            <input type="text" id="site-handle" placeholder="@" value="@">
+          </div>
+
+          <div class="form-group text-center">
+            <label for="primary-title" id="primary-title-label" class="label-centered">App Name</label>
+            <input type="text" id="primary-title" placeholder="App Name / Title">
+          </div>
+        </div>
+
+        <!-- Row 2: Summary Fields (Creator Username | Image URL) -->
+        <div id="summary-fields-row" class="grid-2">
+          <div class="form-group text-center">
+            <label for="creator-handle" class="label-centered">Creator Username</label>
+            <input type="text" id="creator-handle" placeholder="@author">
+          </div>
+          <div class="form-group text-center">
+            <label for="image-url" class="label-centered">Image URL</label>
+            <input type="text" id="image-url" placeholder="https://example.com/image.jpg">
+          </div>
+        </div>
+
+        <!-- Row 2: App Card Specific Fields (iPhone App ID | iPad App ID | Google Play App ID) -->
+        <div id="app-fields-row" class="grid-3 hidden">
+          <div class="form-group text-center">
+            <label for="app-iphone-id" class="label-centered">iPhone App ID</label>
+            <input type="text" id="app-iphone-id" placeholder="123456789">
+          </div>
+          <div class="form-group text-center">
+            <label for="app-ipad-id" class="label-centered">iPad App ID</label>
+            <input type="text" id="app-ipad-id" placeholder="123456789">
+          </div>
+          <div class="form-group text-center">
+            <label for="app-googleplay-id" class="label-centered">Google Play App ID</label>
+            <input type="text" id="app-googleplay-id" placeholder="com.example.app">
+          </div>
+        </div>
+
+        <!-- Row 3: App Country (Full Width Row) -->
+        <div id="app-country-row" class="form-group text-center hidden">
+          <label for="app-country" class="label-centered">App Country (If Not Available in US Store)</label>
+          <input type="text" id="app-country" placeholder="US">
+        </div>
+
+        <!-- Row 2: Player Card Specific Fields -->
+        <div id="player-fields-row" class="grid-3 hidden">
+          <div class="form-group text-center">
+            <label for="player-url" class="label-centered">Player URL</label>
+            <input type="text" id="player-url" placeholder="https://..." value="">
+          </div>
+          <div class="form-group text-center">
+            <label for="player-width" class="label-centered">Player Width</label>
+            <input type="text" id="player-width" placeholder="640" value="">
+          </div>
+          <div class="form-group text-center">
+            <label for="player-height" class="label-centered">Player Height</label>
+            <input type="text" id="player-height" placeholder="360" value="">
+          </div>
+        </div>
+
+        <!-- Row 4: Description (Full Width Row) -->
+        <div class="form-group text-center">
+          <label for="card-description" class="label-centered">Description</label>
+          <textarea id="card-description" rows="5" placeholder="Provide a clear description for your webpage or article."></textarea>
+        </div>
+      </div>
+
+      <!-- Action Trigger Bar -->
+      <div class="action-trigger-bar">
+        <button id="btn-process-card" class="btn btn-indigo-gradient btn-full">
+          <span>Process Twitter Card Meta Tags</span>
+          <svg class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- Output Panel: Result Code Viewer Box -->
+    <section class="glass-card code-result-card">
+      <div class="card-header-bar">
+        <h2 class="card-heading">Copyable HTML Code Box</h2>
+        <span class="section-pill code">Output Panel</span>
+      </div>
+
+      <div class="code-editor-frame">
+        <div class="code-top-bar">
+          <span class="code-lang-label">HTML Meta Tags Code Output</span>
+        </div>
+        <pre class="code-pre"><code id="code-output"></code></pre>
+      </div>
+
+      <!-- Instant Action Buttons -->
+      <div class="code-action-bar">
+        <button id="btn-copy" class="btn btn-indigo-gradient">
+          <svg id="copy-icon" class="icon-sm" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="13" height="13" rx="2" ry="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+          <span id="copy-text">Copy Output</span>
+        </button>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- 4. EDUCATIONAL CONTENT & SEO SECTION (BELOW THE FOLD) -->
+  <section class="educational-seo-container">
+
+    <!-- Section H2: 3-Step Guide -->
+    <div class="seo-block">
+      <h2 class="seo-section-title">How to use Twitter Card Generator in 3 Simple Steps</h2>
+      <div class="steps-grid-3">
+        <div class="step-card">
+          <div class="step-badge">1</div>
+          <h3 class="step-title">Select Card Type & Fill Metadata</h3>
+          <p class="step-desc">Choose between Summary, Large Image, App, or Player cards.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-badge">2</div>
+          <h3 class="step-title">Process & Format Tags</h3>
+          <p class="step-desc">Click "Process Twitter Card Meta Tags" to format your metadata into valid W3C-standard HTML `<meta>` headers.</p>
+        </div>
+        <div class="step-card">
+          <div class="step-badge">3</div>
+          <h3 class="step-title">Copy HTML Meta Tags Code</h3>
+          <p class="step-desc">Click "Copy Output" to copy the formatted `<meta>` tags and paste them into your website's HTML `<head>` section.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section H2: Key Features & Benefits Grid -->
+    <div class="seo-block">
+      <h2 class="seo-section-title">Key Features & Benefits of Twitter Card Generator</h2>
+      <div class="features-grid-4">
+        <div class="feature-card">
+          <div class="feature-icon-wrap">⚡</div>
+          <h3 class="feature-title">Real-Time Instant Generation</h3>
+          <p class="feature-desc">Output tags update live as you type, ensuring accurate social media meta tag formatting.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">⚙️</div>
+          <h3 class="feature-title">Multi-Field HTML Form</h3>
+          <p class="feature-desc">Easily configure handles, titles, descriptions, and app IDs in a single unified view.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">📱</div>
+          <h3 class="feature-title">Full Specification Support</h3>
+          <p class="feature-desc">Fully compliant with Twitter specs including Summary, Summary Large Image, App Install, and Video Player cards.</p>
+        </div>
+        <div class="feature-card">
+          <div class="feature-icon-wrap">🔒</div>
+          <h3 class="feature-title">Zero File Storage Privacy</h3>
+          <p class="feature-desc">Client-side processing guarantees your metadata and files are never stored on external servers.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Section H2: Frequently Asked Questions Accordion -->
+    <div class="seo-block">
+      <h2 class="seo-section-title">Frequently Asked Questions</h2>
+      <div class="faq-accordion-list">
+        <details class="faq-item">
+          <summary class="faq-question">What are Twitter Cards and why do I need them?</summary>
+          <div class="faq-answer">
+            <p>Twitter Cards allow you to attach rich photos, videos, and media experiences to Tweets linking to your website. Including Twitter Card meta tags in your HTML drives higher click-through rates (CTR) and visual engagement on social media.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">What is the difference between Summary and Summary Large Image cards?</summary>
+          <div class="faq-answer">
+            <p>The <strong>Summary Card</strong> features a small square thumbnail image beside the title (ideal for articles). The <strong>Summary Large Image Card</strong> features a prominent 1.91:1 header image designed for maximum visual exposure on X timelines.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">Where do I paste the generated Twitter Card HTML tags?</summary>
+          <div class="faq-answer">
+            <p>Paste the generated HTML `<meta>` tags inside the `<head> ... </head>` block of your HTML page. Social crawlers parse these tags automatically when your URLs are shared.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary class="faq-question">Is this tool 100% free with privacy protection?</summary>
+          <div class="faq-answer">
+            <p>Yes, 100% free with zero registration, zero usage limits, and a strict No File Storage Privacy Guarantee.</p>
+          </div>
+        </details>
+      </div>
+    </div>
+
+  </section>
+
+  <!-- 5. RELATED TOOLS CAROUSEL & FOOTER -->
+  <footer class="global-footer-section">
+
+    <!-- Related Tools Carousel -->
+    <div class="carousel-container">
+      <h2 class="carousel-title">Related Meta Tags Tools</h2>
+      <div class="carousel-scroll-row">
+        <a href="#" class="tool-carousel-card">
+          <div class="tool-card-icon">🏷️</div>
+          <h4 class="tool-card-name">Open Graph Generator</h4>
+          <p class="tool-card-desc">Create Facebook & LinkedIn Open Graph tags.</p>
+        </a>
+
+        <a href="#" class="tool-carousel-card">
+          <div class="tool-card-icon">🔍</div>
+          <h4 class="tool-card-name">Meta Tag Extractor</h4>
+          <p class="tool-card-desc">Inspect HTML meta tags from any live web page URL.</p>
+        </a>
+
+        <a href="#" class="tool-carousel-card">
+          <div class="tool-card-icon">🤖</div>
+          <h4 class="tool-card-name">Robots.txt Generator</h4>
+          <p class="tool-card-desc">Generate search engine crawler rules easily.</p>
+        </a>
+
+        <a href="#" class="tool-carousel-card">
+          <div class="tool-card-icon">🗺️</div>
+          <h4 class="tool-card-name">XML Sitemap Generator</h4>
+          <p class="tool-card-desc">Build SEO sitemap XML files for Google indexing.</p>
+        </a>
+      </div>
+    </div>
+
+    <!-- Multi-Column Footer Links -->
+    <div class="footer-columns-grid">
+      <div class="footer-col brand-col">
+        <div class="footer-brand-title">ToolVerse</div>
+        <p class="footer-brand-text">The universal suite of 136+ high-performance web development, SEO, and content creation tools.</p>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Popular Tools</h4>
+        <ul>
+          <li><a href="#">Plagiarism Checker</a></li>
+          <li><a href="#">Merge PDF</a></li>
+          <li><a href="#">Image Compressor</a></li>
+          <li><a href="#">Keyword Position Checker</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Categories</h4>
+        <ul>
+          <li><a href="#">Text Analysis</a></li>
+          <li><a href="#">Meta Tags</a></li>
+          <li><a href="#">PDF Tools</a></li>
+          <li><a href="#">Development Tools</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4 class="footer-col-title">Legal & Security</h4>
+        <ul>
+          <li><a href="#">Privacy Guarantee</a></li>
+          <li><a href="#">Terms of Service</a></li>
+          <li><a href="#">WASM Security</a></li>
+          <li><a href="#">API Documentation</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom-bar">
+      <span>© 2026 ToolVerse. All rights reserved. Universal Tier C Master Blueprint.</span>
+    </div>
+  </footer>
+
+  <!-- Search Modal Overlay (Ctrl+K) -->
+  <div id="search-modal" class="search-modal-overlay hidden">
+    <div class="search-modal-card">
+      <div class="search-modal-header">
+        <svg class="icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="modal-search-input" placeholder="Search 136+ web tools (e.g. PDF, Image, JSON)...">
+        <button id="btn-close-search" class="close-modal-btn">✕</button>
+      </div>
+      <div class="search-modal-results">
+        <div class="search-result-item"><strong>Twitter Card Generator</strong> <span class="badge-mini">Meta Tags</span></div>
+        <div class="search-result-item"><strong>Open Graph Generator</strong> <span class="badge-mini">Meta Tags</span></div>
+        <div class="search-result-item"><strong>Plagiarism Checker</strong> <span class="badge-mini">Text Analysis</span></div>
+        <div class="search-result-item"><strong>Merge PDF</strong> <span class="badge-mini">PDF Tools</span></div>
+        <div class="search-result-item"><strong>JSON Viewer & Formatter</strong> <span class="badge-mini">Development</span></div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

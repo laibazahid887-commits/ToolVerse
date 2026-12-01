@@ -1,0 +1,1132 @@
+<!DOCTYPE html>
+<html class="light" lang="en">
+<head>
+    <!-- Anti-Flicker Theme Init Script -->
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('toolverse_theme') || localStorage.getItem('tv_admin_theme');
+                if (t === 'dark') {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.classList.remove('light');
+                } else {
+                    document.documentElement.classList.add('light');
+                    document.documentElement.classList.remove('dark');
+                }
+            } catch(e) {}
+        })();
+    </script>
+
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>All Tools & Utilities Directory — ToolVerse</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="preconnect" href="https://fonts.googleapis.com"/>
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin=""/>
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Outfit:wght@600;700;800&family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&display=block" rel="stylesheet"/>
+<link rel="stylesheet" href="/static/css/style.css"/>
+    <style>
+        .material-symbols-outlined {
+            font-family: 'Material Symbols Outlined';
+            font-weight: normal;
+            font-style: normal;
+            font-size: 24px;
+            line-height: 1;
+            display: inline-block;
+            white-space: nowrap;
+            -webkit-font-feature-settings: 'liga';
+            -webkit-font-smoothing: antialiased;
+            font-display: block;
+        }
+                        
+        :root {
+            --bg-main: #F5F1FC;
+            --bg-gradient-1: #EAE4F8;
+            --bg-gradient-2: #F5F1FC;
+        }
+        body,
+        body.light-mesh-gradient,
+        .light-mesh-gradient {
+            background: linear-gradient(135deg, #EAE4F8 0%, #D8C9F3 35%, #DDF5F4 68%, #F5F1FC 100%) !important;
+            background-color: #F5F1FC !important;
+            background-attachment: fixed !important;
+            color: #1F2937 !important;
+        }
+        .ambient-bg {
+            position: fixed !important;
+            inset: 0 !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            pointer-events: none !important;
+            z-index: -1 !important;
+            background: linear-gradient(135deg, #EAE4F8 0%, #D8C9F3 35%, #DDF5F4 68%, #F5F1FC 100%) !important;
+            background-color: #F5F1FC !important;
+            background-attachment: fixed !important;
+        }
+        .glass-card {
+            background: #FFFFFF !important;
+            border: 1px solid #E0D7F0 !important;
+            border-radius: 10px !important;
+            box-shadow: 0 4px 16px rgba(139, 108, 207, 0.08) !important;
+            transition: all 0.3s ease !important;
+        }
+        .glass-card:hover {
+            transform: translateY(-4px) !important;
+            box-shadow: 0 10px 28px rgba(107, 78, 160, 0.14) !important;
+            border-color: #25B8C4 !important;
+        }
+
+        /* Bento Glow Cards - Matched to Reference Card: 16px corners, +8px height, pill category, circular chevron */
+        .bento-glow-card,
+        .dir-tool-card {
+            border-radius: 16px !important;
+            padding: 1.05rem 1.25rem 1.05rem 1.05rem !important;
+            min-height: 5.0rem !important;
+            background: #FFFFFF !important;
+            border: 1px solid #E0D7F0 !important;
+            box-shadow: 0 4px 16px rgba(139, 108, 207, 0.08) !important;
+            transition: all 0.25s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: space-between !important;
+            gap: 0.85rem !important;
+            box-sizing: border-box !important;
+            position: relative !important;
+        }
+        .bento-glow-card:hover,
+        .dir-tool-card:hover {
+            transform: translateY(-4px) !important;
+            background: #FFFFFF !important;
+            border-color: #25B8C4 !important;
+            box-shadow: 0 10px 28px rgba(107, 78, 160, 0.14) !important;
+        }
+
+        /* Bento Icon Badge */
+        .bento-icon-glow {
+            width: 2.85rem !important;
+            height: 2.85rem !important;
+            border-radius: 12px !important;
+            background: #F0EBFA !important;
+            border: 1px solid #E0D7F0 !important;
+            box-shadow: none !important;
+            display: flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            color: #087F8C !important;
+            transition: all 0.25s ease !important;
+            flex-shrink: 0 !important;
+        }
+        .bento-glow-card:hover .bento-icon-glow,
+        .dir-tool-card:hover .bento-icon-glow {
+            transform: none !important;
+            background: #087F8C !important;
+            border-color: #066772 !important;
+            color: #FFFFFF !important;
+        }
+
+        /* Tool card typography & graceful text overflow handling */
+        .dir-tool-card h3,
+        .bento-glow-card h3 {
+            font-family: 'Outfit', sans-serif !important;
+            font-size: 0.92rem !important;
+            font-weight: 700 !important;
+            line-height: 1.35 !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+            white-space: nowrap !important;
+            max-width: 100% !important;
+            margin: 0 !important;
+            transition: color 0.2s ease !important;
+        }
+
+        /* Category Subtitle - Clean Unboxed Text with Zero Clipping */
+        .dir-tool-card p,
+        .bento-glow-card p {
+            display: block !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            padding: 0 !important;
+            margin: 0.2rem 0 0 0 !important;
+            font-size: 0.68rem !important;
+            font-weight: 600 !important;
+            letter-spacing: 0.05em !important;
+            text-transform: uppercase !important;
+            color: #625B70 !important;
+            line-height: 1.4 !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+            white-space: nowrap !important;
+            max-width: 100% !important;
+            width: 100% !important;
+            transition: color 0.2s ease !important;
+        }
+
+        .dir-tool-card:hover p,
+        .bento-glow-card:hover p {
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            outline: none !important;
+            color: #087F8C !important;
+        }
+
+        /* Circular Chevron Button */
+        .dir-tool-card span.w-7,
+        .bento-glow-card .w-7 {
+            width: 2.1rem !important;
+            height: 2.1rem !important;
+            min-width: 2.1rem !important;
+            border-radius: 9999px !important;
+            background: #F0EBFA !important;
+            border: 1px solid #E0D7F0 !important;
+            color: #087F8C !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+            transition: all 0.25s ease !important;
+            flex-shrink: 0 !important;
+        }
+
+        .dir-tool-card:hover span.w-7,
+        .bento-glow-card:hover .w-7 {
+            background: #087F8C !important;
+            border-color: #066772 !important;
+            color: #FFFFFF !important;
+            transform: translateX(2px) !important;
+        }
+
+        /* Pill Buttons Styling */
+        .filter-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.375rem;
+            padding: 0.5rem 1rem;
+            border-radius: 8px !important;
+            font-size: 0.75rem;
+            font-weight: 600;
+            background: #FFFFFF !important;
+            color: #625B70 !important;
+            border: 1px solid #E0D7F0 !important;
+            box-shadow: 0 1px 2px 0 rgba(0, 0, 0, 0.04);
+            transition: all 0.2s ease;
+            cursor: pointer;
+            white-space: nowrap;
+        }
+        .filter-btn:hover {
+            background: #EAE4F8 !important;
+            color: #087F8C !important;
+            border-color: #25B8C4 !important;
+            transform: translateY(-1px);
+        }
+        .filter-btn.active {
+            background: #087F8C !important;
+            color: #FFFFFF !important;
+            border-color: #087F8C !important;
+            box-shadow: 0 4px 14px rgba(8, 127, 140, 0.25) !important;
+        }
+        .filter-btn.active span {
+            color: #FFFFFF !important;
+        }
+
+        /* Headings & Text Color Enforcer (Light Theme scoped) */
+        html:not(.dark) h1, html:not(.dark) h2, html:not(.dark) h3, html:not(.dark) h4, html:not(.dark) h5, html:not(.dark) h6,
+        html:not(.dark) h1 span, html:not(.dark) h2 span, html:not(.dark) h3 span,
+        html:not(.dark) .font-display,
+        html:not(.dark) .font-outfit {
+            color: #292337 !important;
+            background: none !important;
+            -webkit-background-clip: unset !important;
+            background-clip: unset !important;
+            -webkit-text-fill-color: #292337 !important;
+        }
+
+        html:not(.dark) .dir-tool-card h3 {
+            color: #292337 !important;
+        }
+        html:not(.dark) .dir-tool-card:hover h3 {
+            color: #087F8C !important;
+        }
+        html:not(.dark) .dir-tool-card p {
+            color: #625B70 !important;
+        }
+
+        /* Subtle Corner Styling for Clean SaaS Aesthetic */
+        .glass-card,
+        #categoryDropdownMenu,
+        aside > div,
+        .rounded-xl,
+        .rounded-2xl,
+        .rounded-3xl {
+            border-radius: 10px !important;
+        }
+
+        .filter-btn,
+        #categoryDropdownBtn,
+        #backToTopBtn,
+        input,
+        button,
+        select,
+        textarea {
+            border-radius: 8px !important;
+        }
+
+        .cat-menu-item {
+            border-radius: 8px !important;
+        }
+
+        .shelf-tool-count,
+        aside .w-9 {
+            border-radius: 6px !important;
+        }
+
+        /* Sleek Forest Green Scrollbar */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 5px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: #EAE4F8;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #25B8C4;
+            border-radius: 9999px;
+        }
+
+        /* ==========================================================================
+           Dark Theme Companion Rules (High-Contrast, Polished SaaS Dark Mode)
+           ========================================================================== */
+        html.dark,
+        html.dark body,
+        html.dark body.light-mesh-gradient,
+        html.dark .light-mesh-gradient {
+            background: #171522; /* fallback */
+            background: linear-gradient(135deg, #171522 0%, #211D30 40%, #302541 72%, #25253B 100%) !important;
+            background-color: #171522 !important;
+            background-attachment: fixed !important;
+            color: #F4EFFA !important;
+        }
+
+        html.dark .ambient-bg {
+            position: fixed !important;
+            inset: 0 !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            pointer-events: none !important;
+            z-index: -1 !important;
+            background: #171522; /* fallback */
+            background: linear-gradient(135deg, #171522 0%, #211D30 40%, #302541 72%, #25253B 100%) !important;
+            background-color: #171522 !important;
+            background-attachment: fixed !important;
+        }
+
+        /* Dark Headings & High Contrast Typography */
+        html.dark h1:not([class*="bg-"]), html.dark h2:not([class*="bg-"]), html.dark h3:not([class*="bg-"]), 
+        html.dark h4:not([class*="bg-"]), html.dark h5:not([class*="bg-"]), html.dark h6:not([class*="bg-"]),
+        html.dark h1 > span:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]), 
+        html.dark h2 > span:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]), 
+        html.dark h3 > span:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .font-display:not([class*="bg-"]):not([class*="shelf-tool-count"]),
+        html.dark .font-outfit:not([class*="bg-"]):not([class*="shelf-tool-count"]) {
+            color: #F4EFFA !important;
+            background: none;
+            -webkit-background-clip: unset !important;
+            background-clip: unset !important;
+            -webkit-text-fill-color: #F4EFFA !important;
+        }
+
+        html.dark p:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-\[\#475569\]:not([class*="bg-"]):not([class*="shelf-tool-count"]),
+        html.dark .text-slate-500:not([class*="bg-"]):not([class*="shelf-tool-count"]),
+        html.dark .text-slate-400:not([class*="bg-"]):not([class*="shelf-tool-count"]) {
+            color: #C4BDD3 !important;
+        }
+
+        /* Tool Cards in Dark Mode - Matched to Reference Image */
+        html.dark .bento-glow-card,
+        html.dark .dir-tool-card {
+            background-color: #211D30 !important;
+            background: #211D30 !important;
+            border: 1px solid #393248 !important;
+            border-radius: 16px !important;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+        }
+        html.dark .bento-glow-card:hover,
+        html.dark .dir-tool-card:hover {
+            background-color: #302840 !important;
+            background: #302840 !important;
+            border-color: #48D9E8 !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+            transform: translateY(-4px) !important;
+        }
+        html.dark .dir-tool-card h3,
+        html.dark .bento-glow-card h3 {
+            color: #F4EFFA !important;
+            -webkit-text-fill-color: #F4EFFA !important;
+        }
+        html.dark .dir-tool-card:hover h3,
+        html.dark .bento-glow-card:hover h3 {
+            color: #48D9E8 !important;
+            -webkit-text-fill-color: #48D9E8 !important;
+        }
+        /* Category Subtitle in Dark Mode - Clean Unboxed Text with Zero Clipping */
+        html.dark .dir-tool-card p,
+        html.dark .bento-glow-card p {
+            display: block !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            padding: 0 !important;
+            margin: 0.2rem 0 0 0 !important;
+            font-size: 0.68rem !important;
+            font-weight: 600 !important;
+            letter-spacing: 0.05em !important;
+            text-transform: uppercase !important;
+            color: #C4BDD3 !important;
+            -webkit-text-fill-color: #C4BDD3 !important;
+            line-height: 1.4 !important;
+            overflow: hidden !important;
+            text-overflow: ellipsis !important;
+            white-space: nowrap !important;
+            max-width: 100% !important;
+            width: 100% !important;
+            transition: color 0.2s ease !important;
+        }
+        html.dark .dir-tool-card:hover p,
+        html.dark .bento-glow-card:hover p {
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            outline: none !important;
+            color: #C4BDD3 !important;
+            -webkit-text-fill-color: #C4BDD3 !important;
+        }
+        html.dark .bento-icon-glow {
+            border-radius: 12px !important;
+            background: #302840 !important;
+            border: 1.5px solid #393248 !important;
+            color: #48D9E8 !important;
+            box-shadow: none !important;
+        }
+        html.dark .bento-glow-card:hover .bento-icon-glow,
+        html.dark .dir-tool-card:hover .bento-icon-glow {
+            background: #393248 !important;
+            border-color: #48D9E8 !important;
+            color: #48D9E8 !important;
+            box-shadow: none !important;
+        }
+        html.dark .dir-tool-card span.w-7,
+        html.dark .bento-glow-card .w-7 {
+            border-radius: 9999px !important;
+            width: 2.1rem !important;
+            height: 2.1rem !important;
+            min-width: 2.1rem !important;
+            background: #302840 !important;
+            border: 1px solid #393248 !important;
+            color: #48D9E8 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        html.dark .dir-tool-card:hover span.w-7,
+        html.dark .bento-glow-card:hover .w-7 {
+            background: #393248 !important;
+            border-color: #48D9E8 !important;
+            color: #48D9E8 !important;
+            transform: translateX(2px) !important;
+            box-shadow: none !important;
+        }
+
+        /* Glass Cards & Panels in Dark Mode */
+        html.dark .glass-card {
+            background: #211D30 !important;
+            border: 1px solid #393248 !important;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4) !important;
+            backdrop-filter: blur(20px) !important;
+            color: #F4EFFA !important;
+        }
+        html.dark .glass-card:hover {
+            border-color: #48D9E8 !important;
+            box-shadow: 0 15px 35px -5px rgba(0, 0, 0, 0.45) !important;
+        }
+
+        /* Search Command Bar & Category Dropdown (Light & Dark Theme) */
+        #categoryDropdownBtn {
+            background: #F0EBFA !important;
+            border: 1px solid #E0D7F0 !important;
+            color: #292337 !important;
+            border-radius: 9px !important;
+            transition: all 0.2s ease !important;
+        }
+        #categoryDropdownBtn:hover {
+            background: #EAE4F8 !important;
+            border-color: #087F8C !important;
+            color: #087F8C !important;
+        }
+        #categoryDropdownMenu {
+            border-radius: 14px !important;
+            border: 1px solid #E0D7F0 !important;
+            background: #FFFFFF !important;
+            box-shadow: 0 16px 36px -4px rgba(139, 108, 207, 0.16), 0 4px 12px rgba(0, 0, 0, 0.05) !important;
+        }
+        .cat-menu-item {
+            border-radius: 8px !important;
+            transition: all 0.15s ease !important;
+        }
+        .cat-menu-item:hover {
+            background-color: #EAE4F8 !important;
+            color: #087F8C !important;
+        }
+        .cat-menu-item.active {
+            background-color: #EAE4F8 !important;
+            color: #087F8C !important;
+            font-weight: 700 !important;
+        }
+
+        /* Dark Mode Search Bar & Category Dropdown */
+        html.dark #dirSearch {
+            color: #F4EFFA !important;
+            background: transparent !important;
+        }
+        html.dark #dirSearch::placeholder {
+            color: #C4BDD3 !important;
+            opacity: 0.9 !important;
+        }
+        html.dark #categoryDropdownBtn {
+            background: #302840 !important;
+            border-color: #393248 !important;
+            color: #F4EFFA !important;
+        }
+        html.dark #categoryDropdownBtn:hover {
+            background: #393248 !important;
+            border-color: #48D9E8 !important;
+            color: #48D9E8 !important;
+        }
+        html.dark #catDropdownChevron {
+            color: #C4BDD3 !important;
+        }
+        html.dark #categoryDropdownBtn:hover #catDropdownChevron {
+            color: #48D9E8 !important;
+        }
+        html.dark #categoryDropdownMenu {
+            background: #211D30 !important;
+            border-color: #393248 !important;
+            box-shadow: 0 16px 40px rgba(0, 0, 0, 0.5) !important;
+        }
+        html.dark #categoryDropdownMenu > div:first-child {
+            border-color: #393248 !important;
+            color: #C4BDD3 !important;
+        }
+        html.dark #categoryDropdownMenu > div:first-child span:last-child {
+            color: #48D9E8 !important;
+        }
+        html.dark .cat-menu-item {
+            color: #F4EFFA !important;
+            background: transparent !important;
+        }
+        html.dark .cat-menu-item:hover {
+            background: #302840 !important;
+            color: #48D9E8 !important;
+        }
+        html.dark .cat-menu-item.active,
+        html.dark .cat-menu-item[class*="bg-\[\#EAE4F8\]"] {
+            background: #302840 !important;
+            color: #48D9E8 !important;
+            font-weight: 700 !important;
+        }
+        html.dark .cat-menu-item span.font-mono {
+            background: #302840 !important;
+            color: #48D9E8 !important;
+            border-color: #393248 !important;
+        }
+        html.dark .cat-menu-item .material-symbols-outlined {
+            color: #48D9E8 !important;
+        }
+
+        /* Shelf Header Badge */
+        html.dark .shelf-tool-count {
+            background: #302840 !important;
+            border-color: #393248 !important;
+            color: #48D9E8 !important;
+        }
+
+        /* Right Sticky Widgets in Dark Mode */
+        html.dark aside > div {
+            background: #211D30 !important;
+            border-color: #393248 !important;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+        }
+        html.dark aside h3 {
+            color: #F4EFFA !important;
+        }
+        html.dark aside .border-b {
+            border-color: #393248 !important;
+        }
+        html.dark aside .divide-y > * {
+            border-color: #393248 !important;
+        }
+        html.dark aside a:hover,
+        html.dark aside button:hover {
+            background-color: #1E293B !important;
+        }
+        html.dark aside a span.font-\[\'Outfit\'\],
+        html.dark aside button span.font-\[\'Outfit\'\] {
+            color: #F8FAFC !important;
+        }
+        html.dark aside a:hover span.font-\[\'Outfit\'\],
+        html.dark aside button:hover span.font-\[\'Outfit\'\] {
+            color: #60A5FA !important;
+        }
+        html.dark aside a span.text-\[9px\],
+        html.dark aside button span.text-\[9px\] {
+            color: #94A3B8 !important;
+        }
+
+        /* Filter buttons */
+        html.dark .filter-btn:not(.active) {
+            background: #151D30 !important;
+            border-color: rgba(148, 163, 184, 0.16) !important;
+            color: #94A3B8 !important;
+            box-shadow: none !important;
+        }
+        html.dark .filter-btn:not(.active):hover {
+            background: #1E293B !important;
+            color: #F8FAFC !important;
+            border-color: #3B82F6 !important;
+        }
+
+        /* Floating back to top */
+        html.dark #backToTopBtn {
+            background: #151D30 !important;
+            border-color: rgba(148, 163, 184, 0.2) !important;
+            color: #60A5FA !important;
+        }
+        html.dark #backToTopBtn:hover {
+            background: #1E293B !important;
+            border-color: #3B82F6 !important;
+        }
+
+        /* Scrollbar in dark mode */
+        html.dark .custom-scrollbar::-webkit-scrollbar-track {
+            background: #0B0F19;
+        }
+        html.dark .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(148, 163, 184, 0.25);
+        }
+        /* Small screen stacking for search bar & category dropdown */
+        @media (max-width: 540px) {
+            .tv-hero-search-box {
+                flex-direction: column !important;
+                align-items: stretch !important;
+                gap: 8px !important;
+                padding: 8px !important;
+            }
+            .tv-hero-search-box > div:first-child {
+                width: 100% !important;
+                padding: 4px 6px !important;
+            }
+            #categoryDropdownWrapper {
+                width: 100% !important;
+            }
+            #categoryDropdownBtn {
+                width: 100% !important;
+                justify-content: space-between !important;
+            }
+            #selectedCatLabel {
+                max-width: none !important;
+            }
+            #categoryDropdownMenu {
+                left: 0 !important;
+                right: 0 !important;
+                width: 100% !important;
+            }
+        }
+    </style>
+
+</head>
+<body class="light-mesh-gradient min-h-screen text-slate-900 flex flex-col font-['Inter'] antialiased relative" data-current-category="{{ current_category or 'all' }}">
+
+
+<!-- Ambient Background Radial Gradient Blurs -->
+<div class="ambient-bg"></div>
+
+<!-- TopNavBar -->
+{% include "public/header.html" %}
+
+<!-- Main Tools Directory Canvas -->
+<main class="relative z-10 pt-28 pb-20 flex-grow max-w-7xl mx-auto px-4 sm:px-6 md:px-12 w-full">
+
+    <!-- Hero Section -->
+    <section class="text-center max-w-4xl mx-auto mb-20 sm:mb-24 pt-6">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-none bg-[#EAE4F8] text-[#087F8C] border border-[#E0D7F0] text-xs font-bold uppercase tracking-wider mb-6 shadow-xs">
+            <span class="w-2 h-2 rounded-none bg-[#087F8C]"></span>
+            <span>Explore All 60+ Online Tools</span>
+        </div>
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#292337] tracking-tight leading-tight mb-6">
+            Explore All Powerful <br/>
+            <span class="text-[#087F8C]">Online Tools & Utilities</span>
+        </h1>
+        <p class="text-[#625B70] text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-8 font-normal">
+            Discover fast, on-device utilities running in your browser with complete privacy. Explore categorized hubs or use live search to find the exact utility for your workflow.
+        </p>
+
+        <!-- Unified Luxury Command Search Bar -->
+        <div class="tv-hero-search-box max-w-2xl mx-auto flex items-center gap-2 sm:gap-3 relative z-30">
+
+            <!-- Live Instant Search Input (Left Side) -->
+            <div class="flex-1 flex items-center min-w-0">
+                <span class="material-symbols-outlined tv-hero-search-icon">search</span>
+                <input type="text" id="dirSearch" placeholder="Search tools by name or keyword..." autocomplete="off" class="tv-hero-search-input w-full bg-transparent border-0 focus:outline-none"/>
+            </div>
+
+            <!-- Category Dropdown Trigger (Right Side) -->
+            <div class="relative shrink-0" id="categoryDropdownWrapper">
+                <button id="categoryDropdownBtn" type="button" class="h-10 px-3 sm:px-4 rounded-xl bg-[#F0EBFA] hover:bg-[#EAE4F8] border border-[#E0D7F0] text-[#292337] text-xs font-bold font-['Outfit'] flex items-center gap-2 sm:gap-2.5 transition-all cursor-pointer shadow-xs hover:border-[#087F8C] hover:text-[#087F8C]">
+                    <span class="w-6 h-6 rounded-lg bg-[#087F8C] text-white flex items-center justify-center shrink-0 text-xs shadow-2xs">
+                        <span id="selectedCatIcon" class="material-symbols-outlined text-sm">apps</span>
+                    </span>
+                    <span id="selectedCatLabel" class="truncate max-w-[95px] sm:max-w-[140px]">All Categories</span>
+                    <span id="catDropdownChevron" class="material-symbols-outlined text-base text-[#625B70] transition-transform duration-200 shrink-0">expand_more</span>
+                </button>
+
+                <!-- Floating Frosted Glass Category Popover Menu (Right-Aligned) -->
+                <div id="categoryDropdownMenu" class="hidden absolute right-0 mt-2.5 w-72 md:w-80 max-w-[calc(100vw-2rem)] rounded-2xl border border-[#E0D7F0] bg-white shadow-2xl p-2.5 space-y-1 z-50">
+                    <div class="px-3.5 py-2 border-b border-[#E0D7F0] flex items-center justify-between text-[11px] font-bold uppercase tracking-wider text-[#625B70] font-mono">
+                        <span>Select Category</span>
+                        <span class="text-[#087F8C] font-bold">{{ categories|length + 1 }} Total</span>
+                    </div>
+                    <div class="max-h-64 overflow-y-auto space-y-1 p-0.5 custom-scrollbar">
+                        <!-- Option: All Categories -->
+                        <button onclick="selectCategory('all', 'All Categories', 'apps')" data-cat-name="all" class="cat-menu-item active w-full px-3.5 py-2.5 rounded-xl flex items-center justify-between text-xs font-semibold text-[#292337] hover:bg-[#EAE4F8] hover:text-[#087F8C] transition-all text-left cursor-pointer bg-[#EAE4F8] text-[#087F8C]">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="material-symbols-outlined text-base text-[#087F8C]">apps</span>
+                                <span class="truncate font-['Outfit'] font-semibold">All Categories</span>
+                            </div>
+                            <span class="text-[10px] font-mono text-[#087F8C] font-bold bg-[#F0EBFA] px-2 py-0.5 rounded-lg border border-[#E0D7F0]">{{ tools|length }}</span>
+                        </button>
+                        <!-- Individual Categories -->
+                        {% for cat in categories %}
+                        <button onclick="selectCategory(this.getAttribute('data-cat-name'), this.getAttribute('data-cat-name'), this.getAttribute('data-cat-icon'))" data-cat-name="{{ cat.name }}" data-cat-icon="{{ cat.icon }}" class="cat-menu-item w-full px-3.5 py-2.5 rounded-xl flex items-center justify-between text-xs font-semibold text-[#292337] hover:bg-[#EAE4F8] hover:text-[#087F8C] transition-all text-left cursor-pointer">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <span class="material-symbols-outlined text-base text-[#087F8C]">{{ cat.icon }}</span>
+                                <span class="truncate font-['Outfit'] font-semibold">{{ cat.name }}</span>
+                            </div>
+                            <span class="text-[10px] font-mono text-[#625B70] font-bold bg-[#EAE4F8] px-2 py-0.5 rounded-lg border border-[#E0D7F0]">{{ cat.tool_count }}</span>
+                        </button>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+
+
+
+    <!-- MAIN 2-COLUMN LAYOUT: SHELVES (LEFT) + SIDEBAR WIDGETS (RIGHT) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+        
+        <!-- Left Main Area: Category Shelves (8 cols on lg, 9 cols on xl) -->
+        <div class="lg:col-span-8 xl:col-span-9 space-y-12 min-w-0">
+            <div id="categoryShelvesContainer" class="space-y-12">
+                {% if grouped_categories %}
+                {% for group in grouped_categories %}
+                <section class="category-shelf space-y-6 pt-4 pb-2" data-shelf-category="{{ group.name }}">
+                    <!-- Centered Category Shelf Header -->
+                    <div class="text-center pt-2 pb-1">
+                        <div class="inline-flex items-center justify-center gap-2.5">
+                            <h2 class="font-['Outfit'] text-2xl md:text-3xl font-extrabold text-[#292337] tracking-tight">
+                                {{ group.name }}
+                            </h2>
+                            <span class="shelf-tool-count px-3 py-0.5 rounded-none bg-[#EAE4F8] border border-[#E0D7F0] text-[#087F8C] font-mono text-xs font-bold shadow-2xs">
+                                {{ group.tool_count }} Tools
+                            </span>
+                        </div>
+                    </div>
+
+                    <!-- 3-Column Bento Glow Pill Cards Grid for This Category with Generous Gap & Padding -->
+                    <div class="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-3 gap-4 lg:gap-4.5">
+                        {% for tool in group.tools %}
+                        <a href="/tool/{{ tool.slug }}" data-category="{{ tool.category }}" data-name="{{ tool.name }}" data-desc="{{ tool.description }}" class="dir-tool-card bento-glow-card group flex items-center justify-between gap-3.5 cursor-pointer relative">
+                            <div class="flex items-center gap-3.5 min-w-0 flex-1">
+                                <!-- Bento Icon Badge -->
+                                <div class="bento-icon-glow">
+                                    <span class="material-symbols-outlined text-xl">{{ tool.icon or 'auto_awesome' }}</span>
+                                </div>
+                                <!-- Tool Name & Category Subtitle -->
+                                <div class="min-w-0 flex-1">
+                                    <h3 class="font-['Outfit'] text-sm font-bold text-[#292337] group-hover:text-[#087F8C] transition-colors truncate">
+                                        {{ tool.name }}
+                                    </h3>
+                                    <p class="text-[10px] font-semibold text-[#625B70] uppercase tracking-wider truncate mt-0.5">
+                                        {{ tool.category }}
+                                    </p>
+                                </div>
+                            </div>
+                            
+                            <div class="flex items-center gap-1.5 flex-shrink-0">
+                                {% if tool.is_featured %}
+                                <span class="px-2 py-0.5 rounded-none bg-rose-500/15 text-rose-600 border border-rose-500/30 text-[9px] font-mono font-extrabold uppercase tracking-wider">
+                                    NEW
+                                </span>
+                                {% endif %}
+                                <span class="w-7 h-7 rounded-none bg-[#F0EBFA] text-[#087F8C] border border-[#E0D7F0] flex items-center justify-center group-hover:text-white group-hover:bg-[#087F8C] group-hover:border-[#087F8C] group-hover:translate-x-0.5 transition-all">
+                                    <span class="material-symbols-outlined text-xs font-bold">chevron_right</span>
+                                </span>
+                            </div>
+                        </a>
+                        {% endfor %}
+                    </div>
+                </section>
+                {% endfor %}
+                {% else %}
+                <div class="py-16 text-center space-y-3">
+                    <div class="w-16 h-16 rounded-none bg-[#F0EBFA] text-[#087F8C] flex items-center justify-center mx-auto">
+                        <span class="material-symbols-outlined text-3xl">build_circle</span>
+                    </div>
+                    <h3 class="font-['Outfit'] text-lg font-bold text-[#292337]">No Tools Active in Registry</h3>
+                    <p class="text-xs text-[#625B70] max-w-sm mx-auto">Add your tool folder into <code class="bg-[#F0EBFA] px-1.5 py-0.5 rounded-none font-mono text-[#087F8C]">tools/</code> directory in the project.</p>
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- No Search Results State (Hidden by default) -->
+            <div id="noResultsState" class="hidden py-16 text-center space-y-3">
+                <div class="w-16 h-16 rounded-none bg-[#EAE4F8] text-[#625B70] flex items-center justify-center mx-auto">
+                    <span class="material-symbols-outlined text-3xl">search_off</span>
+                </div>
+                <h3 class="font-['Outfit'] text-lg font-bold text-[#292337]">No Matching Tools Found</h3>
+                <p class="text-xs text-[#625B70]">Try searching for a different keyword or switch to another category.</p>
+                <button onclick="clearSearch()" class="px-4 py-2 rounded-none bg-[#087F8C] hover:bg-[#066772] text-white font-bold text-xs shadow-md transition-colors">Reset Search Filters</button>
+            </div>
+        </div>
+
+        <!-- Right Side: Sidebar Widgets (Natural Flow, Original Right-Side Position) -->
+        <aside class="lg:col-span-4 xl:col-span-3 space-y-6">
+            
+            <!-- 1. Popular Tools Widget -->
+            <div class="bg-white dark:bg-[#211D30] rounded-2xl p-5 border border-[#E0D7F0] dark:border-[#393248] space-y-4 shadow-sm">
+                <div class="pb-2.5 border-b border-[#E0D7F0] dark:border-[#393248] flex items-center justify-between">
+                    <h3 class="font-['Outfit'] font-bold text-base text-[#292337] dark:text-[#F4EFFA] tracking-tight leading-tight">Popular<br class="hidden sm:inline lg:inline xl:hidden 2xl:hidden"/> Tools</h3>
+                    <span class="text-[9px] font-bold text-[#087F8C] dark:text-[#48D9E8] uppercase tracking-wider font-mono bg-[#EAE4F8] dark:bg-[#302541] px-2 py-1 rounded-sm border border-[#E0D7F0] dark:border-[#393248] text-center leading-tight">TOP<br/>PICKS</span>
+                </div>
+                <div class="divide-y divide-[#E0D7F0]/60 dark:divide-[#393248]/60">
+                    {% for ptool in popular_tools %}
+                    <a href="/tool/{{ ptool.slug }}" class="py-2.5 flex items-center justify-between gap-3 group transition-colors hover:bg-[#EAE4F8] dark:hover:bg-[#302541] -mx-2 px-2.5 rounded-xl cursor-pointer">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-9 h-9 rounded-xl bg-[#087F8C] text-white flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform shadow-xs">
+                                <span class="material-symbols-outlined text-base">{{ ptool.icon or 'auto_awesome' }}</span>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <span class="font-['Outfit'] text-xs font-semibold text-[#292337] dark:text-[#F4EFFA] group-hover:text-[#087F8C] dark:group-hover:text-[#48D9E8] truncate block transition-colors">
+                                    {{ ptool.name }}
+                                </span>
+                                <span class="text-[9px] text-[#625B70] dark:text-[#A8A1B7] block truncate">
+                                    {{ ptool.category }}
+                                </span>
+                            </div>
+                        </div>
+                        <span class="material-symbols-outlined text-xs text-slate-400 group-hover:text-[#087F8C] dark:group-hover:text-[#48D9E8] group-hover:translate-x-0.5 transition-all">
+                            chevron_right
+                        </span>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- 2. Discover More (Featured Curated Utilities) Widget -->
+            <div class="bg-white dark:bg-[#211D30] rounded-2xl p-5 border border-[#E0D7F0] dark:border-[#393248] space-y-4 shadow-sm">
+                <div class="pb-2.5 border-b border-[#E0D7F0] dark:border-[#393248] flex items-center justify-between">
+                    <h3 class="font-['Outfit'] font-bold text-base text-[#292337] dark:text-[#F4EFFA] tracking-tight">Discover More</h3>
+                    <span class="text-[10px] font-bold text-indigo-600 dark:text-indigo-400 uppercase tracking-wider font-mono bg-indigo-50 dark:bg-indigo-950/60 px-2.5 py-0.5 rounded-lg border border-indigo-200/60 dark:border-indigo-800/60">Featured</span>
+                </div>
+                <div class="divide-y divide-[#E0D7F0]/60 dark:divide-[#393248]/60">
+                    {% for dtool in discover_tools %}
+                    <a href="/tool/{{ dtool.slug }}" class="py-2.5 flex items-center justify-between gap-3 group transition-colors hover:bg-[#EAE4F8] dark:hover:bg-[#302541] -mx-2 px-2.5 rounded-xl cursor-pointer">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform shadow-xs">
+                                <span class="material-symbols-outlined text-base">{{ dtool.icon or 'auto_awesome' }}</span>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <span class="font-['Outfit'] text-xs font-semibold text-[#292337] dark:text-[#F4EFFA] group-hover:text-indigo-600 dark:group-hover:text-indigo-400 truncate block transition-colors">
+                                    {{ dtool.name }}
+                                </span>
+                                <span class="text-[9px] text-[#625B70] dark:text-[#A8A1B7] block truncate">
+                                    {{ dtool.category }}
+                                </span>
+                            </div>
+                        </div>
+                        <span class="material-symbols-outlined text-xs text-slate-400 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 group-hover:translate-x-0.5 transition-all">
+                            chevron_right
+                        </span>
+                    </a>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- 3. Other Tools / Categories Widget -->
+            <div class="bg-white dark:bg-[#211D30] rounded-2xl p-5 border border-[#E0D7F0] dark:border-[#393248] space-y-4 shadow-sm">
+                <div class="pb-2.5 border-b border-[#E0D7F0] dark:border-[#393248] flex items-center justify-between">
+                    <h3 class="font-['Outfit'] font-bold text-base text-[#292337] dark:text-[#F4EFFA] tracking-tight">Other Tools</h3>
+                    <span class="text-[10px] font-bold text-purple-600 dark:text-purple-400 uppercase tracking-wider font-mono bg-purple-50 dark:bg-purple-950/60 px-2.5 py-0.5 rounded-lg border border-purple-200/60 dark:border-purple-800/60">Categories</span>
+                </div>
+                <div class="divide-y divide-[#E0D7F0]/60 dark:divide-[#393248]/60">
+                    {% for cat in categories %}
+                    <button type="button" onclick="selectCategory(this.getAttribute('data-cat-name'), this.getAttribute('data-cat-name'), this.getAttribute('data-cat-icon'))" data-cat-name="{{ cat.name }}" data-cat-icon="{{ cat.icon }}" class="w-full py-2.5 flex items-center justify-between gap-3 group transition-colors hover:bg-[#EAE4F8] dark:hover:bg-[#302541] -mx-2 px-2.5 rounded-xl text-left cursor-pointer">
+                        <div class="flex items-center gap-2.5 min-w-0">
+                            <div class="w-9 h-9 rounded-xl bg-purple-600 text-white flex items-center justify-center flex-shrink-0 group-hover:scale-105 transition-transform shadow-xs">
+                                <span class="material-symbols-outlined text-base">{{ cat.icon or 'folder' }}</span>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <span class="font-['Outfit'] text-xs font-semibold text-[#292337] dark:text-[#F4EFFA] group-hover:text-purple-600 dark:group-hover:text-purple-400 truncate block transition-colors">
+                                    {{ cat.name }}
+                                </span>
+                                <span class="text-[9px] text-[#625B70] dark:text-[#A8A1B7] block truncate">
+                                    {{ cat.tool_count }} Available Tools
+                                </span>
+                            </div>
+                        </div>
+                        <span class="material-symbols-outlined text-xs text-slate-400 group-hover:text-purple-600 dark:group-hover:text-purple-400 group-hover:translate-x-0.5 transition-all">
+                            chevron_right
+                        </span>
+                    </button>
+                    {% endfor %}
+                </div>
+            </div>
+
+        </aside>
+    </div>
+
+</main>
+
+<!-- Floating Back to Top Button -->
+<button id="backToTopBtn" onclick="window.scrollTo({top: 0, behavior: 'smooth'})" title="Back to top" class="fixed bottom-6 right-6 w-11 h-11 rounded-none bg-white border border-[#E0D7F0] text-[#087F8C] shadow-xl flex items-center justify-center opacity-0 pointer-events-none transition-all duration-300 z-50 hover:-translate-y-1 hover:border-[#087F8C] hover:bg-[#EAE4F8] cursor-pointer">
+    <span class="material-symbols-outlined text-xl">arrow_upward</span>
+</button>
+
+<!-- GLOBAL FOOTER -->
+{% include "public/footer.html" %}
+
+<script>
+
+    let activeCat = 'all';
+
+    function toggleCategoryDropdown() {
+        const menu = document.getElementById('categoryDropdownMenu');
+        const chevron = document.getElementById('catDropdownChevron');
+        if (!menu) return;
+        const isHidden = menu.classList.contains('hidden');
+        if (isHidden) {
+            menu.classList.remove('hidden');
+            if (chevron) chevron.style.transform = 'rotate(180deg)';
+        } else {
+            menu.classList.add('hidden');
+            if (chevron) chevron.style.transform = 'rotate(0deg)';
+        }
+    }
+
+    function selectCategory(catName, displayName, icon) {
+        activeCat = catName || 'all';
+        
+        // Update Trigger Button UI
+        const labelEl = document.getElementById('selectedCatLabel');
+        const iconEl = document.getElementById('selectedCatIcon');
+        
+        if (labelEl) labelEl.innerText = displayName || (activeCat === 'all' ? 'All Categories' : activeCat);
+        if (iconEl) iconEl.innerText = icon || (activeCat === 'all' ? 'apps' : 'folder');
+
+        // Highlight active item in dropdown menu
+        document.querySelectorAll('.cat-menu-item').forEach(item => {
+            const itemCat = item.getAttribute('data-cat-name') || '';
+            if (itemCat.toLowerCase() === activeCat.toLowerCase()) {
+                item.classList.add('active', 'bg-[#EAE4F8]', 'text-[#087F8C]');
+            } else {
+                item.classList.remove('active', 'bg-[#EAE4F8]', 'text-[#087F8C]');
+            }
+        });
+
+        // Close dropdown popover
+        const menu = document.getElementById('categoryDropdownMenu');
+        const chevron = document.getElementById('catDropdownChevron');
+        if (menu) menu.classList.add('hidden');
+        if (chevron) chevron.style.transform = 'rotate(0deg)';
+
+        // Update URL query string without reloading
+        if (window.history && window.history.replaceState) {
+            const newUrl = activeCat === 'all' 
+                ? window.location.pathname 
+                : window.location.pathname + '?category=' + encodeURIComponent(activeCat);
+            window.history.replaceState(null, '', newUrl);
+        }
+
+        applyFilters();
+    }
+
+    function setCategory(cat) {
+        if (!cat || cat.toLowerCase() === 'all') {
+            selectCategory('all', 'All Categories', 'apps');
+            return;
+        }
+
+        // Find matching menu item to extract display info
+        let matched = false;
+        document.querySelectorAll('.cat-menu-item').forEach(item => {
+            const itemCat = item.getAttribute('data-cat-name') || '';
+            if (itemCat.toLowerCase() === cat.toLowerCase()) {
+                item.click();
+                matched = true;
+            }
+        });
+
+        if (!matched) {
+            selectCategory(cat, cat, 'folder');
+        }
+    }
+
+    // Close dropdown on outside click
+    document.addEventListener('click', (e) => {
+        const wrapper = document.getElementById('categoryDropdownWrapper');
+        if (wrapper && !wrapper.contains(e.target)) {
+            const menu = document.getElementById('categoryDropdownMenu');
+            const chevron = document.getElementById('catDropdownChevron');
+            if (menu) menu.classList.add('hidden');
+            if (chevron) chevron.style.transform = 'rotate(0deg)';
+        }
+    });
+
+    function applyFilters() {
+        const query = (document.getElementById('dirSearch').value || '').toLowerCase().trim();
+        const shelves = document.querySelectorAll('.category-shelf');
+        let totalVisible = 0;
+        const targetCat = activeCat.toLowerCase().trim();
+
+        shelves.forEach(shelf => {
+            const shelfCat = (shelf.getAttribute('data-shelf-category') || '').toLowerCase().trim();
+            const cards = shelf.querySelectorAll('.dir-tool-card');
+            let shelfVisibleCount = 0;
+
+            const matchesCategoryFilter = (targetCat === 'all' || shelfCat === targetCat);
+
+            cards.forEach(card => {
+                const cardName = (card.getAttribute('data-name') || '').toLowerCase();
+                const cardDesc = (card.getAttribute('data-desc') || '').toLowerCase();
+                const matchesQuery = (!query || cardName.includes(query) || cardDesc.includes(query));
+
+                if (matchesCategoryFilter && matchesQuery) {
+                    card.style.display = 'flex';
+                    shelfVisibleCount++;
+                    totalVisible++;
+                } else {
+                    card.style.display = 'none';
+                }
+            });
+
+            // Show or hide shelf based on whether it has visible cards
+            if (shelfVisibleCount > 0 && matchesCategoryFilter) {
+                shelf.style.display = 'block';
+                const countBadge = shelf.querySelector('.shelf-tool-count');
+                if (countBadge) {
+                    countBadge.innerText = shelfVisibleCount + ' Tool' + (shelfVisibleCount !== 1 ? 's' : '');
+                }
+            } else {
+                shelf.style.display = 'none';
+            }
+        });
+
+        const noResults = document.getElementById('noResultsState');
+
+        if (totalVisible === 0) {
+            if (noResults) noResults.classList.remove('hidden');
+        } else {
+            if (noResults) noResults.classList.add('hidden');
+        }
+    }
+
+    function syncSearch(val) {
+        applyFilters();
+    }
+
+    function clearSearch() {
+        const topSearch = document.getElementById('dirSearch');
+        if (topSearch) topSearch.value = '';
+        selectCategory('all', 'All Categories', 'apps');
+    }
+
+    // Expose all functions to window to guarantee zero ReferenceErrors
+    window.toggleCategoryDropdown = toggleCategoryDropdown;
+    window.selectCategory = selectCategory;
+    window.setCategory = setCategory;
+    window.applyFilters = applyFilters;
+    window.clearSearch = clearSearch;
+    window.syncSearch = syncSearch;
+
+    document.addEventListener('DOMContentLoaded', () => {
+        const catBtn = document.getElementById('categoryDropdownBtn');
+        if (catBtn) {
+            catBtn.addEventListener('click', (e) => {
+                e.stopPropagation();
+                toggleCategoryDropdown();
+            });
+        }
+
+        const searchInput = document.getElementById('dirSearch');
+        if (searchInput) {
+            searchInput.addEventListener('input', (e) => {
+                syncSearch(e.target.value);
+            });
+        }
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const catParam = urlParams.get('category') || document.body.getAttribute('data-current-category') || 'all';
+        if (catParam && catParam !== 'all') {
+            setCategory(catParam);
+        } else {
+            applyFilters();
+        }
+
+        window.addEventListener('scroll', () => {
+            const btn = document.getElementById('backToTopBtn');
+            if (btn) {
+                if (window.scrollY > 300) {
+                    btn.classList.remove('opacity-0', 'pointer-events-none');
+                    btn.classList.add('opacity-100', 'pointer-events-auto');
+                } else {
+                    btn.classList.add('opacity-0', 'pointer-events-none');
+                    btn.classList.remove('opacity-100', 'pointer-events-auto');
+                }
+            }
+        });
+    });
+
+
+</script>
+
+
+
+</body>
+</html>

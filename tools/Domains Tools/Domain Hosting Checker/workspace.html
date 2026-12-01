@@ -1,0 +1,63 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="/tool/domain-hosting-checker/css/style.css" rel="stylesheet"/><link href="/tool/domain-hosting-checker/css/components.css" rel="stylesheet"/>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-6">
+<section class="glass-card workspace-card">
+  <!-- WORKSPACE CARD HEADING -->
+  <div class="tool-workspace-header">
+    <div class="tool-workspace-title">
+      <div class="tool-workspace-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+      </div>
+      <span>Domain Web Hosting Lookup</span>
+    </div>
+    <div class="tool-workspace-pill">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Ready</span>
+    </div>
+  </div>
+
+<div class="input-label-row">
+<span class="input-title">
+<span>🌐</span> Enter Website Domain or URL
+        </span>
+</div>
+<div class="domain-input-box">
+<span class="input-leading-icon">🔍</span>
+<input autocomplete="off" id="domain-input" placeholder="Enter website domain name or URL..." type="text" value=""/>
+<button class="input-clear-btn" id="clear-input-btn" title="Clear input">×</button>
+</div>
+<!-- Action Trigger Bar -->
+<div class="action-trigger-bar">
+<button class="btn btn-primary cta-check-btn" id="process-check-btn">
+<span>Process Check Domain</span>
+</button>
+<button class="btn btn-secondary cta-clear-btn" id="clear-btn-main" title="Clear input and results">
+<span>🧹 Clear</span>
+</button>
+</div>
+<!-- Output Panel: Table Matching Screenshot -->
+<div class="result-container" id="result-container">
+<div class="result-header-bar">
+<h2 class="result-title">Result</h2>
+</div>
+<!-- Styled Dark Table Box -->
+<div class="hosting-result-table-wrapper">
+<table class="hosting-result-table">
+<tbody id="result-table-body">
+<!-- Dynamically rendered via JS -->
+</tbody>
+</table>
+</div>
+</div>
+</section>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script><script src="/tool/domain-hosting-checker/js/supabase-config.js"></script><script src="/tool/domain-hosting-checker/js/ui.js"></script><script src="/tool/domain-hosting-checker/js/app.js"></script>
+{% endblock %}

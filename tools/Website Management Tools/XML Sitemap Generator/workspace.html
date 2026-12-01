@@ -1,0 +1,159 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;family=Fira+Code:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="/tool/xml-sitemap-generator/style.css" rel="stylesheet"/>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-6">
+<section class="workspace-block">
+<div class="glass-card workspace-card">
+  <!-- WORKSPACE CARD HEADING -->
+  <div class="tool-workspace-header">
+    <div class="tool-workspace-title">
+      <div class="tool-workspace-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      </div>
+      <span>XML Sitemap Generator & Validator</span>
+    </div>
+    <div class="tool-workspace-pill">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Ready</span>
+    </div>
+  </div>
+
+<form id="crawlForm">
+<!-- INPUT PANEL -->
+<div class="input-panel">
+<div class="panel-header">
+<label class="panel-title" for="urlInput">
+<svg class="icon-indigo" fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><circle cx="12" cy="12" r="10"></circle><line x1="2" x2="22" y1="12" y2="12"></line><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path></svg>
+<span>Target Website URL</span>
+</label>
+</div>
+<!-- Main Input Field Bar -->
+<div class="input-field-bar">
+<input id="urlInput" placeholder="e.g., example.com or https://mywebsite.com" required="" type="text"/>
+<button class="options-toggle-btn" id="toggleOptionsBtn" type="button">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14" xmlns="http://www.w3.org/2000/svg"><line x1="4" x2="4" y1="21" y2="14"></line><line x1="4" x2="4" y1="10" y2="3"></line><line x1="12" x2="12" y1="21" y2="12"></line><line x1="12" x2="12" y1="8" y2="3"></line><line x1="20" x2="20" y1="21" y2="16"></line><line x1="20" x2="20" y1="12" y2="3"></line><line x1="1" x2="7" y1="14" y2="14"></line><line x1="9" x2="15" y1="8" y2="8"></line><line x1="17" x2="23" y1="16" y2="16"></line></svg>
+<span id="optionsBtnText">Crawl Options</span>
+</button>
+</div>
+<!-- Expandable Options Grid -->
+<div class="options-drawer hidden" id="optionsAccordion">
+<div class="options-grid-2">
+<div class="select-field">
+<label for="modifiedDateSelect">Modified Date</label>
+<select id="modifiedDateSelect">
+<option selected="" value="none">Do not include</option>
+<option value="server">Use server's response</option>
+<option value="current">Use current date &amp; time</option>
+</select>
+</div>
+<div class="select-field">
+<label for="maxPagesSelect">How many pages do I need to crawl?</label>
+<select id="maxPagesSelect">
+<option value="25">25</option>
+<option selected="" value="50">50</option>
+<option value="100">100</option>
+<option value="250">250</option>
+<option value="500">500</option>
+<option value="1000">1000 (Deep)</option>
+</select>
+</div>
+</div>
+<div class="options-grid-2">
+<div class="select-field">
+<label for="changeFreqSelect">Change Frequency</label>
+<select id="changeFreqSelect">
+<option selected="" value="none">None</option>
+<option value="always">Always</option>
+<option value="hourly">Hourly</option>
+<option value="daily">Daily</option>
+<option value="weekly">Weekly</option>
+<option value="monthly">Monthly</option>
+<option value="yearly">Yearly</option>
+</select>
+</div>
+<div class="select-field">
+<label for="prioritySelect">Default Priority</label>
+<select id="prioritySelect">
+<option selected="" value="none">None</option>
+<option value="auto">Auto-calculate</option>
+<option value="1.0">1.0</option>
+<option value="0.9">0.9</option>
+<option value="0.8">0.8</option>
+<option value="0.7">0.7</option>
+<option value="0.6">0.6</option>
+<option value="0.5">0.5</option>
+<option value="0.4">0.4</option>
+<option value="0.3">0.3</option>
+<option value="0.2">0.2</option>
+<option value="0.1">0.1</option>
+</select>
+</div>
+</div>
+</div>
+</div>
+<!-- ACTION TRIGGER BAR -->
+<div class="action-trigger-bar">
+<button class="btn btn-cta-gradient" id="submitBtn" type="submit">
+<svg fill="currentColor" height="18" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"></polygon></svg>
+<span>Process XML Sitemap</span>
+</button>
+<button class="btn btn-rose-stop hidden" id="stopBtn" type="button">
+<svg class="spin" fill="none" height="18" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="18" xmlns="http://www.w3.org/2000/svg"><line x1="12" x2="12" y1="2" y2="6"></line><line x1="12" x2="12" y1="18" y2="22"></line><line x1="4.93" x2="7.76" y1="4.93" y2="7.76"></line><line x1="16.24" x2="19.07" y1="16.24" y2="19.07"></line><line x1="2" x2="6" y1="12" y2="12"></line><line x1="18" x2="22" y1="12" y2="12"></line><line x1="4.93" x2="7.76" y1="19.07" y2="16.24"></line><line x1="16.24" x2="19.07" y1="7.76" y2="4.93"></line></svg>
+<span>Stop Crawling (<span id="stopCounter">0</span>)</span>
+</button>
+</div>
+</form>
+<!-- Error Alert Banner -->
+<div class="alert-banner-rose hidden" id="errorAlert"></div>
+<!-- OUTPUT PANEL (RESULT CODE VIEWER) -->
+<div class="output-panel hidden" id="xmlViewerSection">
+<div class="output-header-bar">
+<div class="output-title-group">
+<div class="code-badge-icon">
+<svg fill="none" height="16" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="16" xmlns="http://www.w3.org/2000/svg"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline></svg>
+</div>
+<div>
+<div class="file-name-row">
+<span class="code-filename">sitemap.xml</span>
+<span class="status-pill-green" id="xmlValidBadge">0 URLs included</span>
+<span class="status-pill-crawling hidden" id="crawlingBadge">
+<svg class="spin" fill="none" height="12" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="12" xmlns="http://www.w3.org/2000/svg"><line x1="12" x2="12" y1="2" y2="6"></line><line x1="12" x2="12" y1="18" y2="22"></line><line x1="4.93" x2="7.76" y1="4.93" y2="7.76"></line><line x1="16.24" x2="19.07" y1="16.24" y2="19.07"></line><line x1="2" x2="6" y1="12" y2="12"></line><line x1="18" x2="22" y1="12" y2="12"></line><line x1="4.93" x2="7.76" y1="19.07" y2="16.24"></line><line x1="16.24" x2="19.07" y1="7.76" y2="4.93"></line></svg>
+                      Crawling (<span id="liveCount">0</span> URLs)
+                    </span>
+</div>
+<span class="code-url-sub" id="targetUrlSub">https://example.com</span>
+</div>
+</div>
+<!-- Output Action Toolbar (Copy Only) -->
+<div class="output-action-bar">
+<button class="btn btn-violet-gradient" id="copyXmlBtn">
+<svg fill="none" height="14" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2" viewbox="0 0 24 24" width="14" xmlns="http://www.w3.org/2000/svg"><rect height="14" rx="2" ry="2" width="14" x="8" y="8"></rect><path d="M4 16c-1.1 0-2-.9-2-2V4c0-1.1.9-2 2-2h10c1.1 0 2 .9 2 2"></path></svg>
+<span id="copyBtnText">Copy Output</span>
+</button>
+</div>
+</div>
+<!-- Code Viewer Workspace Canvas -->
+<div class="code-editor-canvas">
+<table class="code-table">
+<tbody id="xmlTableBody">
+<!-- Dynamically generated lines -->
+</tbody>
+</table>
+</div>
+<div class="output-footer-info">
+<span id="includedUrlsCount">0 URLs included in sitemap</span>
+<span>Sitemap.org 0.9 XML Protocol Standard</span>
+</div>
+</div>
+</div>
+</section>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/xml-sitemap-generator/app.js"></script>
+{% endblock %}

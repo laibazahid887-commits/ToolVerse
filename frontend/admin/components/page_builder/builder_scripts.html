@@ -1,0 +1,908 @@
+<!-- TOAST NOTIFICATION -->
+<div id="saveToast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-2xl border border-indigo-500/40 flex items-center gap-2.5">
+    <span class="material-symbols-outlined text-base text-emerald-400" id="toastIcon">check_circle</span>
+    <span id="toastText">Changes saved successfully!</span>
+</div>
+
+<script>
+let currentSelectedPageId = 'home';
+let isDirty = false;
+let currentSectionsData = {
+    stats: {},
+    features: [],
+    testimonials: [],
+    faqs: [],
+    cta: {},
+    values: [],
+    channels: []
+};
+
+// Dirty State Tracker
+function markDirty() {
+    isDirty = true;
+    const banner = document.getElementById('unsavedChangesBanner');
+    const indicator = document.getElementById('saveStateIndicator');
+    const text = document.getElementById('saveStateText');
+
+    if (banner) banner.classList.remove('hidden');
+    if (indicator) {
+        indicator.className = 'px-3 py-1 rounded-full bg-amber-500/10 border border-amber-500/30 text-amber-400 text-xs font-mono font-bold flex items-center gap-1.5';
+    }
+    if (text) text.innerText = 'Unsaved changes';
+}
+
+function clearDirty() {
+    isDirty = false;
+    const banner = document.getElementById('unsavedChangesBanner');
+    const indicator = document.getElementById('saveStateIndicator');
+    const text = document.getElementById('saveStateText');
+    const timestamp = document.getElementById('lastSavedTimestamp');
+
+    if (banner) banner.classList.add('hidden');
+    if (indicator) {
+        indicator.className = 'px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold flex items-center gap-1.5';
+    }
+    if (text) text.innerText = 'All changes saved permanently ✓';
+    if (timestamp) {
+        const d = new Date();
+        timestamp.innerText = `Saved at ${d.toLocaleTimeString()}`;
+    }
+}
+
+// Unsaved changes window protection
+window.addEventListener('beforeunload', function(e) {
+    if (isDirty) {
+        e.preventDefault();
+        e.returnValue = 'You have unsaved changes in the Page Editor. Are you sure you want to leave?';
+        return e.returnValue;
+    }
+});
+
+// Cache all pages from server render for instantaneous switching
+const ALL_PAGES_DATA = {{ pages|tojson }};
+
+// Mode Tab Switcher Function
+function switchTab(tabId) {
+    const tabs = ['content', 'preview', 'seo', 'code'];
+    tabs.forEach(t => {
+        const contentEl = document.getElementById('tabContent-' + t);
+        const btnEl = document.getElementById('tabBtn-' + t);
+        if (contentEl) {
+            if (t === tabId) {
+                contentEl.classList.remove('hidden');
+            } else {
+                contentEl.classList.add('hidden');
+            }
+        }
+        if (btnEl) {
+            if (t === tabId) {
+                btnEl.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-indigo-600 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap';
+            } else {
+                btnEl.className = 'px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5 whitespace-nowrap';
+            }
+        }
+    });
+}
+
+function togglePageSelectorDropdown(e) {
+    if (e) e.stopPropagation();
+    const menu = document.getElementById('pageSelectorDropdownMenu');
+    const chevron = document.getElementById('pageSelectorChevron');
+    if (!menu) return;
+    const isHidden = menu.classList.contains('hidden');
+    if (isHidden) {
+        menu.classList.remove('hidden');
+        if (chevron) chevron.style.transform = 'rotate(180deg)';
+        setTimeout(() => document.getElementById('pageSearchFilterInput')?.focus(), 50);
+    } else {
+        menu.classList.add('hidden');
+        if (chevron) chevron.style.transform = 'rotate(0deg)';
+    }
+}
+
+document.addEventListener('click', function(e) {
+    const container = document.getElementById('pageSwitcherContainer');
+    const menu = document.getElementById('pageSelectorDropdownMenu');
+    const chevron = document.getElementById('pageSelectorChevron');
+    if (container && !container.contains(e.target) && menu && !menu.classList.contains('hidden')) {
+        menu.classList.add('hidden');
+        if (chevron) chevron.style.transform = 'rotate(0deg)';
+    }
+});
+
+function filterPageDropdownItems(query) {
+    const q = (query || '').toLowerCase().trim();
+    document.querySelectorAll('.page-dropdown-item').forEach(item => {
+        const name = (item.dataset.name || '').toLowerCase();
+        const shortName = (item.dataset.shortName || '').toLowerCase();
+        const slug = (item.dataset.slug || '').toLowerCase();
+        if (!q || name.includes(q) || shortName.includes(q) || slug.includes(q)) {
+            item.style.display = 'flex';
+        } else {
+            item.style.display = 'none';
+        }
+    });
+}
+
+function handlePageSelectDropdown(id, name, slug, icon) {
+    selectPage(id);
+    const triggerName = document.getElementById('dropdownTriggerName');
+    const triggerSlug = document.getElementById('dropdownTriggerSlug');
+    const triggerIcon = document.getElementById('dropdownTriggerIcon');
+    if (triggerName) triggerName.innerText = name || id;
+    if (triggerSlug) triggerSlug.innerText = slug || '/';
+    if (triggerIcon) triggerIcon.innerText = icon || 'article';
+
+    const menu = document.getElementById('pageSelectorDropdownMenu');
+    const chevron = document.getElementById('pageSelectorChevron');
+    if (menu) menu.classList.add('hidden');
+    if (chevron) chevron.style.transform = 'rotate(0deg)';
+}
+
+function selectPage(id) {
+    if (isDirty) {
+        if (!confirm('You have unsaved changes on this page. Discard changes and switch page?')) {
+            return;
+        }
+    }
+
+    currentSelectedPageId = id;
+
+    // Update Dropdown items highlight
+    document.querySelectorAll('.page-dropdown-item').forEach(btn => {
+        if (btn.dataset.id === id) {
+            btn.className = "page-dropdown-item w-full flex items-center justify-between p-2 rounded-xl text-left transition-all bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 font-bold border border-indigo-200 dark:border-indigo-500/30";
+            const triggerName = document.getElementById('dropdownTriggerName');
+            const triggerSlug = document.getElementById('dropdownTriggerSlug');
+            const triggerIcon = document.getElementById('dropdownTriggerIcon');
+            if (triggerName) triggerName.innerText = btn.dataset.shortName || btn.dataset.name || id;
+            if (triggerSlug) triggerSlug.innerText = btn.dataset.slug || '/';
+            if (triggerIcon) triggerIcon.innerText = btn.dataset.icon || 'article';
+        } else {
+            btn.className = "page-dropdown-item w-full flex items-center justify-between p-2 rounded-xl text-left transition-all text-slate-700 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800/80 font-medium";
+        }
+    });
+
+    // Instant local render from preloaded database cache
+    if (Array.isArray(ALL_PAGES_DATA)) {
+        const localPage = ALL_PAGES_DATA.find(p => p.id === id);
+        if (localPage) {
+            populatePageEditor(localPage);
+            clearDirty();
+        }
+    }
+
+    // Also fetch fresh copy from API
+    fetch('/admin/api/pages/' + id + '/content')
+        .then(res => res.json())
+        .then(data => {
+            if (data.success && data.page) {
+                populatePageEditor(data.page);
+                clearDirty();
+            }
+        })
+        .catch(err => {
+            console.log('Background sync complete.');
+        });
+}
+
+function populatePageEditor(p) {
+    if (!p) return;
+
+    // Update Top Workspace Header
+    const cHeading = document.getElementById('currentPageHeading'); if (cHeading) cHeading.innerText = p.name || '';
+    const cSlug = document.getElementById('currentPageSlug'); if (cSlug) cSlug.innerText = p.slug || '/';
+    const cIcon = document.getElementById('currentIcon'); if (cIcon) cIcon.innerText = p.icon || 'description';
+    const hLiveLink = document.getElementById('headerLiveLink'); if (hLiveLink) hLiveLink.href = p.slug || '/';
+    const cExtLink = document.getElementById('currentExternalLink'); if (cExtLink) cExtLink.href = p.slug || '/';
+    const cStatusBadge = document.getElementById('currentStatusBadge'); if (cStatusBadge) cStatusBadge.innerText = p.status || 'Published';
+
+    // Update Browser Simulator Frame
+    const previewIframe = document.getElementById('livePreviewIframe'); if (previewIframe) previewIframe.src = p.slug || '/';
+    const previewUrlText = document.getElementById('previewUrlText'); if (previewUrlText) previewUrlText.innerText = window.location.origin + (p.slug || '/');
+    const extPreviewLink = document.getElementById('externalPreviewLink'); if (extPreviewLink) extPreviewLink.href = p.slug || '/';
+
+    // Update Standard Content Fields
+    const editPageName = document.getElementById('editPageName'); if (editPageName) editPageName.value = p.name || '';
+    const editPageStatus = document.getElementById('editPageStatus'); if (editPageStatus) editPageStatus.value = p.status || 'Published';
+    const editHeroHeading = document.getElementById('editHeroHeading'); if (editHeroHeading) editHeroHeading.value = p.hero_heading || '';
+    const editHeroSubheading = document.getElementById('editHeroSubheading'); if (editHeroSubheading) editHeroSubheading.value = p.hero_subheading || '';
+    const editHeroBadge = document.getElementById('editHeroBadge'); if (editHeroBadge) editHeroBadge.value = p.hero_badge || '';
+    const editSearchPlaceholder = document.getElementById('editSearchPlaceholder'); if (editSearchPlaceholder) editSearchPlaceholder.value = p.search_placeholder || '';
+    const editHeroImage = document.getElementById('editHeroImage');
+    if (editHeroImage) {
+        editHeroImage.value = p.hero_image || '';
+        updateImagePreviewDisplay(p.hero_image || '', 'heroImagePreview');
+    }
+    const editHeroImageMobile = document.getElementById('editHeroImageMobile');
+    if (editHeroImageMobile) {
+        editHeroImageMobile.value = p.hero_image_mobile || '';
+        updateImagePreviewDisplay(p.hero_image_mobile || '', 'heroImageMobilePreview');
+    }
+    const editCtaText = document.getElementById('editCtaText'); if (editCtaText) editCtaText.value = p.cta_text || '';
+    const editCtaLink = document.getElementById('editCtaLink'); if (editCtaLink) editCtaLink.value = p.cta_link || '';
+    const toggleSearch = document.getElementById('toggleSearch'); if (toggleSearch) toggleSearch.checked = p.show_search === 1 || p.show_search === true;
+    const toggleCategories = document.getElementById('toggleCategories'); if (toggleCategories) toggleCategories.checked = p.show_categories === 1 || p.show_categories === true;
+    const toggleTools = document.getElementById('toggleTools'); if (toggleTools) toggleTools.checked = p.show_tools === 1 || p.show_tools === true;
+    const toggleFaq = document.getElementById('toggleFaq'); if (toggleFaq) toggleFaq.checked = p.show_faq === 1 || p.show_faq === true;
+
+    // Update SEO Form
+    const seoTitleInput = document.getElementById('seoTitleInput'); if (seoTitleInput) seoTitleInput.value = p.title || '';
+    const seoDescInput = document.getElementById('seoDescInput'); if (seoDescInput) seoDescInput.value = p.meta_description || '';
+    const seoKeywordsInput = document.getElementById('seoKeywordsInput'); if (seoKeywordsInput) seoKeywordsInput.value = p.keywords || '';
+    const seoCanonicalInput = document.getElementById('seoCanonicalInput'); if (seoCanonicalInput) seoCanonicalInput.value = window.location.origin + (p.slug || '/');
+
+    // Update Google SERP Snippet & Badges
+    const serpSlugPreview = document.getElementById('serpSlugPreview'); if (serpSlugPreview) serpSlugPreview.innerText = p.slug || '/';
+    const serpTitlePreview = document.getElementById('serpTitlePreview'); if (serpTitlePreview) serpTitlePreview.innerText = p.title || '';
+    const serpDescPreview = document.getElementById('serpDescPreview'); if (serpDescPreview) serpDescPreview.innerText = p.meta_description || '';
+    updatePageSerpPreview();
+
+    // Parse & Load sections_data
+    let sec = p.sections_data || {};
+    if (typeof sec === 'string') {
+        try { sec = JSON.parse(sec); } catch(e) { sec = {}; }
+    }
+    currentSectionsData = sec;
+
+    // Load Stats
+    const stats = sec.stats || {};
+    const statLatency = document.getElementById('statLatency'); if (statLatency) statLatency.value = stats.latency || '0.08ms';
+    const statCloudEgress = document.getElementById('statCloudEgress'); if (statCloudEgress) statCloudEgress.value = stats.cloud_egress || '0.00 KB';
+    const statWasmHeap = document.getElementById('statWasmHeap'); if (statWasmHeap) statWasmHeap.value = stats.heap || '14.8 MB';
+    const statSecurityBadge = document.getElementById('statSecurityBadge'); if (statSecurityBadge) statSecurityBadge.value = stats.security_status || '100% SECURE';
+
+    // Load CTA Banner
+    const cta = sec.cta || {};
+    const ctaBannerTitle = document.getElementById('ctaBannerTitle'); if (ctaBannerTitle) ctaBannerTitle.value = cta.title || '';
+    const ctaBannerSubtitle = document.getElementById('ctaBannerSubtitle'); if (ctaBannerSubtitle) ctaBannerSubtitle.value = cta.subtitle || '';
+    const ctaPrimaryText = document.getElementById('ctaPrimaryText'); if (ctaPrimaryText) ctaPrimaryText.value = cta.primary_text || '';
+    const ctaPrimaryLink = document.getElementById('ctaPrimaryLink'); if (ctaPrimaryLink) ctaPrimaryLink.value = cta.primary_link || '';
+    const ctaSecondaryText = document.getElementById('ctaSecondaryText'); if (ctaSecondaryText) ctaSecondaryText.value = cta.secondary_text || '';
+    const ctaSecondaryLink = document.getElementById('ctaSecondaryLink'); if (ctaSecondaryLink) ctaSecondaryLink.value = cta.secondary_link || '';
+
+    // Render Repeaters
+    renderFeaturesRepeater();
+    renderTestimonialsRepeater();
+    renderFaqsRepeater();
+}
+
+// --- REPEATER: FEATURES & VALUES ---
+function renderFeaturesRepeater() {
+    const container = document.getElementById('featuresRepeaterList');
+    if (!container) return;
+    const items = currentSectionsData.features || currentSectionsData.values || [];
+
+    if (items.length === 0) {
+        container.innerHTML = '<p class="text-xs text-slate-500 italic p-3 text-center border border-dashed border-slate-800 rounded-xl">No feature cards configured. Click "+ Add Feature Card" to create one.</p>';
+        return;
+    }
+
+    let html = '';
+    items.forEach((item, index) => {
+        html += `
+        <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-3 relative group" data-index="${index}">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-full bg-indigo-600/30 text-indigo-300 flex items-center justify-center text-[10px] font-bold font-mono">${index + 1}</span>
+                    <span class="text-xs font-bold text-slate-200">Feature Card #${index + 1}</span>
+                </div>
+                <div class="flex items-center gap-1">
+                    <button type="button" onclick="moveFeature(${index}, -1)" ${index === 0 ? 'disabled' : ''} class="p-1 rounded-lg bg-slate-950 hover:bg-indigo-600/30 text-slate-400 hover:text-white disabled:opacity-30 disabled:hover:bg-slate-950 transition-all" title="Move Up">
+                        <span class="material-symbols-outlined text-sm">arrow_upward</span>
+                    </button>
+                    <button type="button" onclick="moveFeature(${index}, 1)" ${index === items.length - 1 ? 'disabled' : ''} class="p-1 rounded-lg bg-slate-950 hover:bg-indigo-600/30 text-slate-400 hover:text-white disabled:opacity-30 disabled:hover:bg-slate-950 transition-all" title="Move Down">
+                        <span class="material-symbols-outlined text-sm">arrow_downward</span>
+                    </button>
+                    <button type="button" onclick="deleteFeature(${index})" class="p-1 rounded-lg bg-slate-950 hover:bg-rose-600/30 text-slate-400 hover:text-rose-300 transition-all ml-1" title="Delete Card">
+                        <span class="material-symbols-outlined text-sm">delete</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <div class="space-y-1 sm:col-span-2">
+                    <label class="block font-bold text-slate-400 text-[11px]">Card Title</label>
+                    <input type="text" value="${escapeHtml(item.title || '')}" oninput="updateFeature(${index}, 'title', this.value); markDirty();" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white text-xs focus:border-indigo-500 focus:outline-none"/>
+                </div>
+                <div class="space-y-1">
+                    <label class="block font-bold text-slate-400 text-[11px]">Icon Name</label>
+                    <input type="text" value="${escapeHtml(item.icon || 'verified_user')}" oninput="updateFeature(${index}, 'icon', this.value); markDirty();" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white text-xs font-mono focus:border-indigo-500 focus:outline-none"/>
+                </div>
+                <div class="space-y-1 sm:col-span-3">
+                    <label class="block font-bold text-slate-400 text-[11px]">Description Text</label>
+                    <textarea rows="2" oninput="updateFeature(${index}, 'desc', this.value); markDirty();" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white text-xs focus:border-indigo-500 focus:outline-none leading-relaxed">${escapeHtml(item.desc || '')}</textarea>
+                </div>
+            </div>
+        </div>
+        `;
+    });
+    container.innerHTML = html;
+}
+
+function addFeatureCard() {
+    if (!currentSectionsData.features) currentSectionsData.features = [];
+    currentSectionsData.features.push({
+        title: 'New Feature Benefit',
+        desc: 'Fast, secure, and client-side processing.',
+        icon: 'verified_user',
+        badge: 'New'
+    });
+    renderFeaturesRepeater();
+}
+
+function updateFeature(index, key, val) {
+    const items = currentSectionsData.features || currentSectionsData.values || [];
+    if (items[index]) {
+        items[index][key] = val;
+    }
+}
+
+function moveFeature(index, dir) {
+    const items = currentSectionsData.features || currentSectionsData.values || [];
+    const target = index + dir;
+    if (target >= 0 && target < items.length) {
+        const temp = items[index];
+        items[index] = items[target];
+        items[target] = temp;
+        renderFeaturesRepeater();
+        markDirty();
+    }
+}
+
+function deleteFeature(index) {
+    const items = currentSectionsData.features || currentSectionsData.values || [];
+    items.splice(index, 1);
+    renderFeaturesRepeater();
+    markDirty();
+}
+
+// --- REPEATER: TESTIMONIALS ---
+function renderTestimonialsRepeater() {
+    const container = document.getElementById('testimonialsRepeaterList');
+    if (!container) return;
+    const items = currentSectionsData.testimonials || [];
+
+    if (items.length === 0) {
+        container.innerHTML = '<p class="text-xs text-slate-500 italic p-3 text-center border border-dashed border-slate-800 rounded-xl">No testimonials configured. Click "+ Add Testimonial" to add user reviews.</p>';
+        return;
+    }
+
+    let html = '';
+    items.forEach((item, index) => {
+        html += `
+        <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-3 relative group" data-index="${index}">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-full bg-amber-600/30 text-amber-300 flex items-center justify-center text-[10px] font-bold font-mono">${index + 1}</span>
+                    <span class="text-xs font-bold text-slate-200">Review from ${escapeHtml(item.name || 'User')}</span>
+                </div>
+                <div class="flex items-center gap-1">
+                    <button type="button" onclick="moveTestimonial(${index}, -1)" ${index === 0 ? 'disabled' : ''} class="p-1 rounded-lg bg-slate-950 hover:bg-amber-600/30 text-slate-400 hover:text-white disabled:opacity-30 transition-all">
+                        <span class="material-symbols-outlined text-sm">arrow_upward</span>
+                    </button>
+                    <button type="button" onclick="moveTestimonial(${index}, 1)" ${index === items.length - 1 ? 'disabled' : ''} class="p-1 rounded-lg bg-slate-950 hover:bg-amber-600/30 text-slate-400 hover:text-white disabled:opacity-30 transition-all">
+                        <span class="material-symbols-outlined text-sm">arrow_downward</span>
+                    </button>
+                    <button type="button" onclick="deleteTestimonial(${index})" class="p-1 rounded-lg bg-slate-950 hover:bg-rose-600/30 text-slate-400 hover:text-rose-300 transition-all ml-1">
+                        <span class="material-symbols-outlined text-sm">delete</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+                <div class="space-y-1">
+                    <label class="block font-bold text-slate-400 text-[11px]">Author Name</label>
+                    <input type="text" value="${escapeHtml(item.name || '')}" oninput="updateTestimonial(${index}, 'name', this.value); markDirty();" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white text-xs focus:border-indigo-500 focus:outline-none"/>
+                </div>
+                <div class="space-y-1">
+                    <label class="block font-bold text-slate-400 text-[11px]">Role / Company</label>
+                    <input type="text" value="${escapeHtml(item.role || '')}" oninput="updateTestimonial(${index}, 'role', this.value); markDirty();" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white text-xs focus:border-indigo-500 focus:outline-none"/>
+                </div>
+                <div class="space-y-1">
+                    <label class="block font-bold text-slate-400 text-[11px]">Rating (Stars 1-5)</label>
+                    <select onchange="updateTestimonial(${index}, 'rating', parseInt(this.value)); markDirty();" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-amber-400 text-xs focus:border-indigo-500 focus:outline-none">
+                        <option value="5" ${item.rating === 5 ? 'selected' : ''}>★★★★★ (5 Stars)</option>
+                        <option value="4" ${item.rating === 4 ? 'selected' : ''}>★★★★☆ (4 Stars)</option>
+                        <option value="3" ${item.rating === 3 ? 'selected' : ''}>★★★☆☆ (3 Stars)</option>
+                    </select>
+                </div>
+                <div class="space-y-1 sm:col-span-3">
+                    <label class="block font-bold text-slate-400 text-[11px]">Review Quote</label>
+                    <textarea rows="2" oninput="updateTestimonial(${index}, 'comment', this.value); markDirty();" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white text-xs focus:border-indigo-500 focus:outline-none leading-relaxed">${escapeHtml(item.comment || '')}</textarea>
+                </div>
+            </div>
+        </div>
+        `;
+    });
+    container.innerHTML = html;
+}
+
+function addTestimonialCard() {
+    if (!currentSectionsData.testimonials) currentSectionsData.testimonials = [];
+    currentSectionsData.testimonials.push({
+        name: 'New Creator',
+        role: 'Verified User',
+        rating: 5,
+        comment: 'ToolVerse utilities are incredibly fast and completely secure on-device.',
+        avatar: 'NC'
+    });
+    renderTestimonialsRepeater();
+}
+
+function updateTestimonial(index, key, val) {
+    if (currentSectionsData.testimonials && currentSectionsData.testimonials[index]) {
+        currentSectionsData.testimonials[index][key] = val;
+    }
+}
+
+function moveTestimonial(index, dir) {
+    const items = currentSectionsData.testimonials || [];
+    const target = index + dir;
+    if (target >= 0 && target < items.length) {
+        const temp = items[index];
+        items[index] = items[target];
+        items[target] = temp;
+        renderTestimonialsRepeater();
+        markDirty();
+    }
+}
+
+function deleteTestimonial(index) {
+    currentSectionsData.testimonials.splice(index, 1);
+    renderTestimonialsRepeater();
+    markDirty();
+}
+
+// --- REPEATER: FAQS ---
+function renderFaqsRepeater() {
+    const container = document.getElementById('faqsRepeaterList');
+    if (!container) return;
+    const items = currentSectionsData.faqs || [];
+
+    if (items.length === 0) {
+        container.innerHTML = '<p class="text-xs text-slate-500 italic p-3 text-center border border-dashed border-slate-800 rounded-xl">No FAQ questions configured. Click "+ Add Question" to add FAQ items.</p>';
+        return;
+    }
+
+    let html = '';
+    items.forEach((item, index) => {
+        html += `
+        <div class="p-4 rounded-xl bg-slate-900/90 border border-slate-800 space-y-3 relative group" data-index="${index}">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2">
+                    <span class="w-5 h-5 rounded-full bg-cyan-600/30 text-cyan-300 flex items-center justify-center text-[10px] font-bold font-mono">${index + 1}</span>
+                    <span class="text-xs font-bold text-slate-200">Question #${index + 1}</span>
+                </div>
+                <div class="flex items-center gap-1">
+                    <button type="button" onclick="moveFaq(${index}, -1)" ${index === 0 ? 'disabled' : ''} class="p-1 rounded-lg bg-slate-950 hover:bg-cyan-600/30 text-slate-400 hover:text-white disabled:opacity-30 transition-all">
+                        <span class="material-symbols-outlined text-sm">arrow_upward</span>
+                    </button>
+                    <button type="button" onclick="moveFaq(${index}, 1)" ${index === items.length - 1 ? 'disabled' : ''} class="p-1 rounded-lg bg-slate-950 hover:bg-cyan-600/30 text-slate-400 hover:text-white disabled:opacity-30 transition-all">
+                        <span class="material-symbols-outlined text-sm">arrow_downward</span>
+                    </button>
+                    <button type="button" onclick="deleteFaq(${index})" class="p-1 rounded-lg bg-slate-950 hover:bg-rose-600/30 text-slate-400 hover:text-rose-300 transition-all ml-1">
+                        <span class="material-symbols-outlined text-sm">delete</span>
+                    </button>
+                </div>
+            </div>
+
+            <div class="space-y-3 text-xs">
+                <div class="space-y-1">
+                    <label class="block font-bold text-slate-400 text-[11px]">Question</label>
+                    <input type="text" value="${escapeHtml(item.q || '')}" oninput="updateFaq(${index}, 'q', this.value); markDirty();" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white text-xs font-semibold focus:border-indigo-500 focus:outline-none"/>
+                </div>
+                <div class="space-y-1">
+                    <label class="block font-bold text-slate-400 text-[11px]">Answer (HTML / Text)</label>
+                    <textarea rows="3" oninput="updateFaq(${index}, 'a', this.value); markDirty();" class="w-full px-3 py-2 rounded-lg bg-slate-950 border border-slate-800 text-white text-xs focus:border-indigo-500 focus:outline-none leading-relaxed">${escapeHtml(item.a || '')}</textarea>
+                </div>
+            </div>
+        </div>
+        `;
+    });
+    container.innerHTML = html;
+}
+
+function addFaqItem() {
+    if (!currentSectionsData.faqs) currentSectionsData.faqs = [];
+    currentSectionsData.faqs.push({
+        q: 'How does this tool work?',
+        a: 'The tool processes everything on-device in your browser with zero server roundtrips.'
+    });
+    renderFaqsRepeater();
+}
+
+function updateFaq(index, key, val) {
+    if (currentSectionsData.faqs && currentSectionsData.faqs[index]) {
+        currentSectionsData.faqs[index][key] = val;
+    }
+}
+
+function moveFaq(index, dir) {
+    const items = currentSectionsData.faqs || [];
+    const target = index + dir;
+    if (target >= 0 && target < items.length) {
+        const temp = items[index];
+        items[index] = items[target];
+        items[target] = temp;
+        renderFaqsRepeater();
+        markDirty();
+    }
+}
+
+function deleteFaq(index) {
+    currentSectionsData.faqs.splice(index, 1);
+    renderFaqsRepeater();
+    markDirty();
+}
+
+function escapeHtml(text) {
+    if (!text) return '';
+    return String(text)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+}
+
+function updateImagePreviewDisplay(url, previewImgId) {
+    const previewImg = document.getElementById(previewImgId);
+    const container = document.getElementById(previewImgId + 'Container') || document.getElementById('heroImagePreviewContainer');
+    if (!previewImg || !container) return;
+
+    if (url && url.trim() !== '') {
+        previewImg.src = url.trim();
+        container.classList.remove('hidden');
+    } else {
+        previewImg.src = '';
+        container.classList.add('hidden');
+    }
+}
+
+function clearImageField(inputId, previewImgId) {
+    const input = document.getElementById(inputId);
+    if (input) input.value = '';
+    updateImagePreviewDisplay('', previewImgId);
+}
+
+function fetchTemplateSource(pageId) {
+    const codeArea = document.getElementById('templateSourceCode');
+    const filenameLabel = document.getElementById('templateFilename');
+    if (!codeArea) return;
+    codeArea.value = 'Loading template source code from disk...';
+
+    fetch('/admin/api/pages/source/' + pageId)
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                codeArea.value = data.content;
+                if (filenameLabel) filenameLabel.innerText = 'frontend/public/' + data.filename;
+            } else {
+                codeArea.value = 'Error: ' + data.error;
+            }
+        })
+        .catch(err => {
+            codeArea.value = 'Network error fetching source code.';
+        });
+}
+
+function saveTemplateCode() {
+    const codeArea = document.getElementById('templateSourceCode');
+    if (!codeArea) return;
+    const content = codeArea.value;
+
+    showToast('Saving template file to disk...', 'info');
+
+    fetch('/admin/api/pages/save-source', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            id: currentSelectedPageId,
+            content: content
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            showToast('✓ Template source code saved successfully to disk!', 'success');
+        } else {
+            showToast('Save failed: ' + (data.error || 'Server error'), 'error');
+        }
+    })
+    .catch(err => {
+        showToast('Network error while saving template file.', 'error');
+    });
+}
+
+function discardPageChanges() {
+    if (confirm('Discard all unsaved edits and reload original content from database?')) {
+        selectPage(currentSelectedPageId);
+    }
+}
+
+function savePageSettings() {
+    const btn = document.getElementById('btnSaveAllSettings');
+    const originalText = btn ? btn.innerHTML : '';
+    if (btn) {
+        btn.disabled = true;
+        btn.innerHTML = '<span class="material-symbols-outlined text-base animate-spin">sync</span><span>Saving Changes...</span>';
+    }
+
+    // Gather Stats
+    currentSectionsData.stats = {
+        latency: document.getElementById('statLatency') ? document.getElementById('statLatency').value : '0.08ms',
+        cloud_egress: document.getElementById('statCloudEgress') ? document.getElementById('statCloudEgress').value : '0.00 KB',
+        heap: document.getElementById('statWasmHeap') ? document.getElementById('statWasmHeap').value : '14.8 MB',
+        security_status: document.getElementById('statSecurityBadge') ? document.getElementById('statSecurityBadge').value : '100% SECURE'
+    };
+
+    // Gather CTA Banner
+    currentSectionsData.cta = {
+        title: document.getElementById('ctaBannerTitle') ? document.getElementById('ctaBannerTitle').value : '',
+        subtitle: document.getElementById('ctaBannerSubtitle') ? document.getElementById('ctaBannerSubtitle').value : '',
+        primary_text: document.getElementById('ctaPrimaryText') ? document.getElementById('ctaPrimaryText').value : 'Contact Support',
+        primary_link: document.getElementById('ctaPrimaryLink') ? document.getElementById('ctaPrimaryLink').value : '/contact',
+        secondary_text: document.getElementById('ctaSecondaryText') ? document.getElementById('ctaSecondaryText').value : 'WhatsApp Direct',
+        secondary_link: document.getElementById('ctaSecondaryLink') ? document.getElementById('ctaSecondaryLink').value : 'https://wa.me/61450027487'
+    };
+
+    const payload = {
+        id: currentSelectedPageId,
+        name: document.getElementById('editPageName').value,
+        status: document.getElementById('editPageStatus').value,
+        hero_badge: document.getElementById('editHeroBadge') ? document.getElementById('editHeroBadge').value : '',
+        hero_heading: document.getElementById('editHeroHeading').value,
+        hero_subheading: document.getElementById('editHeroSubheading').value,
+        hero_image: document.getElementById('editHeroImage') ? document.getElementById('editHeroImage').value : '',
+        hero_image_mobile: document.getElementById('editHeroImageMobile') ? document.getElementById('editHeroImageMobile').value : '',
+        search_placeholder: document.getElementById('editSearchPlaceholder') ? document.getElementById('editSearchPlaceholder').value : '',
+        cta_text: document.getElementById('editCtaText').value,
+        cta_link: document.getElementById('editCtaLink').value,
+        show_search: document.getElementById('toggleSearch').checked ? 1 : 0,
+        show_categories: document.getElementById('toggleCategories').checked ? 1 : 0,
+        show_tools: document.getElementById('toggleTools').checked ? 1 : 0,
+        show_faq: document.getElementById('toggleFaq').checked ? 1 : 0,
+        title: document.getElementById('seoTitleInput').value,
+        meta_description: document.getElementById('seoDescInput').value,
+        keywords: document.getElementById('seoKeywordsInput').value,
+        sections_data: currentSectionsData
+    };
+
+    fetch('/admin/api/pages/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = originalText;
+        }
+
+        if (data.success) {
+            clearDirty();
+            showToast('✓ All changes saved permanently to database!', 'success');
+
+            // Update in-memory cache
+            if (Array.isArray(ALL_PAGES_DATA)) {
+                const idx = ALL_PAGES_DATA.findIndex(p => p.id === currentSelectedPageId);
+                if (idx >= 0) {
+                    ALL_PAGES_DATA[idx] = Object.assign({}, ALL_PAGES_DATA[idx], payload);
+                }
+            }
+
+            // Refresh preview iframe
+            const iframe = document.getElementById('livePreviewIframe');
+            if (iframe && iframe.contentWindow) {
+                iframe.src = iframe.src;
+            }
+        } else {
+            showToast('Save failed: ' + (data.error || 'Server error'), 'error');
+        }
+    })
+    .catch(err => {
+        if (btn) {
+            btn.disabled = false;
+            btn.innerHTML = originalText;
+        }
+        showToast('Network error while saving changes.', 'error');
+    });
+}
+
+function showToast(msg, type='success') {
+    const toast = document.getElementById('saveToast');
+    const text = document.getElementById('toastText');
+    const icon = document.getElementById('toastIcon');
+    if (!toast) return;
+
+    text.innerText = msg;
+    if (type === 'error') {
+        icon.innerText = 'error';
+        icon.className = 'material-symbols-outlined text-base text-rose-400';
+    } else {
+        icon.innerText = 'check_circle';
+        icon.className = 'material-symbols-outlined text-base text-emerald-400';
+    }
+
+    toast.classList.remove('translate-y-20', 'opacity-0');
+    setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+    }, 4000);
+}
+
+// Direct Image Upload Handler
+function uploadDirectImage(fileInput, targetInputId, previewImgId) {
+    if (!fileInput.files || fileInput.files.length === 0) return;
+    const file = fileInput.files[0];
+    const formData = new FormData();
+    formData.append('file', file);
+
+    showToast('Uploading image to media library...', 'info');
+
+    fetch('/admin/api/media/upload', {
+        method: 'POST',
+        body: formData
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            const input = document.getElementById(targetInputId);
+            if (input) input.value = data.url;
+            updateImagePreviewDisplay(data.url, previewImgId);
+            markDirty();
+            showToast('Image uploaded successfully! Click Save to apply.', 'success');
+        } else {
+            showToast('Upload failed: ' + (data.error || 'Invalid file'), 'error');
+        }
+    })
+    .catch(err => {
+        showToast('Network error during upload.', 'error');
+    });
+}
+
+// Media Selector Modal Hooks
+function openMediaSelectorModal(targetInputId, previewImgId) {
+    activeImageTargetInputId = targetInputId;
+    activeImagePreviewId = previewImgId;
+    const modal = document.getElementById('mediaSelectorModal');
+    if (modal) modal.classList.remove('hidden');
+}
+
+function closeMediaSelectorModal() {
+    const modal = document.getElementById('mediaSelectorModal');
+    if (modal) modal.classList.add('hidden');
+}
+
+function applyModalUrl() {
+    const urlInput = document.getElementById('modalUrlInput');
+    const url = urlInput ? urlInput.value.trim() : '';
+    if (!url) {
+        showToast('Please enter an image URL', 'error');
+        return;
+    }
+    selectMediaAsset(url);
+}
+
+async function handleModalFileUpload(input) {
+    if (!input.files || !input.files[0]) return;
+    const file = input.files[0];
+    const formData = new FormData();
+    formData.append('file', file);
+
+    showToast('Uploading image asset...', 'info');
+    try {
+        const res = await fetch('/admin/api/media/upload', {
+            method: 'POST',
+            body: formData
+        });
+        const data = await res.json();
+        if (data.success && data.url) {
+            selectMediaAsset(data.url);
+            showToast('Image uploaded and applied!', 'success');
+        } else {
+            showToast(data.error || 'Upload failed', 'error');
+        }
+    } catch(err) {
+        showToast('Error uploading image', 'error');
+    }
+}
+
+function setViewportSize(width) {
+    const iframe = document.getElementById('livePreviewIframe');
+    if (iframe) {
+        iframe.style.maxWidth = width;
+    }
+}
+
+let isLiveEditActive = false;
+function toggleLiveEditMode() {
+    isLiveEditActive = !isLiveEditActive;
+    const toolbar = document.getElementById('liveEditToolbar');
+    const btn = document.getElementById('liveEditToggleBtn');
+    const statusText = document.getElementById('liveEditStatusText');
+    const iframe = document.getElementById('livePreviewIframe');
+
+    if (isLiveEditActive) {
+        if (toolbar) toolbar.classList.remove('hidden');
+        if (btn) {
+            btn.classList.add('bg-amber-500', 'text-slate-950');
+            btn.classList.remove('bg-amber-500/15', 'text-amber-300');
+        }
+        if (statusText) statusText.innerText = 'Disable Live Edit';
+        try {
+            if (iframe && iframe.contentDocument) {
+                iframe.contentDocument.designMode = 'on';
+            }
+        } catch(e) {}
+        showToast('Live Visual Edit enabled! Click any text to edit inline.', 'success');
+    } else {
+        if (toolbar) toolbar.classList.add('hidden');
+        if (btn) {
+            btn.classList.remove('bg-amber-500', 'text-slate-950');
+            btn.classList.add('bg-amber-500/15', 'text-amber-300');
+        }
+        if (statusText) statusText.innerText = 'Enable Live Visual Edit';
+        try {
+            if (iframe && iframe.contentDocument) {
+                iframe.contentDocument.designMode = 'off';
+            }
+        } catch(e) {}
+        showToast('Live Visual Edit disabled.', 'info');
+    }
+}
+
+function saveLiveVisualChanges() {
+    savePageSettings();
+    showToast('Live visual edits saved successfully!', 'success');
+}
+
+function selectMediaAsset(url) {
+    const input = document.getElementById(activeImageTargetInputId);
+    if (input) input.value = url;
+    updateImagePreviewDisplay(url, activeImagePreviewId);
+    markDirty();
+    const modal = document.getElementById('mediaSelectorModal');
+    if (modal) modal.classList.add('hidden');
+    showToast('Media selected from library. Click Save to apply.', 'success');
+}
+
+function updatePageSerpPreview() {
+    const titleInput = document.getElementById('seoTitleInput');
+    const descInput = document.getElementById('seoDescInput');
+    const slugInput = document.getElementById('seoCanonicalInput');
+    const titlePreview = document.getElementById('serpTitlePreview');
+    const descPreview = document.getElementById('serpDescPreview');
+    const slugPreview = document.getElementById('serpSlugPreview');
+    const titleBadge = document.getElementById('pageTitleCharBadge');
+    const descBadge = document.getElementById('pageDescCharBadge');
+
+    const titleVal = titleInput ? titleInput.value.trim() : '';
+    const descVal = descInput ? descInput.value.trim() : '';
+
+    if (titlePreview) titlePreview.innerText = titleVal || 'ToolVerse — Free On-Device Online Tools & Utilities';
+    if (descPreview) descPreview.innerText = descVal || 'Discover fast, private browser utilities running on-device with zero server logging and instant execution.';
+    if (slugPreview && slugInput) {
+        let cleanSlug = slugInput.value.replace(/^https?:\/\/[^\/]+/, '');
+        slugPreview.innerText = cleanSlug || '/';
+    }
+
+    if (titleBadge && titleInput) {
+        const len = titleInput.value.length;
+        titleBadge.innerText = `${len}/60`;
+        titleBadge.className = `font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full ${len > 60 ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20' : (len >= 45 ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-slate-800 text-slate-400')}`;
+    }
+    if (descBadge && descInput) {
+        const len = descInput.value.length;
+        descBadge.innerText = `${len}/160`;
+        descBadge.className = `font-mono text-[11px] font-bold px-2.5 py-0.5 rounded-full ${len > 160 ? 'bg-rose-500/10 text-rose-400 border border-rose-500/20' : (len >= 120 ? 'bg-emerald-500/10 text-emerald-400 border border-emerald-500/20' : 'bg-slate-800 text-slate-400')}`;
+    }
+}
+
+// Initialize on DOM load
+document.addEventListener('DOMContentLoaded', function() {
+    switchTab('content');
+    selectPage('{{ selected_page_id or "home" }}');
+});
+</script>

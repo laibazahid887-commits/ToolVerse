@@ -1,0 +1,167 @@
+<!-- SECTION 2: DEPLOYMENT SETTINGS -->
+<div class="glass-card rounded-2xl sm:rounded-3xl p-6 border border-slate-800/90 space-y-4">
+    
+    <h3 class="font-outfit text-base font-bold text-white tracking-tight pb-1 border-b border-slate-800/80">
+        Deployment Settings
+    </h3>
+
+    <!-- STATUS -->
+    <div class="space-y-1.5">
+        <label class="text-[11px] font-mono font-bold text-slate-300">STATUS</label>
+        <select id="deploymentStatusSelect" class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500 font-mono font-bold cursor-pointer">
+            <option value="Published" {% if not post or (post.status|lower == 'published') %}selected{% endif %}>PUBLISHED</option>
+            <option value="Draft" {% if post and (post.status|lower == 'draft') %}selected{% endif %}>DRAFT</option>
+        </select>
+    </div>
+
+    <!-- URL SLUG -->
+    <div class="space-y-1.5">
+        <label class="text-[11px] font-mono font-bold text-slate-300">URL SLUG</label>
+        <input 
+            type="text" 
+            id="urlSlugInput" 
+            required
+            value="{{ post.slug if post else '' }}"
+            placeholder="/avif-vs-webp-vs-jpg-comparison-guide"
+            class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-cyan-400 placeholder-slate-600 focus:outline-none focus:border-cyan-500 font-mono"
+        />
+    </div>
+
+    <!-- SCHEDULE PUBLISH DATE -->
+    <div class="space-y-1.5">
+        <label class="text-[11px] font-mono font-bold text-slate-300">SCHEDULE PUBLISH DATE</label>
+        <input 
+            type="text" 
+            id="scheduleDateInput" 
+            value="{{ post.schedule_date if post and post.schedule_date else (post.published_at if post else '') }}"
+            placeholder="Sep 04, 2026"
+            class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-emerald-400 placeholder-slate-600 focus:outline-none focus:border-cyan-500 font-mono"
+        />
+    </div>
+
+    <!-- TAXONOMY HUB (ToolVerse Categories) -->
+    <div class="space-y-1.5">
+        <label class="text-[11px] font-mono font-bold text-slate-300">TAXONOMY HUB</label>
+        <select id="taxonomyHubSelect" class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500 font-mono cursor-pointer">
+            <option value="IMAGE EDITING TOOLS" {% if post and post.category == 'IMAGE EDITING TOOLS' %}selected{% endif %}>IMAGE EDITING TOOLS</option>
+            <option value="DEVELOPMENT TOOLS" {% if post and post.category == 'DEVELOPMENT TOOLS' %}selected{% endif %}>DEVELOPMENT TOOLS</option>
+            <option value="DOMAINS TOOLS" {% if post and post.category == 'DOMAINS TOOLS' %}selected{% endif %}>DOMAINS TOOLS</option>
+            <option value="ONLINE CALCULATORS" {% if post and post.category == 'ONLINE CALCULATORS' %}selected{% endif %}>ONLINE CALCULATORS</option>
+            <option value="TOOLS & META TAGS" {% if post and post.category == 'TOOLS & META TAGS' %}selected{% endif %}>TOOLS & META TAGS</option>
+            <option value="WEBSITE MANAGEMENT" {% if post and post.category == 'WEBSITE MANAGEMENT' %}selected{% endif %}>WEBSITE MANAGEMENT</option>
+            <option value="WEB ARCHITECTURE" {% if not post or post.category == 'WEB ARCHITECTURE' %}selected{% endif %}>WEB ARCHITECTURE</option>
+            <option value="PDF TOOLS" {% if post and post.category == 'PDF TOOLS' %}selected{% endif %}>PDF TOOLS</option>
+            <option value="UTILITIES & OTHER TOOLS" {% if post and post.category == 'UTILITIES & OTHER TOOLS' %}selected{% endif %}>UTILITIES & OTHER TOOLS</option>
+        </select>
+    </div>
+
+    <!-- AUTHOR -->
+    <div class="space-y-1.5">
+        <label class="text-[11px] font-mono font-bold text-slate-300">AUTHOR</label>
+        <input 
+            type="text" 
+            id="authorInput" 
+            value="{{ post.author if post else 'Alex Dev (Platform Architect)' }}"
+            placeholder="Alex Dev (Platform Architect)"
+            class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500 font-mono"
+        />
+    </div>
+
+    <!-- FEATURED ASSET URL (IMAGE) -->
+    <div class="space-y-2">
+        <div class="flex items-center justify-between">
+            <label class="text-[11px] font-mono font-bold text-slate-300 uppercase">FEATURED IMAGE (COVER)</label>
+            <span class="text-[10px] text-cyan-400 font-mono">PC Upload or URL</span>
+        </div>
+
+        <!-- Hidden File Input for PC Upload -->
+        <input 
+            type="file" 
+            id="featuredFileInput" 
+            accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" 
+            class="hidden" 
+            onchange="handleFeaturedFileUpload(this)" 
+        />
+
+        <!-- Live Thumbnail Preview -->
+        <div id="featuredPreviewContainer" class="relative rounded-xl overflow-hidden border border-slate-800 bg-slate-950/80 aspect-video flex items-center justify-center group">
+            <img 
+                id="featuredImagePreview" 
+                src="{{ post.featured_image_url if post and post.featured_image_url else '/static/images/blog_hero_bg.jpg' }}" 
+                alt="Featured Cover Preview" 
+                class="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
+                onerror="this.src='/static/images/blog_hero_bg.jpg'"
+            />
+            <div class="absolute inset-0 bg-black/60 opacity-0 group-hover:opacity-100 transition-opacity flex items-center justify-center gap-2 backdrop-blur-xs">
+                <button type="button" onclick="document.getElementById('featuredFileInput').click()" class="px-3 py-1.5 rounded-lg bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-mono font-bold transition-all inline-flex items-center gap-1 shadow-lg">
+                    <span class="material-symbols-outlined text-sm">upload</span>
+                    <span>Change</span>
+                </button>
+                <button type="button" onclick="removeFeaturedImage()" class="px-3 py-1.5 rounded-lg bg-rose-600 hover:bg-rose-500 text-white text-xs font-mono font-bold transition-all inline-flex items-center gap-1 shadow-lg">
+                    <span class="material-symbols-outlined text-sm">delete</span>
+                    <span>Clear</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Upload & Action Buttons -->
+        <div class="grid grid-cols-2 gap-2">
+            <button 
+                type="button" 
+                id="uploadFromPcBtn"
+                onclick="document.getElementById('featuredFileInput').click()" 
+                class="w-full py-2.5 px-3 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 hover:border-indigo-500/70 text-indigo-300 hover:text-white text-xs font-mono font-bold transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer shadow-sm"
+            >
+                <span class="material-symbols-outlined text-sm text-indigo-400">upload_file</span>
+                <span>Upload from PC</span>
+            </button>
+            <button 
+                type="button" 
+                onclick="setDefaultFeaturedImage()" 
+                class="w-full py-2.5 px-3 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 hover:border-slate-700 text-slate-300 hover:text-white text-xs font-mono font-medium transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer"
+            >
+                <span class="material-symbols-outlined text-sm text-cyan-400">image</span>
+                <span>Default Cover</span>
+            </button>
+        </div>
+
+        <!-- Asset URL Input (For direct link or CDN) -->
+        <div class="space-y-1 pt-1">
+            <label class="text-[10px] font-mono text-slate-400">IMAGE FILE PATH / URL</label>
+            <input 
+                type="text" 
+                id="featuredAssetUrlInput" 
+                value="{{ post.featured_image_url if post and post.featured_image_url else '/static/images/blog_hero_bg.jpg' }}"
+                placeholder="/static/images/blog_hero_bg.jpg"
+                class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-3 py-2 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500 font-mono"
+                oninput="updateFeaturedImagePreview(this.value)"
+            />
+        </div>
+    </div>
+
+    <!-- Set as Featured Blog Post Checkbox Switch -->
+    <div class="p-3 rounded-xl bg-slate-950/60 border border-slate-800">
+        <label class="flex items-center gap-2.5 cursor-pointer select-none">
+            <input 
+                type="checkbox" 
+                id="featuredCheckbox" 
+                {% if post and post.featured %}checked{% endif %}
+                class="w-4 h-4 rounded bg-slate-900 border-slate-700 text-amber-500 focus:ring-amber-400 cursor-pointer" 
+            />
+            <span class="text-xs font-mono font-bold text-slate-200 inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm text-amber-400 font-fill">star</span> Set as Featured Blog Post
+            </span>
+        </label>
+    </div>
+
+    <!-- MAIN DEPLOY PAYLOAD BUTTON -->
+    <button 
+        type="submit" 
+        id="deployPayloadBtn"
+        class="w-full py-3 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-purple-600 hover:from-blue-500 hover:to-purple-500 text-white font-mono font-bold text-xs shadow-xl shadow-indigo-500/30 hover:scale-[1.01] active:scale-[0.99] transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+    >
+        <span class="material-symbols-outlined text-base">rocket_launch</span>
+        <span>{% if post %}Deploy Payload (Update){% else %}Deploy Payload (Publish){% endif %}</span>
+    </button>
+
+</div>

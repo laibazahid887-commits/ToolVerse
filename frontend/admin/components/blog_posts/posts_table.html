@@ -1,0 +1,224 @@
+<!-- Main Articles Data Table (DUAL-THEME HIGH-CONTRAST) -->
+<div class="glass-card rounded-2xl sm:rounded-3xl p-5 sm:p-6 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800/90 space-y-4 shadow-sm dark:shadow-xl">
+    
+    <!-- Table Header & Action Controls (Integrated) -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-200 dark:border-slate-800/80">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-blue-600 via-indigo-600 to-cyan-500 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
+                <span class="material-symbols-outlined text-xl">article</span>
+            </div>
+            <div>
+                <div class="flex items-center gap-2 flex-wrap">
+                    <h1 class="font-outfit text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Content Engine</h1>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-blue-50 dark:bg-blue-500/10 border border-blue-200 dark:border-blue-500/20 text-blue-600 dark:text-blue-400 text-xs font-mono font-bold">
+                        {{ metrics.total_posts if metrics and metrics.total_posts is not none else 0 }} Articles
+                    </span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Author, schedule, and publish SEO optimized articles, tutorials, and release announcements.</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2 flex-wrap shrink-0">
+            <a href="{{ url_for('user.blog') }}" target="_blank" class="px-3.5 py-2 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-50 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-mono font-bold transition-all inline-flex items-center gap-1.5 shadow-sm">
+                <span class="material-symbols-outlined text-sm text-cyan-500 dark:text-cyan-400">open_in_new</span>
+                <span>Live Blog</span>
+            </a>
+            <a href="{{ url_for('admin.blog_compose') }}" class="px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 hover:from-blue-500 hover:to-cyan-400 text-white text-xs font-bold font-mono transition-all inline-flex items-center gap-1.5 shadow-md shadow-indigo-500/25">
+                <span class="material-symbols-outlined text-sm">edit</span>
+                <span>Draft New Article</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Filter bar -->
+    <div class="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800/80">
+        <div class="flex flex-wrap items-center gap-2">
+            <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Status Filter:</span>
+            <div class="flex items-center gap-1 p-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-mono">
+                <a href="{{ url_for('admin.blog_management', status='all', category=current_category, search=current_search) }}" class="px-2.5 py-1 rounded-lg {% if current_status in ['all', '', None] %}bg-indigo-600 text-white font-bold shadow-sm{% else %}text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %} transition-all">All</a>
+                <a href="{{ url_for('admin.blog_management', status='Published', category=current_category, search=current_search) }}" class="px-2.5 py-1 rounded-lg {% if current_status == 'Published' %}bg-indigo-600 text-white font-bold shadow-sm{% else %}text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %} transition-all">Published</a>
+                <a href="{{ url_for('admin.blog_management', status='Draft', category=current_category, search=current_search) }}" class="px-2.5 py-1 rounded-lg {% if current_status == 'Draft' %}bg-indigo-600 text-white font-bold shadow-sm{% else %}text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white{% endif %} transition-all">Drafts</a>
+            </div>
+        </div>
+
+        <div class="text-xs font-mono text-slate-500 dark:text-slate-400">
+            Showing <strong class="text-slate-900 dark:text-white">{{ posts|length if posts else 0 }}</strong> Articles
+        </div>
+    </div>
+
+    <!-- Table Container -->
+    <div class="overflow-x-auto">
+        <table class="w-full text-left text-xs">
+            <thead>
+                <tr class="text-slate-500 dark:text-slate-400 font-mono uppercase text-[11px] font-extrabold tracking-wider border-b border-slate-200 dark:border-slate-800/80">
+                    <th class="pb-3.5 font-bold">ARTICLE TITLE</th>
+                    <th class="pb-3.5 font-bold">CATEGORIES</th>
+                    <th class="pb-3.5 font-bold">STATUS</th>
+                    <th class="pb-3.5 font-bold">DEPLOY DATE</th>
+                    <th class="pb-3.5 font-bold text-right pr-2">ADMIN</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/70">
+                {% if posts %}
+                {% for p in posts %}
+                <tr class="hover:bg-slate-50 dark:hover:bg-slate-800/30 transition-colors group">
+                    
+                    <!-- ARTICLE TITLE & SLUG -->
+                    <td class="py-4 pr-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-12 h-12 rounded-xl overflow-hidden bg-slate-900 border border-slate-200 dark:border-slate-800 shrink-0">
+                                {% if p.featured_image_url or p.featured_image %}
+                                <img src="{{ p.featured_image_url or p.featured_image }}" alt="{{ p.title }}" class="w-full h-full object-cover" />
+                                {% else %}
+                                <div class="w-full h-full bg-gradient-to-br {{ p.cover_gradient or 'from-indigo-600 to-purple-600' }} flex items-center justify-center text-white">
+                                    <span class="material-symbols-outlined text-sm">image</span>
+                                </div>
+                                {% endif %}
+                            </div>
+                            <div class="space-y-1 max-w-[400px]">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    {% if p.featured %}
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-gradient-to-r from-amber-500 to-amber-600 text-slate-950 font-black text-[9px] font-mono tracking-wider shadow-sm uppercase">
+                                        <span class="material-symbols-outlined text-[11px] font-bold">star</span> FEATURED
+                                    </span>
+                                    {% endif %}
+                                    <span class="font-outfit font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-cyan-300 transition-colors text-sm line-clamp-1">
+                                        {{ p.title }}
+                                    </span>
+                                </div>
+                                <div>
+                                    <a href="{{ url_for('user.blog_detail', slug=p.slug) }}" target="_blank" class="font-mono text-[11px] text-indigo-600 dark:text-cyan-400 hover:text-indigo-800 dark:hover:text-cyan-300 hover:underline transition-all inline-block truncate max-w-full">
+                                        /blog/{{ p.slug }}
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+
+                    <!-- CATEGORIES (Cyber Pill with Dot) -->
+                    <td class="py-4 whitespace-nowrap">
+                        <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-cyan-50 dark:bg-cyan-950/40 border border-cyan-200 dark:border-cyan-500/30 text-cyan-700 dark:text-cyan-400 text-[10px] font-mono font-bold uppercase tracking-wide shadow-sm">
+                            <span class="w-1.5 h-1.5 rounded-full bg-cyan-500 dark:bg-cyan-400"></span> {{ p.category or 'WEB ARCHITECTURE' }}
+                        </span>
+                    </td>
+
+                    <!-- STATUS (Published or Draft Pill with Dot) -->
+                    <td class="py-4 whitespace-nowrap">
+                        {% if (p.status or '')|lower == 'published' %}
+                        <button 
+                            type="button" 
+                            data-post-id="{{ p.id }}" 
+                            data-status="Published"
+                            onclick="toggleStatus(this.dataset.postId, this.dataset.status)"
+                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 hover:bg-emerald-100 dark:hover:bg-emerald-950/60 border border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-[10px] font-mono font-bold uppercase tracking-wide transition-all cursor-pointer shadow-sm"
+                            title="Click to switch to Draft"
+                        >
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400"></span> PUBLISHED
+                        </button>
+                        {% else %}
+                        <button 
+                            type="button" 
+                            data-post-id="{{ p.id }}" 
+                            data-status="Draft"
+                            onclick="toggleStatus(this.dataset.postId, this.dataset.status)"
+                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-50 dark:bg-amber-950/40 hover:bg-amber-100 dark:hover:bg-amber-950/60 border border-amber-200 dark:border-amber-500/30 text-amber-700 dark:text-amber-400 text-[10px] font-mono font-bold uppercase tracking-wide transition-all cursor-pointer shadow-sm"
+                            title="Click to switch to Published"
+                        >
+                            <span class="w-1.5 h-1.5 rounded-full bg-amber-500 dark:bg-amber-400"></span> DRAFT
+                        </button>
+                        {% endif %}
+                    </td>
+
+                    <!-- DEPLOY DATE & VIEWS BADGE -->
+                    <td class="py-4 whitespace-nowrap font-mono text-slate-600 dark:text-slate-300">
+                        <div class="text-xs font-semibold text-slate-800 dark:text-slate-200">
+                            {{ p.published_at or 'Aug 27, 2026' }}
+                        </div>
+                        <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200 dark:border-cyan-500/20 text-cyan-700 dark:text-cyan-400 text-[10px] font-mono font-semibold mt-1 shadow-sm">
+                            <span class="material-symbols-outlined text-[11px]">visibility</span>
+                            <span>{{ p.views or 0 }} views</span>
+                        </div>
+                    </td>
+
+                    <!-- ADMIN ACTION BUTTONS -->
+                    <td class="py-4 text-right whitespace-nowrap pr-2">
+                        <div class="inline-flex items-center gap-1.5">
+                            
+                            <!-- 1. Star / Featured Toggle Button -->
+                            <button 
+                                type="button" 
+                                data-post-id="{{ p.id }}" 
+                                data-featured="{{ 1 if p.featured else 0 }}"
+                                onclick="toggleFeatured(this.dataset.postId, this.dataset.featured)"
+                                class="w-8 h-8 rounded-xl border flex items-center justify-center transition-all cursor-pointer shadow-sm {% if p.featured %}bg-amber-50 dark:bg-amber-500/20 border-amber-300 dark:border-amber-500/40 text-amber-600 dark:text-amber-400 shadow-sm shadow-amber-500/20 hover:bg-amber-100 dark:hover:bg-amber-500/30{% else %}bg-slate-100 dark:bg-slate-900/80 border-slate-200 dark:border-slate-800 text-slate-500 hover:text-slate-900 dark:hover:text-slate-300 hover:bg-slate-200 dark:hover:bg-slate-800{% endif %}"
+                                title="{% if p.featured %}Unset Featured{% else %}Set as Featured Post{% endif %}"
+                            >
+                                <span class="material-symbols-outlined text-sm {% if p.featured %}font-fill{% endif %}">star</span>
+                            </button>
+
+                            <!-- 2. Edit Button -->
+                            <a 
+                                href="{{ url_for('admin.blog_compose', id=p.id) }}" 
+                                class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-900/80 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-all shadow-sm"
+                                title="Edit Article in Intelligence Composer"
+                            >
+                                <span class="material-symbols-outlined text-sm">edit_note</span>
+                            </a>
+
+                            <!-- 3. Preview Button -->
+                            <a 
+                                href="{{ url_for('user.blog_detail', slug=p.slug) }}" 
+                                target="_blank" 
+                                class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-900/80 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-cyan-300 flex items-center justify-center transition-all shadow-sm"
+                                title="Preview Live Article"
+                            >
+                                <span class="material-symbols-outlined text-sm">search</span>
+                            </a>
+
+                            <!-- 4. Copy URL Button -->
+                            <button 
+                                type="button" 
+                                data-slug="{{ p.slug }}"
+                                onclick="copyArticleLink(this.dataset.slug)"
+                                class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-900/80 hover:bg-slate-200 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 hover:border-slate-300 dark:hover:border-slate-700 text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-all cursor-pointer shadow-sm"
+                                title="Copy Article URL"
+                            >
+                                <span class="material-symbols-outlined text-sm">content_copy</span>
+                            </button>
+
+                            <!-- 5. Delete Button -->
+                            <button 
+                                type="button" 
+                                data-post-id="{{ p.id }}" 
+                                data-post-title="{{ p.title }}"
+                                onclick="confirmDeletePost(this.dataset.postId, this.dataset.postTitle)" 
+                                class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-900/80 hover:bg-rose-50 dark:hover:bg-rose-500/20 border border-slate-200 dark:border-slate-800 hover:border-rose-200 dark:hover:border-rose-500/30 text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 flex items-center justify-center transition-all cursor-pointer shadow-sm"
+                                title="Delete Article"
+                            >
+                                <span class="material-symbols-outlined text-sm">delete</span>
+                            </button>
+
+                        </div>
+                    </td>
+
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="5" class="py-12 text-center text-slate-500 font-mono">
+                        <div class="w-12 h-12 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 flex items-center justify-center mx-auto mb-3 text-slate-400">
+                            <span class="material-symbols-outlined text-2xl">article</span>
+                        </div>
+                        <div class="text-sm text-slate-800 dark:text-slate-300 font-bold">No Articles Found</div>
+                        <div class="text-xs text-slate-500 mt-1 max-w-sm mx-auto">No articles match the current filter or database is empty.</div>
+                        <a href="{{ url_for('admin.blog_compose') }}" class="mt-4 px-4 py-2 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-500 hover:to-indigo-500 text-white text-xs font-bold font-mono transition-all inline-flex items-center gap-1.5 shadow-md">
+                            <span class="material-symbols-outlined text-sm">edit</span> Draft New Article
+                        </a>
+                    </td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+</div>

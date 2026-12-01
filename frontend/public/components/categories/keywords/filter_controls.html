@@ -1,0 +1,14 @@
+<!-- Search & Filter Controls: Keyword Research -->
+<section class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
+    <div class="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0">
+        <button onclick="filterTools('all')" id="filter-all" class="filter-btn px-4 py-2 rounded-xl bg-sky-600 text-white font-bold text-xs shadow-md transition-all">All Tools (15)</button>
+        <button onclick="filterTools('research')" id="filter-research" class="filter-btn px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-medium text-xs transition-all">Keyword Research</button>
+        <button onclick="filterTools('serp')" id="filter-serp" class="filter-btn px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-medium text-xs transition-all">SERP Tracking</button>
+        <button onclick="filterTools('intent')" id="filter-intent" class="filter-btn px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-medium text-xs transition-all">Search Intent</button>
+    </div>
+
+    <div class="relative w-full sm:w-72">
+        <input id="toolSearch" oninput="searchTools()" type="text" placeholder="Search 15 keyword tools..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-sky-500/20 focus:border-sky-500 shadow-sm transition-all">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-base">search</span>
+    </div>
+</section>

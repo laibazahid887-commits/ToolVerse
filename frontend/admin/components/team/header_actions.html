@@ -1,0 +1,23 @@
+<!-- Team & Roles Clean 1-Line Header -->
+<div class="flex items-center justify-between gap-4 pb-1">
+    <h1 class="text-xl sm:text-2xl font-black font-outfit text-slate-900 dark:text-white tracking-tight">
+        Team &amp; Roles
+    </h1>
+    <div class="flex items-center gap-2.5">
+        <a 
+            href="{{ url_for('admin.users_management') }}" 
+            class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition flex items-center gap-1.5 border border-slate-200 dark:border-slate-700 shadow-xs"
+        >
+            <span class="material-symbols-outlined text-sm text-indigo-500">group</span>
+            <span>Users</span>
+        </a>
+        <button 
+            type="button" 
+            onclick="openCreateWorkerModal()" 
+            class="px-4 py-2 rounded-xl bg-gradient-to-r from-cyan-600 to-blue-600 hover:from-cyan-500 hover:to-blue-500 text-white text-xs font-bold shadow-md shadow-cyan-500/20 transition flex items-center gap-1.5 cursor-pointer"
+        >
+            <span class="material-symbols-outlined text-sm">mail</span>
+            <span>Send Invite</span>
+        </button>
+    </div>
+</div>

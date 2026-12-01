@@ -1,0 +1,90 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" rel="stylesheet"/><link href="/tool/youtube-video-downloader/css/style.css" rel="stylesheet"/>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-6">
+<main class="container workspace-canvas" id="workspace">
+<div class="glass-card canvas-card">
+  <!-- WORKSPACE CARD HEADING -->
+  <div class="tool-workspace-header">
+    <div class="tool-workspace-title">
+      <div class="tool-workspace-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="23 7 16 12 23 17 23 7"/><rect x="1" y="5" width="15" height="14" rx="2" ry="2"/></svg>
+      </div>
+      <span>YouTube Video Downloader</span>
+    </div>
+    <div class="tool-workspace-pill">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Ready</span>
+    </div>
+  </div>
+
+<!-- Input Panel -->
+<div class="input-panel">
+<div class="url-input-wrapper">
+<i class="fa-brands fa-youtube url-input-icon" style="color: #FF0000;"></i>
+<input autocomplete="off" class="url-input-field" id="videoUrlInput" placeholder="Paste YouTube video link or YouTube Shorts URL here..." type="url"/>
+<div class="input-quick-actions">
+<button class="btn-action-sm" id="pasteBtn">
+<i class="fa-regular fa-clipboard"></i>
+<span>Paste</span>
+</button>
+<button class="btn-action-sm" id="clearBtn" style="display: none;">
+<i class="fa-solid fa-xmark"></i>
+<span>Clear</span>
+</button>
+</div>
+</div>
+</div>
+<!-- Action Trigger Bar -->
+<div class="action-trigger-bar">
+<button class="btn-primary btn-process" id="fetchFormatsBtn">
+<i class="fa-solid fa-magnifying-glass"></i>
+<span id="btnText">Fetch Video Formats</span>
+<span class="spinner" id="btnSpinner" style="display: none;"></span>
+</button>
+</div>
+<!-- Status Alert -->
+<div class="status-alert" id="statusAlert"></div>
+<!-- Output Panel (Rendered upon successful metadata fetch) -->
+<div class="output-panel" id="outputPanel">
+<div class="result-grid">
+<!-- Video Preview Card -->
+<div class="video-preview-card">
+<div class="thumbnail-wrapper">
+<img alt="Video Thumbnail" class="thumbnail-img" id="previewThumbnail" src=""/>
+<span class="duration-badge" id="previewDuration">00:00</span>
+</div>
+<div class="preview-info">
+<h3 class="video-title" id="previewTitle">Video Title</h3>
+<div class="video-meta">
+<span id="previewAuthor"><i class="fa-solid fa-user-gear"></i> Author</span>
+<span class="badge-item" id="previewPlatform" style="padding: 2px 8px;">YouTube</span>
+</div>
+</div>
+</div>
+<!-- Format Picker & Download Table -->
+<div class="format-picker-wrapper">
+<div class="format-section-title">
+<i class="fa-solid fa-sliders" style="color: var(--accent-primary);"></i>
+<span>Select Available Download Format &amp; Resolution:</span>
+</div>
+<table class="format-table">
+<tbody id="formatTableBody">
+<!-- Dynamically populated rows -->
+</tbody>
+</table>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/youtube-video-downloader/js/app.js"></script>
+{% endblock %}

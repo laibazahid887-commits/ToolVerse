@@ -1,0 +1,97 @@
+<!-- Live Execution Audit Stream & Category Breakdown -->
+<div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    
+    <!-- LEFT: Live Real-time Execution Feed Table (8 Cols) -->
+    <div class="lg:col-span-8 rounded-3xl p-6 flex flex-col justify-between space-y-4 relative overflow-hidden bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+            <div class="flex items-center gap-3">
+                <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-lg">receipt_long</span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h3 class="font-outfit text-base font-bold text-slate-900 dark:text-white">Live Execution Stream & Audit Logs</h3>
+                        <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-xs font-mono font-semibold">
+                            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse"></span> Auto-Sync (4s)
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">Real-time trace of recent tool runs across all users and guests.</p>
+                </div>
+            </div>
+            <button onclick="fetchLiveExecutionFeed()" class="text-xs font-mono text-indigo-600 dark:text-indigo-400 hover:text-indigo-700 dark:hover:text-indigo-300 transition-colors flex items-center gap-1 font-semibold">
+                <span class="material-symbols-outlined text-sm">sync</span> Sync
+            </button>
+        </div>
+
+        <!-- Table Container -->
+        <div class="overflow-x-auto">
+            <table class="w-full text-left text-xs">
+                <thead>
+                    <tr class="text-slate-500 dark:text-slate-400 border-b border-slate-200 dark:border-slate-800/80 font-mono text-xs uppercase tracking-wider bg-slate-50 dark:bg-slate-950/40">
+                        <th class="p-2.5 font-semibold">Tool</th>
+                        <th class="p-2.5 font-semibold">User / IP</th>
+                        <th class="p-2.5 font-semibold">Speed</th>
+                        <th class="p-2.5 font-semibold">Status</th>
+                        <th class="p-2.5 font-semibold text-right">Time</th>
+                    </tr>
+                </thead>
+                <tbody id="liveFeedTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/40 text-slate-700 dark:text-slate-300 font-mono">
+                    <tr>
+                        <td colspan="5" class="py-6 text-center text-slate-500">
+                            <span class="material-symbols-outlined text-2xl animate-spin text-indigo-500">sync</span>
+                            <div class="mt-1 text-xs">Streaming execution logs...</div>
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <!-- RIGHT: Category Execution Share Breakdown (4 Cols) -->
+    <div class="lg:col-span-4 rounded-3xl p-6 flex flex-col justify-between space-y-4 bg-white dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div>
+            <div class="flex items-center justify-between pb-3 border-b border-slate-200 dark:border-slate-800">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-8 h-8 rounded-xl bg-purple-50 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                        <span class="material-symbols-outlined text-base">pie_chart</span>
+                    </div>
+                    <h3 class="font-outfit text-base font-bold text-slate-900 dark:text-white">Category Distribution</h3>
+                </div>
+                <span class="text-xs font-mono text-slate-500 dark:text-slate-400">Live Shares</span>
+            </div>
+
+            <div class="mt-4 space-y-3" id="categoryDistributionList">
+                {% if stats.categories_share %}
+                {% for cat in stats.categories_share %}
+                <div class="space-y-1">
+                    <div class="flex items-center justify-between text-xs">
+                        <span class="text-slate-700 dark:text-slate-300 font-medium truncate max-w-[170px]">{{ cat.category }}</span>
+                        <span class="text-indigo-600 dark:text-indigo-400 font-mono font-bold">{{ cat.run_count }} <span class="text-[10px] text-slate-500">runs</span></span>
+                    </div>
+                    <div class="w-full bg-slate-100 dark:bg-slate-950 h-1.5 rounded-full overflow-hidden">
+                        {% set total_c = stats.total_calls|int if stats.total_calls else 1 %}
+                        {% set pct = ((cat.run_count / (total_c if total_c > 0 else 1)) * 100)|round(1) %}
+                        <div class="h-full bg-gradient-to-r from-purple-500 to-indigo-500 rounded-full" style="width: {{ pct if pct > 5 else 8 }}%;"></div>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="text-center py-6 text-slate-500 text-xs font-mono">No category executions recorded yet</div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Pro Conversion Mini Card -->
+        <div class="p-3.5 rounded-2xl bg-gradient-to-r from-indigo-50 to-purple-50 dark:from-indigo-950/60 dark:to-purple-950/60 border border-indigo-200 dark:border-indigo-500/30 flex items-center justify-between">
+            <div>
+                <div class="text-xs font-mono uppercase tracking-wider text-indigo-600 dark:text-indigo-300 font-semibold">Pro Conversion Rate</div>
+                <div class="text-lg font-bold font-outfit text-slate-900 dark:text-white mt-0.5" id="kpiConversionRate">{{ stats.conversion_rate or '25.0%' }}</div>
+            </div>
+            <div class="text-right">
+                <div class="text-xs font-mono text-slate-500 dark:text-slate-400 font-semibold">MRR Revenue</div>
+                <div class="text-base font-bold font-mono text-emerald-600 dark:text-emerald-400" id="kpiMonthlyMRR">{{ stats.monthly_revenue or '$9.99' }}</div>
+            </div>
+        </div>
+    </div>
+</div>
+

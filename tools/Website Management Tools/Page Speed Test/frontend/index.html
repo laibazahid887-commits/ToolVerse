@@ -1,0 +1,689 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Page Speed Test Pro - ToolVerse Universal SaaS Suite</title>
+  <meta name="description" content="Free instant website speed test tool. Measure Core Web Vitals, TTFB, page load time, asset sizes, and receive actionable optimization recommendations.">
+  <!-- Google Fonts: Plus Jakarta Sans & Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Plus Jakarta Sans"', 'Inter', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            indigo: {
+              50: '#eef2ff',
+              100: '#e0e7ff',
+              500: '#6366f1',
+              600: '#4f46e5',
+              700: '#4338ca',
+            },
+            violet: {
+              500: '#8b5cf6',
+              600: '#7c3aed',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <link rel="stylesheet" href="styles.css">
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body class="bg-radial-blur bg-slate-50 text-slate-900 font-sans antialiased min-h-screen selection:bg-indigo-500 selection:text-white">
+
+  <!-- BLOCK 1: GLOBAL NAVIGATION HEADER (Exact Image 2 Design) -->
+  <header class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-slate-200/90 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-2.5 flex items-center justify-between gap-4">
+      
+      <!-- Brand Logo (Image 2 style) -->
+      <a href="/" class="flex items-center space-x-2.5 group shrink-0">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 group-hover:scale-105 transition-transform">
+          <i data-lucide="code-2" class="w-5 h-5 stroke-[2.5]"></i>
+        </div>
+        <div class="leading-tight">
+          <span class="text-lg font-black tracking-tight text-slate-900 block">
+            ToolVerse
+          </span>
+          <span class="text-[9px] font-black uppercase tracking-wider text-indigo-600 block">
+            TIER C DEVELOPER SUITE
+          </span>
+        </div>
+      </a>
+
+      <!-- Center Search Pill Input (Image 2 style: ctrl + K) -->
+      <div class="relative max-w-md w-full hidden md:block">
+        <div class="absolute inset-y-0 left-0 pl-3.5 flex items-center pointer-events-none text-slate-400">
+          <i data-lucide="search" class="w-4 h-4"></i>
+        </div>
+        <input
+          type="text"
+          placeholder="Search 136+ SaaS tools..."
+          class="w-full pl-10 pr-20 py-2 bg-slate-50/80 border border-slate-200 rounded-full text-xs font-semibold text-slate-800 placeholder-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/10 transition-all shadow-2xs"
+        />
+        <div class="absolute inset-y-0 right-0 pr-3 flex items-center pointer-events-none">
+          <span class="bg-white border border-slate-200 text-slate-400 text-[10px] font-extrabold px-2 py-0.5 rounded-md shadow-2xs">ctrl + K</span>
+        </div>
+      </div>
+
+      <!-- Right Navigation Actions (Categories, Sun Icon, Sign Up Button) -->
+      <div class="flex items-center space-x-3 shrink-0">
+        <!-- Categories Menu Dropdown -->
+        <button type="button" class="hidden sm:flex items-center space-x-1.5 px-3 py-1.5 text-xs font-bold text-slate-700 hover:text-indigo-600 transition-colors">
+          <i data-lucide="layers" class="w-4 h-4 text-indigo-600"></i>
+          <span>Categories</span>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400"></i>
+        </button>
+
+        <!-- Sun / Theme Toggle Icon -->
+        <button type="button" class="w-9 h-9 rounded-xl bg-slate-100 hover:bg-slate-200/80 border border-slate-200/80 flex items-center justify-center text-slate-600 hover:text-indigo-600 transition-colors cursor-pointer" title="Toggle Theme">
+          <i data-lucide="sun" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Sign Up Pill CTA Button -->
+        <button type="button" class="px-5 py-2 text-xs font-bold text-white bg-gradient-to-r from-indigo-600 to-violet-600 hover:from-indigo-700 hover:to-violet-700 rounded-full shadow-md shadow-indigo-500/20 flex items-center space-x-1.5 transition-all cursor-pointer">
+          <i data-lucide="user-plus" class="w-3.5 h-3.5"></i>
+          <span>Sign Up</span>
+        </button>
+      </div>
+
+    </div>
+  </header>
+
+  <!-- BLOCK 2: TOOL HERO HEADER -->
+  <section class="pt-8 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      
+      <!-- Breadcrumb Navigation (Centered as per Image 1) -->
+      <nav class="flex items-center justify-center space-x-2 text-xs font-semibold text-slate-400 mb-6">
+        <a href="#" class="hover:text-indigo-600 transition-colors">Home</a>
+        <i data-lucide="chevron-right" class="w-3 h-3 text-slate-300"></i>
+        <a href="#" class="hover:text-indigo-600 transition-colors">Website Management</a>
+        <i data-lucide="chevron-right" class="w-3 h-3 text-slate-300"></i>
+        <span class="text-slate-700 font-bold">Page Speed Test Pro</span>
+      </nav>
+
+      <div class="text-center max-w-3xl mx-auto space-y-3">
+        <div class="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-600 text-white shadow-lg shadow-indigo-500/25 mb-1">
+          <i data-lucide="zap" class="w-7 h-7 stroke-[2.5]"></i>
+        </div>
+
+        <h1 class="text-3xl sm:text-4xl lg:text-5xl font-black text-slate-900 tracking-tight">
+          Page Speed Test <span class="bg-gradient-to-r from-indigo-600 via-violet-600 to-indigo-800 bg-clip-text text-transparent">Pro</span>
+        </h1>
+
+        <p class="text-slate-600 text-sm sm:text-base font-medium max-w-2xl mx-auto">
+          Instant real-time performance audit, network latency breakdown, resource sizing analysis, and actionable optimization opportunities.
+        </p>
+
+      </div>
+
+    </div>
+  </section>
+
+  <!-- BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS -->
+  <main class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-16">
+    
+    <div class="max-w-5xl mx-auto space-y-8">
+        
+        <!-- INPUT PANEL & ACTION TRIGGER BAR -->
+        <div class="glass-card-tier-c p-6 space-y-6">
+          
+          <form id="speed-test-form" class="space-y-6">
+            
+            <!-- Input Panel Header -->
+            <div class="flex items-center justify-between border-b border-slate-100 pb-3">
+              <span class="text-xs font-extrabold uppercase tracking-wider text-slate-400">INPUT TARGET WEBPAGE URL</span>
+              <div class="flex items-center space-x-2">
+                <button type="button" id="clear-url-btn" class="text-xs font-bold text-slate-500 hover:text-slate-700 px-2 py-1 rounded-lg transition-colors cursor-pointer">
+                  Clear
+                </button>
+              </div>
+            </div>
+
+            <!-- Single URL Search Bar Input -->
+            <div class="relative">
+              <div class="absolute inset-y-0 left-0 pl-4 flex items-center pointer-events-none text-slate-400">
+                <i data-lucide="globe" class="w-5 h-5"></i>
+              </div>
+              <input
+                type="text"
+                id="target-url"
+                placeholder="Enter URL e.g. https://google.com or example.com"
+                required
+                class="w-full pl-12 pr-4 py-4 bg-white border border-slate-200 rounded-2xl text-slate-900 placeholder-slate-400 text-sm font-semibold focus:outline-none focus:border-indigo-600 focus:ring-4 focus:ring-indigo-500/10 transition-all shadow-2xs"
+              />
+            </div>
+
+            <!-- Strategy & Settings Options Bar -->
+            <div class="flex flex-col sm:flex-row items-center justify-between gap-4 bg-slate-50/80 p-3 rounded-2xl border border-slate-200/80">
+              <div class="flex items-center space-x-3">
+                <span class="text-xs font-extrabold uppercase tracking-wider text-slate-500">Device Viewport:</span>
+                <div class="inline-flex p-1 bg-white rounded-xl border border-slate-200 shadow-2xs">
+                  <button
+                    type="button"
+                    id="strat-desktop"
+                    data-strategy="desktop"
+                    class="strategy-btn active px-4 py-1.5 text-xs font-extrabold rounded-lg flex items-center space-x-1.5 cursor-pointer"
+                  >
+                    <i data-lucide="monitor" class="w-3.5 h-3.5"></i>
+                    <span>Desktop</span>
+                  </button>
+                  <button
+                    type="button"
+                    id="strat-mobile"
+                    data-strategy="mobile"
+                    class="strategy-btn px-4 py-1.5 text-xs font-extrabold text-slate-500 hover:text-slate-800 rounded-lg flex items-center space-x-1.5 cursor-pointer"
+                  >
+                    <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                    <span>Mobile</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="text-xs font-semibold text-slate-400">
+                Engine: <span class="font-bold text-slate-700">Client Latency Audit V2</span>
+              </div>
+            </div>
+
+            <!-- Centered Action Trigger Button -->
+            <div class="text-center pt-2">
+              <button
+                type="submit"
+                id="analyze-btn"
+                class="btn-gradient-primary w-full sm:w-auto px-10 py-4 font-black text-sm tracking-wide rounded-2xl flex items-center justify-center space-x-2 mx-auto cursor-pointer"
+              >
+                <i data-lucide="play" class="w-4 h-4 fill-white"></i>
+                <span>PROCESS PAGE SPEED AUDIT</span>
+              </button>
+            </div>
+
+          </form>
+
+          <!-- Live Progress Status Bar -->
+          <div id="progress-container" class="hidden pt-4 border-t border-slate-100 animate-fade-in space-y-2">
+            <div class="flex items-center justify-between text-xs font-bold">
+              <span id="progress-step-text" class="text-indigo-600 flex items-center">
+                <i data-lucide="loader-2" class="w-4 h-4 animate-spin mr-2"></i>
+                <span>Establishing HTTPS connection...</span>
+              </span>
+              <span class="text-slate-400">Running WASM Audit...</span>
+            </div>
+            <div class="w-full h-2.5 bg-slate-100 rounded-full overflow-hidden border border-slate-200/80">
+              <div id="progress-bar-fill" class="h-full bg-gradient-to-r from-indigo-600 to-violet-600 rounded-full transition-all duration-500 w-1/4"></div>
+            </div>
+          </div>
+
+        </div>
+
+        <!-- Error Alert Box -->
+        <div id="error-box" class="hidden bg-red-50 border border-red-200 rounded-2xl p-4 flex items-center space-x-3 text-red-700 animate-fade-in">
+          <i data-lucide="alert-circle" class="w-5 h-5 shrink-0 text-red-500"></i>
+          <div id="error-message" class="text-sm font-bold">An error occurred during speed test.</div>
+        </div>
+
+        <!-- OUTPUT PANEL (Results Dashboard) -->
+        <div id="results-dashboard" class="hidden space-y-8 animate-fade-in">
+          
+          <!-- Top Output Header Bar -->
+          <div class="glass-card-tier-c p-5">
+            <div>
+              <div class="text-[10px] font-black uppercase tracking-widest text-indigo-600 mb-1">AUDIT REPORT RESULT</div>
+              <div id="report-url-display" class="text-lg sm:text-xl font-black text-slate-900 truncate max-w-xl">
+                https://example.com
+              </div>
+              <div class="flex items-center space-x-2 mt-1">
+                <span id="report-strategy-badge" class="px-2.5 py-0.5 rounded-md bg-indigo-50 text-indigo-700 text-[10px] font-black uppercase border border-indigo-200/60">
+                  DESKTOP
+                </span>
+                <span id="report-date-display" class="text-xs text-slate-400 font-medium">Just now</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Detailed Resource Breakdown Tables (Exact Screenshot Structure) -->
+          <div class="glass-card-tier-c p-6 space-y-6">
+            
+            <!-- 1. Domain Row Table -->
+            <div class="overflow-x-auto border border-slate-200 rounded-xl bg-white shadow-2xs">
+              <table class="w-full text-center text-xs border-collapse">
+                <thead class="bg-slate-900 text-white font-bold">
+                  <tr>
+                    <th class="py-2.5 px-4 w-1/3 border-r border-slate-800 text-slate-300 uppercase tracking-wider">Domain</th>
+                    <th id="tbl-domain-val" class="py-2.5 px-4 text-indigo-400 font-extrabold break-all text-sm">example.com</th>
+                  </tr>
+                </thead>
+              </table>
+            </div>
+
+            <!-- 2. Domain Performance Metrics Table -->
+            <div class="overflow-x-auto border border-slate-200 rounded-xl bg-white shadow-2xs">
+              <table class="w-full text-center text-xs border-collapse">
+                <thead class="bg-slate-900 text-white font-bold divide-x divide-slate-800">
+                  <tr>
+                    <th class="py-2.5 px-3">Size (KB)</th>
+                    <th class="py-2.5 px-3">Load Time (s)</th>
+                    <th class="py-2.5 px-3">D/L Speed (KB/s)</th>
+                    <th class="py-2.5 px-3">Average Speed (KB/s)</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-x divide-slate-100 font-bold text-slate-800">
+                  <tr class="bg-white">
+                    <td id="tbl-size-val" class="py-3 px-3">0.0000</td>
+                    <td id="tbl-load-val" class="py-3 px-3">0.0000</td>
+                    <td id="tbl-dl-val" class="py-3 px-3 text-indigo-600">0.0000</td>
+                    <td id="tbl-avg-val" class="py-3 px-3">0.0000</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- 3. Estimated Load Time Table -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-2xs">
+              <div class="bg-slate-900 text-slate-300 px-4 py-2 text-[11px] font-medium italic border-b border-slate-800 text-center">
+                Estimated Load Time - Note that these download times are calculated based on the full connection rate.
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-center text-xs border-collapse">
+                  <thead class="bg-slate-900 text-white font-bold divide-x divide-slate-800">
+                    <tr>
+                      <th class="py-2.5 px-4 w-1/2">Connecting Speed (K)</th>
+                      <th class="py-2.5 px-4 w-1/2">Download Time (s)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="connection-speeds-body" class="divide-y divide-slate-100 font-medium text-slate-700">
+                    <!-- Dynamically populated -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 4. Object Highlights Table -->
+            <div class="overflow-x-auto border border-slate-200 rounded-xl bg-white shadow-2xs">
+              <table class="w-full text-left text-xs border-collapse">
+                <tbody class="divide-y divide-slate-100 font-medium">
+                  <tr class="bg-white">
+                    <td class="py-3 px-4 font-bold text-slate-700 w-1/4 bg-slate-50 border-r border-slate-200 text-center">Largest Object</td>
+                    <td id="largest-object-text" class="py-3 px-4 font-bold text-slate-800 break-all">N/A</td>
+                  </tr>
+                  <tr class="bg-white">
+                    <td class="py-3 px-4 font-bold text-slate-700 w-1/4 bg-slate-50 border-r border-slate-200 text-center">Slowest Object</td>
+                    <td id="slowest-object-text" class="py-3 px-4 font-bold text-slate-800 break-all">N/A</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- 5. Overall Summary Table -->
+            <div class="overflow-x-auto border border-slate-200 rounded-xl bg-white shadow-2xs">
+              <table class="w-full text-center text-xs border-collapse">
+                <thead class="bg-slate-900 text-white font-bold divide-x divide-slate-800">
+                  <tr>
+                    <th class="py-2.5 px-3">Total Time (s)</th>
+                    <th class="py-2.5 px-3">Total Size (KB)</th>
+                    <th class="py-2.5 px-3">Images</th>
+                    <th class="py-2.5 px-3">Stylesheets</th>
+                    <th class="py-2.5 px-3">Scripts</th>
+                  </tr>
+                </thead>
+                <tbody class="divide-x divide-slate-100 font-bold text-slate-800">
+                  <tr class="bg-white">
+                    <td id="tbl-total-time" class="py-3 px-3 text-indigo-600 font-black">0.0000</td>
+                    <td id="tbl-total-size" class="py-3 px-3">0.0000</td>
+                    <td id="tbl-images-cnt" class="py-3 px-3">0</td>
+                    <td id="tbl-css-cnt" class="py-3 px-3">0</td>
+                    <td id="tbl-js-cnt" class="py-3 px-3">0</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+
+            <!-- 6. Images Table -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-2xs">
+              <div class="bg-slate-900 text-white px-4 py-2.5 font-extrabold text-sm text-center tracking-wide border-b border-slate-800">
+                Images
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                  <thead class="bg-slate-900 text-white font-bold border-t border-slate-800">
+                    <tr>
+                      <th class="py-2.5 px-3 w-12 text-center">Sr #</th>
+                      <th class="py-2.5 px-3">URL</th>
+                      <th class="py-2.5 px-3 text-center">Width(px)</th>
+                      <th class="py-2.5 px-3 text-center">Height(px)</th>
+                      <th class="py-2.5 px-3 text-right">Size(bytes)</th>
+                      <th class="py-2.5 px-3 text-right">Load Time(s)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="images-table-body" class="divide-y divide-slate-100 font-medium text-slate-700">
+                    <!-- Dynamically populated -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 7. CSS Files Table -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-2xs">
+              <div class="bg-slate-900 text-white px-4 py-2.5 font-extrabold text-sm text-center tracking-wide border-b border-slate-800">
+                { } CSS Files
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                  <thead class="bg-slate-900 text-white font-bold border-t border-slate-800">
+                    <tr>
+                      <th class="py-2.5 px-3 w-12 text-center">Sr #</th>
+                      <th class="py-2.5 px-3">URL</th>
+                      <th class="py-2.5 px-3 text-right">Size(bytes)</th>
+                      <th class="py-2.5 px-3 text-right">Load Time(s)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="css-table-body" class="divide-y divide-slate-100 font-medium text-slate-700">
+                    <!-- Dynamically populated -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- 8. JavaScript Files Table -->
+            <div class="border border-slate-200 rounded-xl overflow-hidden bg-white shadow-2xs">
+              <div class="bg-slate-900 text-white px-4 py-2.5 font-extrabold text-sm text-center tracking-wide border-b border-slate-800">
+                JavaScript Files
+              </div>
+              <div class="overflow-x-auto">
+                <table class="w-full text-left text-xs border-collapse">
+                  <thead class="bg-slate-900 text-white font-bold border-t border-slate-800">
+                    <tr>
+                      <th class="py-2.5 px-3 w-12 text-center">Sr #</th>
+                      <th class="py-2.5 px-3">URL</th>
+                      <th class="py-2.5 px-3 text-right">Size(bytes)</th>
+                      <th class="py-2.5 px-3 text-right">Load Time(s)</th>
+                    </tr>
+                  </thead>
+                  <tbody id="js-table-body" class="divide-y divide-slate-100 font-medium text-slate-700">
+                    <!-- Dynamically populated -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- Optimization Recommendations -->
+          <div class="glass-card-tier-c p-6 space-y-4">
+            <h3 class="text-base font-black text-slate-900 flex items-center space-x-2">
+              <i data-lucide="lightbulb" class="w-4 h-4 text-amber-500"></i>
+              <span>ACTIONABLE OPTIMIZATION RECOMMENDATIONS</span>
+            </h3>
+
+            <div id="opportunities-list" class="space-y-3">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+          <!-- Diagnostics Checklist -->
+          <div class="glass-card-tier-c p-6 space-y-4">
+            <h3 class="text-base font-black text-slate-900 flex items-center space-x-2">
+              <i data-lucide="shield-check" class="w-4 h-4 text-emerald-600"></i>
+              <span>DIAGNOSTICS &amp; SERVER HEALTH</span>
+            </h3>
+
+            <div id="diagnostics-list" class="grid grid-cols-1 md:grid-cols-3 gap-4">
+              <!-- Dynamically populated -->
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+    </div>
+
+    <!-- BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION (BELOW THE FOLD) -->
+    <section class="mt-16 space-y-12 border-t border-slate-200/80 pt-12">
+      
+      <!-- 1. How to use in 3 Simple Steps -->
+      <div class="space-y-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mb-2">
+            How to use <span class="bg-gradient-to-r from-indigo-600 to-violet-600 bg-clip-text text-transparent">Page Speed Test Pro</span> in 3 Simple Steps
+          </h2>
+          <p class="text-slate-500 text-xs sm:text-sm font-medium">Get real-time performance scores, Core Web Vitals, and network latency reports in seconds.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="glass-card-tier-c glass-card-hover p-6 relative overflow-hidden">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600 font-black text-sm flex items-center justify-center mb-4">01</div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">Enter Webpage URL</h3>
+            <p class="text-xs text-slate-500 leading-relaxed font-medium">Paste your site address (e.g. https://example.com) into the input search bar above.</p>
+          </div>
+
+          <div class="glass-card-tier-c glass-card-hover p-6 relative overflow-hidden">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600 font-black text-sm flex items-center justify-center mb-4">02</div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">Choose Strategy</h3>
+            <p class="text-xs text-slate-500 leading-relaxed font-medium">Toggle between Desktop and Mobile device viewports to simulate realistic user loading environments.</p>
+          </div>
+
+          <div class="glass-card-tier-c glass-card-hover p-6 relative overflow-hidden">
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600 font-black text-sm flex items-center justify-center mb-4">03</div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">Review &amp; Optimize</h3>
+            <p class="text-xs text-slate-500 leading-relaxed font-medium">Analyze Core Web Vitals (LCP, FCP, CLS, INP, TTFB), asset sizing tables, and execute actionable fixes.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Key Features & Benefits (4-Card Grid) -->
+      <div class="space-y-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mb-2">
+            Key Features &amp; Benefits of Page Speed Test Pro
+          </h2>
+          <p class="text-slate-500 text-xs sm:text-sm font-medium">Built for web developers, SEO specialists, and site owners seeking maximum speed performance.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="glass-card-tier-c glass-card-hover p-5 space-y-2">
+            <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center mb-1">
+              <i data-lucide="gauge" class="w-4 h-4"></i>
+            </div>
+            <h4 class="text-sm font-bold text-slate-900">Instant WASM Audit</h4>
+            <p class="text-xs text-slate-500 font-medium">Low latency client and server speed testing engine with zero queue delays.</p>
+          </div>
+
+          <div class="glass-card-tier-c glass-card-hover p-5 space-y-2">
+            <div class="w-8 h-8 rounded-lg bg-violet-50 text-violet-600 flex items-center justify-center mb-1">
+              <i data-lucide="activity" class="w-4 h-4"></i>
+            </div>
+            <h4 class="text-sm font-bold text-slate-900">Core Web Vitals</h4>
+            <p class="text-xs text-slate-500 font-medium">Direct breakdown of Google ranking metrics: LCP, FCP, CLS, INP, and TTFB.</p>
+          </div>
+
+          <div class="glass-card-tier-c glass-card-hover p-5 space-y-2">
+            <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center mb-1">
+              <i data-lucide="layers" class="w-4 h-4"></i>
+            </div>
+            <h4 class="text-sm font-bold text-slate-900">Asset Sizing Inspector</h4>
+            <p class="text-xs text-slate-500 font-medium">Inspect exact size and load times for images, CSS stylesheets, and JavaScript files.</p>
+          </div>
+
+          <div class="glass-card-tier-c glass-card-hover p-5 space-y-2">
+            <div class="w-8 h-8 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center mb-1">
+              <i data-lucide="shield-check" class="w-4 h-4"></i>
+            </div>
+            <h4 class="text-sm font-bold text-slate-900">100% Private &amp; Free</h4>
+            <p class="text-xs text-slate-500 font-medium">No account required, no file logging, and instant shareable report links.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- 3. Frequently Asked Questions (Accordion) -->
+      <div class="space-y-6">
+        <div class="text-center max-w-2xl mx-auto">
+          <h2 class="text-2xl sm:text-3xl font-black text-slate-900 tracking-tight mb-2">
+            Frequently Asked Questions
+          </h2>
+          <p class="text-slate-500 text-xs sm:text-sm font-medium">Everything you need to know about website performance and Core Web Vitals.</p>
+        </div>
+
+        <div class="max-w-3xl mx-auto space-y-3">
+          <details class="group glass-card-tier-c p-4 cursor-pointer">
+            <summary class="flex justify-between items-center font-bold text-sm text-slate-900">
+              <span>What is considered a good Page Speed score?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <p class="mt-3 text-xs text-slate-600 leading-relaxed font-medium">A score of 90 or above is considered Good. 50 to 89 indicates Needs Improvement, while below 50 requires immediate performance optimization.</p>
+          </details>
+
+          <details class="group glass-card-tier-c p-4 cursor-pointer">
+            <summary class="flex justify-between items-center font-bold text-sm text-slate-900">
+              <span>Why do Core Web Vitals matter for Google SEO?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <p class="mt-3 text-xs text-slate-600 leading-relaxed font-medium">Google uses Core Web Vitals as official search ranking factors. Faster loading pages provide better user experience, lower bounce rates, and rank higher on SERPs.</p>
+          </details>
+
+          <details class="group glass-card-tier-c p-4 cursor-pointer">
+            <summary class="flex justify-between items-center font-bold text-sm text-slate-900">
+              <span>How can I improve Largest Contentful Paint (LCP)?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <p class="mt-3 text-xs text-slate-600 leading-relaxed font-medium">Optimize hero images with WebP format, implement browser caching headers, enable server GZIP/Brotli compression, and use a Content Delivery Network (CDN).</p>
+          </details>
+
+          <details class="group glass-card-tier-c p-4 cursor-pointer">
+            <summary class="flex justify-between items-center font-bold text-sm text-slate-900">
+              <span>Is Page Speed Test Pro completely free to use?</span>
+              <i data-lucide="chevron-down" class="w-4 h-4 text-slate-400 group-open:rotate-180 transition-transform"></i>
+            </summary>
+            <p class="mt-3 text-xs text-slate-600 leading-relaxed font-medium">Yes! 100% free with unlimited site audits, instant history tracking, and shareable report links with zero hidden fees.</p>
+          </details>
+        </div>
+      </div>
+
+    </section>
+
+    <!-- BLOCK 5: RELATED TOOLS CAROUSEL -->
+    <section class="mt-16 border-t border-slate-200/80 pt-12 space-y-6">
+      <div class="flex items-center justify-between">
+        <div>
+          <h3 class="text-lg font-black text-slate-900 flex items-center space-x-2">
+            <i data-lucide="grid" class="w-5 h-5 text-indigo-600"></i>
+            <span>RELATED WEBSITE MANAGEMENT TOOLS</span>
+          </h3>
+          <p class="text-xs text-slate-500 font-medium">Explore related utility tools from the ToolVerse suite</p>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <a href="#" class="glass-card-tier-c glass-card-hover p-4 block group">
+          <div class="w-8 h-8 rounded-lg bg-indigo-50 text-indigo-600 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+            <i data-lucide="smartphone" class="w-4 h-4"></i>
+          </div>
+          <h4 class="text-sm font-bold text-slate-900 mb-1">Mobile Friendly Test</h4>
+          <p class="text-xs text-slate-500 font-medium">Check viewport responsiveness and mobile rendering compatibility.</p>
+        </a>
+
+        <a href="#" class="glass-card-tier-c glass-card-hover p-4 block group">
+          <div class="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+            <i data-lucide="shield-check" class="w-4 h-4"></i>
+          </div>
+          <h4 class="text-sm font-bold text-slate-900 mb-1">SSL Certificate Checker</h4>
+          <p class="text-xs text-slate-500 font-medium">Inspect HTTPS security certificates, issuer details, and expiration.</p>
+        </a>
+
+        <a href="#" class="glass-card-tier-c glass-card-hover p-4 block group">
+          <div class="w-8 h-8 rounded-lg bg-violet-50 text-violet-600 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+            <i data-lucide="globe" class="w-4 h-4"></i>
+          </div>
+          <h4 class="text-sm font-bold text-slate-900 mb-1">DNS &amp; Domain Lookup</h4>
+          <p class="text-xs text-slate-500 font-medium">Crawl A, CNAME, MX, and TXT DNS records across global servers.</p>
+        </a>
+
+        <a href="#" class="glass-card-tier-c glass-card-hover p-4 block group">
+          <div class="w-8 h-8 rounded-lg bg-cyan-50 text-cyan-600 flex items-center justify-center mb-3 group-hover:scale-110 transition-transform">
+            <i data-lucide="code" class="w-4 h-4"></i>
+          </div>
+          <h4 class="text-sm font-bold text-slate-900 mb-1">HTTP Headers Scanner</h4>
+          <p class="text-xs text-slate-500 font-medium">Inspect response headers, GZIP, Brotli compression, and CORS policy.</p>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- BLOCK 5: GLOBAL MULTI-COLUMN FOOTER -->
+  <footer class="bg-white text-slate-500 border-t border-slate-200/90 pt-12 pb-8 text-xs font-medium mt-16 shadow-2xs">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-5 gap-8 pb-12 border-b border-slate-200/80">
+        <div class="md:col-span-2 space-y-3">
+          <div class="flex items-center space-x-2">
+            <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center text-white font-black">
+              <i data-lucide="layers" class="w-5 h-5"></i>
+            </div>
+            <span class="text-base font-black text-slate-900 tracking-tight">ToolVerse Pro</span>
+          </div>
+          <p class="text-slate-500 text-xs leading-relaxed max-w-sm font-medium">
+            Universal enterprise SaaS tool suite built with client-side WASM &amp; Python performance engines.
+          </p>
+        </div>
+
+        <div>
+          <h5 class="text-slate-900 font-black mb-3 uppercase tracking-wider text-[11px]">Tool Categories</h5>
+          <ul class="space-y-2 text-slate-500">
+            <li><a href="#" class="hover:text-indigo-600 transition-colors">Text Analysis</a></li>
+            <li><a href="#" class="hover:text-indigo-600 transition-colors">Image Editing</a></li>
+            <li><a href="#" class="hover:text-indigo-600 transition-colors">SEO &amp; Keywords</a></li>
+            <li><a href="#" class="hover:text-indigo-600 transition-colors">Website Management</a></li>
+            <li><a href="#" class="hover:text-indigo-600 transition-colors">PDF Suite</a></li>
+            <li><a href="#" class="hover:text-indigo-600 transition-colors">Developer Tools</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="text-slate-900 font-black mb-3 uppercase tracking-wider text-[11px]">Resources &amp; API</h5>
+          <ul class="space-y-2 text-slate-500">
+            <li><a href="#" class="hover:text-indigo-600 transition-colors">API Documentation</a></li>
+            <li><a href="#" class="hover:text-indigo-600 transition-colors">WASM Engine Status</a></li>
+            <li><a href="#" class="hover:text-indigo-600 transition-colors">Core Web Vitals Guide</a></li>
+            <li><a href="#" class="hover:text-indigo-600 transition-colors">Changelog v2.0</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="text-slate-900 font-black mb-3 uppercase tracking-wider text-[11px]">Legal &amp; Privacy</h5>
+          <ul class="space-y-2 text-slate-500">
+            <li><a href="#" class="hover:text-indigo-600 transition-colors">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-indigo-600 transition-colors">Terms of Service</a></li>
+            <li><a href="#" class="hover:text-indigo-600 transition-colors">Data Privacy Guarantee</a></li>
+            <li><a href="#" class="hover:text-indigo-600 transition-colors">Security Audit</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="pt-6 flex flex-col sm:flex-row items-center justify-between text-slate-500 gap-4 text-center sm:text-left font-medium">
+        <p>&copy; 2026 ToolVerse Inc. Universal 5-Block Master Blueprint Implementation.</p>
+        <p class="flex items-center space-x-4">
+          <span>Fast WASM Engine</span>
+          <span>&bull;</span>
+          <span>100% Free &amp; Private</span>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Toast Notification -->
+  <div id="toast" class="toast-notification bg-slate-900 border border-indigo-500/30 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl flex items-center space-x-2">
+    <i data-lucide="check-circle-2" class="w-4 h-4 text-emerald-400"></i>
+    <span id="toast-message">Report link copied to clipboard!</span>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>

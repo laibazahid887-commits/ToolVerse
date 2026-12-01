@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Common Head Meta, Fonts & Styles -->
+    {% include "public/components/shared/head_meta.html" %}
+    <title>ToolVerse Blog — Guides, Tutorials & Engineering Insights</title>
+    <meta name="description" content="Explore in-depth technical guides, WebAssembly breakthroughs, SEO optimization tactics, and file processing tips from the ToolVerse engineering team." />
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white bg-slate-950 dark:bg-slate-950 text-slate-100">
+
+    <!-- Top Announcement Bar (Dynamic Settings) -->
+    {% include "public/components/shared/announcement_bar.html" %}
+
+    <!-- Ambient Background Radial Gradient Blurs -->
+    <div class="ambient-bg"></div>
+
+    <!-- Universal Header Navbar -->
+    {% include "public/header.html" %}
+
+    <!-- Main Blog Content -->
+    <main class="flex-grow pt-24 pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            
+            <!-- 1. Hero Section & Search Input -->
+            {% include "public/components/blog/hero_search.html" %}
+
+
+            <!-- 3. Blog Posts Grid (3-in-a-Row Responsive Layout) -->
+            {% include "public/components/blog/posts_grid.html" %}
+
+            <!-- 4. Newsletter / Digest Subscription Banner -->
+            {% include "public/components/blog/newsletter.html" %}
+
+        </div>
+    </main>
+
+    <!-- Universal Footer -->
+    {% include "public/footer.html" %}
+
+</body>
+</html>

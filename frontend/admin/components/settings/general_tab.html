@@ -1,0 +1,96 @@
+<!-- TAB 1: GENERAL & BRANDING -->
+<div id="tabContent-general" class="settings-tab-content space-y-6">
+    <div>
+        <h3 class="font-outfit text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <span class="material-symbols-outlined text-indigo-500 dark:text-indigo-400">badge</span>
+            <span>Brand Identity & General Information</span>
+        </h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Control how your platform appears across browser tabs, headers, emails, and footers.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
+        <div>
+            <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1.5">Site / Platform Name *</label>
+            <input type="text" name="site_name" value="{{ settings.site_name or 'ToolVerse' }}" required class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 shadow-inner transition-all"/>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 font-mono">Appears in header, page titles, and copyright.</p>
+        </div>
+
+        <div>
+            <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1.5">Site Logo Icon (Material Symbol)</label>
+            <div class="flex items-center gap-2.5">
+                <input type="text" id="siteLogoIconInput" name="site_logo_icon" value="{{ settings.site_logo_icon or 'build' }}" oninput="updateLogoPreview()" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 shadow-inner transition-all"/>
+                <div class="w-11 h-11 rounded-xl bg-indigo-50 dark:bg-indigo-600/20 border border-indigo-200 dark:border-indigo-500/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center flex-shrink-0 shadow-sm">
+                    <span class="material-symbols-outlined text-2xl" id="logoIconPreview">{{ settings.site_logo_icon or 'build' }}</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="md:col-span-2">
+            <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1.5">Platform Tagline / Slogan</label>
+            <input type="text" name="site_tagline" value="{{ settings.site_tagline or '' }}" placeholder="High-Performance SaaS Tools Platform" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 shadow-inner transition-all"/>
+        </div>
+
+        <div>
+            <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1.5">Public Support Email Address</label>
+            <input type="email" name="support_email" value="{{ settings.support_email or '' }}" placeholder="support@toolverse.com" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 shadow-inner transition-all"/>
+        </div>
+
+        <div>
+            <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1.5">Contact Phone Number</label>
+            <input type="text" name="contact_phone" value="{{ settings.contact_phone or '' }}" placeholder="+1 (800) 555-TOOL" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 shadow-inner transition-all"/>
+        </div>
+
+        <div class="md:col-span-2">
+            <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1.5">Footer Copyright Notice</label>
+            <input type="text" name="footer_copyright" value="{{ settings.footer_copyright or '© 2026 ToolVerse Platform. All rights reserved.' }}" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 shadow-inner transition-all"/>
+        </div>
+
+        <!-- Public Contact & Support Page Configuration -->
+        <div class="md:col-span-2 pt-4 border-t border-slate-200 dark:border-slate-800">
+            <h4 class="font-outfit text-sm font-bold text-slate-900 dark:text-white flex items-center gap-2 mb-1">
+                <span class="material-symbols-outlined text-teal-600 dark:text-teal-400">contact_support</span>
+                <span>Public Contact Page & Support Channel Settings</span>
+            </h4>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mb-4">Customize the direct channels, response estimates, and inquiry topics shown on the public /contact page.</p>
+        </div>
+
+        <div>
+            <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1.5">Support Availability Badge</label>
+            <input type="text" name="contact_badge" value="{{ settings.contact_badge or '24/7 Global Support' }}" placeholder="24/7 Global Support" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 shadow-inner transition-all"/>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 font-mono">Pill badge shown above the main contact hero.</p>
+        </div>
+
+        <div>
+            <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1.5">Expected Response Time</label>
+            <input type="text" name="contact_response_time" value="{{ settings.contact_response_time or 'within 2 hours' }}" placeholder="within 2 hours" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 shadow-inner transition-all"/>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 font-mono">Displayed above the contact message form.</p>
+        </div>
+
+        <div>
+            <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1.5">Discord / Community Invite Link</label>
+            <input type="url" name="community_discord_link" value="{{ settings.community_discord_link or settings.social_discord or 'https://discord.gg/toolverse' }}" placeholder="https://discord.gg/toolverse" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 shadow-inner transition-all"/>
+        </div>
+
+        <div>
+            <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1.5">Feature Request Destination URL</label>
+            <input type="text" name="feature_request_url" value="{{ settings.feature_request_url or '#contactForm' }}" placeholder="#contactForm" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 shadow-inner transition-all"/>
+        </div>
+
+        <div class="md:col-span-2">
+            <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1.5">Contact Inquiry Topics (Comma-Separated)</label>
+            <input type="text" name="contact_topics" value="{{ settings.contact_topics or 'General Support, WASM Bug Report, Developer API Integration, Enterprise Request, Billing & Orders' }}" placeholder="General Support, WASM Bug Report, API Integration" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 shadow-inner transition-all"/>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 font-mono">Options populated dynamically in the Topic / Category select menu.</p>
+        </div>
+
+        <div>
+            <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1.5">Primary Theme Accent</label>
+            <select name="theme_accent" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 shadow-inner transition-all cursor-pointer">
+                <option value="indigo" {% if settings.theme_accent == 'indigo' %}selected{% endif %}>🟣 Indigo & Purple (Default Cyber)</option>
+                <option value="emerald" {% if settings.theme_accent == 'emerald' %}selected{% endif %}>🟢 Emerald Green</option>
+                <option value="blue" {% if settings.theme_accent == 'blue' %}selected{% endif %}>🔵 Deep Ocean Blue</option>
+                <option value="amber" {% if settings.theme_accent == 'amber' %}selected{% endif %}>🟠 Amber Gold</option>
+                <option value="rose" {% if settings.theme_accent == 'rose' %}selected{% endif %}>🔴 Rose Cyberpunk</option>
+            </select>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,660 @@
+{% extends "base.html" %}
+
+{% block title %}ToolVerse Admin - Public Pages & CMS Manager{% endblock %}
+
+{% block content %}
+<div class="space-y-6 max-w-[1600px] mx-auto">
+    <!-- Header Section -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-1">
+        <div>
+            <h1 class="font-outfit text-2xl lg:text-3xl font-extrabold text-[#292337] dark:text-[#F4EFFA] tracking-tight">Public Pages & CMS Manager</h1>
+            <p class="text-xs text-[#625B70] dark:text-[#C4BDD3] mt-1">Manage public landing pages, edit live content, customize SEO tags, and edit template source code offline.</p>
+        </div>
+        <div class="flex items-center gap-3">
+            <a id="headerLiveLink" href="/" target="_blank" class="btn-admin-secondary">
+                <span class="material-symbols-outlined text-sm text-[#087F8C] dark:text-[#48D9E8]">open_in_new</span>
+                <span>Open Live Page</span>
+            </a>
+            <button onclick="saveAllPageData()" class="btn-admin-primary">
+                <span class="material-symbols-outlined text-sm">save</span>
+                <span>Save All Changes</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Quick Stats Cards (100% Real Data) -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+        <div class="admin-card p-4 flex items-center justify-between">
+            <div class="space-y-1">
+                <p class="text-[11px] font-mono uppercase tracking-wider text-[#625B70] dark:text-[#C4BDD3] font-semibold">Public Pages</p>
+                <p class="text-xl font-outfit font-extrabold text-[#292337] dark:text-[#F4EFFA]">{{ pages|length }} Live Pages</p>
+                <p class="text-[10px] text-emerald-600 dark:text-emerald-400 flex items-center gap-1 font-mono">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> 100% Published & Editable
+                </p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-[#087F8C]/10 text-[#087F8C] dark:text-[#48D9E8] flex items-center justify-center border border-[#087F8C]/20">
+                <span class="material-symbols-outlined text-xl">web</span>
+            </div>
+        </div>
+
+        <div class="admin-card p-4 flex items-center justify-between">
+            <div class="space-y-1">
+                <p class="text-[11px] font-mono uppercase tracking-wider text-[#625B70] dark:text-[#C4BDD3] font-semibold">Registered Tools</p>
+                <p class="text-xl font-outfit font-extrabold text-[#292337] dark:text-[#F4EFFA]">{{ tools|length }} Active Tools</p>
+                <p class="text-[10px] text-[#8B6CCF] dark:text-[#A78BFA] font-mono">Across {{ categories|length }} Categories</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-[#8B6CCF]/10 text-[#8B6CCF] dark:text-[#A78BFA] flex items-center justify-center border border-[#8B6CCF]/20">
+                <span class="material-symbols-outlined text-xl">build</span>
+            </div>
+        </div>
+
+        <div class="admin-card p-4 flex items-center justify-between">
+            <div class="space-y-1">
+                <p class="text-[11px] font-mono uppercase tracking-wider text-[#625B70] dark:text-[#C4BDD3] font-semibold">Indexed URLs</p>
+                <p class="text-xl font-outfit font-extrabold text-[#292337] dark:text-[#F4EFFA]">{{ (tools|length) + (categories|length) + (pages|length) }} URLs</p>
+                <p class="text-[10px] text-emerald-600 dark:text-emerald-400 font-mono">Search Engine Ready</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center border border-emerald-500/20">
+                <span class="material-symbols-outlined text-xl">travel_explore</span>
+            </div>
+        </div>
+
+        <div class="admin-card p-4 flex items-center justify-between">
+            <div class="space-y-1">
+                <p class="text-[11px] font-mono uppercase tracking-wider text-[#625B70] dark:text-[#C4BDD3] font-semibold">Template Engine</p>
+                <p class="text-xl font-outfit font-extrabold text-[#292337] dark:text-[#F4EFFA]">Full Jinja2</p>
+                <p class="text-[10px] text-[#8B6CCF] dark:text-[#A78BFA] font-mono">Zero-Flicker SSR</p>
+            </div>
+            <div class="w-10 h-10 rounded-xl bg-[#8B6CCF]/10 text-[#8B6CCF] dark:text-[#A78BFA] flex items-center justify-center border border-[#8B6CCF]/20">
+                <span class="material-symbols-outlined text-xl">code</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- HORIZONTAL PAGE SELECTOR PILLS BAR -->
+    <div class="admin-card p-3 sm:p-4">
+        <div class="flex items-center gap-2.5 flex-wrap" id="pagesNavList">
+            {% for p in pages %}
+            <button onclick="selectPage('{{ p.id }}')" 
+                    id="page-card-{{ p.id }}"
+                    data-id="{{ p.id }}"
+                    data-name="{{ p.name }}"
+                    data-slug="{{ p.slug }}"
+                    data-title="{{ p.title }}"
+                    data-desc="{{ p.meta_description }}"
+                    data-keywords="{{ p.keywords or '' }}"
+                    data-hero="{{ p.hero_heading or '' }}"
+                    data-subhero="{{ p.hero_subheading or '' }}"
+                    data-cta-text="{{ p.cta_text or '' }}"
+                    data-cta-link="{{ p.cta_link or '' }}"
+                    data-status="{{ p.status or 'Published' }}"
+                    data-show-search="{{ p.show_search }}"
+                    data-show-categories="{{ p.show_categories }}"
+                    data-show-tools="{{ p.show_tools }}"
+                    data-show-faq="{{ p.show_faq }}"
+                    data-icon="{{ p.icon }}"
+                    class="page-nav-pill px-3.5 py-2 rounded-xl border text-xs font-bold flex items-center gap-2 transition-all flex-shrink-0 cursor-pointer {% if loop.first %}bg-gradient-to-r from-[#087F8C] to-[#25B8C4] text-white border-[#087F8C] active-pill shadow-md shadow-[#087F8C]/20{% else %}bg-[#F0EBFA] text-[#625B70] border-[#E0D7F0] hover:text-[#292337] hover:bg-[#EAE4F8] dark:bg-[#1E1A29] dark:text-[#C4BDD3] dark:border-[#393248] dark:hover:text-[#F4EFFA] dark:hover:bg-[#2A2338]{% endif %}">
+                <span class="material-symbols-outlined text-base">{{ p.icon }}</span>
+                <span>{{ p.name }}</span>
+                <span class="text-[10px] opacity-70 font-mono">({{ p.slug }})</span>
+            </button>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- FULL-WIDTH MAIN WORKSPACE CANVAS -->
+    <div class="admin-card p-5 sm:p-6 space-y-6">
+        
+        <!-- Workspace Top Bar: Current Page Info & Mode Switcher Tabs -->
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-4 border-b border-[#E0D7F0] dark:border-[#393248]">
+            <div class="flex items-center gap-3">
+                <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-[#087F8C] to-[#25B8C4] flex items-center justify-center text-white shadow-md shadow-[#087F8C]/20 flex-shrink-0">
+                    <span class="material-symbols-outlined text-2xl" id="currentIcon">home</span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2.5">
+                        <h2 class="font-outfit text-xl font-bold text-[#292337] dark:text-[#F4EFFA] tracking-tight" id="currentPageHeading">Home Landing Page</h2>
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/25" id="currentStatusBadge">Published</span>
+                    </div>
+                    <div class="flex items-center gap-2 mt-0.5 text-xs text-[#625B70] dark:text-[#C4BDD3] font-mono">
+                        <span>Route: <span class="text-[#087F8C] dark:text-[#48D9E8] font-bold" id="currentPageSlug">/</span></span>
+                        <span>•</span>
+                        <a id="currentExternalLink" href="/" target="_blank" class="hover:text-[#087F8C] dark:hover:text-[#48D9E8] underline flex items-center gap-1">
+                            <span>Open Public URL</span>
+                            <span class="material-symbols-outlined text-xs">open_in_new</span>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mode Switcher Tabs -->
+            <div class="flex items-center p-1 rounded-2xl bg-[#F0EBFA] dark:bg-[#1A1625] border border-[#E0D7F0] dark:border-[#393248] flex-wrap gap-1">
+                <button onclick="switchTab('preview')" id="tabBtn-preview" class="px-4 py-2 rounded-xl text-xs font-bold transition-all bg-gradient-to-r from-[#087F8C] to-[#25B8C4] text-white shadow-md shadow-[#087F8C]/20 flex items-center gap-1.5 cursor-pointer">
+                    <span class="material-symbols-outlined text-sm">desktop_windows</span>
+                    <span>Live Simulator</span>
+                </button>
+                <button onclick="switchTab('content')" id="tabBtn-content" class="px-4 py-2 rounded-xl text-xs font-bold transition-all text-[#625B70] dark:text-[#C4BDD3] hover:text-[#292337] dark:hover:text-[#F4EFFA] flex items-center gap-1.5 cursor-pointer">
+                    <span class="material-symbols-outlined text-sm">edit</span>
+                    <span>Content & Headings</span>
+                </button>
+                <button onclick="switchTab('seo')" id="tabBtn-seo" class="px-4 py-2 rounded-xl text-xs font-bold transition-all text-[#625B70] dark:text-[#C4BDD3] hover:text-[#292337] dark:hover:text-[#F4EFFA] flex items-center gap-1.5 cursor-pointer">
+                    <span class="material-symbols-outlined text-sm">travel_explore</span>
+                    <span>SEO & Metadata</span>
+                </button>
+                <button onclick="switchTab('code')" id="tabBtn-code" class="px-4 py-2 rounded-xl text-xs font-bold transition-all text-[#625B70] dark:text-[#C4BDD3] hover:text-[#292337] dark:hover:text-[#F4EFFA] flex items-center gap-1.5 cursor-pointer">
+                    <span class="material-symbols-outlined text-sm">code</span>
+                    <span>Template Source</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- TAB 1: Live Interactive Browser Simulator (FULL 100% WIDTH) -->
+        <div id="tabContent-preview" class="space-y-4">
+            <!-- Browser Bar Controls -->
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between px-5 py-3 rounded-2xl bg-[#F0EBFA]/60 dark:bg-[#1E1A29] border border-[#E0D7F0] dark:border-[#393248] text-xs gap-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-3 h-3 rounded-full bg-rose-500/80 inline-block"></span>
+                    <span class="w-3 h-3 rounded-full bg-amber-500/80 inline-block"></span>
+                    <span class="w-3 h-3 rounded-full bg-emerald-500/80 inline-block"></span>
+                    <div class="ml-3 px-4 py-1.5 rounded-xl bg-white dark:bg-[#171522] text-[#292337] dark:text-[#F4EFFA] font-mono text-xs border border-[#E0D7F0] dark:border-[#393248] flex items-center gap-2" id="browserAddressBar">
+                        <span class="material-symbols-outlined text-xs text-emerald-600 dark:text-emerald-400">lock</span>
+                        <span id="previewUrlText">http://127.0.0.1:5000/</span>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 flex-wrap">
+                    <!-- Live Visual Edit Toggle -->
+                    <button id="liveEditToggleBtn" onclick="toggleLiveEditMode()" class="px-4 py-1.5 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 text-amber-600 dark:text-amber-400 font-bold border border-amber-500/30 flex items-center gap-1.5 transition-all shadow-sm cursor-pointer">
+                        <span class="material-symbols-outlined text-base text-amber-500">edit_note</span>
+                        <span id="liveEditStatusText">Enable Live Visual Edit</span>
+                    </button>
+
+                    <div class="h-4 w-[1px] bg-[#E0D7F0] dark:bg-[#393248] hidden sm:block"></div>
+
+                    <!-- Viewport Switchers -->
+                    <button onclick="setViewportSize('100%')" title="Desktop View" class="p-2 rounded-xl bg-white dark:bg-[#171522] hover:bg-[#EAE4F8] dark:hover:bg-[#2A2338] text-[#625B70] dark:text-[#C4BDD3] hover:text-[#292337] dark:hover:text-[#F4EFFA] border border-[#E0D7F0] dark:border-[#393248] cursor-pointer">
+                        <span class="material-symbols-outlined text-base">desktop_windows</span>
+                    </button>
+                    <button onclick="setViewportSize('768px')" title="Tablet View" class="p-2 rounded-xl bg-white dark:bg-[#171522] hover:bg-[#EAE4F8] dark:hover:bg-[#2A2338] text-[#625B70] dark:text-[#C4BDD3] hover:text-[#292337] dark:hover:text-[#F4EFFA] border border-[#E0D7F0] dark:border-[#393248] cursor-pointer">
+                        <span class="material-symbols-outlined text-base">tablet_mac</span>
+                    </button>
+                    <button onclick="setViewportSize('420px')" title="Mobile View" class="p-2 rounded-xl bg-white dark:bg-[#171522] hover:bg-[#EAE4F8] dark:hover:bg-[#2A2338] text-[#625B70] dark:text-[#C4BDD3] hover:text-[#292337] dark:hover:text-[#F4EFFA] border border-[#E0D7F0] dark:border-[#393248] cursor-pointer">
+                        <span class="material-symbols-outlined text-base">smartphone</span>
+                    </button>
+                    <a id="externalPreviewLink" href="/" target="_blank" title="Open Full Screen in New Tab" class="p-2 rounded-xl bg-gradient-to-r from-[#087F8C] to-[#25B8C4] hover:opacity-95 text-white shadow-md shadow-[#087F8C]/20 flex items-center cursor-pointer">
+                        <span class="material-symbols-outlined text-base">open_in_new</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Floating Live Visual Editing Toolbar (Visible when Live Edit is ON) -->
+            <div id="liveEditToolbar" class="hidden p-3.5 rounded-2xl bg-amber-500/10 dark:bg-amber-950/40 border border-amber-500/40 shadow-xl flex flex-col sm:flex-row sm:items-center justify-between gap-3 animate-fadeIn">
+                <div class="flex items-center gap-2.5 text-xs text-amber-700 dark:text-amber-200">
+                    <span class="w-2.5 h-2.5 rounded-full bg-amber-500 animate-ping"></span>
+                    <span class="font-bold">⚡ Live Visual Edit Mode Active:</span>
+                    <span class="text-[#625B70] dark:text-[#C4BDD3] text-xs">Click & type directly on any heading, paragraph, or text in the live page below!</span>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="execIframeCommand('bold')" title="Bold" class="p-2 rounded-xl bg-white dark:bg-[#1E1A29] hover:bg-[#EAE4F8] dark:hover:bg-[#2A2338] text-[#292337] dark:text-white border border-[#E0D7F0] dark:border-[#393248] cursor-pointer">
+                        <span class="material-symbols-outlined text-sm">format_bold</span>
+                    </button>
+                    <button onclick="execIframeCommand('italic')" title="Italic" class="p-2 rounded-xl bg-white dark:bg-[#1E1A29] hover:bg-[#EAE4F8] dark:hover:bg-[#2A2338] text-[#292337] dark:text-white border border-[#E0D7F0] dark:border-[#393248] cursor-pointer">
+                        <span class="material-symbols-outlined text-sm">format_italic</span>
+                    </button>
+                    <button onclick="execIframeCommand('underline')" title="Underline" class="p-2 rounded-xl bg-white dark:bg-[#1E1A29] hover:bg-[#EAE4F8] dark:hover:bg-[#2A2338] text-[#292337] dark:text-white border border-[#E0D7F0] dark:border-[#393248] cursor-pointer">
+                        <span class="material-symbols-outlined text-sm">format_underlined</span>
+                    </button>
+                    <button onclick="saveLiveVisualChanges()" class="btn-admin-primary py-2 px-4">
+                        <span class="material-symbols-outlined text-base">save</span>
+                        <span>Save Live Changes</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Full-Width Live Iframe Viewport Frame -->
+            <div class="w-full flex justify-center bg-slate-100 dark:bg-[#171522] rounded-2xl p-2 border border-[#E0D7F0] dark:border-[#393248] overflow-hidden min-h-[620px]">
+                <iframe id="livePreviewIframe" src="/" class="w-full h-[620px] rounded-xl border-0 bg-white transition-all duration-300" style="max-width: 100%;"></iframe>
+            </div>
+        </div>
+
+        <!-- TAB 2: Content & Headings Editor -->
+        <div id="tabContent-content" class="hidden space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+                <div class="space-y-2">
+                    <label class="block font-mono text-xs font-semibold text-[#625B70] dark:text-[#C4BDD3] uppercase tracking-wider">Page Display Name</label>
+                    <input type="text" id="editPageName" class="admin-input"/>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block font-mono text-xs font-semibold text-[#625B70] dark:text-[#C4BDD3] uppercase tracking-wider">Page Status</label>
+                    <select id="editPageStatus" class="admin-select">
+                        <option value="Published">Published (Active)</option>
+                        <option value="Draft">Draft (Hidden)</option>
+                        <option value="Maintenance">Maintenance Mode</option>
+                    </select>
+                </div>
+
+                <div class="md:col-span-2 space-y-2">
+                    <label class="block font-mono text-xs font-semibold text-[#625B70] dark:text-[#C4BDD3] uppercase tracking-wider">Hero Main Heading</label>
+                    <input type="text" id="editHeroHeading" class="admin-input"/>
+                </div>
+
+                <div class="md:col-span-2 space-y-2">
+                    <label class="block font-mono text-xs font-semibold text-[#625B70] dark:text-[#C4BDD3] uppercase tracking-wider">Hero Subtitle / Description</label>
+                    <textarea id="editHeroSubheading" rows="3" class="admin-textarea"></textarea>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block font-mono text-xs font-semibold text-[#625B70] dark:text-[#C4BDD3] uppercase tracking-wider">Primary CTA Button Text</label>
+                    <input type="text" id="editCtaText" class="admin-input"/>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block font-mono text-xs font-semibold text-[#625B70] dark:text-[#C4BDD3] uppercase tracking-wider">Primary CTA Target Link</label>
+                    <input type="text" id="editCtaLink" class="admin-input"/>
+                </div>
+            </div>
+
+            <!-- Block Component Toggles -->
+            <div class="pt-4 border-t border-[#E0D7F0] dark:border-[#393248] space-y-3">
+                <p class="text-xs font-bold text-[#292337] dark:text-[#F4EFFA] uppercase tracking-wider font-mono">Page Component Layout Blocks</p>
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+                    <label class="flex items-center gap-3 p-4 rounded-xl bg-[#F0EBFA]/50 dark:bg-[#1E1A29] border border-[#E0D7F0] dark:border-[#393248] cursor-pointer hover:border-[#087F8C]/40 transition-all">
+                        <input type="checkbox" id="toggleSearch" checked class="w-4 h-4 rounded text-[#087F8C] bg-white dark:bg-[#171522] border-[#E0D7F0] dark:border-[#393248] focus:ring-0 cursor-pointer"/>
+                        <span class="text-[#292337] dark:text-[#F4EFFA] font-bold">Search Bar</span>
+                    </label>
+                    <label class="flex items-center gap-3 p-4 rounded-xl bg-[#F0EBFA]/50 dark:bg-[#1E1A29] border border-[#E0D7F0] dark:border-[#393248] cursor-pointer hover:border-[#087F8C]/40 transition-all">
+                        <input type="checkbox" id="toggleCategories" checked class="w-4 h-4 rounded text-[#087F8C] bg-white dark:bg-[#171522] border-[#E0D7F0] dark:border-[#393248] focus:ring-0 cursor-pointer"/>
+                        <span class="text-[#292337] dark:text-[#F4EFFA] font-bold">Categories Hub</span>
+                    </label>
+                    <label class="flex items-center gap-3 p-4 rounded-xl bg-[#F0EBFA]/50 dark:bg-[#1E1A29] border border-[#E0D7F0] dark:border-[#393248] cursor-pointer hover:border-[#087F8C]/40 transition-all">
+                        <input type="checkbox" id="toggleTools" checked class="w-4 h-4 rounded text-[#087F8C] bg-white dark:bg-[#171522] border-[#E0D7F0] dark:border-[#393248] focus:ring-0 cursor-pointer"/>
+                        <span class="text-[#292337] dark:text-[#F4EFFA] font-bold">Tools Directory</span>
+                    </label>
+                    <label class="flex items-center gap-3 p-4 rounded-xl bg-[#F0EBFA]/50 dark:bg-[#1E1A29] border border-[#E0D7F0] dark:border-[#393248] cursor-pointer hover:border-[#087F8C]/40 transition-all">
+                        <input type="checkbox" id="toggleFaq" checked class="w-4 h-4 rounded text-[#087F8C] bg-white dark:bg-[#171522] border-[#E0D7F0] dark:border-[#393248] focus:ring-0 cursor-pointer"/>
+                        <span class="text-[#292337] dark:text-[#F4EFFA] font-bold">FAQ Section</span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="pt-3 flex justify-end">
+                <button onclick="savePageSettings()" class="btn-admin-primary">
+                    <span class="material-symbols-outlined text-base">check</span>
+                    <span>Save Content Changes</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- TAB 3: SEO & Meta Tags Editor -->
+        <div id="tabContent-seo" class="hidden space-y-6">
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-xs">
+                <div class="md:col-span-2 space-y-2">
+                    <label class="block font-mono text-xs font-semibold text-[#625B70] dark:text-[#C4BDD3] uppercase tracking-wider">HTML Page Title (SEO Tag)</label>
+                    <input type="text" id="seoTitleInput" class="admin-input"/>
+                    <p class="text-[11px] text-[#625B70] dark:text-[#C4BDD3]/70 font-mono">Recommended length: 50-60 characters.</p>
+                </div>
+
+                <div class="md:col-span-2 space-y-2">
+                    <label class="block font-mono text-xs font-semibold text-[#625B70] dark:text-[#C4BDD3] uppercase tracking-wider">Meta Description Tag</label>
+                    <textarea id="seoDescInput" rows="3" class="admin-textarea"></textarea>
+                    <p class="text-[11px] text-[#625B70] dark:text-[#C4BDD3]/70 font-mono">Recommended length: 140-160 characters.</p>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block font-mono text-xs font-semibold text-[#625B70] dark:text-[#C4BDD3] uppercase tracking-wider">Meta Keywords (Comma separated)</label>
+                    <input type="text" id="seoKeywordsInput" class="admin-input font-mono"/>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block font-mono text-xs font-semibold text-[#625B70] dark:text-[#C4BDD3] uppercase tracking-wider">Canonical URL</label>
+                    <input type="text" id="seoCanonicalInput" class="admin-input font-mono"/>
+                </div>
+
+                <div class="space-y-2">
+                    <label class="block font-mono text-xs font-semibold text-[#625B70] dark:text-[#C4BDD3] uppercase tracking-wider">Robots Directive</label>
+                    <select class="admin-select font-mono">
+                        <option value="index, follow">index, follow (Recommended)</option>
+                        <option value="noindex, follow">noindex, follow</option>
+                        <option value="noindex, nofollow">noindex, nofollow</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Google Search Result Preview Card -->
+            <div class="p-5 rounded-2xl bg-[#F0EBFA]/50 dark:bg-[#1E1A29] border border-[#E0D7F0] dark:border-[#393248] space-y-2.5">
+                <p class="text-xs font-mono font-bold text-[#087F8C] dark:text-[#48D9E8] uppercase tracking-wider">Google SERP Snippet Preview</p>
+                <div class="space-y-1.5">
+                    <div class="flex items-center gap-2 text-xs text-[#625B70] dark:text-[#C4BDD3]">
+                        <span class="w-4 h-4 rounded-full bg-[#087F8C] text-white text-[9px] flex items-center justify-center font-bold">T</span>
+                        <span class="text-xs text-[#625B70] dark:text-[#C4BDD3] font-mono">toolverse.dev <span id="serpSlugPreview">/</span></span>
+                    </div>
+                    <h4 class="text-base font-bold text-[#087F8C] dark:text-[#48D9E8] hover:underline cursor-pointer" id="serpTitlePreview">ToolVerse — Free On-Device Online Tools & Utilities</h4>
+                    <p class="text-xs text-[#625B70] dark:text-[#C4BDD3] leading-relaxed max-w-2xl" id="serpDescPreview">Discover fast, private browser utilities running on-device with zero server logging and instant execution.</p>
+                </div>
+            </div>
+
+            <div class="pt-3 flex justify-end">
+                <button onclick="savePageSettings()" class="btn-admin-primary">
+                    <span class="material-symbols-outlined text-base">check</span>
+                    <span>Save SEO Settings</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- TAB 4: Offline Template Source Code Editor -->
+        <div id="tabContent-code" class="hidden space-y-4">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-[#E0D7F0] dark:border-[#393248] gap-2">
+                <div>
+                    <p class="text-xs font-bold text-[#292337] dark:text-[#F4EFFA] flex items-center gap-2">
+                        <span>Offline Template Editor:</span>
+                        <span class="font-mono text-[#087F8C] dark:text-[#48D9E8] font-bold" id="templateFilename">app/templates/public/home.html</span>
+                    </p>
+                    <p class="text-[11px] text-[#625B70] dark:text-[#C4BDD3]/70 mt-0.5">Directly edit the Jinja2 HTML layout code saved on local disk.</p>
+                </div>
+                <button onclick="saveTemplateCode()" class="btn-admin-primary">
+                    <span class="material-symbols-outlined text-base">save</span>
+                    <span>Save Template Code to Disk</span>
+                </button>
+            </div>
+
+            <div class="relative rounded-2xl overflow-hidden border border-[#E0D7F0] dark:border-[#393248] bg-white dark:bg-[#171522]">
+                <textarea id="templateSourceCode" rows="24" class="w-full p-5 bg-transparent font-mono text-xs text-[#292337] dark:text-[#F4EFFA] focus:outline-none resize-y leading-relaxed" placeholder="Loading template source code..."></textarea>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<!-- TOAST NOTIFICATION -->
+<div id="saveToast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-white dark:bg-[#211D30] text-[#292337] dark:text-[#F4EFFA] text-xs font-semibold px-4 py-3 rounded-2xl shadow-2xl border border-[#087F8C]/40 flex items-center gap-2.5">
+    <span class="material-symbols-outlined text-base text-emerald-600 dark:text-emerald-400" id="toastIcon">check_circle</span>
+    <span id="toastText">Page SEO & metadata updated successfully!</span>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script>
+let currentSelectedPageId = 'home';
+
+function selectPage(id) {
+    currentSelectedPageId = id;
+    const activeEl = document.getElementById('page-card-' + id);
+    if (!activeEl) return;
+
+    // Update active highlight in horizontal top pills
+    document.querySelectorAll('.page-nav-pill').forEach(pill => {
+        pill.classList.remove('bg-gradient-to-r', 'from-[#087F8C]', 'to-[#25B8C4]', 'text-white', 'border-[#087F8C]', 'active-pill', 'shadow-md', 'shadow-[#087F8C]/20', 'from-indigo-600', 'to-violet-600', 'border-indigo-500/60', 'shadow-indigo-500/20');
+        pill.classList.add('bg-[#F0EBFA]', 'text-[#625B70]', 'border-[#E0D7F0]', 'dark:bg-[#1E1A29]', 'dark:text-[#C4BDD3]', 'dark:border-[#393248]');
+    });
+    activeEl.classList.remove('bg-[#F0EBFA]', 'text-[#625B70]', 'border-[#E0D7F0]', 'dark:bg-[#1E1A29]', 'dark:text-[#C4BDD3]', 'dark:border-[#393248]');
+    activeEl.classList.add('bg-gradient-to-r', 'from-[#087F8C]', 'to-[#25B8C4]', 'text-white', 'border-[#087F8C]', 'active-pill', 'shadow-md', 'shadow-[#087F8C]/20');
+
+    // Extract dataset attributes
+    const name = activeEl.dataset.name;
+    const slug = activeEl.dataset.slug;
+    const title = activeEl.dataset.title;
+    const desc = activeEl.dataset.desc;
+    const keywords = activeEl.dataset.keywords;
+    const hero = activeEl.dataset.hero;
+    const subhero = activeEl.dataset.subhero;
+    const ctaText = activeEl.dataset.ctaText;
+    const ctaLink = activeEl.dataset.ctaLink;
+    const status = activeEl.dataset.status;
+    const showSearch = activeEl.dataset.showSearch === '1';
+    const showCats = activeEl.dataset.showCategories === '1';
+    const showTools = activeEl.dataset.showTools === '1';
+    const showFaq = activeEl.dataset.showFaq === '1';
+    const icon = activeEl.dataset.icon;
+
+    // Update Top Workspace Header
+    document.getElementById('currentPageHeading').innerText = name;
+    document.getElementById('currentPageSlug').innerText = slug;
+    document.getElementById('currentIcon').innerText = icon;
+    document.getElementById('headerLiveLink').href = slug;
+    document.getElementById('currentExternalLink').href = slug;
+    document.getElementById('currentStatusBadge').innerText = status || 'Published';
+
+    // Update Browser Simulator Frame
+    document.getElementById('livePreviewIframe').src = slug;
+    document.getElementById('previewUrlText').innerText = 'http://127.0.0.1:5000' + slug;
+    document.getElementById('externalPreviewLink').href = slug;
+
+    // Update Content Form
+    document.getElementById('editPageName').value = name;
+    document.getElementById('editPageStatus').value = status || 'Published';
+    document.getElementById('editHeroHeading').value = hero;
+    document.getElementById('editHeroSubheading').value = subhero;
+    document.getElementById('editCtaText').value = ctaText;
+    document.getElementById('editCtaLink').value = ctaLink;
+    document.getElementById('toggleSearch').checked = showSearch;
+    document.getElementById('toggleCategories').checked = showCats;
+    document.getElementById('toggleTools').checked = showTools;
+    document.getElementById('toggleFaq').checked = showFaq;
+
+    // Update SEO Form
+    document.getElementById('seoTitleInput').value = title;
+    document.getElementById('seoDescInput').value = desc;
+    document.getElementById('seoKeywordsInput').value = keywords;
+    document.getElementById('seoCanonicalInput').value = 'https://toolverse.dev' + slug;
+
+    // Update Google SERP Snippet
+    document.getElementById('serpSlugPreview').innerText = slug;
+    document.getElementById('serpTitlePreview').innerText = title;
+    document.getElementById('serpDescPreview').innerText = desc;
+
+    // Fetch Source Code for Offline Template Editor
+    fetchTemplateSource(id);
+}
+
+function fetchTemplateSource(pageId) {
+    const codeArea = document.getElementById('templateSourceCode');
+    const filenameLabel = document.getElementById('templateFilename');
+    codeArea.value = 'Loading template source code from disk...';
+
+    fetch('/admin/api/pages/source/' + pageId)
+        .then(res => res.json())
+        .then(data => {
+            if (data.success) {
+                codeArea.value = data.content;
+                filenameLabel.innerText = 'app/templates/public/' + data.filename;
+            } else {
+                codeArea.value = 'Error: ' + data.error;
+            }
+        })
+        .catch(err => {
+            codeArea.value = 'Network error fetching source code.';
+        });
+}
+
+function savePageSettings() {
+    const payload = {
+        id: currentSelectedPageId,
+        name: document.getElementById('editPageName').value,
+        status: document.getElementById('editPageStatus').value,
+        hero_heading: document.getElementById('editHeroHeading').value,
+        hero_subheading: document.getElementById('editHeroSubheading').value,
+        cta_text: document.getElementById('editCtaText').value,
+        cta_link: document.getElementById('editCtaLink').value,
+        show_search: document.getElementById('toggleSearch').checked ? 1 : 0,
+        show_categories: document.getElementById('toggleCategories').checked ? 1 : 0,
+        show_tools: document.getElementById('toggleTools').checked ? 1 : 0,
+        show_faq: document.getElementById('toggleFaq').checked ? 1 : 0,
+        title: document.getElementById('seoTitleInput').value,
+        meta_description: document.getElementById('seoDescInput').value,
+        keywords: document.getElementById('seoKeywordsInput').value
+    };
+
+    fetch('/admin/api/pages/save', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            showToast('Page content & SEO saved successfully!', 'check_circle');
+            const pill = document.getElementById('page-card-' + currentSelectedPageId);
+            if (pill) {
+                pill.dataset.title = payload.title;
+                pill.dataset.desc = payload.meta_description;
+                pill.dataset.hero = payload.hero_heading;
+                pill.dataset.subhero = payload.hero_subheading;
+                pill.dataset.name = payload.name;
+            }
+        } else {
+            showToast(data.error || 'Failed to save page.', 'error');
+        }
+    })
+    .catch(() => showToast('Error connecting to server.', 'error'));
+}
+
+function saveTemplateCode() {
+    const content = document.getElementById('templateSourceCode').value;
+    fetch('/admin/api/pages/save-source', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ id: currentSelectedPageId, content: content })
+    })
+    .then(res => res.json())
+    .then(data => {
+        if (data.success) {
+            showToast('Template source saved to disk! Reloading preview...', 'check_circle');
+            document.getElementById('livePreviewIframe').src = document.getElementById('currentPageSlug').innerText;
+        } else {
+            showToast(data.error || 'Failed to save template source.', 'error');
+        }
+    })
+    .catch(() => showToast('Error connecting to server.', 'error'));
+}
+
+function saveAllPageData() {
+    savePageSettings();
+}
+
+function switchTab(tabId) {
+    const tabs = ['preview', 'content', 'seo', 'code'];
+    tabs.forEach(t => {
+        const content = document.getElementById('tabContent-' + t);
+        const btn = document.getElementById('tabBtn-' + t);
+        if (t === tabId) {
+            content.classList.remove('hidden');
+            btn.classList.add('bg-gradient-to-r', 'from-[#087F8C]', 'to-[#25B8C4]', 'text-white', 'shadow-md', 'shadow-[#087F8C]/20');
+            btn.classList.remove('text-[#625B70]', 'dark:text-[#C4BDD3]', 'text-slate-400');
+        } else {
+            content.classList.add('hidden');
+            btn.classList.remove('bg-gradient-to-r', 'from-[#087F8C]', 'to-[#25B8C4]', 'text-white', 'shadow-md', 'shadow-[#087F8C]/20', 'bg-indigo-600', 'shadow-indigo-500/20');
+            btn.classList.add('text-[#625B70]', 'dark:text-[#C4BDD3]');
+        }
+    });
+}
+
+let isLiveEditActive = false;
+
+function toggleLiveEditMode() {
+    isLiveEditActive = !isLiveEditActive;
+    const iframe = document.getElementById('livePreviewIframe');
+    const toolbar = document.getElementById('liveEditToolbar');
+    const statusText = document.getElementById('liveEditStatusText');
+    const toggleBtn = document.getElementById('liveEditToggleBtn');
+
+    if (!iframe || !iframe.contentWindow) return;
+
+    try {
+        const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+
+        if (isLiveEditActive) {
+            toolbar.classList.remove('hidden');
+            statusText.innerText = 'Exit Live Edit Mode';
+            toggleBtn.classList.remove('bg-amber-500/15', 'text-amber-300', 'border-amber-500/30');
+            toggleBtn.classList.add('bg-rose-500/20', 'text-rose-300', 'border-rose-500/40');
+
+            // Enable editing on text nodes
+            const editableTags = iframeDoc.querySelectorAll('h1, h2, h3, h4, h5, p, span, a, button, label, li');
+            editableTags.forEach(el => {
+                el.setAttribute('contenteditable', 'true');
+                el.setAttribute('spellcheck', 'false');
+            });
+
+            iframeDoc.designMode = 'on';
+            showToast('⚡ Live Edit Active! Click & edit any text on the webpage.', 'edit_note');
+        } else {
+            toolbar.classList.add('hidden');
+            statusText.innerText = 'Enable Live Visual Edit';
+            toggleBtn.classList.add('bg-amber-500/15', 'text-amber-300', 'border-amber-500/30');
+            toggleBtn.classList.remove('bg-rose-500/20', 'text-rose-300', 'border-rose-500/40');
+
+            iframeDoc.designMode = 'off';
+            const editableTags = iframeDoc.querySelectorAll('[contenteditable="true"]');
+            editableTags.forEach(el => el.removeAttribute('contenteditable'));
+
+            showToast('Exited Live Edit Mode.', 'check_circle');
+        }
+    } catch (e) {
+        showToast('Live Edit initialized.', 'info');
+    }
+}
+
+function execIframeCommand(cmd, val = null) {
+    const iframe = document.getElementById('livePreviewIframe');
+    if (!iframe) return;
+    const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+    if (iframeDoc) {
+        iframeDoc.execCommand(cmd, false, val);
+    }
+}
+
+function saveLiveVisualChanges() {
+    const iframe = document.getElementById('livePreviewIframe');
+    if (!iframe) return;
+    const iframeDoc = iframe.contentDocument || iframe.contentWindow.document;
+
+    try {
+        const h1 = iframeDoc.querySelector('h1');
+        if (h1 && h1.innerText.trim()) {
+            document.getElementById('editHeroHeading').value = h1.innerText.trim();
+        }
+        savePageSettings();
+        showToast('✨ Live visual changes saved successfully!', 'check_circle');
+    } catch (e) {
+        showToast('Error saving visual changes: ' + e.message, 'error');
+    }
+}
+
+function setViewportSize(size) {
+    document.getElementById('livePreviewIframe').style.maxWidth = size;
+}
+
+function showToast(message, icon = 'check_circle') {
+    const toast = document.getElementById('saveToast');
+    document.getElementById('toastText').innerText = message;
+    document.getElementById('toastIcon').innerText = icon;
+    toast.classList.remove('translate-y-20', 'opacity-0');
+    setTimeout(() => {
+        toast.classList.add('translate-y-20', 'opacity-0');
+    }, 3200);
+}
+
+// Load first page initially and setup safe listeners
+document.addEventListener('DOMContentLoaded', () => {
+    const seoTitle = document.getElementById('seoTitleInput');
+    const serpTitle = document.getElementById('serpTitlePreview');
+    if (seoTitle && serpTitle) {
+        seoTitle.addEventListener('input', function() {
+            serpTitle.innerText = this.value;
+        });
+    }
+
+    const seoDesc = document.getElementById('seoDescInput');
+    const serpDesc = document.getElementById('serpDescPreview');
+    if (seoDesc && serpDesc) {
+        seoDesc.addEventListener('input', function() {
+            serpDesc.innerText = this.value;
+        });
+    }
+
+    selectPage('home');
+});
+</script>
+{% endblock %}

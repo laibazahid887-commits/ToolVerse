@@ -1,0 +1,193 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="/tool/compress-image-to-1mb/style.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-6">
+<main class="main-container">
+<!-- BLOCK 2: TOOL HERO HEADER -->
+
+<!-- BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS -->
+<section class="card-wrapper">
+  <!-- WORKSPACE CARD HEADING -->
+  <div class="tool-workspace-header">
+    <div class="tool-workspace-title">
+      <div class="tool-workspace-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 14h6m0 0v6m0-6L3 21m17-7h-6m0 0v6m0-6l7 7M4 10h6m0 0V4m0 6L3 3m17 7h-6m0 0V4m0 6l7-7"/></svg>
+      </div>
+      <span>Compress Image To 1MB Converter</span>
+    </div>
+    <div class="tool-workspace-pill">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Ready</span>
+    </div>
+  </div>
+
+<!-- INPUT PANEL: DROPZONE -->
+<div class="dropzone-canvas" id="dropzone">
+<input accept="image/jpeg,image/png,image/webp,image/jpg" hidden="" id="fileInput" type="file"/>
+<div class="drop-cloud-icon">☁️</div>
+<h3 class="drop-title-text">Drag &amp; Drop your heavy image here to compress to 1MB</h3>
+<p class="drop-sub-text">or click to browse files from your computer (JPG, PNG, WEBP)</p>
+<div class="drop-pill-row">
+<span class="drop-pill-tag">🖼️ JPG / PNG / WEBP</span>
+<span class="drop-pill-tag">⚖️ Target ≤ 1MB</span>
+<span class="drop-pill-tag sample" id="samplePill">🚀 Try Sample Heavy Image</span>
+</div>
+</div>
+<!-- ACTION TRIGGER BAR -->
+<div class="cta-wrapper">
+<button class="btn-primary-cta" id="processBtn">
+<span>Compress Image to 1MB</span>
+<span class="hidden" id="spinner">⏳</span>
+</button>
+</div>
+<!-- OUTPUT PANEL -->
+<div class="result-card hidden" id="resultCard">
+<div class="result-header-row">
+<h3 class="result-title">Compressed Image Output Result</h3>
+<div class="result-actions">
+<a class="btn-action-sm success" download="compressed_1mb.jpg" href="#" id="downloadBtn">Download 1MB Image</a>
+</div>
+</div>
+<div class="stats-grid">
+<div class="stat-box">
+<span class="stat-label">Original Size</span>
+<span class="stat-val" id="origSizeText">0 MB</span>
+</div>
+<div class="stat-box">
+<span class="stat-label">Compressed Size</span>
+<span class="stat-val" id="compressedSizeText">0 MB</span>
+</div>
+<div class="stat-box">
+<span class="stat-label">Size Saved</span>
+<span class="stat-val" id="reductionText">0%</span>
+</div>
+</div>
+<div class="result-preview-box">
+<img alt="Compressed Image Preview" id="convertedImg" src=""/>
+</div>
+</div>
+</section>
+<!-- BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION -->
+<section class="seo-section">
+<div class="section-tag">SIMPLE WORKFLOW</div>
+<h2 class="section-h2">How to Compress Image to 1MB in 3 Simple Steps</h2>
+<p class="section-sub">Quickly reduce your large photo file size under 1MB for fast web sharing.</p>
+<div class="steps-row">
+<div class="step-card-box">
+<div class="step-card-icon">📁</div>
+<span class="step-card-num">01</span>
+<h3 class="step-card-title">Upload Large Image</h3>
+<p class="step-card-desc">Drag and drop your high-res photo into the canvas dropzone above.</p>
+</div>
+<div class="step-card-box">
+<div class="step-card-icon">⚡</div>
+<span class="step-card-num">02</span>
+<h3 class="step-card-title">Smart 1MB Optimization</h3>
+<p class="step-card-desc">Our Python image algorithm dynamically scales &amp; optimizes quality to hit strictly &lt;= 1.0MB.</p>
+</div>
+<div class="step-card-box">
+<div class="step-card-icon">📥</div>
+<span class="step-card-num">03</span>
+<h3 class="step-card-title">Download Compressed Image</h3>
+<p class="step-card-desc">Instantly download your optimized image ready to email, upload, or publish.</p>
+</div>
+</div>
+<div style="margin-top: 4rem;">
+<div class="section-tag">ENGINE FEATURES</div>
+<h2 class="section-h2">Key Features &amp; Benefits of 1MB Compressor</h2>
+<p class="section-sub">Designed specifically for web publishing, email attachments, and online upload forms.</p>
+<div class="features-2x2">
+<div class="feature-box">
+<div class="feature-icon-sq">🎯</div>
+<div class="feature-info">
+<h4>Strict 1MB Guarantee</h4>
+<p>Ensures final output file size never exceeds 1.0 MB while retaining high visual resolution.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">⚡</div>
+<div class="feature-info">
+<h4>Ultra Fast Python Engine</h4>
+<p>Pillow &amp; Lanczos smart resampling ensures instant compression with max clarity.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">🔒</div>
+<div class="feature-info">
+<h4>100% Private Processing</h4>
+<p>All processing is executed securely with zero cloud retention or file storage.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">💻</div>
+<div class="feature-info">
+<h4>Multi-Format Support</h4>
+<p>Supports JPG, JPEG, PNG, and WEBP input formats seamless conversion.</p>
+</div>
+</div>
+</div>
+</div>
+<div style="margin-top: 4rem;">
+<div class="section-tag">GOT QUESTIONS?</div>
+<h2 class="section-h2">Frequently Asked Questions</h2>
+<p class="section-sub">Everything you need to know about compressing images to 1MB.</p>
+<div class="faq-accordion-list">
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Why compress images to under 1MB? <span>+</span></div>
+<div class="faq-card-ans hidden">Large 5MB-15MB camera photos slow down websites and get rejected by email clients. Compressing to under 1MB ensures fast page loading and instant email delivery.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Will my photo lose clarity when compressed to 1MB? <span>+</span></div>
+<div class="faq-card-ans hidden">No! 1MB provides ample byte size to retain 100% sharp visual clarity while removing redundant image metadata and unneeded byte overhead.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Is this 1MB image compressor free? <span>+</span></div>
+<div class="faq-card-ans hidden">Yes, it is 100% free with unlimited uses and no registration required.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Is my privacy protected? <span>+</span></div>
+<div class="faq-card-ans hidden">Yes! Images are processed in memory and immediately discarded. No files are saved on our servers.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- BLOCK 5: RELATED TOOLS CAROUSEL & FOOTER -->
+<section class="carousel-section">
+<div class="carousel-header-row">
+<h3 class="carousel-title">Related Compression Tools</h3>
+<a class="carousel-link" href="#">View All 136 Tools →</a>
+</div>
+<div class="carousel-cards-grid">
+<a class="mini-tool-card" href="/tool/compress-image-to-50kb">
+<span class="mini-tool-tag">Compress</span>
+<h4 class="mini-tool-title">Compress Image To 50KB</h4>
+<p class="mini-tool-desc">Compress photos down to under 50KB.</p>
+</a>
+<a class="mini-tool-card" href="/tool/compress-image-to-20kb">
+<span class="mini-tool-tag">Compress</span>
+<h4 class="mini-tool-title">Compress Image To 20KB</h4>
+<p class="mini-tool-desc">Compress photos down to under 20KB.</p>
+</a>
+<a class="mini-tool-card" href="/tool/compress-jpeg-to-200kb">
+<span class="mini-tool-tag">Compress</span>
+<h4 class="mini-tool-title">Compress JPEG to 200KB</h4>
+<p class="mini-tool-desc">Reduce large photos to under 200KB easily.</p>
+</a>
+<a class="mini-tool-card" href="/tool/crop-image">
+<span class="mini-tool-tag">Edit</span>
+<h4 class="mini-tool-title">Crop Image</h4>
+<p class="mini-tool-desc">Crop photos with custom selection handles.</p>
+</a>
+</div>
+</section>
+</main>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/compress-image-to-1mb/app.js"></script><script src="/tool/compress-image-to-1mb/script.js"></script>
+{% endblock %}

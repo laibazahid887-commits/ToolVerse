@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    {% include "public/components/shared/head_meta.html" %}
+    <title>ToolVerse — 25 Live Single-Page Screens Showcase</title>
+</head>
+<body class="light-mesh-gradient text-slate-900 font-['Inter'] min-h-screen antialiased selection:bg-indigo-500 selection:text-white relative">
+
+    <!-- Ambient Background Radial Gradient Blurs -->
+    {% include "public/components/shared/ambient_bg.html" %}
+
+    <!-- Top Announcement Bar -->
+    {% include "public/components/shared/announcement_bar.html" %}
+
+    <!-- Header -->
+    {% include "public/header.html" %}
+
+    <!-- Main Workspace -->
+    <main class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-10 space-y-12">
+        {% include "public/components/screens_launcher/hero_banner.html" %}
+        {% include "public/components/screens_launcher/tier_a_screens.html" %}
+        {% include "public/components/screens_launcher/tier_b_screens.html" %}
+    </main>
+
+    <!-- Master Footer -->
+    {% include "public/footer.html" %}
+</body>
+</html>

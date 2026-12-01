@@ -1,0 +1,107 @@
+<!-- Auth: Login Form Component (HIGH CONTRAST & DUAL THEME) -->
+<div class="w-full max-w-[460px] auth-card-single rounded-3xl p-8 sm:p-10 relative z-10 space-y-6 my-auto bg-white dark:bg-[#211D30] border border-[#E0D7F0] dark:border-[#393248] shadow-xl dark:shadow-2xl">
+    
+    <!-- Card Brand & Title Header -->
+    <div class="text-center space-y-2.5">
+        <a href="/" class="inline-flex items-center gap-2.5 group mb-1">
+            <div class="w-11 h-11 rounded-2xl bg-[#087F8C] flex items-center justify-center text-white shadow-lg shadow-[#087F8C]/25 group-hover:scale-105 transition-transform duration-300">
+                <span class="material-symbols-outlined text-2xl font-bold">build</span>
+            </div>
+            <span class="font-display text-2xl font-black tracking-tight text-[#292337] dark:text-[#F4EFFA]">
+                Tool<span class="text-[#087F8C] dark:text-[#48D9E8]">Verse</span>
+            </span>
+        </a>
+
+        <div class="space-y-1">
+            <h1 class="font-display text-2xl sm:text-3xl font-black text-[#292337] dark:text-[#F4EFFA] tracking-tight">Welcome Back</h1>
+            <p class="text-[#625B70] dark:text-[#C4BDD3] text-xs sm:text-sm font-medium">Sign in to your ToolVerse account to continue</p>
+        </div>
+    </div>
+
+    <!-- Success Alert Box -->
+    {% if success_msg %}
+    <div class="p-3.5 rounded-2xl bg-[#EAE4F8] dark:bg-[#302840]/50 border border-[#25B8C4]/40 text-[#066772] dark:text-[#48D9E8] text-xs font-semibold flex items-center gap-2 shadow-sm">
+        <span class="material-symbols-outlined text-sm flex-shrink-0 text-[#087F8C] dark:text-[#48D9E8]">check_circle</span>
+        <span>{{ success_msg }}</span>
+    </div>
+    {% endif %}
+
+    <!-- Error Alert Box -->
+    {% if error %}
+    <div class="p-3.5 rounded-2xl bg-rose-500/10 border border-rose-500/25 text-rose-600 dark:text-rose-400 text-xs font-semibold flex items-center gap-2 shadow-sm">
+        <span class="material-symbols-outlined text-sm flex-shrink-0">error</span>
+        <span>{{ error }}</span>
+    </div>
+    {% endif %}
+
+    <!-- Sign In Form -->
+    <form action="/login" method="POST" class="space-y-4 pt-1">
+        <input type="hidden" name="csrf_token" value="{{ csrf_token }}">
+        <div>
+            <label for="email" class="block text-xs font-mono font-semibold text-[#292337] dark:text-[#F4EFFA] mb-1.5">Email Address</label>
+            <div class="relative">
+                <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#625B70] dark:text-[#48D9E8] text-lg pointer-events-none">mail</span>
+                <input 
+                    type="email" 
+                    id="email" 
+                    name="email" 
+                    value="{{ email or '' }}" 
+                    required 
+                    placeholder="you@example.com" 
+                    class="auth-input w-full pl-11 pr-4 py-2.5 rounded-2xl text-xs sm:text-sm bg-white dark:bg-[#302541] border border-[#E0D7F0] dark:border-[#393248] text-[#292337] dark:text-[#F4EFFA] placeholder-[#625B70] dark:placeholder-[#C4BDD3] focus:outline-none focus:border-[#087F8C] dark:focus:border-[#48D9E8] focus:ring-2 focus:ring-[#25B8C4]/20 font-sans transition-all"
+                />
+            </div>
+        </div>
+
+        <div>
+            <div class="flex items-center justify-between mb-1.5">
+                <label for="password" class="block text-xs font-mono font-semibold text-[#292337] dark:text-[#F4EFFA]">Password</label>
+                <a href="/forgot-password" class="text-xs text-[#087F8C] dark:text-[#48D9E8] hover:text-[#066772] dark:hover:text-[#F4EFFA] font-mono font-medium transition-colors">Forgot password?</a>
+            </div>
+            <div class="relative">
+                <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-[#625B70] dark:text-[#48D9E8] text-lg pointer-events-none">lock</span>
+                <input 
+                    type="password" 
+                    id="password" 
+                    name="password" 
+                    value=""
+                    required 
+                    placeholder="••••••••" 
+                    class="auth-input w-full pl-11 pr-11 py-2.5 rounded-2xl text-xs sm:text-sm bg-white dark:bg-[#302541] border border-[#E0D7F0] dark:border-[#393248] text-[#292337] dark:text-[#F4EFFA] placeholder-[#625B70] dark:placeholder-[#C4BDD3] focus:outline-none focus:border-[#087F8C] dark:focus:border-[#48D9E8] focus:ring-2 focus:ring-[#25B8C4]/20 font-sans transition-all"
+                />
+                <button type="button" onclick="const p = document.getElementById('password'); p.type = p.type === 'password' ? 'text' : 'password';" class="absolute right-3.5 top-1/2 -translate-y-1/2 text-[#625B70] hover:text-[#292337] dark:text-[#C4BDD3] dark:hover:text-[#F4EFFA] text-lg focus:outline-none cursor-pointer">
+                    <span class="material-symbols-outlined text-lg">visibility</span>
+                </button>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-2.5 pt-1">
+            <input type="checkbox" id="remember" name="remember" checked class="w-4 h-4 rounded bg-white dark:bg-[#302541] border-[#E0D7F0] dark:border-[#393248] text-[#087F8C] focus:ring-0 cursor-pointer"/>
+            <label for="remember" class="text-xs text-[#625B70] dark:text-[#C4BDD3] select-none cursor-pointer">Remember this device for 30 days</label>
+        </div>
+
+        <!-- PRIMARY LOGIN BUTTON -->
+        <button 
+            type="submit" 
+            class="btn-auth-primary w-full py-3.5 px-6 rounded-2xl text-xs sm:text-sm font-extrabold text-white bg-[#087F8C] hover:bg-[#066772] shadow-lg shadow-[#087F8C]/30 flex items-center justify-center gap-2 transition-all active:scale-[0.98] mt-3 cursor-pointer"
+        >
+            <span>Sign In</span>
+            <span class="material-symbols-outlined text-base">arrow_forward</span>
+        </button>
+    </form>
+
+    <!-- Registration Link -->
+    <div class="space-y-3 pt-2 text-center">
+        <p class="text-xs text-[#625B70] dark:text-[#C4BDD3] font-medium">
+            Don’t have an account? 
+            <a href="/register" class="font-bold text-[#087F8C] dark:text-[#48D9E8] hover:text-[#066772] dark:hover:text-[#F4EFFA] transition-colors">Sign up free &rarr;</a>
+        </p>
+        <div class="pt-2 border-t border-[#E0D7F0] dark:border-[#393248]">
+            <a href="/admin/login" class="text-[11px] font-mono text-[#625B70] dark:text-[#C4BDD3] hover:text-[#087F8C] dark:hover:text-[#48D9E8] transition-colors inline-flex items-center gap-1">
+                <span class="material-symbols-outlined text-xs">admin_panel_settings</span>
+                <span>Staff &amp; Admin Control Center Portal &rarr;</span>
+            </a>
+        </div>
+    </div>
+
+</div>

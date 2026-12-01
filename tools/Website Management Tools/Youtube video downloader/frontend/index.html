@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>YouTube Video Downloader - Download 1080p HD Videos & MP3 Online | ToolVerse</title>
+  <meta name="description" content="Download high-quality videos (1080p, 720p, 480p) and MP3 audio directly from YouTube for free. Support for YouTube Shorts, 1080p Full HD, and fast audio extraction.">
+  
+  <!-- FontAwesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <!-- Custom Design System CSS -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+  <!-- Ambient Radial Background Blurs -->
+  <div class="ambient-blur-1"></div>
+  <div class="ambient-blur-2"></div>
+
+  <!-- ==========================================================================
+       BLOCK 1: GLOBAL NAVIGATION HEADER
+       ========================================================================== -->
+  <header class="global-header">
+    <div class="container nav-content">
+      <a href="#" class="brand-logo">
+        <div class="logo-icon">
+          <i class="fa-brands fa-youtube" style="color: #FF0000;"></i>
+        </div>
+        <div class="logo-text-group">
+          <span class="brand-name">ToolVerse</span>
+          <span class="brand-sub">YOUTUBE SUITE</span>
+        </div>
+      </a>
+
+      <div class="nav-center">
+        <button class="search-trigger-btn" id="searchTrigger">
+          <i class="fa-solid fa-magnifying-glass search-icon"></i>
+          <span class="search-placeholder">Search YouTube tools...</span>
+          <span class="kbd-shortcut">ctrl + k</span>
+        </button>
+      </div>
+
+      <div class="nav-actions">
+        <button class="nav-dropdown-btn">
+          <i class="fa-solid fa-layer-group"></i>
+          <span>Tools</span>
+          <i class="fa-solid fa-chevron-down arrow-icon"></i>
+        </button>
+
+        <button class="icon-btn" id="themeToggleBtn" title="Toggle Light/Dark Theme">
+          <i class="fa-regular fa-sun"></i>
+        </button>
+
+        <div class="nav-divider"></div>
+
+        <a href="#workspace" class="btn-primary btn-signup">
+          <i class="fa-solid fa-download"></i>
+          <span>Download Now</span>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================================================
+       BLOCK 2: TOOL HERO HEADER
+       ========================================================================== -->
+  <section class="hero-header">
+    <div class="container">
+      <div class="breadcrumb">
+        <a href="#">Home</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <a href="#">Media Utilities</a>
+        <i class="fa-solid fa-chevron-right"></i>
+        <span>YouTube Video Downloader</span>
+      </div>
+
+      <div class="hero-title-group">
+        <div class="hero-title-icon">
+          <i class="fa-brands fa-youtube fa-2x" style="color: #FF0000;"></i>
+        </div>
+        <h1 class="hero-title">YouTube Video Downloader</h1>
+      </div>
+
+      <p class="hero-subtitle">
+        Download high-resolution YouTube videos (1080p Full HD, 720p, 480p) & 320kbps MP3 audio instantly from YouTube and YouTube Shorts.
+      </p>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS (PRIMARY ACTION AREA)
+       ========================================================================== -->
+  <main class="container workspace-canvas" id="workspace">
+    <div class="glass-card canvas-card">
+      
+      <!-- Input Panel -->
+      <div class="input-panel">
+        <div class="url-input-wrapper">
+          <i class="fa-brands fa-youtube url-input-icon" style="color: #FF0000;"></i>
+          <input 
+            type="url" 
+            id="videoUrlInput" 
+            class="url-input-field" 
+            placeholder="Paste YouTube video link or YouTube Shorts URL here..." 
+            autocomplete="off"
+          />
+          <div class="input-quick-actions">
+            <button class="btn-action-sm" id="pasteBtn">
+              <i class="fa-regular fa-clipboard"></i>
+              <span>Paste</span>
+            </button>
+            <button class="btn-action-sm" id="clearBtn" style="display: none;">
+              <i class="fa-solid fa-xmark"></i>
+              <span>Clear</span>
+            </button>
+          </div>
+        </div>
+
+
+      </div>
+
+      <!-- Action Trigger Bar -->
+      <div class="action-trigger-bar">
+        <button class="btn-primary btn-process" id="fetchFormatsBtn">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <span id="btnText">Fetch Video Formats</span>
+          <span id="btnSpinner" class="spinner" style="display: none;"></span>
+        </button>
+      </div>
+
+      <!-- Status Alert -->
+      <div class="status-alert" id="statusAlert"></div>
+
+      <!-- Output Panel (Rendered upon successful metadata fetch) -->
+      <div class="output-panel" id="outputPanel">
+        <div class="result-grid">
+          
+          <!-- Video Preview Card -->
+          <div class="video-preview-card">
+            <div class="thumbnail-wrapper">
+              <img id="previewThumbnail" class="thumbnail-img" src="" alt="Video Thumbnail">
+              <span id="previewDuration" class="duration-badge">00:00</span>
+            </div>
+            <div class="preview-info">
+              <h3 id="previewTitle" class="video-title">Video Title</h3>
+              <div class="video-meta">
+                <span id="previewAuthor"><i class="fa-solid fa-user-gear"></i> Author</span>
+                <span id="previewPlatform" class="badge-item" style="padding: 2px 8px;">YouTube</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Format Picker & Download Table -->
+          <div class="format-picker-wrapper">
+            <div class="format-section-title">
+              <i class="fa-solid fa-sliders" style="color: var(--accent-primary);"></i>
+              <span>Select Available Download Format & Resolution:</span>
+            </div>
+
+            <table class="format-table">
+              <tbody id="formatTableBody">
+                <!-- Dynamically populated rows -->
+              </tbody>
+            </table>
+          </div>
+
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <!-- ==========================================================================
+       BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION (BELOW THE FOLD)
+       ========================================================================== -->
+  <section class="seo-section">
+    <div class="container">
+      
+      <!-- 3 Simple Steps -->
+      <h2 class="section-title">How to Download YouTube Videos in 3 Simple Steps</h2>
+      <div class="steps-grid">
+        <div class="glass-card step-card">
+          <div class="step-number">1</div>
+          <h3 class="step-title">Copy YouTube Link</h3>
+          <p class="step-desc">Copy the video URL from YouTube or YouTube Shorts.</p>
+        </div>
+
+        <div class="glass-card step-card">
+          <div class="step-number">2</div>
+          <h3 class="step-title">Paste & Fetch Formats</h3>
+          <p class="step-desc">Paste the URL into the input field above and click "Fetch Video Formats".</p>
+        </div>
+
+        <div class="glass-card step-card">
+          <div class="step-number">3</div>
+          <h3 class="step-title">Download Video / MP3</h3>
+          <p class="step-desc">Choose your desired quality (1080p Full HD, 720p, 480p, or MP3) and click Download!</p>
+        </div>
+      </div>
+
+      <!-- Features Grid -->
+      <h2 class="section-title">Key Features & Benefits</h2>
+      <div class="features-grid">
+        <div class="glass-card feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-tv" style="color: var(--accent-primary);"></i></div>
+          <h3 class="feature-title">1080p & 4K Quality</h3>
+          <p class="feature-desc">Download YouTube videos in crisp 1080p Full HD, 720p, or 480p resolution with synchronized audio.</p>
+        </div>
+
+        <div class="glass-card feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-music" style="color: #EC4899;"></i></div>
+          <h3 class="feature-title">YouTube MP3 Converter</h3>
+          <p class="feature-desc">Extract high-quality 320kbps MP3 audio tracks directly from any YouTube video.</p>
+        </div>
+
+        <div class="glass-card feature-card">
+          <div class="feature-icon"><i class="fa-brands fa-youtube" style="color: #FF0000;"></i></div>
+          <h3 class="feature-title">YouTube Shorts Saver</h3>
+          <p class="feature-desc">Download YouTube Shorts instantly in full resolution and high audio clarity.</p>
+        </div>
+
+        <div class="glass-card feature-card">
+          <div class="feature-icon"><i class="fa-solid fa-lock" style="color: #10B981;"></i></div>
+          <h3 class="feature-title">100% Secure & Private</h3>
+          <p class="feature-desc">Zero log history or data tracking. Downloads stream directly to your browser.</p>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="faq-wrapper">
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Is it possible to download YouTube videos in 1080p Full HD with sound?</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-answer">
+            Yes! Our backend engine automatically pairs the highest 1080p HD video track with the best audio stream using FFmpeg, delivering a 100% complete MP4 file directly to your browser.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Can I extract MP3 audio files from YouTube videos?</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-answer">
+            Absolutely. Simply paste any YouTube link and select the "Audio Only (MP3)" option to download high-quality MP3 audio.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Does this downloader support YouTube Shorts?</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-answer">
+            Yes! Just copy the YouTube Shorts link, paste it into the search bar above, and select your resolution.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>Do I need to install any browser extensions or software?</span>
+            <i class="fa-solid fa-chevron-down faq-icon"></i>
+          </div>
+          <div class="faq-answer">
+            No software or extension is required! YouTube Video Downloader runs entirely in your web browser on Mobile, Tablet, and Desktop.
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       BLOCK 5: RELATED TOOLS CAROUSEL & FOOTER
+       ========================================================================== -->
+  <section class="related-tools-section">
+    <div class="container">
+      <h3 style="font-size: 1.25rem; font-weight: 700; margin-bottom: 24px;">YouTube Download Options</h3>
+      <div class="carousel-container">
+        <a href="#workspace" class="glass-card tool-card">
+          <div class="tool-card-title"><i class="fa-brands fa-youtube" style="color: #FF0000;"></i> YouTube 1080p HD Video</div>
+          <div class="tool-card-desc">Download crisp 1080p Full HD video with high quality merged audio.</div>
+        </a>
+
+        <a href="#workspace" class="glass-card tool-card">
+          <div class="tool-card-title"><i class="fa-solid fa-music" style="color: #EC4899;"></i> YouTube to 320kbps MP3</div>
+          <div class="tool-card-desc">Extract high bitrate MP3 music files from any YouTube video link.</div>
+        </a>
+
+        <a href="#workspace" class="glass-card tool-card">
+          <div class="tool-card-title"><i class="fa-brands fa-youtube" style="color: #FF0000;"></i> YouTube Shorts Saver</div>
+          <div class="tool-card-desc">Download vertical YouTube Shorts videos in high resolution.</div>
+        </a>
+
+        <a href="#workspace" class="glass-card tool-card">
+          <div class="tool-card-title"><i class="fa-solid fa-bolt" style="color: #F59E0B;"></i> YouTube Fast 720p/480p</div>
+          <div class="tool-card-desc">Quickly save mobile-friendly standard definition YouTube videos.</div>
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Global Multi-Column Footer -->
+  <footer class="global-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <a href="#" class="brand-logo">
+            <div class="logo-icon"><i class="fa-brands fa-youtube" style="color: #FF0000;"></i></div>
+            <div class="logo-text-group">
+              <span class="brand-name">ToolVerse</span>
+              <span class="brand-sub">YOUTUBE SUITE</span>
+            </div>
+          </a>
+          <p>Dedicated YouTube Video & MP3 Downloader tool for creators, viewers, and media enthusiasts.</p>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Download Options</h4>
+          <ul class="footer-links">
+            <li><a href="#workspace">YouTube 1080p HD</a></li>
+            <li><a href="#workspace">YouTube Shorts Saver</a></li>
+            <li><a href="#workspace">YouTube to MP3 Converter</a></li>
+            <li><a href="#workspace">YouTube 720p HD</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Formats</h4>
+          <ul class="footer-links">
+            <li><a href="#workspace">MP4 Video</a></li>
+            <li><a href="#workspace">MP3 Audio</a></li>
+            <li><a href="#workspace">1080p Full HD</a></li>
+            <li><a href="#workspace">720p HD</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h4 class="footer-col-title">Information</h4>
+          <ul class="footer-links">
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Support</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        &copy; 2026 YouTube Video Downloader. All rights reserved. Built with Python & Glassmorphism UI.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Search Modal (Ctrl+K) -->
+  <div class="search-modal-overlay" id="searchModalOverlay">
+    <div class="search-modal">
+      <div class="modal-input-box">
+        <i class="fa-solid fa-magnifying-glass" style="color: var(--text-muted);"></i>
+        <input type="text" id="modalSearchInput" placeholder="Search YouTube downloader features..." autofocus />
+      </div>
+      <div class="modal-results">
+        <div class="modal-item">
+          <span><i class="fa-brands fa-youtube" style="color: #FF0000; margin-right: 8px;"></i> YouTube 1080p HD Downloader</span>
+          <span class="badge-item">Active</span>
+        </div>
+        <div class="modal-item">
+          <span><i class="fa-solid fa-music" style="color: #EC4899; margin-right: 8px;"></i> YouTube to MP3 Converter</span>
+          <span class="kbd-shortcut">Audio</span>
+        </div>
+        <div class="modal-item">
+          <span><i class="fa-brands fa-youtube" style="color: #FF0000; margin-right: 8px;"></i> YouTube Shorts Saver</span>
+          <span class="kbd-shortcut">Shorts</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Script -->
+  <script src="js/app.js"></script>
+</body>
+</html>

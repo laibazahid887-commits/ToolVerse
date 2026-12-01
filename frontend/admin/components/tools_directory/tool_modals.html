@@ -1,0 +1,242 @@
+<!-- FULL TOOL CMS PAGE EDITOR (ENTERPRISE FULL-SCREEN STUDIO) -->
+<div id="editToolModal" class="fixed inset-0 top-0 left-0 right-0 bottom-0 w-screen h-screen min-h-screen bg-[#090c15] text-slate-100 overflow-hidden hidden" style="position: fixed !important; top: 0 !important; left: 0 !important; right: 0 !important; bottom: 0 !important; width: 100vw !important; height: 100vh !important; z-index: 999999 !important; background-color: #090c15 !important;" onclick="closeEditToolModal()">
+    <div class="relative w-full h-full flex flex-col bg-slate-50 dark:bg-[#090c15] overflow-hidden" onclick="event.stopPropagation()">
+        
+        <!-- FULL-WIDTH TOP STUDIO HEADER -->
+        <div class="h-16 px-2.5 sm:px-6 md:px-8 border-b border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0d1222] flex items-center justify-between flex-shrink-0 z-30 shadow-md">
+            <div class="flex items-center gap-2 sm:gap-4 min-w-0">
+                <button type="button" onclick="closeEditToolModal()" class="flex items-center gap-1 px-2 sm:px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold text-xs transition-colors flex-shrink-0 cursor-pointer" title="Back to Directory">
+                    <span class="material-symbols-outlined text-base">arrow_back</span>
+                    <span class="hidden md:inline">Back to Directory</span>
+                </button>
+                <div class="h-6 w-[1px] bg-slate-200 dark:border-slate-800 hidden md:block"></div>
+                <div class="w-8 h-8 sm:w-10 sm:h-10 rounded-xl sm:rounded-2xl bg-gradient-to-tr from-indigo-500/20 via-purple-500/20 to-pink-500/20 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-500/30 hidden min-[480px]:flex items-center justify-center shadow-inner flex-shrink-0">
+                    <span id="cmsModalIconPreview" class="material-symbols-outlined text-lg sm:text-xl">build</span>
+                </div>
+                <div class="min-w-0">
+                    <div class="flex items-center gap-1.5 sm:gap-2 flex-wrap">
+                        <h2 class="font-outfit text-xs sm:text-base font-extrabold text-slate-900 dark:text-white truncate" id="cmsModalHeaderTitle">Tool Page CMS Studio</h2>
+                        <span id="cmsModalCategoryBadge" class="hidden sm:inline-flex px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-indigo-50 dark:bg-indigo-500/15 text-indigo-700 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/30">General</span>
+                    </div>
+                    <p class="text-[10px] sm:text-[11px] font-mono text-slate-400 flex items-center gap-1.5 truncate">
+                        <span id="cmsModalRouteText">/tool/slug</span>
+                    </p>
+                </div>
+            </div>
+
+            <div class="flex items-center gap-1.5 sm:gap-2.5 flex-shrink-0">
+                <a id="cmsModalPreviewLink" href="/tool/slug" target="_blank" class="p-2 sm:px-3.5 sm:py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-bold flex items-center gap-1.5 transition-colors cursor-pointer border border-slate-200 dark:border-slate-700 shadow-sm" title="Preview Live Public Tool Page">
+                    <span class="material-symbols-outlined text-sm">open_in_new</span>
+                    <span class="hidden sm:inline">Preview</span>
+                </a>
+                <button type="button" onclick="document.getElementById('editToolConfigForm').requestSubmit()" class="px-2.5 sm:px-4 md:px-5 py-2 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white font-bold hover:from-indigo-500 hover:via-purple-500 hover:to-pink-500 shadow-lg shadow-indigo-500/25 text-xs flex items-center gap-1.5 cursor-pointer transition-all hover:scale-[1.02]">
+                    <span class="material-symbols-outlined text-base">save</span>
+                    <span class="hidden sm:inline">Save Changes</span>
+                    <span class="sm:hidden">Save</span>
+                </button>
+                <button type="button" onclick="closeEditToolModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer" title="Close">
+                    <span class="material-symbols-outlined text-sm">close</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- FORM CONTENT SCROLLABLE BODY (FULL SCREEN RESPONSIVE STUDIO) -->
+        <form id="editToolConfigForm" onsubmit="saveToolCmsForm(event)" class="flex-1 overflow-y-auto custom-scrollbar p-4 sm:p-8 md:p-10 text-xs">
+            <input type="hidden" id="editToolId" name="id" value=""/>
+
+            <div class="max-w-5xl mx-auto space-y-8 pb-16">
+                <!-- SECTION 1: HERO & IDENTITY -->
+                <div class="bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm backdrop-blur-sm space-y-6">
+                    <div class="flex items-center gap-3 pb-4 border-b border-slate-100 dark:border-slate-800">
+                        <span class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-sm font-mono border border-indigo-200 dark:border-indigo-500/30">1</span>
+                        <div>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-base">Hero &amp; Identity</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Primary tool brand name, route slug, category classification, and hero headers.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-slate-700 dark:text-slate-300 mb-1.5 font-mono font-bold">Tool Display Name <span class="text-rose-500">*</span></label>
+                            <input type="text" id="editToolName" required oninput="syncHeroModalPreview()" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-slate-900 dark:text-white font-medium focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 text-xs"/>
+                        </div>
+                        <div>
+                            <label class="block text-slate-700 dark:text-slate-300 mb-1.5 font-mono font-bold">URL Slug Path</label>
+                            <input type="text" id="editToolSlug" required class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 text-xs"/>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                        <div>
+                            <label class="block text-slate-700 dark:text-slate-300 mb-1.5 font-mono font-bold">Category Hub</label>
+                            <select id="editToolCategory" onchange="syncHeroModalPreview()" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 cursor-pointer text-xs">
+                                {% for cat in categories %}
+                                <option value="{{ cat.name }}">{{ cat.name }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                        <div>
+                            <label class="block text-slate-700 dark:text-slate-300 mb-1.5 font-mono font-bold">Material Symbol Icon</label>
+                            <input type="text" id="editToolIcon" oninput="syncHeroModalPreview()" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 text-xs"/>
+                        </div>
+                        <div>
+                            <label class="block text-slate-700 dark:text-slate-300 mb-1.5 font-mono font-bold">Hero Badge Tag</label>
+                            <input type="text" id="editToolHeroBadge" placeholder="⚡ Free Online Tool" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 text-xs"/>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 mb-1.5 font-mono font-bold">Hero Subheading / Catchline</label>
+                        <input type="text" id="editToolHeroSubtitle" placeholder="Fast, private, and client-side processing with zero server uploads." class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 text-xs"/>
+                    </div>
+
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 mb-1.5 font-mono font-bold">Main Description &amp; Summary</label>
+                        <textarea id="editToolDesc" rows="3" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 leading-relaxed text-xs"></textarea>
+                    </div>
+                </div>
+
+                <!-- SECTION 2: HOW IT WORKS (STEPS) -->
+                <div class="bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm backdrop-blur-sm space-y-6">
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 flex items-center justify-center font-bold text-sm font-mono border border-indigo-200 dark:border-indigo-500/30">2</span>
+                            <div>
+                                <h3 class="font-bold text-slate-900 dark:text-white text-base">How It Works Steps</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Step-by-step guidance cards rendered directly on the public tool page.</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="addCmsStepRow()" class="px-3.5 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 hover:bg-indigo-100 dark:hover:bg-indigo-500/25 font-bold font-mono text-xs flex items-center gap-1.5 border border-indigo-200 dark:border-indigo-500/30 transition-all cursor-pointer shadow-sm">
+                            <span class="material-symbols-outlined text-sm">add_circle</span>
+                            <span>Add Step</span>
+                        </button>
+                    </div>
+
+                    <div id="cmsStepsContainer" class="space-y-4">
+                        <!-- Dynamic Step items injected here via JS -->
+                    </div>
+                </div>
+
+                <!-- SECTION 3: KEY FEATURES & BENEFITS -->
+                <div class="bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm backdrop-blur-sm space-y-6">
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-xl bg-violet-50 dark:bg-violet-500/15 text-violet-600 dark:text-violet-400 flex items-center justify-center font-bold text-sm font-mono border border-violet-200 dark:border-violet-500/30">3</span>
+                            <div>
+                                <h3 class="font-bold text-slate-900 dark:text-white text-base">Key Features &amp; Benefits</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Feature cards displayed in the showcase grid below the tool engine workspace.</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="addCmsFeatureRow()" class="px-3.5 py-2 rounded-xl bg-violet-50 dark:bg-violet-500/15 text-violet-600 dark:text-violet-400 hover:bg-violet-100 dark:hover:bg-violet-500/25 font-bold font-mono text-xs flex items-center gap-1.5 border border-violet-200 dark:border-violet-500/30 transition-all cursor-pointer shadow-sm">
+                            <span class="material-symbols-outlined text-sm">add_circle</span>
+                            <span>Add Feature Card</span>
+                        </button>
+                    </div>
+
+                    <div id="cmsFeaturesContainer" class="space-y-4">
+                        <!-- Dynamic Feature cards injected here via JS -->
+                    </div>
+                </div>
+
+                <!-- SECTION 4: FAQ ACCORDION MANAGER -->
+                <div class="bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm backdrop-blur-sm space-y-6">
+                    <div class="flex items-center justify-between border-b border-slate-100 dark:border-slate-800 pb-4">
+                        <div class="flex items-center gap-3">
+                            <span class="w-8 h-8 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 flex items-center justify-center font-bold text-sm font-mono border border-emerald-200 dark:border-emerald-500/30">4</span>
+                            <div>
+                                <h3 class="font-bold text-slate-900 dark:text-white text-base">Frequently Asked Questions (FAQs)</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400">Interactive FAQ accordion items with rich answers.</p>
+                            </div>
+                        </div>
+                        <button type="button" onclick="addCmsFaqRow()" class="px-3.5 py-2 rounded-xl bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-500/25 font-bold font-mono text-xs flex items-center gap-1.5 border border-emerald-200 dark:border-emerald-500/30 transition-all cursor-pointer shadow-sm">
+                            <span class="material-symbols-outlined text-sm">add_circle</span>
+                            <span>Add FAQ Question</span>
+                        </button>
+                    </div>
+
+                    <div id="cmsFaqsContainer" class="space-y-4">
+                        <!-- Dynamic FAQ items injected here via JS -->
+                    </div>
+                </div>
+
+                <!-- SECTION 5: CALL-TO-ACTION (CTA) & LIMITS -->
+                <div class="bg-white dark:bg-slate-900/90 border border-slate-200/90 dark:border-slate-800 rounded-3xl p-6 sm:p-8 shadow-sm backdrop-blur-sm space-y-6">
+                    <div class="flex items-center gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
+                        <span class="w-8 h-8 rounded-xl bg-pink-50 dark:bg-pink-500/15 text-pink-600 dark:text-pink-400 flex items-center justify-center font-bold text-sm font-mono border border-pink-200 dark:border-pink-500/30">5</span>
+                        <div>
+                            <h3 class="font-bold text-slate-900 dark:text-white text-base">Call-To-Action (CTA) &amp; Quotas</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400">Bottom conversion block, tier limits, and tool visibility status.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
+                        <div>
+                            <label class="block text-slate-700 dark:text-slate-300 mb-1.5 font-mono font-bold">CTA Headline</label>
+                            <input type="text" id="editToolCtaHeading" placeholder="Ready to Start Using This Tool?" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 text-xs"/>
+                        </div>
+                        <div>
+                            <label class="block text-slate-700 dark:text-slate-300 mb-1.5 font-mono font-bold">CTA Button Label</label>
+                            <input type="text" id="editToolCtaBtnText" placeholder="Get Started Now" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 text-xs"/>
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 mb-1.5 font-mono font-bold">CTA Subtitle</label>
+                        <input type="text" id="editToolCtaSubheading" placeholder="100% free, no installation required, instant execution." class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-3 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 text-xs"/>
+                    </div>
+
+                    <div class="border-t border-slate-100 dark:border-slate-800 pt-5">
+                        <h4 class="font-bold text-slate-900 dark:text-white text-sm mb-3">Usage Quotas &amp; Daily Tiers</h4>
+                        <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+                            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                                <label class="block text-slate-700 dark:text-slate-300 mb-1 font-mono font-bold">Free Runs / Day</label>
+                                <input type="number" id="editToolFreeLimit" value="5" min="1" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl p-2.5 text-slate-900 dark:text-white font-mono font-bold focus:outline-none focus:border-indigo-500 text-xs"/>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-indigo-50/50 dark:bg-indigo-950/30 border border-indigo-100 dark:border-indigo-900/40">
+                                <label class="block text-indigo-900 dark:text-indigo-300 mb-1 font-mono font-bold">Plus Runs / Day</label>
+                                <input type="number" id="editToolPlusLimit" value="50" min="1" class="w-full bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-800 rounded-xl p-2.5 text-slate-900 dark:text-white font-mono font-bold focus:outline-none focus:border-indigo-500 text-xs"/>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-purple-50/50 dark:bg-purple-950/30 border border-purple-100 dark:border-purple-900/40">
+                                <label class="block text-purple-900 dark:text-purple-300 mb-1 font-mono font-bold">Pro Runs / Day</label>
+                                <input type="number" id="editToolProLimit" value="500" min="1" class="w-full bg-white dark:bg-slate-900 border border-purple-200 dark:border-purple-800 rounded-xl p-2.5 text-slate-900 dark:text-white font-mono font-bold focus:outline-none focus:border-purple-500 text-xs"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-100 dark:border-slate-800 pt-5 flex items-center gap-6 flex-wrap">
+                        <label class="flex items-center gap-2.5 cursor-pointer">
+                            <input type="checkbox" id="editToolIsActive" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 accent-indigo-600"/>
+                            <span class="font-bold text-slate-800 dark:text-slate-200 text-xs">Active Engine</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 cursor-pointer">
+                            <input type="checkbox" id="editToolIsVisible" class="w-4 h-4 rounded text-indigo-600 focus:ring-indigo-500 accent-indigo-600"/>
+                            <span class="font-bold text-slate-800 dark:text-slate-200 text-xs">Visible on Frontend</span>
+                        </label>
+                        <label class="flex items-center gap-2.5 cursor-pointer">
+                            <input type="checkbox" id="editToolIsFeatured" class="w-4 h-4 rounded text-amber-600 focus:ring-amber-500 accent-amber-600"/>
+                            <span class="font-bold text-amber-700 dark:text-amber-400 text-xs">Popular / Featured Badge</span>
+                        </label>
+                    </div>
+                </div>
+            </div>
+        </form>
+
+        <!-- FULL-WIDTH STUDIO FOOTER ACTIONS -->
+        <div class="h-16 px-3 sm:px-6 md:px-8 border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0d1222] flex items-center justify-between flex-shrink-0 z-30 shadow-lg">
+            <div class="text-[11px] font-mono text-slate-400 flex items-center gap-2">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                <span class="hidden sm:inline">All changes persist directly to SQLite database &amp; live routes</span>
+                <span class="sm:hidden">SQLite Live Persistence</span>
+            </div>
+            <div class="flex items-center gap-2 sm:gap-3">
+                <button type="button" onclick="closeEditToolModal()" class="px-3 sm:px-4 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-700 font-semibold text-xs transition-colors cursor-pointer">Cancel</button>
+                <button type="button" id="saveToolCmsBtn" onclick="document.getElementById('editToolConfigForm').requestSubmit()" class="px-3.5 sm:px-6 py-2 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white font-bold hover:from-indigo-500 hover:via-purple-500 hover:to-pink-500 shadow-lg shadow-indigo-500/25 text-xs flex items-center gap-1.5 sm:gap-2 cursor-pointer transition-all hover:scale-[1.02]">
+                    <span class="material-symbols-outlined text-base">save</span>
+                    <span class="hidden sm:inline">Save Tool Page CMS</span>
+                    <span class="sm:hidden">Save CMS</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+

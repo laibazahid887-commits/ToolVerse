@@ -1,0 +1,169 @@
+<div class="space-y-6">
+    <!-- Sitemap Header Row (Integrated) -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 p-5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm">
+        <div>
+            <h1 class="font-outfit text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Sitemap Manager</h1>
+            <p class="text-xs text-slate-500 dark:text-slate-400 font-sans">Compile your routing structure as XML and ping search engines instantly.</p>
+        </div>
+        <a 
+            href="/sitemap.xml" 
+            target="_blank" 
+            class="px-4 py-2 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs font-semibold border border-slate-200 dark:border-slate-700 transition-all inline-flex items-center gap-2 shadow-sm self-start sm:self-auto shrink-0"
+        >
+            <span class="material-symbols-outlined text-sm text-cyan-500">open_in_new</span>
+            <span>View Current Sitemap</span>
+        </a>
+    </div>
+
+    <!-- GENERATION ARCHITECTURE & INDEXING PHILOSOPHY CARDS (MATCHING SCREENSHOT) -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+    
+    <!-- LEFT CARD: Generation Architecture (col-span-7) -->
+    <div class="lg:col-span-7 glass-card rounded-3xl p-6 sm:p-7 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800/80 space-y-6 shadow-sm dark:shadow-2xl flex flex-col justify-between">
+        <div class="space-y-5">
+            
+            <!-- Section Header -->
+            <div class="flex items-center gap-2.5 pb-3 border-b border-slate-100 dark:border-slate-800/80">
+                <span class="material-symbols-outlined text-cyan-500 text-xl font-bold">account_tree</span>
+                <h2 class="font-outfit text-base sm:text-lg font-extrabold text-slate-900 dark:text-white tracking-tight">Generation Architecture</h2>
+            </div>
+
+            <!-- Option 1 Checkbox Card: Include Tools & Category Runners -->
+            <label class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 hover:border-cyan-500/50 transition-all cursor-pointer select-none group">
+                <input 
+                    type="checkbox" 
+                    id="optIncludeTools" 
+                    checked 
+                    class="mt-0.5 w-4 h-4 rounded text-blue-600 dark:text-blue-500 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 focus:ring-blue-500 cursor-pointer"
+                />
+                <div class="space-y-1">
+                    <div class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                        Include Dynamic Tool Runners & Categories (Aggressive)
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-sans">
+                        Automatically loop all 64+ explicitly published database Tools, Category Hubs, and published Blog Posts. Dynamic routes are compiled into standard XML nodes.
+                    </p>
+                </div>
+            </label>
+
+            <!-- Option 2 Checkbox Card: Auto-Ping Google Search Console -->
+            <label class="flex items-start gap-3.5 p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 hover:border-cyan-500/50 transition-all cursor-pointer select-none group">
+                <input 
+                    type="checkbox" 
+                    id="optAutoPing" 
+                    checked 
+                    class="mt-0.5 w-4 h-4 rounded text-blue-600 dark:text-blue-500 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 focus:ring-blue-500 cursor-pointer"
+                />
+                <div class="space-y-1">
+                    <div class="text-xs font-bold text-slate-900 dark:text-white group-hover:text-cyan-600 dark:group-hover:text-cyan-400 transition-colors">
+                        Auto-Ping Google Search Console
+                    </div>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 leading-relaxed font-sans">
+                        Send a silent cURL request to Google alerting them of the new Sitemap architecture natively.
+                    </p>
+                </div>
+            </label>
+
+            <!-- Hardcoded Custom Nodes Textarea -->
+            <div class="space-y-2 pt-1">
+                <div>
+                    <label class="block text-xs font-bold text-slate-900 dark:text-white">Hardcoded Custom Nodes</label>
+                    <p class="text-[11px] text-slate-500 dark:text-slate-400 font-sans">
+                        Manually inject absolute URLs line-by-line (e.g. static /pricing, /about or landing pages outside database scope)
+                    </p>
+                </div>
+
+                <div class="relative">
+                    <textarea 
+                        id="customNodesInput" 
+                        rows="4" 
+                        placeholder="https://{{ domain }}/pricing&#10;https://{{ domain }}/contact&#10;https://{{ domain }}/terms"
+                        class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-2xl p-4 font-mono text-xs text-cyan-600 dark:text-cyan-400 placeholder-slate-400 dark:placeholder-slate-600 focus:outline-none focus:border-blue-500 custom-scrollbar resize-y transition-all"
+                    >{% if custom_urls %}{% for c in custom_urls %}{{ c.url }}
+{% endfor %}{% else %}https://{{ domain }}/pricing
+https://{{ domain }}/contact{% endif %}</textarea>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Action Button: Compile XML & Execute Matrix -->
+        <div class="pt-4 border-t border-slate-100 dark:border-slate-800/80">
+            <button 
+                type="button" 
+                onclick="compileSitemapMatrix()" 
+                id="compileMatrixBtn" 
+                class="w-full sm:w-auto px-6 py-3 rounded-2xl bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-600 hover:from-blue-500 hover:via-indigo-500 hover:to-cyan-500 text-white font-bold text-xs shadow-lg shadow-blue-500/25 hover:shadow-blue-500/40 transition-all inline-flex items-center justify-center gap-2.5 cursor-pointer hover:scale-[1.01] active:scale-[0.99]"
+            >
+                <span class="material-symbols-outlined text-base">bolt</span>
+                <span>Compile XML & Execute Matrix</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- RIGHT CARD: Indexing Philosophy (col-span-5) -->
+    <div class="lg:col-span-5 glass-card rounded-3xl p-6 sm:p-7 bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800/80 border-l-4 border-l-amber-500 space-y-6 shadow-sm dark:shadow-2xl flex flex-col justify-between">
+        
+        <div class="space-y-5">
+            <!-- Header -->
+            <div class="flex items-center gap-2 pb-3 border-b border-slate-100 dark:border-slate-800/80">
+                <span class="material-symbols-outlined text-amber-500 text-lg">schedule</span>
+                <h2 class="font-outfit text-base font-bold text-slate-900 dark:text-white tracking-tight">Indexing Philosophy</h2>
+            </div>
+
+            <!-- Philosophy Point 1: Database First -->
+            <div class="space-y-1">
+                <h3 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wide flex items-center gap-1.5 font-sans">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                    <span>Database First</span>
+                </h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
+                    The generator loops through your <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-cyan-600 dark:text-cyan-400 font-mono text-[11px]">tools</code>, <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-cyan-600 dark:text-cyan-400 font-mono text-[11px]">categories</code>, and <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-cyan-600 dark:text-cyan-400 font-mono text-[11px]">blog_posts</code> tables automatically. Any active Tool Runner is injected by default.
+                </p>
+            </div>
+
+            <!-- Philosophy Point 2: Robots Exclusions -->
+            <div class="space-y-1">
+                <h3 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wide flex items-center gap-1.5 font-sans">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                    <span>Robots Exclusions</span>
+                </h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
+                    Pages or tools explicitly marked as <code class="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-rose-600 dark:text-rose-400 font-mono text-[11px]">noindex</code> in their Settings are safely ignored by the crawler builder.
+                </p>
+            </div>
+
+            <!-- Philosophy Point 3: Ping Frequency -->
+            <div class="space-y-1">
+                <h3 class="text-xs font-bold text-slate-900 dark:text-white uppercase tracking-wide flex items-center gap-1.5 font-sans">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+                    <span>Ping Frequency</span>
+                </h3>
+                <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed">
+                    Google limits pings to ensure system stability. Do not spam the Compile button or your domain may be flagged. It's recommended to Ping only after massive deployments or publishing new tools.
+                </p>
+            </div>
+        </div>
+
+        <!-- Live Metrics Box at bottom of card -->
+        <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800/80 space-y-2">
+            <div class="flex items-center justify-between text-xs font-mono">
+                <span class="text-slate-500 dark:text-slate-400">Total Live Nodes:</span>
+                <strong class="text-cyan-600 dark:text-cyan-400 font-bold" id="liveNodesCount">{{ metrics.total_urls }} URLs</strong>
+            </div>
+            <div class="flex items-center justify-between text-xs font-mono">
+                <span class="text-slate-500 dark:text-slate-400">Tool Runners:</span>
+                <strong class="text-slate-900 dark:text-white">{{ metrics.tool_urls }} Tools</strong>
+            </div>
+            <div class="flex items-center justify-between text-xs font-mono">
+                <span class="text-slate-500 dark:text-slate-400">Protocol Health:</span>
+                <span class="text-emerald-600 dark:text-emerald-400 font-bold inline-flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> 100% W3C Valid
+                </span>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+</div>

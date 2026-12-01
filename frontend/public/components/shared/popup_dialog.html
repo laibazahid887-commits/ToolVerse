@@ -1,0 +1,164 @@
+<!-- GLOBAL IN-APP MODAL POPUP (REPLACES BROWSER ALERT & CONFIRM) -->
+<div id="appModalOverlay" class="fixed inset-0 z-[9999] flex items-center justify-center p-4 bg-slate-950/75 dark:bg-black/85 backdrop-blur-md hidden transition-all duration-200">
+    <div id="appModalCard" class="relative w-full max-w-md rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden transform scale-95 opacity-0 transition-all duration-200" onclick="event.stopPropagation()">
+        
+        <!-- Modal Top Accent / Icon Bar -->
+        <div class="p-6 pb-4 flex items-start gap-4">
+            <div id="appModalIconBox" class="w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-500/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center flex-shrink-0 shadow-inner">
+                <span class="material-symbols-outlined text-2xl" id="appModalIcon">info</span>
+            </div>
+            <div class="space-y-1 flex-1">
+                <h3 class="font-outfit text-base sm:text-lg font-black text-slate-900 dark:text-white" id="appModalTitle">Confirmation</h3>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 font-sans leading-relaxed" id="appModalMessage">Are you sure you want to proceed?</p>
+            </div>
+        </div>
+
+        <!-- Modal Action Footer Buttons -->
+        <div class="px-6 py-4 border-t border-slate-100 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/80 flex items-center justify-end gap-2.5">
+            <button 
+                type="button" 
+                id="appModalCancelBtn" 
+                class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-mono font-bold text-xs border border-slate-200 dark:border-slate-700 transition-all cursor-pointer shadow-sm"
+            >
+                Cancel
+            </button>
+            <button 
+                type="button" 
+                id="appModalConfirmBtn" 
+                class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:via-purple-500 hover:to-pink-500 text-white font-mono font-bold text-xs shadow-md shadow-indigo-600/25 hover:shadow-indigo-600/40 transition-all cursor-pointer"
+            >
+                Confirm
+            </button>
+        </div>
+    </div>
+</div>
+
+<script>
+// --- UNIVERSAL IN-APP POPUP DIALOG ENGINE ---
+(function() {
+    let modalResolve = null;
+
+    function openAppModal({
+        title = "Notification",
+        message = "",
+        type = "info", // "info", "success", "warning", "error", "confirm"
+        confirmText = "Confirm",
+        cancelText = "Cancel",
+        showCancel = true,
+        icon = null
+    }) {
+        return new Promise((resolve) => {
+            modalResolve = resolve;
+
+            const overlay = document.getElementById('appModalOverlay');
+            const card = document.getElementById('appModalCard');
+            const titleEl = document.getElementById('appModalTitle');
+            const msgEl = document.getElementById('appModalMessage');
+            const iconBox = document.getElementById('appModalIconBox');
+            const iconEl = document.getElementById('appModalIcon');
+            const confirmBtn = document.getElementById('appModalConfirmBtn');
+            const cancelBtn = document.getElementById('appModalCancelBtn');
+
+            if (!overlay || !card) {
+                // Fallback if elements not yet mounted
+                const res = window._nativeConfirm ? window._nativeConfirm(message) : true;
+                return resolve(res);
+            }
+
+            titleEl.innerText = title;
+            msgEl.innerText = message;
+            confirmBtn.innerText = confirmText;
+            cancelBtn.innerText = cancelText;
+
+            // Configure Icon & Color Themes
+            if (type === 'error' || type === 'danger') {
+                iconBox.className = "w-12 h-12 rounded-2xl bg-rose-50 dark:bg-rose-500/15 border border-rose-200 dark:border-rose-500/30 text-rose-600 dark:text-rose-400 flex items-center justify-center flex-shrink-0 shadow-inner";
+                iconEl.innerText = icon || "error";
+                confirmBtn.className = "px-5 py-2.5 rounded-xl bg-rose-600 hover:bg-rose-500 text-white font-mono font-bold text-xs shadow-md shadow-rose-600/25 transition-all cursor-pointer";
+            } else if (type === 'success') {
+                iconBox.className = "w-12 h-12 rounded-2xl bg-emerald-50 dark:bg-emerald-500/15 border border-emerald-200 dark:border-emerald-500/30 text-emerald-600 dark:text-emerald-400 flex items-center justify-center flex-shrink-0 shadow-inner";
+                iconEl.innerText = icon || "check_circle";
+                confirmBtn.className = "px-5 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white font-mono font-bold text-xs shadow-md shadow-emerald-600/25 transition-all cursor-pointer";
+            } else if (type === 'warning') {
+                iconBox.className = "w-12 h-12 rounded-2xl bg-amber-50 dark:bg-amber-500/15 border border-amber-200 dark:border-amber-500/30 text-amber-600 dark:text-amber-400 flex items-center justify-center flex-shrink-0 shadow-inner";
+                iconEl.innerText = icon || "warning";
+                confirmBtn.className = "px-5 py-2.5 rounded-xl bg-amber-600 hover:bg-amber-500 text-white font-mono font-bold text-xs shadow-md shadow-amber-600/25 transition-all cursor-pointer";
+            } else {
+                iconBox.className = "w-12 h-12 rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-500/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center flex-shrink-0 shadow-inner";
+                iconEl.innerText = icon || "info";
+                confirmBtn.className = "px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:via-purple-500 hover:to-pink-500 text-white font-mono font-bold text-xs shadow-md shadow-indigo-600/25 transition-all cursor-pointer";
+            }
+
+            if (showCancel) {
+                cancelBtn.classList.remove('hidden');
+            } else {
+                cancelBtn.classList.add('hidden');
+            }
+
+            // Display Modal with animation
+            overlay.classList.remove('hidden');
+            requestAnimationFrame(() => {
+                card.classList.remove('scale-95', 'opacity-0');
+                card.classList.add('scale-100', 'opacity-100');
+            });
+
+            const cleanup = (result) => {
+                card.classList.remove('scale-100', 'opacity-100');
+                card.classList.add('scale-95', 'opacity-0');
+                setTimeout(() => {
+                    overlay.classList.add('hidden');
+                    if (modalResolve) {
+                        modalResolve(result);
+                        modalResolve = null;
+                    }
+                }, 150);
+            };
+
+            confirmBtn.onclick = () => cleanup(true);
+            cancelBtn.onclick = () => cleanup(false);
+            overlay.onclick = (e) => {
+                if (e.target === overlay) cleanup(false);
+            };
+
+            const keyHandler = (e) => {
+                if (e.key === 'Escape') {
+                    document.removeEventListener('keydown', keyHandler);
+                    cleanup(false);
+                } else if (e.key === 'Enter') {
+                    document.removeEventListener('keydown', keyHandler);
+                    cleanup(true);
+                }
+            };
+            document.addEventListener('keydown', keyHandler);
+        });
+    }
+
+    // Modern In-App Popups
+    window.showPopupAlert = function(message, title = "Notification", type = "info") {
+        return openAppModal({
+            title: title,
+            message: message,
+            type: type,
+            confirmText: "OK",
+            showCancel: false
+        });
+    };
+
+    window.showPopupConfirm = function(message, title = "Confirmation", type = "confirm") {
+        return openAppModal({
+            title: title,
+            message: message,
+            type: type,
+            confirmText: "Yes, Proceed",
+            cancelText: "Cancel",
+            showCancel: true
+        });
+    };
+
+    // Override browser alert so no default 'localhost:5000 says...' ever appears
+    window.alert = function(msg) {
+        return window.showPopupAlert(msg, "Notice", "info");
+    };
+})();
+</script>
+

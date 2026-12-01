@@ -1,0 +1,312 @@
+<!-- ============================================================== -->
+<!-- TOOL BUNDLES & PRICING PACKAGES MODALS (HIGH-END DUAL-THEME) -->
+<!-- ============================================================== -->
+
+<!-- 1. BUNDLES DIRECTORY MODAL -->
+<div id="bundlesManagerModal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/75 dark:bg-black/85 backdrop-blur-md hidden" onclick="closeBundlesManagerModal()">
+    <div class="relative w-full max-w-5xl max-h-[88vh] flex flex-col rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden backdrop-blur-2xl" onclick="event.stopPropagation()">
+        
+        <!-- Modal Header -->
+        <div class="px-6 py-4.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between flex-shrink-0 bg-white/95 dark:bg-slate-900/95">
+            <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-teal-500/20 to-emerald-500/20 text-teal-600 dark:text-teal-400 border border-teal-200 dark:border-teal-500/30 flex items-center justify-center shadow-inner">
+                    <span class="material-symbols-outlined text-2xl">package_2</span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2.5">
+                        <h3 class="font-outfit text-lg font-extrabold text-slate-900 dark:text-white">Tool Bundles &amp; Pricing Packages</h3>
+                        <span id="bundlesCountBadge" class="px-2.5 py-0.5 rounded-full bg-teal-50 dark:bg-teal-950/80 text-teal-700 dark:text-teal-300 font-mono text-[11px] font-bold border border-teal-200 dark:border-teal-800">
+                            {{ bundles|length if bundles else 4 }} Active
+                        </span>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Bundle multiple tools together with discounted monthly and yearly package pricing.</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-2.5">
+                <button type="button" onclick="openCreateBundleModal()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white font-bold text-xs shadow-lg shadow-teal-500/25 flex items-center gap-1.5 transition-all hover:scale-105 active:scale-95 cursor-pointer">
+                    <span class="material-symbols-outlined text-base">add_circle</span>
+                    <span>New Bundle</span>
+                </button>
+                <button type="button" onclick="closeBundlesManagerModal()" class="w-9 h-9 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer">
+                    <span class="material-symbols-outlined text-base">close</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Modal Body: Bundles Grid -->
+        <div class="flex-1 overflow-y-auto custom-scrollbar p-6">
+            <div id="bundlesListContainer" class="grid grid-cols-1 md:grid-cols-2 gap-5 pb-4">
+                {% if bundles %}
+                    {% for b in bundles %}
+                    <div class="bundle-card rounded-2xl p-5 bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800/80 hover:border-teal-500/50 dark:hover:border-teal-500/40 transition-all flex flex-col justify-between group shadow-sm hover:shadow-lg" data-bundle-id="{{ b.id }}">
+                        <div class="space-y-4">
+                            <!-- Card Header -->
+                            <div class="flex items-start justify-between gap-3">
+                                <div class="flex items-center gap-3 min-w-0">
+                                    <div class="w-12 h-12 rounded-2xl bg-teal-50 dark:bg-teal-500/15 border border-teal-200/80 dark:border-teal-500/30 flex items-center justify-center flex-shrink-0 shadow-sm">
+                                        {% if b.icon and b.icon|length <= 2 and not b.icon.isalnum() %}
+                                            <span class="text-2xl">{{ b.icon }}</span>
+                                        {% else %}
+                                            <span class="material-symbols-outlined text-2xl text-teal-600 dark:text-teal-400">{{ b.icon or 'inventory_2' }}</span>
+                                        {% endif %}
+                                    </div>
+                                    <div class="min-w-0">
+                                        <div class="flex items-center gap-2 flex-wrap">
+                                            <h4 class="font-outfit font-extrabold text-slate-900 dark:text-white text-base truncate">{{ b.name }}</h4>
+                                            {% if b.discount_badge or b.badge_text %}
+                                            <span class="px-2 py-0.5 rounded-full text-[10px] font-bold bg-amber-50 dark:bg-amber-950/60 text-amber-700 dark:text-amber-300 border border-amber-200 dark:border-amber-800/70 whitespace-nowrap">
+                                                {{ b.discount_badge or b.badge_text }}
+                                            </span>
+                                            {% endif %}
+                                        </div>
+                                        <span class="text-[11px] font-mono text-slate-400 dark:text-slate-500 block truncate">/bundle/{{ b.slug }}</span>
+                                    </div>
+                                </div>
+                                <span class="px-2.5 py-1 rounded-xl text-[10px] font-bold font-mono {{ 'bg-emerald-50 text-emerald-700 dark:bg-emerald-950/60 dark:text-emerald-300 border border-emerald-200 dark:border-emerald-800' if b.is_active else 'bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-400 border border-slate-200 dark:border-slate-700' }}">
+                                    {{ 'ACTIVE' if b.is_active else 'DISABLED' }}
+                                </span>
+                            </div>
+
+                            <!-- Description -->
+                            <p class="text-xs text-slate-600 dark:text-slate-400 leading-relaxed line-clamp-2">{{ b.description or 'No description provided.' }}</p>
+
+                            <!-- Pricing Badges -->
+                            <div class="grid grid-cols-3 gap-2.5 p-3 rounded-2xl bg-slate-50 dark:bg-slate-900/90 border border-slate-200/80 dark:border-slate-800 text-center shadow-inner">
+                                <div>
+                                    <span class="text-[10px] font-mono text-slate-400 block uppercase font-bold">Monthly</span>
+                                    <span class="font-extrabold font-mono text-slate-900 dark:text-white text-xs">${{ "%.2f"|format(b.price_monthly) }}/mo</span>
+                                </div>
+                                <div class="border-x border-slate-200/60 dark:border-slate-800">
+                                    <span class="text-[10px] font-mono text-slate-400 block uppercase font-bold">Yearly</span>
+                                    <span class="font-extrabold font-mono text-teal-600 dark:text-teal-400 text-xs">${{ "%.2f"|format(b.price_yearly) }}/yr</span>
+                                </div>
+                                <div>
+                                    <span class="text-[10px] font-mono text-slate-400 block uppercase font-bold">Daily Limit</span>
+                                    <span class="font-extrabold font-mono text-indigo-600 dark:text-indigo-400 text-xs">{{ b.daily_limit or b.daily_run_limit or 150 }} runs</span>
+                                </div>
+                            </div>
+
+                            <!-- Tools Count & List Preview -->
+                            <div>
+                                <div class="flex items-center justify-between text-[11px] mb-2 font-mono">
+                                    <span class="text-slate-500 dark:text-slate-400 font-bold uppercase tracking-wider text-[10px]">Included Tools ({{ b.tools_count or b.tool_count or (b.tools|length) }})</span>
+                                </div>
+                                <div class="flex flex-wrap gap-1.5 max-h-20 overflow-y-auto custom-scrollbar p-0.5">
+                                    {% if b.tools %}
+                                        {% for t in b.tools[:6] %}
+                                        <span class="px-2 py-1 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-300 text-[10px] font-medium border border-slate-200 dark:border-slate-700">
+                                            {{ t.name }}
+                                        </span>
+                                        {% endfor %}
+                                        {% if (b.tools|length) > 6 %}
+                                        <span class="px-2 py-1 rounded-lg bg-teal-50 dark:bg-teal-950/60 text-teal-700 dark:text-teal-300 text-[10px] font-bold border border-teal-200 dark:border-teal-800">
+                                            +{{ (b.tools|length) - 6 }} more
+                                        </span>
+                                        {% endif %}
+                                    {% else %}
+                                        <span class="text-[11px] text-slate-400 italic">No tools assigned yet</span>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card Actions -->
+                        <div class="pt-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between gap-2 mt-4">
+                            <button type="button" onclick="toggleBundleActive('{{ b.id }}')" class="px-3 py-1.5 rounded-xl text-xs font-semibold {{ 'text-slate-500 hover:text-amber-600' if b.is_active else 'text-emerald-600 hover:text-emerald-700' }} hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors cursor-pointer flex items-center gap-1">
+                                <span class="material-symbols-outlined text-sm align-middle">{{ 'visibility_off' if b.is_active else 'visibility' }}</span>
+                                <span>{{ 'Deactivate' if b.is_active else 'Activate' }}</span>
+                            </button>
+                            <div class="flex items-center gap-2">
+                                <button type="button" onclick="editBundle('{{ b.id }}')" class="px-3.5 py-1.5 rounded-xl bg-indigo-50 dark:bg-indigo-950/50 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold transition-all border border-indigo-200 dark:border-indigo-800 flex items-center gap-1.5 cursor-pointer">
+                                    <span class="material-symbols-outlined text-sm">edit</span>
+                                    <span>Edit &amp; Tools</span>
+                                </button>
+                                <button type="button" onclick="deleteBundle('{{ b.id }}', '{{ b.name }}')" class="p-1.5 rounded-xl hover:bg-rose-50 dark:hover:bg-rose-950/60 text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 transition-colors cursor-pointer" title="Delete Bundle">
+                                    <span class="material-symbols-outlined text-base">delete</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                    {% endfor %}
+                {% else %}
+                    <div class="col-span-full py-16 text-center text-slate-400">
+                        <div class="w-16 h-16 mx-auto mb-3 rounded-2xl bg-slate-100 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex items-center justify-center text-slate-500">
+                            <span class="material-symbols-outlined text-3xl">inventory_2</span>
+                        </div>
+                        <p class="text-base font-bold text-slate-800 dark:text-slate-200">No tool bundles created yet.</p>
+                        <p class="text-xs text-slate-500 mt-1">Create your first bundle to offer discounted multi-tool package pricing.</p>
+                    </div>
+                {% endif %}
+            </div>
+        </div>
+
+        <!-- Modal Footer -->
+        <div class="px-6 py-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between bg-slate-50 dark:bg-slate-950/90 text-xs text-slate-500">
+            <span class="flex items-center gap-2 font-medium">
+                <span class="material-symbols-outlined text-teal-600 text-base">verified</span>
+                Bundles automatically appear on public tool pages with discounted checkout options.
+            </span>
+            <button type="button" onclick="closeBundlesManagerModal()" class="px-5 py-2.5 rounded-2xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 font-bold cursor-pointer transition-all">
+                Close
+            </button>
+        </div>
+    </div>
+</div>
+
+
+<!-- 2. CREATE / EDIT BUNDLE MODAL WITH INTERACTIVE TOOL PICKER -->
+<div id="bundleEditModal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-6 bg-slate-950/75 dark:bg-black/85 backdrop-blur-md hidden" onclick="closeBundleEditModal()">
+    <div class="relative w-full max-w-4xl max-h-[92vh] flex flex-col rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl overflow-hidden backdrop-blur-2xl" onclick="event.stopPropagation()">
+        
+        <!-- Header -->
+        <div class="px-6 py-4.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between flex-shrink-0 bg-white/95 dark:bg-slate-900/95">
+            <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-teal-500/20 to-emerald-500/20 text-teal-600 dark:text-teal-400 border border-teal-200 dark:border-teal-500/30 flex items-center justify-center shadow-inner">
+                    <span class="material-symbols-outlined text-2xl" id="bundleModalIcon">package_2</span>
+                </div>
+                <div>
+                    <h3 class="font-outfit text-lg font-extrabold text-slate-900 dark:text-white" id="bundleEditModalTitle">Create Tool Bundle &amp; Pricing</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400">Select included tools and specify bundle pricing, limits, and promotional tags.</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeBundleEditModal()" class="w-9 h-9 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-base">close</span>
+            </button>
+        </div>
+
+        <!-- Form Body -->
+        <form id="bundleEditForm" onsubmit="saveBundle(event)" class="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-5 text-xs">
+            <input type="hidden" id="editBundleId" value=""/>
+
+            <!-- Row 1: Identity & Meta -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+                <div class="md:col-span-2 space-y-1.5">
+                    <label class="block text-slate-700 dark:text-slate-300 font-mono font-bold uppercase text-[10px]">Bundle Package Name *</label>
+                    <input type="text" id="bundleNameInput" required placeholder="e.g. All-in-One Image Master Suite" oninput="autoGenerateBundleSlug(this.value)" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 text-slate-900 dark:text-white text-xs font-semibold focus:border-teal-500 focus:outline-none"/>
+                </div>
+                <div class="space-y-1.5">
+                    <label class="block text-slate-700 dark:text-slate-300 font-mono font-bold uppercase text-[10px]">Slug Identifier *</label>
+                    <input type="text" id="bundleSlugInput" required placeholder="image-master-suite" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 text-slate-900 dark:text-white text-xs font-mono focus:border-teal-500 focus:outline-none"/>
+                </div>
+            </div>
+
+            <!-- Row 2: Icon, Badge, Description -->
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
+                <div class="space-y-1.5">
+                    <label class="block text-slate-700 dark:text-slate-300 font-mono font-bold uppercase text-[10px]">Icon (Material / Emoji)</label>
+                    <input type="text" id="bundleIconInput" placeholder="photo_library" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 text-slate-900 dark:text-white text-xs text-center font-mono focus:border-teal-500 focus:outline-none"/>
+                </div>
+                <div class="space-y-1.5">
+                    <label class="block text-slate-700 dark:text-slate-300 font-mono font-bold uppercase text-[10px]">Badge (e.g. Save 40%)</label>
+                    <input type="text" id="bundleBadgeInput" placeholder="Save 38%" class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 text-slate-900 dark:text-white text-xs focus:border-teal-500 focus:outline-none"/>
+                </div>
+                <div class="md:col-span-2 space-y-1.5">
+                    <label class="block text-slate-700 dark:text-slate-300 font-mono font-bold uppercase text-[10px]">Short Marketing Description</label>
+                    <input type="text" id="bundleDescInput" placeholder="Complete suite of 24+ image compressors and format converters..." class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-2xl p-3 text-slate-900 dark:text-white text-xs focus:border-teal-500 focus:outline-none"/>
+                </div>
+            </div>
+
+            <!-- Row 3: Pricing & Usage Rules -->
+            <div class="p-5 rounded-3xl bg-teal-50/50 dark:bg-teal-950/20 border border-teal-200/80 dark:border-teal-800/60 space-y-3.5">
+                <div class="flex items-center justify-between">
+                    <span class="font-extrabold text-slate-900 dark:text-white flex items-center gap-2 text-xs">
+                        <span class="material-symbols-outlined text-teal-600 text-base">payments</span>
+                        Bundle Pricing &amp; Daily Limits
+                    </span>
+                    <label class="flex items-center gap-2 cursor-pointer select-none">
+                        <input type="checkbox" id="bundleIsActiveInput" checked class="w-4 h-4 rounded text-teal-600 focus:ring-teal-500 accent-teal-600"/>
+                        <span class="font-bold text-xs text-slate-700 dark:text-slate-300">Bundle Active</span>
+                    </label>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+                    <div>
+                        <label class="block text-slate-600 dark:text-slate-400 mb-1 font-mono font-bold text-[10px]">MONTHLY PRICE ($ USD) *</label>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-2.5 text-slate-400 font-mono font-bold text-xs">$</span>
+                            <input type="number" step="0.01" min="0" id="bundleMonthlyPriceInput" required placeholder="12.00" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl pl-8 pr-3 py-2.5 text-slate-900 dark:text-white font-mono font-bold focus:border-teal-500 focus:outline-none"/>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-slate-600 dark:text-slate-400 mb-1 font-mono font-bold text-[10px]">YEARLY PRICE ($ USD) *</label>
+                        <div class="relative">
+                            <span class="absolute left-3.5 top-2.5 text-teal-500 font-mono font-bold text-xs">$</span>
+                            <input type="number" step="0.01" min="0" id="bundleYearlyPriceInput" required placeholder="89.00" class="w-full bg-white dark:bg-slate-900 border border-teal-300 dark:border-teal-700 rounded-2xl pl-8 pr-3 py-2.5 text-teal-700 dark:text-teal-300 font-mono font-bold focus:border-teal-500 focus:outline-none"/>
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-slate-600 dark:text-slate-400 mb-1 font-mono font-bold text-[10px]">DAILY USAGE LIMIT (RUNS/DAY)</label>
+                        <input type="number" min="1" max="10000" id="bundleDailyLimitInput" placeholder="150" class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono font-bold focus:border-teal-500 focus:outline-none"/>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Row 4: Interactive Tools Selection with Category Filtering -->
+            <div class="p-5 rounded-3xl bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 space-y-3.5">
+                <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                    <div class="flex items-center gap-2.5">
+                        <span class="font-bold text-slate-900 dark:text-white font-outfit text-sm">Included Tools in this Bundle</span>
+                        <span id="bundleSelectedCountPill" class="px-2.5 py-0.5 rounded-full bg-teal-100 dark:bg-teal-950 text-teal-700 dark:text-teal-300 font-mono font-bold text-[11px] border border-teal-300 dark:border-teal-800">
+                            0 tools selected
+                        </span>
+                    </div>
+                    
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="bundlePickerSelectAll(true)" class="px-3 py-1.5 rounded-xl bg-teal-100 dark:bg-teal-900/60 hover:bg-teal-200 text-teal-800 dark:text-teal-200 text-[10px] font-bold transition-all cursor-pointer">
+                            Select Filtered
+                        </button>
+                        <button type="button" onclick="bundlePickerSelectAll(false)" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 text-slate-700 dark:text-slate-300 text-[10px] font-bold transition-all cursor-pointer">
+                            Clear All
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Picker Filters -->
+                <div class="flex flex-col sm:flex-row gap-2">
+                    <div class="relative flex-1">
+                        <span class="material-symbols-outlined absolute left-3 top-2.5 text-slate-400 text-sm">search</span>
+                        <input type="text" id="bundleToolFilterInput" oninput="filterBundlePickerTools()" placeholder="Filter tools by name or slug..." class="w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl pl-9 pr-3 py-2 text-xs text-slate-900 dark:text-white focus:border-teal-500 focus:outline-none"/>
+                    </div>
+                    <select id="bundleToolCategoryFilter" onchange="filterBundlePickerTools()" class="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl px-3 py-2 text-xs text-slate-900 dark:text-white focus:border-teal-500 focus:outline-none font-medium">
+                        <option value="">All Categories</option>
+                        <option value="image">Image Editing</option>
+                        <option value="webmaster">Webmaster &amp; SEO</option>
+                        <option value="dev">Developer &amp; Code</option>
+                        <option value="video">Social Media &amp; Video</option>
+                        <option value="pdf">PDF Tools</option>
+                        <option value="general">General</option>
+                    </select>
+                </div>
+
+                <!-- Tools Checklist Container -->
+                <div id="bundleToolsChecklist" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-2.5 max-h-60 overflow-y-auto custom-scrollbar p-1">
+                    {% for tool in tools_data.tools if tools_data and tools_data.tools %}
+                    <label class="bundle-tool-item flex items-center gap-2.5 p-2.5 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-teal-400 dark:hover:border-teal-500/50 cursor-pointer transition-colors" data-tool-id="{{ tool.id }}" data-category="{{ tool.category|lower }}" data-name="{{ tool.name|lower }}" data-slug="{{ tool.slug|lower }}">
+                        <input type="checkbox" name="bundleToolsCheckbox" value="{{ tool.id }}" onchange="updateBundleSelectedCount()" class="w-4 h-4 rounded text-teal-600 focus:ring-teal-500 accent-teal-600 cursor-pointer flex-shrink-0"/>
+                        <span class="material-symbols-outlined text-base text-teal-600 dark:text-teal-400 flex-shrink-0">{{ tool.icon or 'build' }}</span>
+                        <div class="min-w-0 flex-1">
+                            <div class="font-bold text-slate-900 dark:text-white truncate text-[11px]">{{ tool.name }}</div>
+                            <div class="text-[9px] text-slate-400 font-mono truncate">{{ tool.category }}</div>
+                        </div>
+                    </label>
+                    {% endfor %}
+                </div>
+            </div>
+
+            <!-- Submit Error / Success Feedback -->
+            <div id="bundleSaveMessage" class="hidden p-3 rounded-2xl text-xs font-semibold"></div>
+
+            <!-- Footer Buttons -->
+            <div class="pt-3 flex items-center justify-end gap-2.5 border-t border-slate-100 dark:border-slate-800">
+                <button type="button" onclick="closeBundleEditModal()" class="px-5 py-2.5 rounded-2xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-bold cursor-pointer transition-all">
+                    Cancel
+                </button>
+                <button type="submit" id="saveBundleBtn" class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-teal-600 to-emerald-600 hover:from-teal-500 hover:to-emerald-500 text-white font-bold text-xs shadow-lg shadow-teal-500/25 transition-all flex items-center gap-1.5 cursor-pointer">
+                    <span class="material-symbols-outlined text-base">save</span>
+                    <span id="saveBundleBtnText">Save Bundle Package</span>
+                </button>
+            </div>
+        </form>
+    </div>
+</div>

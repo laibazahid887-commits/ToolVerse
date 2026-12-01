@@ -1,0 +1,193 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="/tool/compress-png/style.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-6">
+<main class="main-container">
+<!-- BLOCK 2: TOOL HERO HEADER -->
+
+<!-- BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS -->
+<section class="card-wrapper">
+  <!-- WORKSPACE CARD HEADING -->
+  <div class="tool-workspace-header">
+    <div class="tool-workspace-title">
+      <div class="tool-workspace-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 14h6m0 0v6m0-6L3 21m17-7h-6m0 0v6m0-6l7 7M4 10h6m0 0V4m0 6L3 3m17 7h-6m0 0V4m0 6l7-7"/></svg>
+      </div>
+      <span>Compress PNG Optimizer</span>
+    </div>
+    <div class="tool-workspace-pill">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Ready</span>
+    </div>
+  </div>
+
+<!-- INPUT PANEL: DROPZONE -->
+<div class="dropzone-canvas" id="dropzone">
+<input accept="image/png,.png" hidden="" id="fileInput" type="file"/>
+<div class="drop-cloud-icon">☁️</div>
+<h3 class="drop-title-text">Drag &amp; Drop your PNG image here to compress</h3>
+<p class="drop-sub-text">or click to browse files from your computer (PNG)</p>
+<div class="drop-pill-row">
+<span class="drop-pill-tag">🖼️ Transparent PNG Format</span>
+<span class="drop-pill-tag">⚖️ Max 5MB</span>
+<span class="drop-pill-tag sample" id="samplePill">🚀 Try Sample PNG</span>
+</div>
+</div>
+<!-- ACTION TRIGGER BAR -->
+<div class="cta-wrapper">
+<button class="btn-primary-cta" id="processBtn">
+<span>Compress PNG Now</span>
+<span class="hidden" id="spinner">⏳</span>
+</button>
+</div>
+<!-- OUTPUT PANEL -->
+<div class="result-card hidden" id="resultCard">
+<div class="result-header-row">
+<h3 class="result-title">Compressed PNG Output Result</h3>
+<div class="result-actions">
+<a class="btn-action-sm success" download="compressed.png" href="#" id="downloadBtn">Download Compressed PNG</a>
+</div>
+</div>
+<div class="stats-grid">
+<div class="stat-box">
+<span class="stat-label">Original Size</span>
+<span class="stat-val" id="origSizeText">0 KB</span>
+</div>
+<div class="stat-box">
+<span class="stat-label">Compressed Size</span>
+<span class="stat-val" id="compressedSizeText">0 KB</span>
+</div>
+<div class="stat-box">
+<span class="stat-label">Space Saved</span>
+<span class="stat-val" id="savingsText">0%</span>
+</div>
+</div>
+<div class="result-preview-box">
+<img alt="Compressed PNG Preview" id="convertedImg" src=""/>
+</div>
+</div>
+</section>
+<!-- BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION -->
+<section class="seo-section">
+<div class="section-tag">SIMPLE WORKFLOW</div>
+<h2 class="section-h2">How to Compress PNG Images in 3 Simple Steps</h2>
+<p class="section-sub">Shrink heavy PNG logos and graphics without losing transparent backgrounds.</p>
+<div class="steps-row">
+<div class="step-card-box">
+<div class="step-card-icon">📁</div>
+<span class="step-card-num">01</span>
+<h3 class="step-card-title">Upload PNG Graphic</h3>
+<p class="step-card-desc">Drag and drop your PNG photo into the interactive workspace canvas above.</p>
+</div>
+<div class="step-card-box">
+<div class="step-card-icon">🗜️</div>
+<span class="step-card-num">02</span>
+<h3 class="step-card-title">Smart Quantization</h3>
+<p class="step-card-desc">Our Python engine reduces unneeded color palettes while keeping alpha channels completely clear.</p>
+</div>
+<div class="step-card-box">
+<div class="step-card-icon">📥</div>
+<span class="step-card-num">03</span>
+<h3 class="step-card-title">Download Compressed PNG</h3>
+<p class="step-card-desc">Instantly download your lightweight PNG graphic ready to publish on your site.</p>
+</div>
+</div>
+<div style="margin-top: 4rem;">
+<div class="section-tag">ENGINE FEATURES</div>
+<h2 class="section-h2">Key Features &amp; Benefits of Compress PNG</h2>
+<p class="section-sub">Designed for web designers, digital artists, and site managers.</p>
+<div class="features-2x2">
+<div class="feature-box">
+<div class="feature-icon-sq">🗜️</div>
+<div class="feature-info">
+<h4>Alpha Channel Preservation</h4>
+<p>Preserves 100% transparent backgrounds for web logos, vector graphics, and UI icons.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">⚡</div>
+<div class="feature-info">
+<h4>Palette Quantization Engine</h4>
+<p>Reduces unneeded color table bytes powered by Python Pillow with zlib level 9 compression.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">🔒</div>
+<div class="feature-info">
+<h4>100% Privacy Guarantee</h4>
+<p>Your photos are processed securely in memory and never stored permanently on cloud servers.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">💻</div>
+<div class="feature-info">
+<h4>Multi-Device Compatibility</h4>
+<p>Generates standard lossless PNG files supported across all desktop, mobile, and web browsers.</p>
+</div>
+</div>
+</div>
+</div>
+<div style="margin-top: 4rem;">
+<div class="section-tag">GOT QUESTIONS?</div>
+<h2 class="section-h2">Frequently Asked Questions</h2>
+<p class="section-sub">Everything you need to know about compressing PNG images.</p>
+<div class="faq-accordion-list">
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Will PNG transparent backgrounds be preserved? <span>+</span></div>
+<div class="faq-card-ans hidden">Yes! All transparent backgrounds, alpha channels, and drop shadows are 100% preserved.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">How much file size reduction can I expect? <span>+</span></div>
+<div class="faq-card-ans hidden">Most uncompressed 32-bit PNG graphics see 40% to 80% byte reduction!</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Is this Compress PNG tool free to use? <span>+</span></div>
+<div class="faq-card-ans hidden">Yes, it is 100% free with unlimited photo compressions and zero registration required.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Is my privacy protected? <span>+</span></div>
+<div class="faq-card-ans hidden">Yes! Images are processed in memory and immediately discarded. No files are uploaded or stored permanently.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- BLOCK 5: RELATED TOOLS CAROUSEL & FOOTER -->
+<section class="carousel-section">
+<div class="carousel-header-row">
+<h3 class="carousel-title">Related Compression Tools</h3>
+<a class="carousel-link" href="#">View All 136 Tools →</a>
+</div>
+<div class="carousel-cards-grid">
+<a class="mini-tool-card" href="/tool/jpeg-optimizer">
+<span class="mini-tool-tag">Optimize</span>
+<h4 class="mini-tool-title">JPEG Optimizer</h4>
+<p class="mini-tool-desc">Optimize JPEG photos for fast web loading.</p>
+</a>
+<a class="mini-tool-card" href="/tool/jpg-to-png">
+<span class="mini-tool-tag">Format</span>
+<h4 class="mini-tool-title">JPG to PNG</h4>
+<p class="mini-tool-desc">Convert JPG images to lossless PNG format.</p>
+</a>
+<a class="mini-tool-card" href="/tool/webp-to-png">
+<span class="mini-tool-tag">Format</span>
+<h4 class="mini-tool-title">WEBP to PNG</h4>
+<p class="mini-tool-desc">Convert WEBP files to transparent PNG.</p>
+</a>
+<a class="mini-tool-card" href="/tool/compress-image-to-50kb">
+<span class="mini-tool-tag">Compress</span>
+<h4 class="mini-tool-title">Compress Image To 50KB</h4>
+<p class="mini-tool-desc">Compress photos down to under 50KB.</p>
+</a>
+</div>
+</section>
+</main>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/compress-png/app.js"></script><script src="/tool/compress-png/script.js"></script>
+{% endblock %}

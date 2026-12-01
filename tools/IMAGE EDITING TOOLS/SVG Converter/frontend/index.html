@@ -1,0 +1,284 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SVG Vector Converter - ToolVerse</title>
+  <meta name="description" content="Rasterize vector SVG files into high-resolution PNG, JPG, or WEBP images instantly using fast sharp curve tracing algorithms." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+    <!-- BLOCK 1: GLOBAL NAVIGATION HEADER -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="/" class="nav-brand-link" style="text-decoration: none; color: inherit;">
+          <div class="nav-brand-box">
+            <div class="nav-logo-icon">&lt;&gt;</div>
+            <div class="nav-brand-text-box">
+              <span class="nav-brand-name">ToolVerse</span>
+              <span class="nav-brand-subtitle">TIER C DEVELOPER SUITE</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="nav-center">
+        <div class="nav-search-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" placeholder="Search 136+ SaaS tools..." class="nav-search-input" />
+          <kbd class="kbd-shortcut">ctrl + K</kbd>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <button class="nav-categories-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          <span>Categories</span>
+          <span class="chevron-down" style="font-size: 0.7rem; margin-left: 2px; color: #64748B;">▼</span>
+        </button>
+
+        <button class="nav-theme-toggle" title="Toggle Theme">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+
+        <div class="nav-divider-v"></div>
+
+        <button class="nav-signup-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+          <span>Sign Up</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN 5-BLOCK CONTAINER -->
+  <main class="main-container">
+
+    <!-- BLOCK 2: TOOL HERO HEADER -->
+    <header class="hero-section">
+      <div class="breadcrumbs">
+        <a href="/">Home</a> &gt; <a href="/">Design Studio</a> &gt; <span>SVG Converter</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="hero-icon-inline">📐</span>
+        <span>SVG Vector Converter</span>
+      </h1>
+      <p class="hero-subtitle">Rasterize vector SVG files into high-resolution PNG, JPG, or WEBP images instantly using fast sharp curve tracing algorithms.</p>
+
+      <div class="trust-badges">
+        <span class="trust-badge">⚡ 100% Free</span>
+        <span class="trust-badge purple">🚀 Fast WASM Processing</span>
+        <span class="trust-badge">🔒 No File Storage Privacy Guarantee</span>
+      </div>
+    </header>
+
+    <!-- BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS -->
+    <section class="card-wrapper">
+      <div id="dropzone" class="dropzone-canvas">
+        <input type="file" id="fileInput" accept=".svg,image/svg+xml" hidden />
+        <div class="drop-cloud-icon">☁️</div>
+        <h3 class="drop-title-text">Drag & Drop your SVG file here</h3>
+        <p class="drop-sub-text">or click to browse files from your computer</p>
+        <div class="drop-pill-row">
+            <span class="drop-pill-tag">📐 SVG Vector Only</span>
+            <span class="drop-pill-tag">⚖️ Max 5MB</span>
+          <span class="drop-pill-tag">🎯 300 DPI Export</span>
+        </div>
+      </div>
+
+      <!-- FORMAT SELECTION BAR -->
+      <div class="format-select-wrapper" style="margin-top: 1.5rem; display: flex; flex-direction: column; align-items: center; gap: 0.6rem;">
+        <label style="font-size: 0.95rem; font-weight: 700; color: #1e293b;">Select Output Format:</label>
+        <div class="format-btn-group" id="formatButtonGroup" style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
+          <button type="button" class="format-chip active" data-format="png" style="padding: 0.55rem 1.4rem; border-radius: 9999px; border: 2px solid #6366f1; background: #6366f1; color: #fff; font-weight: 700; cursor: pointer; transition: all 0.2s; box-shadow: 0 4px 12px rgba(99, 102, 241, 0.25);">PNG (Transparent)</button>
+          <button type="button" class="format-chip" data-format="jpg" style="padding: 0.55rem 1.4rem; border-radius: 9999px; border: 2px solid #e2e8f0; background: #fff; color: #475569; font-weight: 700; cursor: pointer; transition: all 0.2s;">JPG (White BG)</button>
+          <button type="button" class="format-chip" data-format="webp" style="padding: 0.55rem 1.4rem; border-radius: 9999px; border: 2px solid #e2e8f0; background: #fff; color: #475569; font-weight: 700; cursor: pointer; transition: all 0.2s;">WEBP (Compact)</button>
+        </div>
+      </div>
+
+      <div class="cta-wrapper">
+        <button id="processBtn" class="btn-primary-cta">
+          <span id="processBtnText">Convert SVG to PNG</span>
+          <span id="spinner" class="hidden">⏳</span>
+        </button>
+      </div>
+
+      <div id="outputCard" class="result-card hidden">
+        <div class="result-header-row">
+          <h3 class="result-title">Raster Image Result</h3>
+          <a id="downloadBtn" class="btn-action-sm success" href="#">Download Image File</a>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">SVG File Size</span>
+            <span id="origSizeText" class="stat-val">0 KB</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Raster Image Size</span>
+            <span id="outSizeText" class="stat-val">0 KB</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Dimensions</span>
+            <span id="dimsText" class="stat-val">1920x1080</span>
+          </div>
+        </div>
+        <div class="result-preview-box">
+          <img id="imagePreview" src="" alt="Rasterized Preview" />
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION -->
+    <section class="seo-section">
+      <div class="section-tag">SIMPLE WORKFLOW</div>
+      <h2 class="section-h2">How to Rasterize SVG in 3 Steps</h2>
+
+      <div class="steps-row">
+        <div class="step-card-box">
+          <div class="step-card-icon">📐</div>
+          <span class="step-card-num">01</span>
+          <h3 class="step-card-title">Upload SVG File</h3>
+          <p class="step-card-desc">Drag and drop your SVG vector graphic into the workspace canvas.</p>
+        </div>
+        <div class="step-card-box">
+          <div class="step-card-icon">⚡</div>
+          <span class="step-card-num">02</span>
+          <h3 class="step-card-title">High Resolution Render</h3>
+          <p class="step-card-desc">Our WASM rasterizer renders vector curves at 300 DPI ultra-high sharpness.</p>
+        </div>
+        <div class="step-card-box">
+          <div class="step-card-icon">📥</div>
+          <span class="step-card-num">03</span>
+          <h3 class="step-card-title">Download Raster File</h3>
+          <p class="step-card-desc">Save your HD PNG or JPG image ready for presentation slides or print.</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 4rem;">
+        <div class="section-tag">ENGINE FEATURES</div>
+        <h2 class="section-h2">Key Features of SVG Converter</h2>
+
+        <div class="features-2x2">
+          <div class="feature-box">
+            <div class="feature-icon-sq">🎯</div>
+            <div class="feature-info">
+              <h4>Ultra HD 300 DPI Output</h4>
+              <p>Renders smooth anti-aliased bitmap pixels without blurry edges.</p>
+            </div>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon-sq">⚡</div>
+            <div class="feature-info">
+              <h4>Instant WASM Rendering</h4>
+              <p>Converts massive vector files locally inside browser RAM.</p>
+            </div>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon-sq">🔒</div>
+            <div class="feature-info">
+              <h4>100% Privacy Guarantee</h4>
+              <p>Vector graphics stay private on your PC and are never saved on cloud servers.</p>
+            </div>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon-sq">🖼️</div>
+            <div class="feature-info">
+              <h4>Transparent Alpha Layer</h4>
+              <p>Export PNG with transparent backgrounds for graphic design overlays.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 4rem;">
+        <div class="section-tag">GOT QUESTIONS?</div>
+        <h2 class="section-h2">Frequently Asked Questions</h2>
+
+        <div class="faq-accordion-list">
+          <div class="faq-card-item">
+            <div class="faq-card-title">Can I convert complex SVG icons with CSS fonts? <span>+</span></div>
+            <div class="faq-card-ans">Yes, standard embedded SVG shapes and path fonts are fully rendered.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 5: RELATED TOOLS CAROUSEL & FOOTER -->
+    <section class="carousel-section">
+      <div class="carousel-header-row">
+        <h3 class="carousel-title">Related Design Tools</h3>
+        <a href="#" class="carousel-link">View All 136 Tools &rarr;</a>
+      </div>
+
+      <div class="carousel-cards-grid">
+        <a href="/tool/svg-to-png" class="mini-tool-card">
+          <span class="mini-tool-tag">Raster</span>
+          <h4 class="mini-tool-title">SVG to PNG</h4>
+          <p class="mini-tool-desc">Rasterize SVG vector files to HD PNG images.</p>
+        </a>
+        <a href="/tool/jpg-to-svg" class="mini-tool-card">
+          <span class="mini-tool-tag">Vector</span>
+          <h4 class="mini-tool-title">JPG to SVG</h4>
+          <p class="mini-tool-desc">Convert JPG images to vector SVG paths.</p>
+        </a>
+        <a href="/tool/png-to-svg" class="mini-tool-card">
+          <span class="mini-tool-tag">Vector</span>
+          <h4 class="mini-tool-title">PNG to SVG</h4>
+          <p class="mini-tool-desc">Trace PNG photos into scalable vectors.</p>
+        </a>
+        <a href="/tool/png-to-ico" class="mini-tool-card">
+          <span class="mini-tool-tag">Favicon</span>
+          <h4 class="mini-tool-title">PNG to ICO</h4>
+          <p class="mini-tool-desc">Generate multi-resolution ICO favicons.</p>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="global-footer-clean">
+    <div class="footer-inner-grid">
+      <div>
+        <h4 class="footer-brand-title">ToolVerse</h4>
+        <p class="footer-brand-desc">Enterprise-grade single tool workspace ecosystem powering 136 free online conversion tools.</p>
+      </div>
+      <div>
+        <h5 class="footer-col-title">Design Tools</h5>
+        <div class="footer-col-links">
+          <a href="/all-tools">SVG Converter</a>
+          <a href="/all-tools">SVG to PNG</a>
+          <a href="/all-tools">PNG to ICO</a>
+        </div>
+      </div>
+      <div>
+        <h5 class="footer-col-title">Vector Tools</h5>
+        <div class="footer-col-links">
+          <a href="/all-tools">JPG to SVG</a>
+          <a href="/all-tools">PNG to SVG</a>
+        </div>
+      </div>
+      <div>
+        <h5 class="footer-col-title">Company</h5>
+        <div class="footer-col-links">
+          <a href="#">Privacy Guarantee</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">API Docs</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-copyright-row">
+      <span>&copy; 2026 ToolVerse Inc. All rights reserved.</span>
+      <span>100% Private Client-Side Processing Engine</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

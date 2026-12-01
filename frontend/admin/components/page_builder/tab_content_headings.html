@@ -1,0 +1,303 @@
+<!-- TAB 2: Visual Content & Section-by-Section Editor -->
+<div id="tabContent-content" class="space-y-6">
+
+    <!-- Unsaved Changes Warning Banner (Sticky/Conditional) -->
+    <div id="unsavedChangesBanner" class="hidden p-4 rounded-2xl bg-amber-500/10 border border-amber-500/30 text-amber-300 text-xs font-semibold flex items-center justify-between transition-all">
+        <div class="flex items-center gap-2.5">
+            <span class="material-symbols-outlined text-base text-amber-400">warning</span>
+            <span>You have unsaved changes. Remember to click <strong>"Save All Content Changes"</strong> before navigating away.</span>
+        </div>
+        <button onclick="savePageSettings()" class="px-3.5 py-1.5 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 text-xs font-bold transition-all">
+            Save Now
+        </button>
+    </div>
+
+    <!-- SECTION 1: Page General Properties -->
+    <div class="p-6 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-indigo-500"></span>
+                <h3 class="text-sm font-bold text-white font-['Outfit']">1. Page Properties & Publishing Status</h3>
+            </div>
+            <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Core Settings</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="space-y-1.5">
+                <label class="block font-bold text-slate-300">Page Display Name</label>
+                <input type="text" id="editPageName" oninput="markDirty()" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs font-medium focus:border-indigo-500 focus:outline-none"/>
+            </div>
+
+            <div class="space-y-1.5">
+                <label class="block font-bold text-slate-300">Publishing Status</label>
+                <select id="editPageStatus" onchange="markDirty()" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs font-medium focus:border-indigo-500 focus:outline-none">
+                    <option value="Published">Published (Active on Live Website)</option>
+                    <option value="Draft">Draft (Hidden from Visitors)</option>
+                    <option value="Maintenance">Maintenance Mode</option>
+                </select>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 2: Hero Section & Instant Search -->
+    <div class="p-6 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-5">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-purple-500"></span>
+                <h3 class="text-sm font-bold text-white font-['Outfit']">2. Hero Showcase & Command Search Header</h3>
+            </div>
+            <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Top Banner</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="space-y-1.5">
+                <label class="block font-bold text-slate-300">Hero Top Badge Tag</label>
+                <input type="text" id="editHeroBadge" oninput="markDirty()" placeholder="e.g. 100% Free & Private Online Utilities" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs font-medium focus:border-indigo-500 focus:outline-none"/>
+            </div>
+
+            <div class="space-y-1.5">
+                <label class="block font-bold text-slate-300">Live Search Bar Placeholder</label>
+                <input type="text" id="editSearchPlaceholder" oninput="markDirty()" placeholder="Search for 'JSON Viewer', 'Compress Image'..." class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs font-medium focus:border-indigo-500 focus:outline-none"/>
+            </div>
+
+            <div class="md:col-span-2 space-y-1.5">
+                <label class="block font-bold text-slate-300">Hero Main Headline (H1)</label>
+                <input type="text" id="editHeroHeading" oninput="markDirty()" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs font-medium focus:border-indigo-500 focus:outline-none"/>
+            </div>
+
+            <div class="md:col-span-2 space-y-1.5">
+                <label class="block font-bold text-slate-300">Hero Subtitle / Description Paragraph</label>
+                <textarea id="editHeroSubheading" oninput="markDirty()" rows="3" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs font-medium focus:border-indigo-500 focus:outline-none leading-relaxed"></textarea>
+            </div>
+
+            <!-- Hero Graphic Banner Image Upload & Picker (Desktop) -->
+            <div class="md:col-span-2 space-y-2 p-4 rounded-xl bg-slate-900/90 border border-slate-800">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <div>
+                        <label class="block font-bold text-slate-200 text-xs">Desktop Hero Graphic / 16:9 Banner Image</label>
+                        <p class="text-slate-400 text-[11px] mt-0.5">Attach wide horizontal 16:9 banner for desktop and laptop screens.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="openMediaSelectorModal('editHeroImage', 'heroImagePreview')" class="px-3 py-1.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 text-xs font-bold flex items-center gap-1.5 transition-all">
+                            <span class="material-symbols-outlined text-sm">photo_library</span>
+                            <span>Media Library</span>
+                        </button>
+                        <label class="px-3 py-1.5 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs font-bold cursor-pointer flex items-center gap-1.5 transition-all shadow-sm">
+                            <span class="material-symbols-outlined text-sm">upload_file</span>
+                            <span>Upload Desktop Image</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="uploadDirectImage(this, 'editHeroImage', 'heroImagePreview')"/>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 mt-2">
+                    <input type="text" id="editHeroImage" oninput="markDirty(); updateImagePreviewDisplay(this.value, 'heroImagePreview')" placeholder="/static/images/your-banner.png or https://..." class="flex-1 px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white text-xs font-mono focus:border-indigo-500 focus:outline-none"/>
+                    <button type="button" onclick="clearImageField('editHeroImage', 'heroImagePreview'); markDirty();" class="px-3 py-2 rounded-xl bg-slate-950 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 border border-slate-800 hover:border-rose-500/30 transition-all" title="Remove Image">
+                        <span class="material-symbols-outlined text-sm">delete</span>
+                    </button>
+                </div>
+
+                <!-- Preview Container -->
+                <div id="heroImagePreviewContainer" class="mt-2.5 hidden">
+                    <div class="relative inline-block rounded-xl overflow-hidden border border-slate-700 max-w-sm">
+                        <img id="heroImagePreview" src="" alt="Hero Preview" class="max-h-32 object-cover rounded-xl"/>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Mobile Screen Hero Banner Image Upload & Picker (Screens <= 768px) -->
+            <div class="md:col-span-2 space-y-2 p-4 rounded-xl bg-slate-900/90 border border-indigo-500/30">
+                <div class="flex items-center justify-between flex-wrap gap-2">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <span class="material-symbols-outlined text-indigo-400 text-base">smartphone</span>
+                            <label class="block font-bold text-white text-xs">Mobile Screen Hero Banner Image (Screens &le; 768px)</label>
+                        </div>
+                        <p class="text-slate-400 text-[11px] mt-0.5">Attach vertical (9:16 or 3:4) banner specifically for smartphones. If empty, the desktop banner is used automatically.</p>
+                    </div>
+                    <div class="flex items-center gap-2">
+                        <button type="button" onclick="openMediaSelectorModal('editHeroImageMobile', 'heroImageMobilePreview')" class="px-3 py-1.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 text-xs font-bold flex items-center gap-1.5 transition-all">
+                            <span class="material-symbols-outlined text-sm">photo_library</span>
+                            <span>Media Library</span>
+                        </button>
+                        <label class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold cursor-pointer flex items-center gap-1.5 transition-all shadow-sm">
+                            <span class="material-symbols-outlined text-sm">upload_file</span>
+                            <span>Upload Mobile Image</span>
+                            <input type="file" accept="image/*" class="hidden" onchange="uploadDirectImage(this, 'editHeroImageMobile', 'heroImageMobilePreview')"/>
+                        </label>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-3 mt-2">
+                    <input type="text" id="editHeroImageMobile" oninput="markDirty(); updateImagePreviewDisplay(this.value, 'heroImageMobilePreview')" placeholder="/static/images/your-mobile-banner.jpg or https://..." class="flex-1 px-4 py-2 rounded-xl bg-slate-950 border border-slate-800 text-white text-xs font-mono focus:border-indigo-500 focus:outline-none"/>
+                    <button type="button" onclick="clearImageField('editHeroImageMobile', 'heroImageMobilePreview'); markDirty();" class="px-3 py-2 rounded-xl bg-slate-950 hover:bg-rose-500/20 text-slate-400 hover:text-rose-300 border border-slate-800 hover:border-rose-500/30 transition-all" title="Remove Image">
+                        <span class="material-symbols-outlined text-sm">delete</span>
+                    </button>
+                </div>
+
+                <!-- Preview Container -->
+                <div id="heroImageMobilePreviewContainer" class="mt-2.5 hidden">
+                    <div class="relative inline-block rounded-xl overflow-hidden border border-slate-700 max-w-xs">
+                        <img id="heroImageMobilePreview" src="" alt="Mobile Hero Preview" class="max-h-40 object-cover rounded-xl"/>
+                    </div>
+                </div>
+            </div>
+
+            <div class="space-y-1.5">
+                <label class="block font-bold text-slate-300">Hero CTA Button Text</label>
+                <input type="text" id="editCtaText" oninput="markDirty()" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs font-medium focus:border-indigo-500 focus:outline-none"/>
+            </div>
+
+            <div class="space-y-1.5">
+                <label class="block font-bold text-slate-300">Hero CTA Target Link URL</label>
+                <input type="text" id="editCtaLink" oninput="markDirty()" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs font-medium focus:border-indigo-500 focus:outline-none"/>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- SECTION 4: Features & Values Grid (REPEATER) -->
+    <div id="sectionContainer-features" class="p-6 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-blue-500"></span>
+                <h3 class="text-sm font-bold text-white font-['Outfit']">4. Core Features & Architectural Values</h3>
+            </div>
+            <button type="button" onclick="addFeatureCard(); markDirty();" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm">
+                <span class="material-symbols-outlined text-sm">add</span>
+                <span>Add Feature Card</span>
+            </button>
+        </div>
+
+        <div id="featuresRepeaterList" class="space-y-3">
+            <!-- Dynamic feature cards rendered via JavaScript -->
+        </div>
+    </div>
+
+    <!-- SECTION 5: Customer & Developer Testimonials (REPEATER) -->
+    <div id="sectionContainer-testimonials" class="p-6 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                <h3 class="text-sm font-bold text-white font-['Outfit']">5. Verified Reviews & Testimonials</h3>
+            </div>
+            <button type="button" onclick="addTestimonialCard(); markDirty();" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm">
+                <span class="material-symbols-outlined text-sm">add</span>
+                <span>Add Testimonial</span>
+            </button>
+        </div>
+
+        <div id="testimonialsRepeaterList" class="space-y-3">
+            <!-- Dynamic testimonial items rendered via JavaScript -->
+        </div>
+    </div>
+
+    <!-- SECTION 6: Frequently Asked Questions (FAQ REPEATER) -->
+    <div id="sectionContainer-faqs" class="p-6 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-cyan-500"></span>
+                <h3 class="text-sm font-bold text-white font-['Outfit']">6. Frequently Asked Questions (FAQ Accordion)</h3>
+            </div>
+            <button type="button" onclick="addFaqItem(); markDirty();" class="px-3 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm">
+                <span class="material-symbols-outlined text-sm">add</span>
+                <span>Add Question</span>
+            </button>
+        </div>
+
+        <div id="faqsRepeaterList" class="space-y-3">
+            <!-- Dynamic FAQ items rendered via JavaScript -->
+        </div>
+    </div>
+
+    <!-- SECTION 7: Support & Community CTA Banner -->
+    <div id="sectionContainer-cta" class="p-6 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                <h3 class="text-sm font-bold text-white font-['Outfit']">7. Bottom Community & Help Desk Support Banner</h3>
+            </div>
+            <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">CTA Banner</span>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+            <div class="md:col-span-2 space-y-1.5">
+                <label class="block font-bold text-slate-300">CTA Banner Main Title</label>
+                <input type="text" id="ctaBannerTitle" oninput="markDirty()" placeholder="Have More Questions or Need a Custom Utility?" class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs font-medium focus:border-indigo-500 focus:outline-none"/>
+            </div>
+
+            <div class="md:col-span-2 space-y-1.5">
+                <label class="block font-bold text-slate-300">CTA Banner Subtitle Description</label>
+                <textarea id="ctaBannerSubtitle" oninput="markDirty()" rows="2" placeholder="Our engineering team builds custom on-device utilities..." class="w-full px-4 py-2.5 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs font-medium focus:border-indigo-500 focus:outline-none leading-relaxed"></textarea>
+            </div>
+
+            <div class="space-y-1.5">
+                <label class="block font-bold text-slate-300">Primary Button Text & Link</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="text" id="ctaPrimaryText" oninput="markDirty()" placeholder="Contact Support" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs focus:border-indigo-500 focus:outline-none"/>
+                    <input type="text" id="ctaPrimaryLink" oninput="markDirty()" placeholder="/contact" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs font-mono focus:border-indigo-500 focus:outline-none"/>
+                </div>
+            </div>
+
+            <div class="space-y-1.5">
+                <label class="block font-bold text-slate-300">Secondary WhatsApp Button Text & Link</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <input type="text" id="ctaSecondaryText" oninput="markDirty()" placeholder="WhatsApp Direct" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs focus:border-indigo-500 focus:outline-none"/>
+                    <input type="text" id="ctaSecondaryLink" oninput="markDirty()" placeholder="https://wa.me/61450027487" class="w-full px-3 py-2 rounded-xl bg-slate-900 border border-slate-800 text-white text-xs font-mono focus:border-indigo-500 focus:outline-none"/>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- SECTION 8: Block Component Toggles -->
+    <div class="p-6 rounded-2xl bg-slate-950/90 border border-slate-800 space-y-4">
+        <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
+            <div class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-teal-500"></span>
+                <h3 class="text-sm font-bold text-white font-['Outfit']">8. Page Component Layout Block Toggles</h3>
+            </div>
+            <span class="text-[11px] font-mono text-slate-400 uppercase tracking-wider">Visibility</span>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-xs">
+            <label class="flex items-center gap-3 p-4 rounded-xl bg-slate-900 border border-slate-800 cursor-pointer hover:border-indigo-500/40 transition-all">
+                <input type="checkbox" id="toggleSearch" onchange="markDirty()" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-0"/>
+                <span class="text-slate-300 font-bold">Search Bar</span>
+            </label>
+            <label class="flex items-center gap-3 p-4 rounded-xl bg-slate-900 border border-slate-800 cursor-pointer hover:border-indigo-500/40 transition-all">
+                <input type="checkbox" id="toggleCategories" onchange="markDirty()" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-0"/>
+                <span class="text-slate-300 font-bold">Categories Hub</span>
+            </label>
+            <label class="flex items-center gap-3 p-4 rounded-xl bg-slate-900 border border-slate-800 cursor-pointer hover:border-indigo-500/40 transition-all">
+                <input type="checkbox" id="toggleTools" onchange="markDirty()" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-0"/>
+                <span class="text-slate-300 font-bold">Tools Directory</span>
+            </label>
+            <label class="flex items-center gap-3 p-4 rounded-xl bg-slate-900 border border-slate-800 cursor-pointer hover:border-indigo-500/40 transition-all">
+                <input type="checkbox" id="toggleFaq" onchange="markDirty()" checked class="w-4 h-4 rounded text-indigo-600 focus:ring-0"/>
+                <span class="text-slate-300 font-bold">FAQ Section</span>
+            </label>
+        </div>
+    </div>
+
+    <!-- STICKY ACTION BAR -->
+    <div class="sticky bottom-4 z-30 p-4 rounded-2xl bg-slate-900/95 backdrop-blur-xl border border-indigo-500/40 shadow-2xl flex items-center justify-between flex-wrap gap-3">
+        <div class="flex items-center gap-3">
+            <span id="saveStateIndicator" class="px-3 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-xs font-mono font-bold flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-400"></span>
+                <span id="saveStateText">All changes up to date</span>
+            </span>
+            <span id="lastSavedTimestamp" class="text-[11px] font-mono text-slate-500"></span>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <button type="button" onclick="discardPageChanges()" class="px-4 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white text-xs font-bold transition-all">
+                Discard Changes
+            </button>
+            <button type="button" onclick="savePageSettings()" id="btnSaveAllSettings" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600 hover:from-indigo-500 hover:to-violet-500 text-white text-xs font-bold shadow-lg shadow-indigo-500/30 transition-all flex items-center gap-2">
+                <span class="material-symbols-outlined text-base">save</span>
+                <span>Save All Content Changes</span>
+            </button>
+        </div>
+    </div>
+
+</div>

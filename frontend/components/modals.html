@@ -1,0 +1,146 @@
+<!-- COMMAND PALETTE MODAL (Ctrl + K) -->
+<div id="commandPalette" class="fixed inset-0 bg-black/70 backdrop-blur-md z-50 flex items-start justify-center pt-20 hidden p-4" onclick="closeCommandPalette()">
+    <div class="w-full max-w-xl rounded-3xl p-4 bg-white dark:bg-[#211D30] border border-[#E0D7F0] dark:border-[#393248] shadow-2xl space-y-4" onclick="event.stopPropagation()">
+        <div class="flex items-center gap-3 px-3 py-2 border-b border-[#E0D7F0] dark:border-[#393248]">
+            <span class="material-symbols-outlined text-[#087F8C] dark:text-[#48D9E8]">search</span>
+            <input type="text" id="paletteInput" oninput="filterPalette(this.value)" placeholder="Type a command or jump to page... (e.g. Tools, Users, Categories, Blog)" class="w-full bg-transparent text-sm text-[#292337] dark:text-[#F4EFFA] focus:outline-none placeholder:text-[#625B70] dark:placeholder:text-[#C4BDD3]/60 font-mono"/>
+            <span class="text-[10px] font-mono text-[#625B70] dark:text-[#C4BDD3] bg-[#F0EBFA] dark:bg-[#302840] px-2 py-0.5 rounded border border-[#E0D7F0] dark:border-[#393248]">ESC</span>
+        </div>
+        <div class="space-y-1 text-xs max-h-72 overflow-y-auto custom-scrollbar" id="paletteResults">
+            <a href="{{ url_for('admin.dashboard') }}" class="flex items-center justify-between p-3 rounded-xl hover:bg-[#F0EBFA] dark:hover:bg-[#302541] text-[#292337] dark:text-[#F4EFFA] transition-colors group">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-[#087F8C] dark:text-[#48D9E8]">dashboard</span>
+                    <span class="font-medium">Dashboard & Telemetry</span>
+                </div>
+                <span class="text-[10px] font-mono text-[#625B70] dark:text-[#C4BDD3] group-hover:text-[#087F8C] dark:group-hover:text-[#48D9E8]">Jump</span>
+            </a>
+            <a href="{{ url_for('admin.tools_directory') }}" class="flex items-center justify-between p-3 rounded-xl hover:bg-[#F0EBFA] dark:hover:bg-[#302541] text-[#292337] dark:text-[#F4EFFA] transition-colors group">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-[#8B6CCF] dark:text-[#A78BFA]">build</span>
+                    <span class="font-medium">Modular Tool Registry ({{ total_tools }} Plugins)</span>
+                </div>
+                <span class="text-[10px] font-mono text-[#625B70] dark:text-[#C4BDD3] group-hover:text-[#8B6CCF] dark:group-hover:text-[#A78BFA]">Jump</span>
+            </a>
+            <a href="{{ url_for('admin.categories') }}" class="flex items-center justify-between p-3 rounded-xl hover:bg-[#F0EBFA] dark:hover:bg-[#302541] text-[#292337] dark:text-[#F4EFFA] transition-colors group">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-emerald-600 dark:text-emerald-400">folder</span>
+                    <span class="font-medium">Category Hubs ({{ total_categories }} Categories)</span>
+                </div>
+                <span class="text-[10px] font-mono text-[#625B70] dark:text-[#C4BDD3] group-hover:text-emerald-600 dark:group-hover:text-emerald-400">Jump</span>
+            </a>
+            <a href="{{ url_for('admin.page_builder') }}" class="flex items-center justify-between p-3 rounded-xl hover:bg-[#F0EBFA] dark:hover:bg-[#302541] text-[#292337] dark:text-[#F4EFFA] transition-colors group">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-[#25B8C4] dark:text-[#48D9E8]">description</span>
+                    <span class="font-medium">Page Editor & Visual Builder</span>
+                </div>
+                <span class="text-[10px] font-mono text-[#625B70] dark:text-[#C4BDD3] group-hover:text-[#25B8C4] dark:group-hover:text-[#48D9E8]">Jump</span>
+            </a>
+            <a href="{{ url_for('admin.users_management') }}" class="flex items-center justify-between p-3 rounded-xl hover:bg-[#F0EBFA] dark:hover:bg-[#302541] text-[#292337] dark:text-[#F4EFFA] transition-colors group">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-[#087F8C] dark:text-[#48D9E8]">group</span>
+                    <span class="font-medium">Users & Accounts Studio</span>
+                </div>
+                <span class="text-[10px] font-mono text-[#625B70] dark:text-[#C4BDD3] group-hover:text-[#087F8C] dark:group-hover:text-[#48D9E8]">Jump</span>
+            </a>
+            <a href="{{ url_for('admin.blog_management') }}" class="flex items-center justify-between p-3 rounded-xl hover:bg-[#F0EBFA] dark:hover:bg-[#302541] text-[#292337] dark:text-[#F4EFFA] transition-colors group">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-[#8B6CCF] dark:text-[#A78BFA]">article</span>
+                    <span class="font-medium">Blog Posts & Publishing</span>
+                </div>
+                <span class="text-[10px] font-mono text-[#625B70] dark:text-[#C4BDD3] group-hover:text-[#8B6CCF] dark:group-hover:text-[#A78BFA]">Jump</span>
+            </a>
+            <a href="{{ url_for('admin.menus_management') }}" class="flex items-center justify-between p-3 rounded-xl hover:bg-[#F0EBFA] dark:hover:bg-[#302541] text-[#292337] dark:text-[#F4EFFA] transition-colors group">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-[#087F8C] dark:text-[#48D9E8]">menu_open</span>
+                    <span class="font-medium">Navigation Menus Studio</span>
+                </div>
+                <span class="text-[10px] font-mono text-[#625B70] dark:text-[#C4BDD3] group-hover:text-[#087F8C] dark:group-hover:text-[#48D9E8]">Jump</span>
+            </a>
+            <a href="{{ url_for('admin.media_management') }}" class="flex items-center justify-between p-3 rounded-xl hover:bg-[#F0EBFA] dark:hover:bg-[#302541] text-[#292337] dark:text-[#F4EFFA] transition-colors group">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-[#25B8C4] dark:text-[#48D9E8]">perm_media</span>
+                    <span class="font-medium">Media Library & Assets</span>
+                </div>
+                <span class="text-[10px] font-mono text-[#625B70] dark:text-[#C4BDD3] group-hover:text-[#25B8C4] dark:group-hover:text-[#48D9E8]">Jump</span>
+            </a>
+            <a href="{{ url_for('admin.team_management') }}" class="flex items-center justify-between p-3 rounded-xl hover:bg-[#F0EBFA] dark:hover:bg-[#302541] text-[#292337] dark:text-[#F4EFFA] transition-colors group">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-[#8B6CCF] dark:text-[#A78BFA]">badge</span>
+                    <span class="font-medium">Team & Role Permissions</span>
+                </div>
+                <span class="text-[10px] font-mono text-[#625B70] dark:text-[#C4BDD3] group-hover:text-[#8B6CCF] dark:group-hover:text-[#A78BFA]">Jump</span>
+            </a>
+            <a href="{{ url_for('admin.seo_management') }}" class="flex items-center justify-between p-3 rounded-xl hover:bg-[#F0EBFA] dark:hover:bg-[#302541] text-[#292337] dark:text-[#F4EFFA] transition-colors group">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-emerald-600 dark:text-emerald-400">trending_up</span>
+                    <span class="font-medium">SEO & Meta Management</span>
+                </div>
+                <span class="text-[10px] font-mono text-[#625B70] dark:text-[#C4BDD3] group-hover:text-emerald-600 dark:group-hover:text-emerald-400">Jump</span>
+            </a>
+            <a href="{{ url_for('admin.settings_management') }}" class="flex items-center justify-between p-3 rounded-xl hover:bg-[#F0EBFA] dark:hover:bg-[#302541] text-[#292337] dark:text-[#F4EFFA] transition-colors group">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-[#087F8C] dark:text-[#48D9E8]">settings</span>
+                    <span class="font-medium">Platform Global Settings</span>
+                </div>
+                <span class="text-[10px] font-mono text-[#625B70] dark:text-[#C4BDD3] group-hover:text-[#087F8C] dark:group-hover:text-[#48D9E8]">Jump</span>
+            </a>
+            <a href="{{ url_for('admin.redirects_management') }}" class="flex items-center justify-between p-3 rounded-xl hover:bg-[#F0EBFA] dark:hover:bg-[#302541] text-[#292337] dark:text-[#F4EFFA] transition-colors group">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-[#25B8C4] dark:text-[#48D9E8]">alt_route</span>
+                    <span class="font-medium">URL Redirects & 301 Rules</span>
+                </div>
+                <span class="text-[10px] font-mono text-[#625B70] dark:text-[#C4BDD3] group-hover:text-[#25B8C4] dark:group-hover:text-[#48D9E8]">Jump</span>
+            </a>
+            <a href="{{ url_for('admin.sitemap_management') }}" class="flex items-center justify-between p-3 rounded-xl hover:bg-[#F0EBFA] dark:hover:bg-[#302541] text-[#292337] dark:text-[#F4EFFA] transition-colors group">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-[#8B6CCF] dark:text-[#A78BFA]">account_tree</span>
+                    <span class="font-medium">XML Sitemap Control</span>
+                </div>
+                <span class="text-[10px] font-mono text-[#625B70] dark:text-[#C4BDD3] group-hover:text-[#8B6CCF] dark:group-hover:text-[#A78BFA]">Jump</span>
+            </a>
+            <a href="{{ url_for('admin.code_injector_management') }}" class="flex items-center justify-between p-3 rounded-xl hover:bg-[#F0EBFA] dark:hover:bg-[#302541] text-[#292337] dark:text-[#F4EFFA] transition-colors group">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-amber-500">code</span>
+                    <span class="font-medium">Code Injector Studio</span>
+                </div>
+                <span class="text-[10px] font-mono text-[#625B70] dark:text-[#C4BDD3] group-hover:text-amber-500">Jump</span>
+            </a>
+            <a href="{{ url_for('admin.subscriptions_management') }}" class="flex items-center justify-between p-3 rounded-xl hover:bg-[#F0EBFA] dark:hover:bg-[#302541] text-[#292337] dark:text-[#F4EFFA] transition-colors group">
+                <div class="flex items-center gap-3">
+                    <span class="material-symbols-outlined text-purple-500">workspace_premium</span>
+                    <span class="font-medium">Plans & Pricing Studio</span>
+                </div>
+                <span class="text-[10px] font-mono text-[#625B70] dark:text-[#C4BDD3] group-hover:text-purple-500">Jump</span>
+            </a>
+        </div>
+    </div>
+</div>
+
+<!-- NODES HEALTH MODAL -->
+<div id="nodesHealthModal" class="fixed inset-0 bg-black/70 backdrop-blur-md z-50 flex items-center justify-center hidden p-4" onclick="closeNodesHealthModal()">
+    <div class="w-full max-w-xl rounded-3xl p-6 bg-white dark:bg-[#211D30] border border-[#E0D7F0] dark:border-[#393248] shadow-2xl space-y-5" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between pb-3 border-b border-[#E0D7F0] dark:border-[#393248]">
+            <div class="flex items-center gap-2.5">
+                <span class="w-3 h-3 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse"></span>
+                <h3 class="font-outfit text-lg font-bold text-[#292337] dark:text-[#F4EFFA]">Plugin Engine Health & Discovery Status</h3>
+            </div>
+            <button onclick="closeNodesHealthModal()" class="p-1 rounded-lg text-[#625B70] hover:text-[#292337] dark:text-[#C4BDD3] dark:hover:text-[#F4EFFA] transition-colors"><span class="material-symbols-outlined text-lg">close</span></button>
+        </div>
+
+        <div class="p-3.5 rounded-2xl bg-emerald-500/10 border border-emerald-500/20 text-xs text-emerald-800 dark:text-emerald-300 flex items-center gap-3">
+            <span class="material-symbols-outlined text-emerald-600 dark:text-emerald-400 text-lg">check_circle</span>
+            <span>All registered Python plugins in <code class="font-bold">tools/</code> directory are validated and responsive.</span>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3 text-xs">
+            <div class="p-3.5 rounded-xl bg-[#F5F1FC] dark:bg-[#171522] border border-[#E0D7F0] dark:border-[#393248] flex justify-between items-center">
+                <span class="text-[#625B70] dark:text-[#C4BDD3]">Total Discovered:</span>
+                <span class="text-[#292337] dark:text-[#F4EFFA] font-mono font-bold">{{ total_tools }} Plugins</span>
+            </div>
+            <div class="p-3.5 rounded-xl bg-[#F5F1FC] dark:bg-[#171522] border border-[#E0D7F0] dark:border-[#393248] flex justify-between items-center">
+                <span class="text-[#625B70] dark:text-[#C4BDD3]">Active & Online:</span>
+                <span class="text-emerald-600 dark:text-emerald-400 font-mono font-bold">{{ active_tools_count }} Active</span>
+            </div>
+        </div>
+    </div>
+</div>

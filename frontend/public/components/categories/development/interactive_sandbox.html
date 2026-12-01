@@ -1,0 +1,53 @@
+<!-- Interactive WASM Code Editor Playground Sandbox -->
+<section class="mb-12">
+    <div class="glass-card rounded-3xl p-6 sm:p-8 border border-indigo-200 bg-white/95 shadow-xl">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-lg">terminal</span>
+                </div>
+                <h3 class="font-display text-lg font-bold text-slate-900">Instant WASM Multi-Mode Code Playground</h3>
+            </div>
+            <span class="text-xs font-mono text-emerald-600 font-semibold flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> 100% Client-Side
+            </span>
+        </div>
+
+        <!-- Mode Tabs & Actions -->
+        <div class="flex flex-col sm:flex-row items-center justify-between gap-3 mb-4">
+            <div class="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-1 sm:pb-0">
+                <button onclick="setPlaygroundMode('json')" id="mode-json" class="px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white font-bold text-xs shadow-xs transition-all cursor-pointer">JSON Formatter</button>
+                <button onclick="setPlaygroundMode('base64')" id="mode-base64" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-all cursor-pointer">Base64 Encoder</button>
+                <button onclick="setPlaygroundMode('url')" id="mode-url" class="px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-all cursor-pointer">URL Encode/Decode</button>
+            </div>
+
+            <div class="flex items-center gap-2 w-full sm:w-auto justify-end">
+                <button onclick="formatCodeInPlayground()" class="btn-gradient text-white text-xs font-bold px-4 py-2 rounded-xl shadow-xs transition-all flex items-center gap-1 cursor-pointer">
+                    <span class="material-symbols-outlined text-sm">auto_fix_high</span> Format Code
+                </button>
+                <button onclick="copyCodeFromPlayground()" class="px-4 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center gap-1 cursor-pointer">
+                    <span class="material-symbols-outlined text-sm">content_copy</span> Copy
+                </button>
+            </div>
+        </div>
+
+        <!-- Dark IDE Editor Box -->
+        <div class="rounded-2xl bg-slate-900 border border-slate-800 p-4 font-mono text-xs text-slate-200 shadow-inner">
+            <textarea id="codeEditorArea" rows="8" spellcheck="false" class="w-full bg-transparent text-emerald-400 focus:outline-none resize-y font-mono leading-relaxed">{
+  "status": "success",
+  "data": {
+    "user_id": 10452,
+    "username": "dev_ninja_99",
+    "roles": ["admin", "developer"],
+    "active": true
+  }
+}</textarea>
+            <div class="flex items-center justify-between pt-3 border-t border-slate-800/80 text-[11px] text-slate-400">
+                <span id="editorStatus" class="text-emerald-400 font-semibold flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> Valid JSON
+                </span>
+                <span id="editorMeta">UTF-8 • 164 Bytes</span>
+            </div>
+        </div>
+    </div>
+</section>

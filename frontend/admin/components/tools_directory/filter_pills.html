@@ -1,0 +1,26 @@
+<!-- Filter & Category Pills + Pricing Filter -->
+<div class="glass-card rounded-3xl p-5 space-y-4 bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800/80 shadow-sm dark:shadow-xl">
+    <div class="flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <!-- Search Bar -->
+        <div class="relative flex-1 max-w-md">
+            <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm">search</span>
+            <input type="text" id="toolSearchInput" oninput="handleSearch(event)" value="{{ current_search }}" placeholder="Search by tool name, slug, category..." class="w-full bg-slate-50 dark:bg-slate-900/90 border border-slate-200 dark:border-slate-800 rounded-xl pl-10 pr-4 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 dark:placeholder:text-slate-500 focus:outline-none focus:border-indigo-500 font-mono shadow-sm"/>
+        </div>
+
+        <button id="rescanBtn" onclick="rescanToolsDirectory()" class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-xs font-bold shadow-md shadow-indigo-500/20 transition flex items-center gap-1.5 cursor-pointer shrink-0">
+            <span class="material-symbols-outlined text-sm">autorenew</span>
+            <span>Rescan Tools</span>
+        </button>
+    </div>
+
+    <!-- Category Filter Pills -->
+    <div class="flex items-center gap-2 overflow-x-auto custom-scrollbar pb-1 text-xs pt-2 border-t border-slate-100 dark:border-slate-800/60">
+        <button onclick="filterCategory('all', this)" class="cat-pill px-3 py-1.5 rounded-xl {% if current_category == 'all' %}active bg-indigo-600 text-white font-bold border border-indigo-500 shadow-sm{% else %}bg-slate-100 dark:bg-slate-900/80 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-white{% endif %} transition-all whitespace-nowrap">All Categories ({{ tools_data.total }})</button>
+        {% for cat in categories %}
+        <button onclick="filterCategory('{{ cat.name }}', this)" class="cat-pill px-3 py-1.5 rounded-xl {% if current_category == cat.name %}active bg-indigo-600 text-white font-bold border border-indigo-500 shadow-sm{% else %}bg-slate-100 dark:bg-slate-900/80 text-slate-600 dark:text-slate-400 border border-slate-200 dark:border-slate-800 hover:text-slate-900 dark:hover:text-white{% endif %} transition-all whitespace-nowrap flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-xs">{{ cat.icon }}</span>
+            <span>{{ cat.name }} ({{ cat.tool_count }})</span>
+        </button>
+        {% endfor %}
+    </div>
+</div>

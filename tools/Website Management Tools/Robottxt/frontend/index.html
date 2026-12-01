@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Robots.txt Generator - SEO Tool | ToolVerse</title>
+  <meta name="description" content="Free online Robots.txt Generator tool. Create search-engine compliant robots.txt files instantly, configure crawl delays, and block AI scrapers.">
+  <meta name="keywords" content="robots.txt generator, seo tools, crawl delay, block ai scrapers, sitemap generator, webmaster tools">
+
+  <!-- Google Fonts: Inter & JetBrains Mono -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          boxShadow: {
+            'glow-indigo': '0 10px 25px -5px rgba(79, 70, 229, 0.3)',
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Lucide Icons -->
+  <script src="https://unpkg.com/lucide@latest"></script>
+  
+  <!-- Canvas Confetti for download effect -->
+  <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
+
+  <!-- Custom Stylesheet -->
+  <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased font-sans flex flex-col min-h-screen">
+
+  <!-- Block 1: Global Navigation Header -->
+  <header class="sticky top-0 z-50 glass-nav transition-all">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+      <!-- Left: Logo & Subtitle matching image 2 -->
+      <div class="flex items-center gap-3 shrink-0">
+        <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-glow-indigo">
+          <i data-lucide="code-2" class="w-6 h-6"></i>
+        </div>
+        <div class="flex flex-col justify-center">
+          <span class="font-black text-xl tracking-tight text-slate-900 leading-tight">
+            ToolVerse
+          </span>
+          <span class="text-[9px] uppercase tracking-widest font-extrabold text-indigo-600 leading-tight">
+            TIER C DEVELOPER SUITE
+          </span>
+        </div>
+      </div>
+
+      <!-- Center: Search Trigger Input Pill matching image 2 -->
+      <button id="search-modal-trigger" class="hidden md:flex items-center justify-between w-80 max-w-md px-4 py-2 rounded-full bg-white border border-slate-200 text-slate-400 hover:border-indigo-400 hover:shadow-md transition text-sm shadow-sm">
+        <span class="flex items-center gap-2">
+          <i data-lucide="search" class="w-4 h-4 text-slate-400"></i>
+          <span>Search 136+ SaaS tools...</span>
+        </span>
+        <kbd class="inline-flex items-center px-2 py-0.5 text-[11px] font-mono font-medium text-slate-500 bg-slate-100 rounded-md border border-slate-200">
+          ctrl + K
+        </kbd>
+      </button>
+
+      <!-- Right Actions: Categories, Theme Toggle, Divider, Sign Up CTA matching image 2 -->
+      <div class="flex items-center gap-3 shrink-0">
+        <!-- Categories Button -->
+        <button id="all-tools-btn" class="hidden sm:flex items-center gap-1.5 px-3.5 py-2 rounded-xl text-slate-700 hover:text-indigo-600 hover:bg-indigo-50/70 font-semibold text-sm transition">
+          <i data-lucide="layers" class="w-4 h-4 text-indigo-600"></i>
+          <span>Categories</span>
+          <i data-lucide="chevron-down" class="w-3.5 h-3.5 text-slate-400"></i>
+        </button>
+
+        <!-- Theme Toggle Button -->
+        <button id="nav-theme-toggle" class="p-2 rounded-xl bg-indigo-50/60 border border-indigo-100 text-indigo-600 hover:bg-indigo-100 transition" title="Toggle Theme">
+          <i data-lucide="sun" class="w-4 h-4"></i>
+        </button>
+
+        <!-- Divider -->
+        <div class="h-5 w-px bg-slate-200 hidden sm:block"></div>
+
+        <!-- Sign Up Button -->
+        <button class="flex items-center gap-1.5 px-4 py-2 rounded-2xl bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-bold text-sm hover:opacity-95 transition shadow-glow-indigo">
+          <i data-lucide="user-plus" class="w-4 h-4"></i>
+          <span>Sign Up</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Global Search Modal -->
+  <div id="search-modal" class="fixed inset-0 z-50 bg-slate-900/40 backdrop-blur-sm flex items-start justify-center pt-20 px-4 hidden">
+    <div class="bg-white rounded-2xl shadow-2xl max-w-xl w-full border border-slate-200 overflow-hidden animate-in">
+      <div class="p-4 border-b border-slate-100 flex items-center gap-3">
+        <i data-lucide="search" class="w-5 h-5 text-indigo-600"></i>
+        <input type="text" id="search-input" placeholder="Search 136+ SaaS tools (e.g. Robots.txt, Sitemap)..." class="w-full text-slate-800 placeholder-slate-400 focus:outline-none text-base">
+        <button id="close-search-btn" class="px-2 py-1 text-xs rounded bg-slate-100 text-slate-500 hover:bg-slate-200">
+          ESC
+        </button>
+      </div>
+      <div id="search-results" class="max-h-80 overflow-y-auto p-2">
+        <!-- Search items injected dynamically -->
+      </div>
+    </div>
+  </div>
+
+  <main class="flex-grow">
+    <!-- Block 2: Hero Header (Centered matching image 1) -->
+    <section class="relative pt-10 pb-8 px-4 sm:px-6 lg:px-8 max-w-4xl mx-auto text-center flex flex-col items-center justify-center">
+      <div class="absolute top-0 left-1/2 -translate-x-1/2 w-full max-w-4xl h-48 bg-gradient-to-r from-indigo-200/40 via-violet-200/40 to-pink-200/30 blur-3xl -z-10 rounded-full pointer-events-none"></div>
+
+      <!-- Breadcrumb Centered -->
+      <nav class="flex items-center justify-center gap-2 text-xs font-medium text-slate-500 mb-4">
+        <a href="#" class="hover:text-indigo-600 transition">Home</a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
+        <a href="#" class="hover:text-indigo-600 transition">Website Mgmt</a>
+        <i data-lucide="chevron-right" class="w-3.5 h-3.5 text-slate-400"></i>
+        <span class="text-slate-800 font-semibold">Robots.txt Generator</span>
+      </nav>
+
+      <!-- Hero Title Row Centered -->
+      <div class="flex flex-col items-center justify-center text-center gap-3 max-w-3xl mx-auto">
+        <div class="flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <div class="w-14 h-14 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-glow-indigo shrink-0">
+            <i data-lucide="file-text" class="w-8 h-8"></i>
+          </div>
+          <div class="flex flex-col items-center sm:items-start text-center sm:text-left">
+            <h1 class="text-3xl sm:text-4xl font-black text-slate-900 tracking-tight">
+              Robots.txt Generator
+            </h1>
+            <span class="inline-flex items-center gap-1.5 text-xs font-bold text-indigo-600 bg-indigo-50 border border-indigo-100 px-3 py-1 rounded-full mt-1.5 shadow-sm">
+              <i data-lucide="sparkles" class="w-3.5 h-3.5 text-indigo-500"></i> SEO Website Management Tool
+            </span>
+          </div>
+        </div>
+        <p class="text-slate-600 text-sm sm:text-base max-w-2xl mt-3 leading-relaxed text-center mx-auto">
+          Create standard-compliant, search-engine-ready <code class="bg-slate-100 text-indigo-700 px-2 py-0.5 rounded font-mono text-xs border border-slate-200">robots.txt</code> files instantly. Control web crawlers, configure crawl delays, specify sitemaps, and block AI scraping bots.
+        </p>
+      </div>
+    </section>
+
+    <!-- Block 3: Interactive Workspace Canvas -->
+    <section class="py-6 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-8">
+
+      <!-- Main Config Form Card -->
+      <div class="glass-card p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-lg">
+        <!-- Form Header -->
+        <div class="border-b border-slate-200/80 pb-5 mb-6 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+          <div>
+            <h2 class="text-lg font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="sliders" class="w-5 h-5 text-indigo-600"></i>
+              <span>Robots.txt Parameters</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-0.5">
+              Customize crawler access rules, crawl delay, sitemap, and directory paths.
+            </p>
+          </div>
+          <div class="flex items-center gap-2">
+            <button id="reset-btn" class="px-3.5 py-2 rounded-xl border border-slate-300 text-slate-600 hover:text-slate-900 hover:bg-slate-100 text-xs font-semibold flex items-center gap-1.5 transition">
+              <i data-lucide="refresh-cw" class="w-3.5 h-3.5 text-slate-500"></i>
+              <span>Reset</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Top Row: Default Access & Crawl Delay -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mb-6">
+          <!-- Default Access -->
+          <div class="flex flex-col gap-2">
+            <label class="text-xs font-bold text-slate-800 flex items-center justify-between">
+              <span class="flex items-center gap-1.5">
+                <i data-lucide="globe" class="w-4 h-4 text-indigo-600"></i>
+                Default - All Robots are
+              </span>
+              <span class="text-[11px] text-indigo-600 font-normal">Global Rule</span>
+            </label>
+            <select id="default-access-select" class="white-input w-full px-4 py-3 rounded-xl text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-indigo-500 cursor-pointer shadow-sm">
+              <option value="allow">Allowed</option>
+              <option value="disallow">Refused</option>
+            </select>
+          </div>
+
+          <!-- Crawl Delay -->
+          <div class="flex flex-col gap-2">
+            <label class="text-xs font-bold text-slate-800 flex items-center justify-between">
+              <span class="flex items-center gap-1.5">
+                <i data-lucide="clock" class="w-4 h-4 text-indigo-600"></i>
+                Crawl-Delay
+              </span>
+              <span class="text-[11px] text-slate-500 font-normal">Request Interval</span>
+            </label>
+            <select id="crawl-delay-select" class="white-input w-full px-4 py-3 rounded-xl text-sm font-semibold text-slate-800 focus:ring-2 focus:ring-indigo-500 cursor-pointer shadow-sm">
+              <option value="none">No Delay</option>
+              <option value="5">5 Seconds</option>
+              <option value="10">10 Seconds</option>
+              <option value="20" selected>20 Seconds</option>
+              <option value="30">30 Seconds</option>
+              <option value="60">60 Seconds</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Sitemap URL Input -->
+        <div class="mb-6">
+          <div class="flex items-center justify-between mb-2">
+            <label class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+              <i data-lucide="file-check" class="w-4 h-4 text-indigo-600"></i>
+              <span>Sitemap: (leave blank if you don't have)</span>
+            </label>
+            <span class="text-[11px] text-slate-400 font-mono">http:// or https://</span>
+          </div>
+          <input type="url" id="sitemap-url-input" placeholder="https://www.example.com/sitemap.xml" value="" class="white-input w-full px-4 py-3 rounded-xl text-sm font-mono placeholder:font-sans placeholder-slate-400 focus:ring-2 focus:ring-indigo-500 shadow-sm">
+        </div>
+
+        <!-- Search Engine Robots Grid -->
+        <div class="mt-6 border-t border-slate-200/80 pt-6">
+          <div class="flex items-center justify-between mb-4">
+            <h3 class="text-base font-bold text-slate-900 flex items-center gap-2">
+              <i data-lucide="bot" class="w-5 h-5 text-indigo-600"></i>
+              <span>Search Robots Rules</span>
+            </h3>
+            <span class="text-xs text-slate-500">Configure individual bot access overrides</span>
+          </div>
+          <div id="search-robots-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-x-6 gap-y-4">
+            <!-- 15 bots rendered dynamically by app.js -->
+          </div>
+        </div>
+
+        <!-- Directory Lists (Restricted & Allowed) -->
+        <div class="mt-6 border-t border-slate-200/80 pt-6">
+          <!-- Restricted Directories -->
+          <div class="mb-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+              <label class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <i data-lucide="folder-minus" class="w-4 h-4 text-rose-500"></i>
+                <span>Restricted Directories (Disallow)</span>
+              </label>
+              <span class="text-[11px] text-slate-500 font-medium">
+                The path is relative to root and must contain a trailing slash "/"
+              </span>
+            </div>
+
+            <form id="add-restricted-form" class="flex items-center gap-2">
+              <input type="text" id="restricted-input" placeholder="/cgi-bin/" class="white-input flex-1 px-3.5 py-2.5 rounded-xl text-sm font-mono placeholder:font-sans placeholder-slate-400 focus:ring-2 focus:ring-rose-500 shadow-sm">
+              <button type="submit" class="w-10 h-10 rounded-xl bg-slate-900 text-white hover:bg-slate-800 flex items-center justify-center transition shadow-sm shrink-0" title="Add Restricted Directory">
+                <i data-lucide="plus" class="w-5 h-5"></i>
+              </button>
+            </form>
+
+            <div id="restricted-tags-container" class="flex flex-wrap gap-2 mt-3">
+              <!-- Restricted path tags rendered here -->
+            </div>
+          </div>
+
+          <!-- Allowed Directories -->
+          <div>
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-1 mb-2">
+              <label class="text-xs font-bold text-slate-800 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Allowed Directories (Explicit Allow)</span>
+              </label>
+              <span class="text-[11px] text-slate-500 font-medium">
+                Specify directories to explicitly allow crawlers to access
+              </span>
+            </div>
+
+            <form id="add-allowed-form" class="flex items-center gap-2">
+              <input type="text" id="allowed-input" placeholder="/public/assets/" class="white-input flex-1 px-3.5 py-2.5 rounded-xl text-sm font-mono placeholder:font-sans placeholder-slate-400 focus:ring-2 focus:ring-emerald-500 shadow-sm">
+              <button type="submit" class="w-10 h-10 rounded-xl bg-emerald-600 text-white hover:bg-emerald-700 flex items-center justify-center transition shadow-sm shrink-0" title="Add Allowed Directory">
+                <i data-lucide="plus" class="w-5 h-5"></i>
+              </button>
+            </form>
+
+            <div id="allowed-tags-container" class="flex flex-wrap gap-2 mt-3">
+              <!-- Allowed path tags rendered here -->
+            </div>
+          </div>
+
+          <div id="directory-error-msg" class="mt-3 hidden items-center gap-2 text-xs text-rose-600 bg-rose-50 border border-rose-100 p-2.5 rounded-xl">
+            <i data-lucide="alert-circle" class="w-4 h-4 shrink-0"></i>
+            <span id="directory-error-text"></span>
+          </div>
+        </div>
+
+        <!-- Form Action Buttons -->
+        <div class="mt-8 pt-6 border-t border-slate-200/80 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <button type="button" id="create-robots-btn" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-extrabold text-base shadow-lg hover:shadow-indigo-500/25 transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2">
+            <i data-lucide="shield-check" class="w-5 h-5"></i>
+            <span>Create Robots.txt</span>
+          </button>
+          <button type="button" id="reset-bottom-btn" class="w-full sm:w-auto px-8 py-3.5 rounded-xl bg-slate-200 hover:bg-slate-300 text-slate-800 font-bold text-base transition flex items-center justify-center gap-2">
+            <i data-lucide="refresh-cw" class="w-4 h-4 text-slate-600"></i>
+            <span>Reset</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- Result Output Panel -->
+      <div id="robots-result-panel" class="glass-card p-6 sm:p-8 rounded-3xl border border-slate-200/80 shadow-lg scroll-mt-24">
+        <div class="w-full">
+          <!-- Header -->
+          <div class="flex items-center justify-between mb-3">
+            <h2 class="text-xl font-extrabold text-slate-900 flex items-center gap-2">
+              <i data-lucide="file-code" class="w-5 h-5 text-indigo-600"></i>
+              <span>Result</span>
+            </h2>
+            <div class="flex items-center gap-2">
+              <div id="syntax-health-badge" class="flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold border bg-emerald-50 text-emerald-700 border-emerald-200">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5 text-emerald-600"></i>
+                <span id="syntax-health-text">Valid Syntax</span>
+              </div>
+              <button id="toggle-theme-btn" class="p-1.5 rounded-lg border border-slate-200 text-slate-500 hover:text-slate-800 bg-white" title="Toggle Code View Theme">
+                <i data-lucide="sun" class="w-4 h-4"></i>
+              </button>
+            </div>
+          </div>
+
+          <!-- Code Box -->
+          <div id="code-container" class="rounded-2xl border transition-all overflow-hidden shadow-xl bg-[#1E293B] border-slate-800 text-slate-100">
+            <div class="flex items-center justify-between px-4 py-2.5 bg-slate-900/60 border-b border-slate-700/50 text-xs font-mono text-slate-400">
+              <span class="flex items-center gap-2">
+                <span class="w-2.5 h-2.5 rounded-full bg-rose-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-amber-500"></span>
+                <span class="w-2.5 h-2.5 rounded-full bg-emerald-500"></span>
+                <span class="ml-2 font-semibold text-slate-300">robots.txt</span>
+              </span>
+              <span>UTF-8 Plain Text</span>
+            </div>
+            <div class="p-5 overflow-x-auto min-h-[220px]">
+              <pre id="output-code" class="font-mono text-sm leading-relaxed whitespace-pre-wrap selection:bg-indigo-500 selection:text-white"></pre>
+            </div>
+            <div id="warning-box" class="px-5 py-2.5 bg-amber-950/40 border-t border-amber-800/40 text-xs text-amber-300 hidden flex items-start gap-2">
+              <i data-lucide="alert-triangle" class="w-4 h-4 shrink-0 text-amber-400 mt-0.5"></i>
+              <div id="warning-text" class="space-y-1"></div>
+            </div>
+          </div>
+
+          <!-- Action Buttons Bar -->
+          <div class="mt-5 flex flex-col sm:flex-row items-center justify-center gap-3">
+            <button id="export-file-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm shadow-md transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2">
+              <i data-lucide="download" class="w-4 h-4"></i>
+              <span>Export Robots.txt</span>
+            </button>
+            <button id="copy-clipboard-btn" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-gradient-to-r from-blue-600 to-indigo-600 hover:from-blue-700 hover:to-indigo-700 text-white font-bold text-sm shadow-md transition transform hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center gap-2">
+              <i data-lucide="copy" class="w-4 h-4"></i>
+              <span id="copy-btn-text">Copy To Clipboard</span>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Block 4: SEO & Educational Section -->
+    <section class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto space-y-16 border-t border-slate-200/80">
+      <!-- 3 Steps -->
+      <div>
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            How to use Robots.txt Generator in 3 Simple Steps
+          </h2>
+          <p class="text-slate-600 text-sm mt-2">
+            Generate and deploy your web crawler directive file in seconds.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div class="glass-card p-6 rounded-2xl border border-slate-200/80 relative hover:border-indigo-300 transition group">
+            <span class="text-4xl font-extrabold text-indigo-100 group-hover:text-indigo-200 transition font-mono absolute top-4 right-5">01</span>
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm mb-4 border border-indigo-100">01</div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">Configure Directives</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Choose default bot access, set crawl-delay interval, and input your XML sitemap URL.</p>
+          </div>
+
+          <div class="glass-card p-6 rounded-2xl border border-slate-200/80 relative hover:border-indigo-300 transition group">
+            <span class="text-4xl font-extrabold text-indigo-100 group-hover:text-indigo-200 transition font-mono absolute top-4 right-5">02</span>
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm mb-4 border border-indigo-100">02</div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">Set Bot & Path Rules</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Customize individual search engine overrides (Google, Bing, Baidu) and add restricted paths like /wp-admin/.</p>
+          </div>
+
+          <div class="glass-card p-6 rounded-2xl border border-slate-200/80 relative hover:border-indigo-300 transition group">
+            <span class="text-4xl font-extrabold text-indigo-100 group-hover:text-indigo-200 transition font-mono absolute top-4 right-5">03</span>
+            <div class="w-10 h-10 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center font-bold text-sm mb-4 border border-indigo-100">03</div>
+            <h3 class="text-base font-bold text-slate-900 mb-2">Export & Upload</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Copy your generated robots.txt file or export it directly to your site root directory (domain.com/robots.txt).</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Key Features -->
+      <div>
+        <div class="text-center max-w-2xl mx-auto mb-10">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            Key Features & Benefits
+          </h2>
+          <p class="text-slate-600 text-sm mt-2">
+            Designed for web developers, SEO specialists, and webmasters.
+          </p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+            <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
+              <i data-lucide="zap" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-1.5">Real-Time Live Processing</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Every parameter change updates your robots.txt file output synchronously with instant syntax validation.</p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+            <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
+              <i data-lucide="shield" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-1.5">Search Engine Standard Compliant</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Generates standard Googlebot, Bingbot, and Yandex syntax recognized by all global search engine crawlers.</p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+            <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
+              <i data-lucide="cpu" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-1.5">AI Scraper Protection</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">One-click options to restrict AI training bots like OpenAI GPTBot, Anthropic ClaudeBot, and Common Crawl.</p>
+          </div>
+
+          <div class="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm hover:shadow-md transition">
+            <div class="w-11 h-11 rounded-xl bg-indigo-50 text-indigo-600 flex items-center justify-center mb-4">
+              <i data-lucide="file-text" class="w-6 h-6"></i>
+            </div>
+            <h3 class="text-base font-bold text-slate-900 mb-1.5">Python Backend Synchronized</h3>
+            <p class="text-xs text-slate-600 leading-relaxed">Powered by Python Flask API engine with client-side fallback for instant generation anytime.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- FAQ Accordion -->
+      <div class="max-w-3xl mx-auto">
+        <div class="text-center mb-8">
+          <h2 class="text-2xl sm:text-3xl font-extrabold text-slate-900 tracking-tight">
+            Frequently Asked Questions
+          </h2>
+          <p class="text-slate-600 text-sm mt-1">
+            Everything you need to know about robots.txt rules and search crawler management.
+          </p>
+        </div>
+
+        <div class="space-y-3" id="faq-accordion">
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm transition">
+            <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 focus:outline-none hover:bg-slate-50/80 transition">
+              <span class="font-bold text-slate-800 text-sm sm:text-base">What is a robots.txt file and why is it important for SEO?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-content px-6 pb-4 pt-1 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-100 bg-slate-50/40 hidden">
+              A robots.txt file is a plain text file placed in the root directory of your website. It instructs search engine crawlers (such as Googlebot and Bingbot) which pages or directories they are allowed or forbidden from crawling. Proper configuration prevents wasting your crawl budget on administrative or non-public pages.
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm transition">
+            <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 focus:outline-none hover:bg-slate-50/80 transition">
+              <span class="font-bold text-slate-800 text-sm sm:text-base">Where should I upload the generated robots.txt file?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-content px-6 pb-4 pt-1 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-100 bg-slate-50/40 hidden">
+              You should upload the file directly to your website’s public root directory (usually public_html, htdocs, or /www/). The URL must be publicly accessible at: https://yourdomain.com/robots.txt
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm transition">
+            <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 focus:outline-none hover:bg-slate-50/80 transition">
+              <span class="font-bold text-slate-800 text-sm sm:text-base">What is the difference between "Disallow:" and "Allow:"?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-content px-6 pb-4 pt-1 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-100 bg-slate-50/40 hidden">
+              "Disallow: /admin/" tells search engines not to crawl the /admin/ folder. "Allow: /admin/public/" specifies an exception within a disallowed directory, permitting crawlers to access that specific subfolder.
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm transition">
+            <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 focus:outline-none hover:bg-slate-50/80 transition">
+              <span class="font-bold text-slate-800 text-sm sm:text-base">How does Crawl-Delay work?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-content px-6 pb-4 pt-1 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-100 bg-slate-50/40 hidden">
+              Crawl-delay requests that search engine spiders wait a specified number of seconds between consecutive page requests. This prevents crawler traffic from overloading weak web servers.
+            </div>
+          </div>
+
+          <div class="bg-white rounded-2xl border border-slate-200 overflow-hidden shadow-sm transition">
+            <button class="faq-toggle w-full px-6 py-4 text-left flex items-center justify-between gap-4 focus:outline-none hover:bg-slate-50/80 transition">
+              <span class="font-bold text-slate-800 text-sm sm:text-base">Can I block AI bots like ChatGPT and Claude with robots.txt?</span>
+              <i data-lucide="chevron-down" class="faq-icon w-5 h-5 text-slate-400 shrink-0 transition-transform duration-200"></i>
+            </button>
+            <div class="faq-content px-6 pb-4 pt-1 text-slate-600 text-xs sm:text-sm leading-relaxed border-t border-slate-100 bg-slate-50/40 hidden">
+              Yes! Major AI companies honor robots.txt directives. Disallowing user agents such as GPTBot, ClaudeBot, PerplexityBot, and CCBot prevents them from scraping your site content for AI model training.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Block 5: Related Tools & Footer -->
+  <footer class="bg-slate-900 text-slate-300 pt-12 pb-8 border-t border-slate-800 mt-16">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-12">
+      <!-- Related Tools Carousel/Grid -->
+      <div>
+        <div class="flex items-center justify-between mb-6">
+          <div>
+            <h3 class="text-lg font-bold text-white flex items-center gap-2">
+              <span>Related Webmaster & SEO Tools</span>
+            </h3>
+            <p class="text-xs text-slate-400">Hand-crafted utilities from the ToolVerse suite</p>
+          </div>
+          <a href="#" class="text-xs font-semibold text-indigo-400 hover:text-indigo-300 flex items-center gap-1">
+            <span>View All 136 Tools</span>
+            <i data-lucide="arrow-right" class="w-3.5 h-3.5"></i>
+          </a>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          <div class="bg-slate-800/80 p-5 rounded-2xl border border-slate-700/60 hover:border-indigo-500/50 transition group cursor-pointer">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">Popular</span>
+              <i data-lucide="external-link" class="w-4 h-4 text-slate-500 group-hover:text-indigo-400 transition"></i>
+            </div>
+            <h4 class="font-bold text-white text-sm group-hover:text-indigo-300 transition">XML Sitemap Generator</h4>
+            <p class="text-xs text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">Build comprehensive XML sitemaps for Google Search Console in 1-click.</p>
+          </div>
+
+          <div class="bg-slate-800/80 p-5 rounded-2xl border border-slate-700/60 hover:border-indigo-500/50 transition group cursor-pointer">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">Free</span>
+              <i data-lucide="external-link" class="w-4 h-4 text-slate-500 group-hover:text-indigo-400 transition"></i>
+            </div>
+            <h4 class="font-bold text-white text-sm group-hover:text-indigo-300 transition">Meta Tags Generator</h4>
+            <p class="text-xs text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">Create OpenGraph & Twitter Social Card tags for webpage previews.</p>
+          </div>
+
+          <div class="bg-slate-800/80 p-5 rounded-2xl border border-slate-700/60 hover:border-indigo-500/50 transition group cursor-pointer">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">Tool</span>
+              <i data-lucide="external-link" class="w-4 h-4 text-slate-500 group-hover:text-indigo-400 transition"></i>
+            </div>
+            <h4 class="font-bold text-white text-sm group-hover:text-indigo-300 transition">HTACCESS Redirect Generator</h4>
+            <p class="text-xs text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">Generate 301 redirect rules & SSL force rules for Apache web servers.</p>
+          </div>
+
+          <div class="bg-slate-800/80 p-5 rounded-2xl border border-slate-700/60 hover:border-indigo-500/50 transition group cursor-pointer">
+            <div class="flex items-center justify-between mb-3">
+              <span class="text-[10px] uppercase font-bold tracking-wider px-2 py-0.5 rounded bg-indigo-950 text-indigo-300 border border-indigo-800">SEO</span>
+              <i data-lucide="external-link" class="w-4 h-4 text-slate-500 group-hover:text-indigo-400 transition"></i>
+            </div>
+            <h4 class="font-bold text-white text-sm group-hover:text-indigo-300 transition">Domain Authority Checker</h4>
+            <p class="text-xs text-slate-400 mt-1.5 line-clamp-2 leading-relaxed">Check DA/PA metrics and backlink risk scores instantly.</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Columns -->
+      <div class="grid grid-cols-1 md:grid-cols-4 gap-8 pt-8 border-t border-slate-800">
+        <div class="space-y-3 md:col-span-1">
+          <div class="flex items-center gap-2">
+            <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center text-white">
+              <i data-lucide="bot" class="w-5 h-5"></i>
+            </div>
+            <span class="font-extrabold text-lg text-white tracking-tight">ToolVerse</span>
+          </div>
+          <p class="text-xs text-slate-400 leading-relaxed">
+            Universal parameter-driven web developer and SEO suite. Built with HTML, CSS, JS & Python Flask API.
+          </p>
+          <div class="flex items-center gap-3 pt-2">
+            <a href="#" class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-400 hover:text-white transition">
+              <i data-lucide="twitter" class="w-4 h-4"></i>
+            </a>
+            <a href="#" class="w-8 h-8 rounded-lg bg-slate-800 flex items-center justify-center text-slate-400 hover:text-white transition">
+              <i data-lucide="github" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <div>
+          <h5 class="text-xs font-bold uppercase tracking-wider text-slate-200 mb-3">Popular Categories</h5>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="#" class="hover:text-white transition">Website Management</a></li>
+            <li><a href="#" class="hover:text-white transition">Text Analysis</a></li>
+            <li><a href="#" class="hover:text-white transition">Meta Tags & SEO</a></li>
+            <li><a href="#" class="hover:text-white transition">Developer Utilities</a></li>
+            <li><a href="#" class="hover:text-white transition">Calculators & Tools</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="text-xs font-bold uppercase tracking-wider text-slate-200 mb-3">Robots.txt Resources</h5>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="#" class="hover:text-white transition">Google Robots Specifications</a></li>
+            <li><a href="#" class="hover:text-white transition">Bing Webmaster Directives</a></li>
+            <li><a href="#" class="hover:text-white transition">AI Bots User Agent List</a></li>
+            <li><a href="#" class="hover:text-white transition">RFC 9309 Robots Protocol</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h5 class="text-xs font-bold uppercase tracking-wider text-slate-200 mb-3">Legal & Platform</h5>
+          <ul class="space-y-2 text-xs text-slate-400">
+            <li><a href="#" class="hover:text-white transition">Privacy Policy</a></li>
+            <li><a href="#" class="hover:text-white transition">Terms of Service</a></li>
+            <li><a href="#" class="hover:text-white transition">Python API Integration</a></li>
+            <li><a href="#" class="hover:text-white transition">Robots.txt Standard Docs</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="flex flex-col sm:flex-row items-center justify-between gap-4 pt-6 border-t border-slate-800/60 text-xs text-slate-500">
+        <p>&copy; 2026 ToolVerse. All rights reserved. Free SEO Utilities.</p>
+        <div class="flex items-center gap-2 text-slate-400">
+          <i data-lucide="shield-check" class="w-4 h-4 text-emerald-400"></i>
+          <span>Python Backend API Synchronized</span>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Application Logic -->
+  <script src="app.js"></script>
+</body>
+</html>

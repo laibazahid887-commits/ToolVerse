@@ -1,0 +1,142 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/><link href="/tool/merge-pdf/css/style.css" rel="stylesheet"/>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-6">
+<section class="workspace-wrapper" id="workspace" style="max-width: 1024px; margin-left: auto; margin-right: auto; margin-bottom: 3.5rem;">
+<div class="glass-card workspace-canvas">
+<!-- Large File Upload Dropzone -->
+<div class="dropzone-container" id="dropzone">
+<div class="dropzone-content">
+<div class="dropzone-icon">
+<span class="material-symbols-outlined">cloud_upload</span>
+</div>
+<h2 class="dropzone-title">Select or Drop PDF Files Here</h2>
+<p class="dropzone-desc">Drag and drop documents or click to browse from your device</p>
+<div class="dropzone-badges-row">
+<span class="dropzone-badge-pill">
+<span>📄</span>
+<span>2+ PDF Files</span>
+</span>
+<span class="dropzone-badge-pill">
+<span>⚖️</span>
+<span>Max 100MB</span>
+</span>
+<button class="dropzone-badge-pill sample-btn" id="samplePdfBtn" type="button">
+<span>🚀</span>
+<span>Try Sample PDFs</span>
+</button>
+</div>
+</div>
+<input accept=".pdf,application/pdf" id="fileInput" multiple="" type="file"/>
+</div>
+<!-- Queued Documents Management Section -->
+<div class="queue-section" id="queueSection">
+<div class="queue-header">
+<div class="queue-title-group">
+<h3 style="font-size: 1.15rem; font-weight: 700;">Selected Documents</h3>
+<span class="metric-pill" id="totalFilesCount">0 documents</span>
+<span class="metric-pill" id="totalSize">0 B</span>
+</div>
+<div class="queue-actions">
+<select class="btn-secondary" id="sortSelect" style="padding: 0.45rem 0.85rem; font-size: 0.85rem;">
+<option value="manual">Manual Order</option>
+<option value="az">Sort Name (A-Z)</option>
+<option value="za">Sort Name (Z-A)</option>
+<option value="size">Sort by Size</option>
+</select>
+<button class="btn-secondary" id="addMoreBtn" type="button">
+<span class="material-symbols-outlined" style="font-size: 1.1rem;">add</span>
+<span>Add More</span>
+</button>
+<button class="btn-secondary" id="clearAllBtn" style="color: #EF4444;" type="button">
+<span class="material-symbols-outlined" style="font-size: 1.1rem;">delete_sweep</span>
+<span>Clear</span>
+</button>
+</div>
+</div>
+<!-- Dynamic Reorderable File Card List -->
+<div class="file-list" id="fileListContainer"></div>
+<!-- Merge Settings Panel -->
+<div class="config-panel">
+<div class="config-item">
+<label class="config-label" for="outputFilename">Output Document Name</label>
+<input class="config-input" id="outputFilename" placeholder="e.g. quarterly_report_final.pdf" type="text" value="merged_document.pdf"/>
+</div>
+<div class="config-item" style="justify-content: flex-end; padding-bottom: 0.25rem;">
+<label class="toggle-switch-label">
+<input class="hidden-checkbox" id="blankPageToggle" type="checkbox"/>
+<span class="toggle-switch"></span>
+<span>Add blank separator page between documents</span>
+</label>
+</div>
+</div>
+<!-- Action Trigger & Progress Bar -->
+<div class="action-trigger-bar">
+<button class="btn-primary-cta" id="mergeBtn" style="width: 100%; max-width: 320px; font-size: 1.05rem;" type="button">
+<span class="material-symbols-outlined">merge_type</span>
+<span>Merge PDF Files</span>
+</button>
+<div class="progress-container" id="progressContainer">
+<div class="progress-bar-bg">
+<div class="progress-bar-fill" id="progressBarFill"></div>
+</div>
+<div class="progress-status-text" id="progressStatusText">
+                                Preparing documents...
+                            </div>
+</div>
+</div>
+</div>
+<!-- Result Success Output Panel -->
+<div class="output-panel" id="outputPanel">
+<div class="result-card">
+<div class="result-icon-badge">
+<span class="material-symbols-outlined">task_alt</span>
+</div>
+<div>
+<h3 class="result-title">Documents Merged Successfully!</h3>
+<p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.25rem;">
+                                Your unified document is ready with all pages organized in exact sequence.
+                            </p>
+</div>
+<div class="result-summary-row">
+<div class="result-metric-box">
+<span class="result-metric-label">Total Pages</span>
+<span class="result-metric-value mono-font" id="resultTotalPages">0</span>
+</div>
+<div class="result-metric-box">
+<span class="result-metric-label">Documents Combined</span>
+<span class="result-metric-value" id="resultFilesMerged">0 Files</span>
+</div>
+<div class="result-metric-box">
+<span class="result-metric-label">Consolidated Size</span>
+<span class="result-metric-value mono-font" id="resultOutputSize">0 MB</span>
+</div>
+</div>
+<div class="result-buttons">
+<button class="btn-primary-cta" id="downloadMergedBtn" type="button">
+<span class="material-symbols-outlined">download</span>
+<span>Download Merged PDF</span>
+</button>
+<button class="btn-secondary" id="previewMergedBtn" type="button">
+<span class="material-symbols-outlined">visibility</span>
+<span>Preview Document</span>
+</button>
+<button class="btn-secondary" id="resetMergeBtn" type="button">
+<span class="material-symbols-outlined">restart_alt</span>
+<span>Merge New Files</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/merge-pdf/js/app.js"></script>
+{% endblock %}

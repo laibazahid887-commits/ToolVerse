@@ -1,0 +1,239 @@
+<!-- ========================================== -->
+<!-- AUTOMATED TEST DATA CLEANUP MODAL         -->
+<!-- ========================================== -->
+<div id="cleanupTestDataModal" class="admin-modal-backdrop fixed inset-0 z-[70] flex items-center justify-center p-4 bg-black/60 backdrop-blur-xs hidden" onclick="closeCleanupTestDataModal()">
+    <div class="admin-modal-box max-w-xl w-full bg-[#FFFFFF] dark:bg-[#1E192B] border border-[#E0D7F0] dark:border-[#393248] rounded-2xl shadow-2xl p-6 space-y-5" onclick="event.stopPropagation()">
+        
+        <!-- Modal Header -->
+        <div class="flex items-center justify-between pb-3 border-b border-[#E0D7F0] dark:border-[#393248]">
+            <div class="flex items-center gap-2.5">
+                <div class="w-9 h-9 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center flex-shrink-0">
+                    <span class="material-symbols-outlined text-xl">cleaning_services</span>
+                </div>
+                <div>
+                    <h3 class="font-outfit text-base font-bold text-[#292337] dark:text-[#F4EFFA]">Automated Test Records Cleanup</h3>
+                    <p class="text-[11px] text-[#8A829A] dark:text-[#8E869E] font-sans">Scan, preview &amp; purge automated test accounts with automatic backup</p>
+                </div>
+            </div>
+            <button type="button" onclick="closeCleanupTestDataModal()" class="p-1.5 rounded-lg hover:bg-[#F0EBFA] dark:hover:bg-[#302541] text-[#625B70] dark:text-[#C4BDD3] transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-lg">close</span>
+            </button>
+        </div>
+
+        <!-- Automatic Backup Notice -->
+        <div class="p-3.5 rounded-xl border border-[#087F8C]/30 bg-[#087F8C]/5 flex items-start gap-2.5 text-xs text-[#292337] dark:text-[#F4EFFA]">
+            <span class="material-symbols-outlined text-base text-[#087F8C] dark:text-[#48D9E8] flex-shrink-0 mt-0.5">backup</span>
+            <div class="space-y-0.5 text-[11px] leading-relaxed">
+                <span class="font-bold block text-[#087F8C] dark:text-[#48D9E8]">Automatic Snapshot Backup Included</span>
+                A full atomic SQLite database backup is automatically generated in <code class="font-mono bg-black/5 dark:bg-white/5 px-1 rounded">backend/database/backups/</code> immediately before any permanent deletion occurs.
+            </div>
+        </div>
+
+        <!-- Scan Metrics & Summary Cards -->
+        <div class="grid grid-cols-3 gap-3 font-mono">
+            <div class="p-3 rounded-xl bg-[#F5F1FC] dark:bg-[#171522] border border-[#E0D7F0] dark:border-[#393248]">
+                <div class="text-[10px] text-[#8A829A] uppercase">Test Users</div>
+                <div class="font-bold text-base text-[#292337] dark:text-[#F4EFFA] mt-0.5" id="cleanupUsersCount">--</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#F5F1FC] dark:bg-[#171522] border border-[#E0D7F0] dark:border-[#393248]">
+                <div class="text-[10px] text-[#8A829A] uppercase">Test Orders</div>
+                <div class="font-bold text-base text-[#292337] dark:text-[#F4EFFA] mt-0.5" id="cleanupOrdersCount">--</div>
+            </div>
+            <div class="p-3 rounded-xl bg-[#F5F1FC] dark:bg-[#171522] border border-[#E0D7F0] dark:border-[#393248]">
+                <div class="text-[10px] text-[#8A829A] uppercase">Test Revenue</div>
+                <div class="font-bold text-base text-amber-600 dark:text-amber-400 mt-0.5" id="cleanupAmountSum">$--</div>
+            </div>
+        </div>
+
+        <!-- Scrollable Test Records Preview -->
+        <div class="space-y-2 text-xs">
+            <span class="font-bold text-[#292337] dark:text-[#F4EFFA] text-xs">Detected Test Records to be Purged:</span>
+            <div id="cleanupPreviewList" class="p-3 rounded-xl bg-[#F5F1FC] dark:bg-[#171522] border border-[#E0D7F0] dark:border-[#393248] max-h-36 overflow-y-auto space-y-1.5 custom-scrollbar font-mono text-[11px] text-[#625B70] dark:text-[#C4BDD3]">
+                <div class="text-center py-4 text-[#8A829A]">Scanning database for automated test accounts and orders...</div>
+            </div>
+        </div>
+
+        <!-- Error State Banner -->
+        <div id="cleanupErrorBanner" class="p-3 rounded-xl border border-rose-500/30 bg-rose-500/10 text-rose-700 dark:text-rose-300 text-xs hidden">
+            <span id="cleanupErrorMessage">Error details</span>
+        </div>
+
+        <!-- Explicit Confirmation Input -->
+        <div class="space-y-2 pt-1 border-t border-[#E0D7F0] dark:border-[#393248]">
+            <label class="block text-[#625B70] dark:text-[#C4BDD3] font-mono uppercase text-[10px] font-semibold">
+                Type <span class="text-amber-600 dark:text-amber-400 font-bold">CLEANUP</span> to confirm purge
+            </label>
+            <input 
+                type="text" 
+                id="cleanupConfirmInput" 
+                oninput="checkCleanupConfirmValid()" 
+                placeholder="Type CLEANUP" 
+                class="w-full px-3 py-2 rounded-xl bg-[#F5F1FC] dark:bg-[#171522] border border-[#E0D7F0] dark:border-[#393248] text-xs font-mono text-[#292337] dark:text-[#F4EFFA] focus:outline-none focus:border-amber-500"
+            />
+        </div>
+
+        <!-- Modal Footer Actions -->
+        <div class="flex items-center justify-end gap-2.5 pt-2 border-t border-[#E0D7F0] dark:border-[#393248]">
+            <button type="button" onclick="closeCleanupTestDataModal()" class="btn-admin-secondary font-mono text-xs cursor-pointer">
+                Cancel
+            </button>
+            <button 
+                type="button" 
+                id="cleanupSubmitBtn" 
+                disabled 
+                onclick="submitCleanupTestData()" 
+                class="px-4 py-2 rounded-xl font-mono text-xs font-bold transition-all cursor-not-allowed opacity-50 bg-amber-600 hover:bg-amber-700 text-white flex items-center gap-1.5 shadow-sm"
+            >
+                <span class="material-symbols-outlined text-sm" id="cleanupBtnIcon">mop</span>
+                <span id="cleanupBtnText">Backup &amp; Purge Test Data</span>
+            </button>
+        </div>
+
+    </div>
+</div>
+
+<script>
+async function openCleanupTestDataModal() {
+    const modal = document.getElementById('cleanupTestDataModal');
+    const uCountEl = document.getElementById('cleanupUsersCount');
+    const oCountEl = document.getElementById('cleanupOrdersCount');
+    const amtEl = document.getElementById('cleanupAmountSum');
+    const listEl = document.getElementById('cleanupPreviewList');
+    const errBanner = document.getElementById('cleanupErrorBanner');
+    const inp = document.getElementById('cleanupConfirmInput');
+    const btn = document.getElementById('cleanupSubmitBtn');
+
+    if (uCountEl) uCountEl.innerText = '--';
+    if (oCountEl) oCountEl.innerText = '--';
+    if (amtEl) amtEl.innerText = '$--';
+    if (listEl) listEl.innerHTML = '<div class="text-center py-4 text-[#8A829A]">Scanning database for automated test accounts and orders...</div>';
+    if (errBanner) errBanner.classList.add('hidden');
+    if (inp) inp.value = '';
+    if (btn) {
+        btn.disabled = true;
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+        btn.classList.remove('cursor-pointer');
+    }
+
+    if (modal) modal.classList.remove('hidden');
+
+    try {
+        const res = await fetch('/admin/api/cleanup/test-data/preview');
+        const data = await res.json();
+        if (data.success) {
+            if (uCountEl) uCountEl.innerText = data.total_test_users || 0;
+            if (oCountEl) oCountEl.innerText = data.total_test_orders || 0;
+            if (amtEl) amtEl.innerText = `$${parseFloat(data.total_test_amount || 0).toFixed(2)}`;
+
+            if (listEl) {
+                listEl.innerHTML = '';
+                const uList = data.test_users || [];
+                const oList = data.test_orders || [];
+
+                if (uList.length === 0 && oList.length === 0) {
+                    listEl.innerHTML = '<div class="text-center py-3 text-emerald-600 dark:text-emerald-400 font-bold">No test records detected. Database is clean!</div>';
+                } else {
+                    if (uList.length > 0) {
+                        const uHeader = document.createElement('div');
+                        uHeader.className = 'font-bold text-[#292337] dark:text-[#F4EFFA] text-[10px] uppercase border-b border-[#E0D7F0] dark:border-[#393248] pb-1';
+                        uHeader.innerText = `Test User Accounts (${uList.length}):`;
+                        listEl.appendChild(uHeader);
+
+                        uList.forEach(u => {
+                            const row = document.createElement('div');
+                            row.className = 'flex items-center justify-between text-[10px] py-0.5 truncate';
+                            row.innerHTML = `<span class="truncate">#${u.id} - ${u.name} (${u.email})</span><span class="text-[#8A829A] flex-shrink-0">${u.plan || 'Free'}</span>`;
+                            listEl.appendChild(row);
+                        });
+                    }
+
+                    if (oList.length > 0) {
+                        const oHeader = document.createElement('div');
+                        oHeader.className = 'font-bold text-[#292337] dark:text-[#F4EFFA] text-[10px] uppercase border-b border-[#E0D7F0] dark:border-[#393248] pb-1 pt-2';
+                        oHeader.innerText = `Test Subscription Orders (${oList.length}):`;
+                        listEl.appendChild(oHeader);
+
+                        oList.forEach(o => {
+                            const row = document.createElement('div');
+                            row.className = 'flex items-center justify-between text-[10px] py-0.5 truncate';
+                            row.innerHTML = `<span class="truncate">${o.order_code} - ${o.user_email || 'guest'} (Tx: ${o.transaction_id || 'N/A'})</span><span class="font-bold flex-shrink-0">$${parseFloat(o.amount || 0).toFixed(2)}</span>`;
+                            listEl.appendChild(row);
+                        });
+                    }
+                }
+            }
+        } else {
+            if (errBanner) {
+                errBanner.classList.remove('hidden');
+                document.getElementById('cleanupErrorMessage').innerText = data.error || 'Failed to scan test records.';
+            }
+        }
+    } catch(err) {
+        console.error('Failed to preview test cleanup:', err);
+    }
+}
+
+function closeCleanupTestDataModal() {
+    const modal = document.getElementById('cleanupTestDataModal');
+    if (modal) modal.classList.add('hidden');
+}
+
+function checkCleanupConfirmValid() {
+    const inp = document.getElementById('cleanupConfirmInput');
+    const btn = document.getElementById('cleanupSubmitBtn');
+    if (!btn) return;
+
+    const typedVal = (inp ? inp.value.trim() : '').toUpperCase();
+    if (typedVal === 'CLEANUP') {
+        btn.disabled = false;
+        btn.classList.remove('opacity-50', 'cursor-not-allowed');
+        btn.classList.add('cursor-pointer');
+    } else {
+        btn.disabled = true;
+        btn.classList.add('opacity-50', 'cursor-not-allowed');
+        btn.classList.remove('cursor-pointer');
+    }
+}
+
+async function submitCleanupTestData() {
+    const btn = document.getElementById('cleanupSubmitBtn');
+    const btnText = document.getElementById('cleanupBtnText');
+    const errBanner = document.getElementById('cleanupErrorBanner');
+    const errMsg = document.getElementById('cleanupErrorMessage');
+
+    if (btn) btn.disabled = true;
+    if (btnText) btnText.innerText = 'Creating Backup & Purging...';
+    if (errBanner) errBanner.classList.add('hidden');
+
+    try {
+        const res = await fetch('/admin/api/cleanup/test-data/execute', {
+            method: 'POST',
+            headers: {'Content-Type': 'application/json'},
+            body: JSON.stringify({confirm: 'CONFIRM_CLEANUP'})
+        });
+        const data = await res.json();
+
+        if (data.success) {
+            closeCleanupTestDataModal();
+            alert(`${data.message}`);
+            location.reload();
+        } else {
+            if (errBanner && errMsg) {
+                errBanner.classList.remove('hidden');
+                errMsg.innerText = data.error || 'Cleanup execution failed.';
+            }
+            if (btn) btn.disabled = false;
+            if (btnText) btnText.innerText = 'Backup & Purge Test Data';
+        }
+    } catch(err) {
+        console.error('Failed to execute test cleanup:', err);
+        if (errBanner && errMsg) {
+            errBanner.classList.remove('hidden');
+            errMsg.innerText = 'Network error during test data cleanup.';
+        }
+        if (btn) btn.disabled = false;
+        if (btnText) btnText.innerText = 'Backup & Purge Test Data';
+    }
+}
+</script>
+

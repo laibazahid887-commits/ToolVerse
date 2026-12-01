@@ -1,0 +1,1261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Anti-Flicker Theme Init Script -->
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('toolverse_theme');
+                if (t === 'dark') {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.classList.remove('light');
+                } else {
+                    document.documentElement.classList.add('light');
+                    document.documentElement.classList.remove('dark');
+                }
+            } catch(e) {}
+        })();
+    </script>
+
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+        darkMode: 'class',
+        theme: {
+            extend: {
+                fontFamily: {
+                    sans: ['Inter', 'sans-serif'],
+                    display: ['Outfit', 'sans-serif'],
+                    mono: ['JetBrains Mono', 'monospace'],
+                },
+                colors: {
+                    navy: {
+                        DEFAULT: '#292337',
+                        50: '#F0EBFA',
+                        100: '#EAE4F8',
+                        800: '#292337',
+                        900: '#211D30',
+                        950: '#171522',
+                    },
+                    teal: {
+                        DEFAULT: '#087F8C',
+                        50: '#F0EBFA',
+                        100: '#EAE4F8',
+                        200: '#E0D7F0',
+                        500: '#25B8C4',
+                        600: '#087F8C',
+                        700: '#066772',
+                        800: '#292337',
+                    },
+                    page: '#F5F1FC',
+                    card: '#FFFFFF',
+                    border: '#E0D7F0',
+                    brand: {
+                        50: '#F0EBFA',
+                        100: '#EAE4F8',
+                        500: '#25B8C4',
+                        600: '#087F8C',
+                        700: '#066772',
+                    }
+                }
+            }
+        }
+    };
+</script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@600;700;800;900&family=JetBrains+Mono:wght@500;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+<style>
+    .material-symbols-outlined {
+        font-family: 'Material Symbols Outlined';
+        font-weight: normal;
+        font-style: normal;
+        font-size: 24px;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        display: inline-block;
+        white-space: nowrap;
+        word-wrap: normal;
+        direction: ltr;
+        -webkit-font-smoothing: antialiased;
+    }
+    .glass-card {
+        background: #FFFFFF !important;
+        border: 1px solid #E0D7F0 !important;
+        box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+    .glass-card:hover {
+        transform: translateY(-4px);
+        border-color: #25B8C4 !important;
+        box-shadow: 0 16px 32px -10px rgba(139, 108, 207, 0.14), 0 0 1px 1px rgba(139, 108, 207, 0.08);
+    }
+    .pro-card-glow {
+        position: relative;
+        background: #FFFFFF padding-box,
+                    linear-gradient(135deg, #087F8C, #25B8C4, #8B6CCF) border-box;
+        border: 2px solid transparent;
+        box-shadow: 0 15px 35px -10px rgba(73, 107, 82, 0.15);
+    }
+    .pro-card-glow:hover {
+        transform: translateY(-6px) scale(1.01);
+        box-shadow: 0 25px 50px -12px rgba(8, 127, 140, 0.25);
+    }
+    .button-primary {
+        background: #087F8C !important;
+        color: #FFFFFF !important;
+        border: none !important;
+        transition: all 250ms ease-in-out;
+    }
+    .button-primary:hover {
+        background: #066772 !important;
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px -5px rgba(72, 217, 232, 0.35);
+    }
+    .animated-pulse-glow {
+        animation: pulseGlow 2.5s infinite;
+    }
+    @keyframes pulseGlow {
+        0%, 100% { transform: scale(1); opacity: 0.9; }
+        50% { transform: scale(1.05); opacity: 1; filter: drop-shadow(0 0 8px rgba(73, 107, 82, 0.5)); }
+    }
+    .tool-pricing-card {
+        transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    }
+                    
+    :root {
+        --bg-main: #F5F1FC;
+        --bg-gradient-1: #EAE4F8;
+        --bg-gradient-2: #F5F1FC;
+        --navy: #292337;
+        --teal: #087F8C;
+        --border: #E0D7F0;
+    }
+    body,
+    body.light-mesh-gradient,
+    .light-mesh-gradient {
+        background: linear-gradient(135deg, #EAE4F8 0%, #D8C9F3 35%, #DDF5F4 68%, #F5F1FC 100%) !important;
+        background-color: #F5F1FC !important;
+        background-attachment: fixed !important;
+        color: #292337 !important;
+    }
+    .ambient-bg {
+        position: fixed !important;
+        inset: 0 !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        bottom: 0 !important;
+        pointer-events: none !important;
+        z-index: -1 !important;
+        background: linear-gradient(135deg, #EAE4F8 0%, #D8C9F3 35%, #DDF5F4 68%, #F5F1FC 100%) !important;
+        background-color: #F5F1FC !important;
+        background-attachment: fixed !important;
+    }
+    .tool-pricing-card:hover {
+        transform: translateY(-4px);
+        border-color: #087F8C !important;
+        box-shadow: 0 12px 25px -10px rgba(73, 107, 82, 0.15) !important;
+    }
+
+        /* ==========================================================================
+           UNIVERSAL DARK THEME COMPANION ENFORCER
+           Active strictly when <html class="dark">. Light theme is 100% untouched.
+           ========================================================================== */
+        html.dark,
+        html.dark body,
+        html.dark body.light-mesh-gradient,
+        html.dark .light-mesh-gradient {
+            background: #171522; /* fallback */
+            background: linear-gradient(135deg, #171522 0%, #211D30 40%, #302541 72%, #25253B 100%) !important;
+            background-color: #171522 !important;
+            background-attachment: fixed !important;
+            color: #F4EFFA !important;
+        }
+
+        html.dark .ambient-bg {
+            position: fixed !important;
+            inset: 0 !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            pointer-events: none !important;
+            z-index: -1 !important;
+            background: #171522; /* fallback */
+            background: linear-gradient(135deg, #171522 0%, #211D30 40%, #302541 72%, #25253B 100%) !important;
+            background-color: #171522 !important;
+            background-attachment: fixed !important;
+        }
+
+        /* Dark Cards & Panels */
+        html.dark .glass-card,
+        html.dark .workspace-canvas,
+        html.dark .card-wrapper,
+        html.dark .canvas-card,
+        html.dark .calculator-card,
+        html.dark .tool-card,
+        html.dark .bento-glow-card,
+        html.dark .dir-tool-card,
+        html.dark .shelf-card,
+        html.dark .main-container > section.card-wrapper,
+        html.dark .space-y-6 > main > section.card-wrapper,
+        html.dark .space-y-6 > section.workspace-canvas {
+            background: #211D30 !important;
+            border: 1px solid #393248 !important;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4) !important;
+            backdrop-filter: blur(20px) !important;
+            -webkit-backdrop-filter: blur(20px) !important;
+            color: #C4BDD3 !important;
+        }
+
+        html.dark .glass-card:hover,
+        html.dark .workspace-canvas:hover,
+        html.dark .card-wrapper:hover,
+        html.dark .canvas-card:hover,
+        html.dark .calculator-card:hover,
+        html.dark .tool-card:hover,
+        html.dark .bento-glow-card:hover,
+        html.dark .dir-tool-card:hover {
+            background-color: #302840 !important;
+            border-color: #48D9E8 !important;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4) !important;
+        }
+
+        /* Tool Card Headings & Hover */
+        html.dark .tool-card h3,
+        html.dark .bento-glow-card h3,
+        html.dark .dir-tool-card h3 {
+            color: #F4EFFA !important;
+            -webkit-text-fill-color: #F4EFFA !important;
+        }
+
+        html.dark .tool-card:hover h3,
+        html.dark .bento-glow-card:hover h3,
+        html.dark .dir-tool-card:hover h3 {
+            color: #48D9E8 !important;
+            -webkit-text-fill-color: #48D9E8 !important;
+        }
+
+        /* Category Subtitle in Dark Mode - Clean Unboxed Text with Zero Clipping */
+        html.dark .tool-card p,
+        html.dark .bento-glow-card p,
+        html.dark .dir-tool-card p {
+            display: block !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            padding: 0 !important;
+            margin: 0.2rem 0 0 0 !important;
+            color: #C4BDD3 !important;
+            -webkit-text-fill-color: #C4BDD3 !important;
+            line-height: 1.4 !important;
+        }
+
+        html.dark .tool-card:hover p,
+        html.dark .bento-glow-card:hover p,
+        html.dark .dir-tool-card:hover p {
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            outline: none !important;
+            color: #C4BDD3 !important;
+            -webkit-text-fill-color: #C4BDD3 !important;
+        }
+
+        /* Tool Card Icons & Pill Badges */
+        html.dark .bento-icon-glow,
+        html.dark [class*="bento-icon-glow"] {
+            border-radius: 12px !important;
+            background: #302840 !important;
+            border: 1.5px solid #393248 !important;
+            color: #48D9E8 !important;
+            box-shadow: none !important;
+        }
+
+        html.dark .tool-card:hover .bento-icon-glow,
+        html.dark .bento-glow-card:hover .bento-icon-glow,
+        html.dark .dir-tool-card:hover .bento-icon-glow {
+            background: #393248 !important;
+            border-color: #48D9E8 !important;
+            color: #48D9E8 !important;
+            box-shadow: none !important;
+        }
+
+        html.dark .tool-card .w-7,
+        html.dark .bento-glow-card .w-7,
+        html.dark .dir-tool-card span.w-7 {
+            border-radius: 9999px !important;
+            width: 2.1rem !important;
+            height: 2.1rem !important;
+            min-width: 2.1rem !important;
+            background: #302840 !important;
+            border: 1px solid #393248 !important;
+            color: #48D9E8 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        html.dark .tool-card:hover .w-7,
+        html.dark .bento-glow-card:hover .w-7,
+        html.dark .dir-tool-card:hover span.w-7 {
+            background: #393248 !important;
+            border-color: #48D9E8 !important;
+            color: #48D9E8 !important;
+            transform: translateX(2px) !important;
+            box-shadow: none !important;
+        }
+
+        /* Inputs and Interactive Fields in Dark Mode */
+        html.dark .form-input-glass,
+        html.dark .form-textarea-glass,
+        html.dark .form-select-glass,
+        html.dark .url-input-field,
+        html.dark .date-picker-input,
+        html.dark .custom-input,
+        html.dark .calc-input-grid input,
+        html.dark .calc-input-grid textarea,
+        html.dark .calc-input-grid select,
+        html.dark .input-group-box input,
+        html.dark .input-group-box textarea,
+        html.dark .input-group-box select,
+        html.dark .card-wrapper input,
+        html.dark .card-wrapper textarea,
+        html.dark .card-wrapper select,
+        html.dark input[type="text"],
+        html.dark input[type="number"],
+        html.dark input[type="url"],
+        html.dark input[type="search"],
+        html.dark input[type="email"],
+        html.dark input[type="password"],
+        html.dark textarea,
+        html.dark select {
+            background-color: #302541 !important;
+            border-color: #393248 !important;
+            color: #F4EFFA !important;
+        }
+
+        html.dark .form-input-glass:focus,
+        html.dark .url-input-field:focus,
+        html.dark input:focus,
+        html.dark textarea:focus,
+        html.dark select:focus {
+            border-color: #48D9E8 !important;
+            box-shadow: 0 0 0 3px rgba(72, 217, 232, 0.25) !important;
+        }
+
+        /* Labels and Text in Dark Mode */
+        html.dark label,
+        html.dark .input-label-text,
+        html.dark .form-group label,
+        html.dark .slider-row label,
+        html.dark .dropzone-canvas h3 {
+            color: #F4EFFA !important;
+        }
+
+        html.dark h1:not([class*="bg-"]), html.dark h2:not([class*="bg-"]), html.dark h3:not([class*="bg-"]),
+        html.dark h4:not([class*="bg-"]), html.dark h5:not([class*="bg-"]), html.dark h6:not([class*="bg-"]),
+        html.dark .font-display:not([class*="bg-"]),
+        html.dark .font-outfit:not([class*="bg-"]),
+        html.dark .text-slate-900:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-slate-800:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-gray-900:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-gray-800:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]) {
+            color: #F4EFFA !important;
+            -webkit-text-fill-color: #F4EFFA !important;
+        }
+
+        html.dark .text-slate-700:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-slate-600:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-gray-700:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-gray-600:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]) {
+            color: #C4BDD3 !important;
+        }
+
+        html.dark .text-slate-500:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-slate-400:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-gray-500:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-gray-400:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]) {
+            color: #C4BDD3 !important;
+        }
+
+        html.dark .bg-white,
+        html.dark .bg-slate-50,
+        html.dark .bg-slate-100,
+        html.dark .bg-gray-50,
+        html.dark .bg-gray-100 {
+            background-color: #211D30 !important;
+        }
+
+        html.dark .border-slate-200,
+        html.dark .border-slate-100,
+        html.dark .border-gray-200,
+        html.dark .border-slate-200\/80 {
+            border-color: #393248 !important;
+        }
+
+        /* Result panels & output boxes */
+        html.dark .output-panel,
+        html.dark .result-card,
+        html.dark .output-canvas,
+        html.dark .preview-container,
+        html.dark pre,
+        html.dark code {
+            background-color: #302541 !important;
+            border-color: #393248 !important;
+            color: #F4EFFA !important;
+        }
+
+        /* FAQ accordions, SEO sections, feature cards */
+        html.dark details,
+        html.dark .faq-item,
+        html.dark .feature-card,
+        html.dark .guide-card,
+        html.dark .bg-slate-50\/80 {
+            background-color: #211D30 !important;
+            border-color: #393248 !important;
+            color: #F4EFFA !important;
+        }
+
+        /* Floating breadcrumb pill in dark mode */
+        html.dark nav.inline-flex.items-center.gap-2.bg-white\/85 {
+            background-color: #211D30 !important;
+            border-color: #393248 !important;
+            color: #C4BDD3 !important;
+        }
+
+        /* Secondary Action Buttons & Copy Buttons */
+        html.dark .btn-action-sm,
+        html.dark .btn-copy-action,
+        html.dark .btn-outline-glass,
+        html.dark .btn-code-action,
+        html.dark .btn-copy {
+            background: #211D30 !important;
+            border: 1px solid #393248 !important;
+            color: #F4EFFA !important;
+        }
+        html.dark .btn-action-sm:hover,
+        html.dark .btn-copy-action:hover,
+        html.dark .btn-outline-glass:hover,
+        html.dark .btn-code-action:hover,
+        html.dark .btn-copy:hover {
+            background: #302840 !important;
+            border-color: #48D9E8 !important;
+            color: #FFFFFF !important;
+        }
+
+        /* Dropzone / Upload Area */
+        html.dark .dropzone-canvas {
+            background: #302541 !important;
+            border-color: #393248 !important;
+        }
+        html.dark .dropzone-canvas:hover {
+            background: #211D30 !important;
+            border-color: #48D9E8 !important;
+        }
+        html.dark .drop-title-text {
+            color: #F4EFFA !important;
+        }
+        html.dark .drop-sub-text {
+            color: #C4BDD3 !important;
+        }
+        html.dark .drop-pill-tag {
+            background: #302840 !important;
+            border-color: #393248 !important;
+            color: #48D9E8 !important;
+        }
+
+        /* ==========================================================================
+           Pricing Page Dark Mode Text Contrast & Readability Enforcer
+           ========================================================================== */
+
+        /* 1. Pro Card Glow (Tier 2 keeps white background in Dark Mode -> enforce dark text) */
+        html.dark .pro-card-glow,
+        html.dark .pricing-page .pro-card-glow {
+            background: #FFFFFF padding-box, linear-gradient(135deg, #087F8C, #25B8C4, #8B6CCF) border-box !important;
+        }
+        html.dark .pro-card-glow h3,
+        html.dark .pricing-page .pro-card-glow h3 {
+            color: #292337 !important;
+            -webkit-text-fill-color: #292337 !important;
+        }
+        html.dark .pro-card-glow p,
+        html.dark .pricing-page .pro-card-glow p {
+            color: #625B70 !important;
+            -webkit-text-fill-color: #625B70 !important;
+        }
+        html.dark .pro-card-glow #proPriceDisplay,
+        html.dark .pro-card-glow .font-extrabold,
+        html.dark .pricing-page .pro-card-glow #proPriceDisplay,
+        html.dark .pricing-page .pro-card-glow .font-extrabold {
+            color: #292337 !important;
+            -webkit-text-fill-color: #292337 !important;
+        }
+        html.dark .pro-card-glow #proPeriodDisplay,
+        html.dark .pricing-page .pro-card-glow #proPeriodDisplay {
+            color: #625B70 !important;
+            -webkit-text-fill-color: #625B70 !important;
+        }
+        html.dark .pro-card-glow .space-y-3,
+        html.dark .pro-card-glow .space-y-3 div,
+        html.dark .pro-card-glow .space-y-3 span:not(.material-symbols-outlined),
+        html.dark .pricing-page .pro-card-glow .space-y-3,
+        html.dark .pricing-page .pro-card-glow .space-y-3 div,
+        html.dark .pricing-page .pro-card-glow .space-y-3 span:not(.material-symbols-outlined) {
+            color: #292337 !important;
+            -webkit-text-fill-color: #292337 !important;
+        }
+        html.dark .pro-card-glow .space-y-3 .material-symbols-outlined,
+        html.dark .pricing-page .pro-card-glow .space-y-3 .material-symbols-outlined {
+            color: #087F8C !important;
+        }
+        html.dark .pro-card-glow .border-t,
+        html.dark .pricing-page .pro-card-glow .border-t {
+            border-color: #E0D7F0 !important;
+        }
+
+        /* 2. Tier 1 (Free) & Tier 3 (Teams) Glass Cards in Dark Mode */
+        html.dark .pricing-page .glass-card h3,
+        html.dark main .glass-card h3 {
+            color: #F4EFFA !important;
+            -webkit-text-fill-color: #F4EFFA !important;
+        }
+        html.dark .pricing-page .glass-card p,
+        html.dark main .glass-card p {
+            color: #C4BDD3 !important;
+            -webkit-text-fill-color: #C4BDD3 !important;
+        }
+        html.dark .pricing-page .glass-card .font-extrabold,
+        html.dark .pricing-page .glass-card #teamPriceDisplay,
+        html.dark main .glass-card .font-extrabold,
+        html.dark main .glass-card #teamPriceDisplay {
+            color: #F4EFFA !important;
+            -webkit-text-fill-color: #F4EFFA !important;
+        }
+        html.dark .pricing-page .glass-card .flex.items-baseline > span:last-child,
+        html.dark .pricing-page .glass-card #teamPeriodDisplay,
+        html.dark main .glass-card .flex.items-baseline > span:last-child,
+        html.dark main .glass-card #teamPeriodDisplay {
+            color: #C4BDD3 !important;
+            -webkit-text-fill-color: #C4BDD3 !important;
+        }
+        html.dark .pricing-page .glass-card .space-y-3,
+        html.dark main .glass-card .space-y-3 {
+            border-color: #393248 !important;
+        }
+        html.dark .pricing-page .glass-card .space-y-3 div,
+        html.dark .pricing-page .glass-card .space-y-3 span:not(.material-symbols-outlined),
+        html.dark main .glass-card .space-y-3 div,
+        html.dark main .glass-card .space-y-3 span:not(.material-symbols-outlined) {
+            color: #C4BDD3 !important;
+            -webkit-text-fill-color: #C4BDD3 !important;
+        }
+        html.dark .pricing-page .glass-card .space-y-3 .material-symbols-outlined,
+        html.dark main .glass-card .space-y-3 .material-symbols-outlined {
+            color: #48D9E8 !important;
+        }
+        html.dark .pricing-page .glass-card a.border,
+        html.dark main .glass-card a.border {
+            color: #F4EFFA !important;
+            border-color: #393248 !important;
+            background: transparent !important;
+        }
+        html.dark .pricing-page .glass-card a.border:hover,
+        html.dark main .glass-card a.border:hover {
+            color: #48D9E8 !important;
+            border-color: #48D9E8 !important;
+            background: #302840 !important;
+        }
+        html.dark .pricing-page .glass-card .w-11,
+        html.dark main .glass-card .w-11 {
+            background: #302840 !important;
+            color: #48D9E8 !important;
+        }
+        html.dark .pricing-page .glass-card span.rounded-full,
+        html.dark main .glass-card span.rounded-full {
+            background: #302840 !important;
+            color: #A78BFA !important;
+            border: 1px solid #393248 !important;
+        }
+
+        /* 3. Billing Cycle Switcher Labels */
+        html.dark #monthlyLabel,
+        html.dark #annualLabel {
+            color: #C4BDD3 !important;
+        }
+        html.dark #monthlyLabel.font-bold,
+        html.dark #annualLabel.font-bold {
+            color: #F4EFFA !important;
+        }
+        html.dark #annualLabel .rounded-full {
+            background: #302840 !important;
+            color: #48D9E8 !important;
+            border: 1px solid #393248 !important;
+        }
+
+        /* 4. Pricing Hero Text */
+        html.dark .pricing-page h1,
+        html.dark main h1 {
+            color: #F4EFFA !important;
+            -webkit-text-fill-color: #F4EFFA !important;
+        }
+        html.dark .pricing-page h1 span,
+        html.dark main h1 span {
+            color: #48D9E8 !important;
+            -webkit-text-fill-color: #48D9E8 !important;
+        }
+        html.dark .pricing-page main > div > div:first-child p,
+        html.dark main > div > div:first-child p {
+            color: #C4BDD3 !important;
+        }
+
+        /* 5. Tool-by-Tool Individual Pricing Catalog Grid */
+        html.dark .pricing-page section.border-t,
+        html.dark main section.border-t {
+            border-color: #393248 !important;
+        }
+        html.dark .pricing-page section h2,
+        html.dark main section h2 {
+            color: #F4EFFA !important;
+            -webkit-text-fill-color: #F4EFFA !important;
+        }
+        html.dark .pricing-page section h2 span,
+        html.dark main section h2 span {
+            color: #48D9E8 !important;
+            -webkit-text-fill-color: #48D9E8 !important;
+        }
+        html.dark .pricing-page section p,
+        html.dark main section p {
+            color: #C4BDD3 !important;
+        }
+        html.dark .pricing-page section .inline-flex.rounded-full,
+        html.dark main section .inline-flex.rounded-full {
+            background: #302840 !important;
+            border-color: #393248 !important;
+            color: #A78BFA !important;
+        }
+
+        /* Tool Catalog Filter Tabs */
+        html.dark .pub-price-tab:not(.active) {
+            background: #211D30 !important;
+            border-color: #393248 !important;
+            color: #C4BDD3 !important;
+        }
+        html.dark .pub-price-tab:not(.active):hover {
+            background: #302840 !important;
+            border-color: #48D9E8 !important;
+            color: #48D9E8 !important;
+        }
+        html.dark .pub-price-tab.active {
+            background: #087F8C !important;
+            color: #FFFFFF !important;
+            border-color: transparent !important;
+        }
+
+        /* Individual Tool Cards */
+        html.dark .tool-pricing-card {
+            background: #211D30 !important;
+            border-color: #393248 !important;
+        }
+        html.dark .tool-pricing-card:hover {
+            border-color: #48D9E8 !important;
+            background: #262038 !important;
+        }
+        html.dark .tool-pricing-card .w-10 {
+            background: #302840 !important;
+            color: #48D9E8 !important;
+        }
+        html.dark .tool-pricing-card h4 {
+            color: #F4EFFA !important;
+            -webkit-text-fill-color: #F4EFFA !important;
+        }
+        html.dark .tool-pricing-card:hover h4 {
+            color: #48D9E8 !important;
+            -webkit-text-fill-color: #48D9E8 !important;
+        }
+        html.dark .tool-pricing-card .font-mono {
+            color: #C4BDD3 !important;
+        }
+        html.dark .tool-pricing-card .font-extrabold {
+            color: #F4EFFA !important;
+            -webkit-text-fill-color: #F4EFFA !important;
+        }
+        html.dark .tool-pricing-card .border-y {
+            border-color: #393248 !important;
+        }
+        html.dark .tool-pricing-card span.rounded-full {
+            border-color: #393248 !important;
+            background: #302840 !important;
+            color: #48D9E8 !important;
+        }
+        html.dark .tool-pricing-card p {
+            color: #C4BDD3 !important;
+        }
+        html.dark .tool-pricing-card .space-y-1,
+        html.dark .tool-pricing-card .space-y-1 span {
+            color: #C4BDD3 !important;
+        }
+        html.dark .tool-pricing-card .space-y-1 .material-symbols-outlined {
+            color: #48D9E8 !important;
+        }
+        html.dark .tool-pricing-card a[href^="/tool/"] {
+            background: #302840 !important;
+            border: 1px solid #393248 !important;
+            color: #F4EFFA !important;
+        }
+        html.dark .tool-pricing-card a[href^="/tool/"]:hover {
+            background: #087F8C !important;
+            border-color: #48D9E8 !important;
+            color: #FFFFFF !important;
+        }
+
+        /* 6. FAQ Section Cards */
+        html.dark .pricing-page section.max-w-4xl .bg-white,
+        html.dark main section.max-w-4xl .bg-white {
+            background-color: #211D30 !important;
+            border-color: #393248 !important;
+        }
+        html.dark .pricing-page section.max-w-4xl h4,
+        html.dark main section.max-w-4xl h4 {
+            color: #F4EFFA !important;
+            -webkit-text-fill-color: #F4EFFA !important;
+        }
+        html.dark .pricing-page section.max-w-4xl p,
+        html.dark main section.max-w-4xl p {
+            color: #C4BDD3 !important;
+        }
+    </style>
+</head>
+<body class="light-mesh-gradient text-slate-900 min-h-screen flex flex-col font-['Inter'] antialiased relative pricing-page">
+
+<!-- Ambient Background Radial Gradient Blurs -->
+<div class="ambient-bg"></div>
+
+<!-- TopNavBar -->
+{% include "public/header.html" %}
+
+<!-- Main Pricing Content -->
+<main class="relative z-10 pt-24 sm:pt-28 pb-20 flex-grow">
+<div class="max-w-7xl mx-auto px-4 sm:px-6 md:px-12 space-y-16 sm:space-y-20">
+
+    {% set free_plan = (plans|selectattr('id', 'equalto', 'free')|list|first) if plans else None %}
+    {% set plus_plan = (plans|selectattr('id', 'equalto', 'plus')|list|first) if plans else None %}
+    {% set pro_plan  = (plans|selectattr('id', 'equalto', 'pro')|list|first)  if plans else None %}
+
+    {% set free_name = free_plan.name if free_plan else "Free Starter" %}
+    {% set plus_name = plus_plan.name if plus_plan else "Plus Creator" %}
+    {% set pro_name  = pro_plan.name  if pro_plan  else "Pro Enterprise" %}
+
+    {% set plus_monthly = plus_plan.price_monthly if plus_plan else 12.0 %}
+    {% set plus_yearly  = plus_plan.price_yearly  if plus_plan else 99.0 %}
+    {% set pro_monthly  = pro_plan.price_monthly  if pro_plan  else 19.0 %}
+    {% set pro_yearly   = pro_plan.price_yearly   if pro_plan  else 169.0 %}
+
+    {% set plus_savings = plus_plan.savings_pct if (plus_plan and plus_plan.savings_pct) else 31 %}
+    {% set pro_savings  = pro_plan.savings_pct  if (pro_plan and pro_plan.savings_pct)   else 26 %}
+    {% set max_savings = plus_savings if plus_savings > pro_savings else pro_savings %}
+
+    <!-- Hero Section with Muse AI SEO Tools Design Inspiration -->
+    <div class="text-center max-w-4xl mx-auto space-y-4">
+        <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[#EAE4F8] dark:bg-indigo-950/70 text-[#087F8C] dark:text-indigo-300 border border-[#E0D7F0] dark:border-indigo-800 text-xs font-bold uppercase tracking-wider shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-[#087F8C] dark:bg-indigo-400 animate-pulse"></span>
+            <span>Transparent &amp; Flexible Pricing</span>
+        </div>
+        <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold text-[#292337] dark:text-white tracking-tight leading-tight">
+            Simple Plans, <span class="text-[#087F8C] dark:text-[#48D9E8]">Zero Hidden Costs</span>
+        </h1>
+        <p class="text-[#625B70] dark:text-slate-300 text-base md:text-lg leading-relaxed max-w-2xl mx-auto font-normal">
+            Choose the perfect plan for your tools workflow. Scale execution limits, batch processing, and unlock full developer APIs anytime.
+        </p>
+
+        <!-- Interactive Billing Switcher -->
+        <div class="pt-4 flex items-center justify-center gap-3 sm:gap-4 flex-nowrap">
+            <span id="monthlyLabel" class="text-xs sm:text-sm font-bold text-[#292337] dark:text-white whitespace-nowrap transition-colors">
+                Monthly Billing
+            </span>
+            <label class="relative inline-flex items-center cursor-pointer shrink-0" title="Toggle between monthly and annual billing">
+                <input type="checkbox" id="billingToggle" onchange="toggleBillingCycle(this.checked)" class="sr-only peer"/>
+                <div class="w-12 h-6 sm:w-14 sm:h-7 bg-slate-300 dark:bg-slate-700 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] sm:after:top-[3px] after:left-[2px] sm:after:left-[3px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 sm:after:h-5.5 sm:after:w-5.5 after:transition-all peer-checked:bg-[#087F8C] shadow-inner"></div>
+            </label>
+            <div id="annualLabel" class="text-xs sm:text-sm font-medium text-[#625B70] dark:text-slate-400 flex items-center gap-1.5 whitespace-nowrap transition-colors shrink-0">
+                <span>Annual Billing</span>
+                {% if max_savings and max_savings > 0 %}
+                <span class="px-2 py-0.5 rounded-full bg-[#EAE4F8] dark:bg-teal-950/60 text-[#087F8C] dark:text-[#48D9E8] border border-[#E0D7F0] dark:border-teal-700/50 text-[10px] font-mono font-extrabold uppercase tracking-wider animate-pulse">
+                    SAVE {{ max_savings }}%
+                </span>
+                {% endif %}
+            </div>
+        </div>
+    </div>
+
+    <!-- 3 Responsive Membership Tier Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6 sm:gap-8 max-w-6xl mx-auto items-stretch">
+
+        <!-- Tier 1: Free Starter -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between group relative border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-all hover:border-[#087F8C]">
+            <div>
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-11 h-11 rounded-2xl bg-[#F0EBFA] dark:bg-slate-800 text-[#087F8C] dark:text-[#48D9E8] flex items-center justify-center shadow-xs">
+                        <span class="material-symbols-outlined text-xl">bolt</span>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-[#EAE4F8] dark:bg-slate-800 text-[#087F8C] dark:text-[#48D9E8] text-[10px] font-mono font-extrabold uppercase tracking-wider border border-[#E0D7F0] dark:border-slate-700">
+                        {{ free_plan.badge if (free_plan and free_plan.badge) else 'COMMUNITY' }}
+                    </span>
+                </div>
+                <h3 class="font-['Outfit'] text-2xl font-bold text-[#292337] dark:text-white mb-1">{{ free_name }}</h3>
+                <p class="text-xs text-[#625B70] dark:text-slate-400 mb-6 leading-relaxed">Essential on-device utilities for daily productivity and personal tasks.</p>
+
+                <div class="flex items-baseline mb-1">
+                    <span class="font-['Outfit'] text-4xl sm:text-5xl font-extrabold text-[#292337] dark:text-white">$0</span>
+                    <span class="text-[#625B70] dark:text-slate-400 text-xs ml-1.5 font-semibold">/ forever</span>
+                </div>
+                <div class="text-[11px] text-[#625B70] dark:text-slate-400 font-mono mb-6">No credit card required</div>
+
+                <div class="space-y-3 text-xs text-[#625B70] dark:text-slate-300 border-t border-[#E0D7F0] dark:border-slate-800 pt-6">
+                    <div class="flex items-center gap-2.5 font-medium text-slate-900 dark:text-white">
+                        <span class="material-symbols-outlined text-[#087F8C] dark:text-[#48D9E8] text-base">check_circle</span>
+                        <span><strong>{{ free_plan.daily_limit if free_plan else 10 }} Runs</strong> per Day</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="material-symbols-outlined text-[#087F8C] dark:text-[#48D9E8] text-base">check_circle</span>
+                        <span>{{ free_plan.credits if free_plan else 100 }} Monthly Processing Credits</span>
+                    </div>
+                    <div class="flex items-center gap-2.5">
+                        <span class="material-symbols-outlined text-[#087F8C] dark:text-[#48D9E8] text-base">check_circle</span>
+                        <span>Single File Operations ({{ free_plan.max_file_size_mb if free_plan else 5 }}MB max)</span>
+                    </div>
+                    {% if free_plan and free_plan.features_list %}
+                        {% for feat in free_plan.features_list %}
+                        <div class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-[#087F8C] dark:text-[#48D9E8] text-base">check_circle</span>
+                            <span>{{ feat }}</span>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-[#087F8C] dark:text-[#48D9E8] text-base">check_circle</span>
+                            <span>100% Client-Side Privacy</span>
+                        </div>
+                        <div class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-[#087F8C] dark:text-[#48D9E8] text-base">check_circle</span>
+                            <span>Community Forum Support</span>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="pt-8">
+                <a href="/all-tools" class="w-full py-3 px-4 rounded-xl border border-[#E0D7F0] dark:border-slate-700 text-[#292337] dark:text-white font-bold text-xs hover:bg-[#F0EBFA] dark:hover:bg-slate-800 hover:text-[#087F8C] transition-all flex items-center justify-center gap-1.5 cursor-pointer">
+                    <span>Explore Free Tools</span>
+                    <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Tier 2: Plus Creator (MOST POPULAR - ANIMATED GLOW) -->
+        <div class="pro-card-glow rounded-3xl p-6 sm:p-8 flex flex-col justify-between relative transform md:-translate-y-2 group bg-white dark:bg-slate-900 shadow-2xl border-2 border-[#087F8C] dark:border-[#48D9E8]">
+            <!-- Popular Ribbon -->
+            <div class="absolute -top-3.5 left-1/2 -translate-x-1/2 px-4 py-1 rounded-full bg-gradient-to-r from-[#087F8C] via-[#25B8C4] to-[#8B6CCF] text-white text-[10px] font-mono font-extrabold uppercase tracking-wider shadow-md shadow-[#087F8C]/30 flex items-center gap-1.5 z-20">
+                <span class="material-symbols-outlined text-xs">star</span>
+                <span>{{ plus_plan.badge if (plus_plan and plus_plan.badge) else 'MOST POPULAR' }}</span>
+            </div>
+
+            <div>
+                <div class="flex items-center justify-between mb-4 mt-1">
+                    <div class="w-11 h-11 rounded-2xl bg-[#F0EBFA] dark:bg-slate-800 text-[#087F8C] dark:text-[#48D9E8] flex items-center justify-center shadow-xs group-hover:scale-105 transition-transform">
+                        <span class="material-symbols-outlined text-xl">auto_awesome</span>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-[#EAE4F8] dark:bg-slate-800 text-[#087F8C] dark:text-[#48D9E8] text-[10px] font-mono font-extrabold uppercase tracking-wider border border-[#E0D7F0] dark:border-slate-700">
+                        PLUS TIER
+                    </span>
+                </div>
+                <h3 class="font-['Outfit'] text-2xl font-bold text-[#292337] dark:text-white mb-1">{{ plus_name }}</h3>
+                <p class="text-xs text-[#625B70] dark:text-slate-400 mb-6 leading-relaxed">High-speed batch processing and increased quotas for active creators and pros.</p>
+
+                <div class="flex items-baseline mb-1">
+                    <span id="plusPriceDisplay" class="font-['Outfit'] text-4xl sm:text-5xl font-extrabold text-[#292337] dark:text-white transition-all" data-monthly="{{ plus_monthly }}" data-yearly="{{ plus_yearly }}">${{ plus_monthly|int if plus_monthly == plus_monthly|int else ('%.2f'|format(plus_monthly)) }}</span>
+                    <span id="plusPeriodDisplay" class="text-[#625B70] dark:text-slate-400 text-xs ml-1.5 font-semibold">/ month</span>
+                </div>
+                <div id="plusSubText" class="text-[11px] text-[#625B70] dark:text-slate-400 font-mono mb-6">Billed monthly</div>
+
+                <div class="space-y-3 text-xs text-[#292337] dark:text-slate-200 border-t border-[#E0D7F0] dark:border-slate-800 pt-6">
+                    <div class="flex items-center gap-2.5 font-bold text-slate-900 dark:text-white">
+                        <span class="material-symbols-outlined text-[#087F8C] dark:text-[#48D9E8] text-base">verified</span>
+                        <span><strong>{{ plus_plan.daily_limit if plus_plan else 150 }} Runs</strong> per Day</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 font-medium">
+                        <span class="material-symbols-outlined text-[#087F8C] dark:text-[#48D9E8] text-base">check_circle</span>
+                        <span>{{ plus_plan.credits if plus_plan else 1500 }} Monthly Processing Credits</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 font-medium">
+                        <span class="material-symbols-outlined text-[#087F8C] dark:text-[#48D9E8] text-base">check_circle</span>
+                        <span>Batch Processing (Up to {{ plus_plan.batch_limit if plus_plan else 15 }} files)</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 font-medium">
+                        <span class="material-symbols-outlined text-[#087F8C] dark:text-[#48D9E8] text-base">check_circle</span>
+                        <span>High {{ plus_plan.max_file_size_mb if plus_plan else 60 }}MB File Upload Limit</span>
+                    </div>
+                    {% if plus_plan and plus_plan.features_list %}
+                        {% for feat in plus_plan.features_list %}
+                        <div class="flex items-center gap-2.5 font-medium">
+                            <span class="material-symbols-outlined text-[#087F8C] dark:text-[#48D9E8] text-base">check_circle</span>
+                            <span>{{ feat }}</span>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="flex items-center gap-2.5 font-medium">
+                            <span class="material-symbols-outlined text-[#087F8C] dark:text-[#48D9E8] text-base">check_circle</span>
+                            <span>Accelerated Cloud Execution Queue</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 font-medium">
+                            <span class="material-symbols-outlined text-[#087F8C] dark:text-[#48D9E8] text-base">check_circle</span>
+                            <span>Priority Email Support</span>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="pt-8">
+                <a id="plusCheckoutBtn" href="/subscription/checkout?plan=plus&billing=monthly" class="w-full py-3.5 px-4 rounded-xl button-primary text-white font-bold text-xs shadow-lg shadow-[#087F8C]/25 flex items-center justify-center gap-1.5 cursor-pointer transform hover:scale-[1.02] transition-all">
+                    <span>Upgrade to {{ plus_name }}</span>
+                    <span class="material-symbols-outlined text-sm">rocket_launch</span>
+                </a>
+            </div>
+        </div>
+
+        <!-- Tier 3: Pro Enterprise -->
+        <div class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col justify-between group relative border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 transition-all hover:border-[#8B6CCF]">
+            <div>
+                <div class="flex items-center justify-between mb-4">
+                    <div class="w-11 h-11 rounded-2xl bg-[#F0EBFA] dark:bg-slate-800 text-[#8B6CCF] flex items-center justify-center shadow-xs">
+                        <span class="material-symbols-outlined text-xl">workspace_premium</span>
+                    </div>
+                    <span class="px-3 py-1 rounded-full bg-[#EAE4F8] dark:bg-slate-800 text-[#8B6CCF] text-[10px] font-mono font-extrabold uppercase tracking-wider border border-[#E0D7F0] dark:border-slate-700">
+                        {{ pro_plan.badge if (pro_plan and pro_plan.badge) else 'DEVELOPER' }}
+                    </span>
+                </div>
+                <h3 class="font-['Outfit'] text-2xl font-bold text-[#292337] dark:text-white mb-1">{{ pro_name }}</h3>
+                <p class="text-xs text-[#625B70] dark:text-slate-400 mb-6 leading-relaxed">Full capacity, REST API keys, massive batch limits, and 24/7 priority workers.</p>
+
+                <div class="flex items-baseline mb-1">
+                    <span id="proPriceDisplay" class="font-['Outfit'] text-4xl sm:text-5xl font-extrabold text-[#292337] dark:text-white transition-all" data-monthly="{{ pro_monthly }}" data-yearly="{{ pro_yearly }}">${{ pro_monthly|int if pro_monthly == pro_monthly|int else ('%.2f'|format(pro_monthly)) }}</span>
+                    <span id="proPeriodDisplay" class="text-[#625B70] dark:text-slate-400 text-xs ml-1.5 font-semibold">/ month</span>
+                </div>
+                <div id="proSubText" class="text-[11px] text-[#625B70] dark:text-slate-400 font-mono mb-6">Billed monthly</div>
+
+                <div class="space-y-3 text-xs text-[#625B70] dark:text-slate-300 border-t border-[#E0D7F0] dark:border-slate-800 pt-6">
+                    <div class="flex items-center gap-2.5 font-bold text-slate-900 dark:text-white">
+                        <span class="material-symbols-outlined text-[#8B6CCF] text-base">verified</span>
+                        <span><strong>{{ pro_plan.daily_limit if pro_plan else 1000 }} Runs</strong> per Day</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 font-medium">
+                        <span class="material-symbols-outlined text-[#8B6CCF] text-base">check_circle</span>
+                        <span>{{ pro_plan.credits if pro_plan else 10000 }} Monthly Credits</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 font-medium">
+                        <span class="material-symbols-outlined text-[#8B6CCF] text-base">check_circle</span>
+                        <span>Batch Processing (Up to {{ pro_plan.batch_limit if pro_plan else 50 }} files)</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 font-medium">
+                        <span class="material-symbols-outlined text-[#8B6CCF] text-base">check_circle</span>
+                        <span>Huge {{ pro_plan.max_file_size_mb if pro_plan else 200 }}MB File Size Limit</span>
+                    </div>
+                    <div class="flex items-center gap-2.5 font-medium">
+                        <span class="material-symbols-outlined text-[#8B6CCF] text-base">check_circle</span>
+                        <span>Full Developer REST API Access &amp; Keys</span>
+                    </div>
+                    {% if pro_plan and pro_plan.features_list %}
+                        {% for feat in pro_plan.features_list %}
+                        <div class="flex items-center gap-2.5 font-medium">
+                            <span class="material-symbols-outlined text-[#8B6CCF] text-base">check_circle</span>
+                            <span>{{ feat }}</span>
+                        </div>
+                        {% endfor %}
+                    {% else %}
+                        <div class="flex items-center gap-2.5 font-medium">
+                            <span class="material-symbols-outlined text-[#8B6CCF] text-base">check_circle</span>
+                            <span>Priority Background Workers</span>
+                        </div>
+                        <div class="flex items-center gap-2.5 font-medium">
+                            <span class="material-symbols-outlined text-[#8B6CCF] text-base">check_circle</span>
+                            <span>24/7 Dedicated Support</span>
+                        </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <div class="pt-8">
+                <a id="proCheckoutBtn" href="/subscription/checkout?plan=pro&billing=monthly" class="w-full py-3.5 px-4 rounded-xl bg-[#292337] dark:bg-slate-800 hover:bg-[#087F8C] text-white font-bold text-xs transition-all flex items-center justify-center gap-1.5 shadow-md cursor-pointer transform hover:scale-[1.02]">
+                    <span>Upgrade to {{ pro_name }}</span>
+                    <span class="material-symbols-outlined text-sm">workspace_premium</span>
+                </a>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- SECTION: Tool-by-Tool Individual Pricing Grid (Live Database Showcase) -->
+    <section class="pt-10 border-t border-[#E0D7F0] dark:border-slate-800">
+        <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 pb-4 gap-4">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAE4F8] dark:bg-slate-800 border border-[#E0D7F0] dark:border-slate-700 text-[#087F8C] dark:text-[#48D9E8] text-[11px] font-extrabold uppercase tracking-wider mb-2">
+                    <span class="material-symbols-outlined text-xs">tune</span> Direct Tool Pricing
+                </div>
+                <h2 class="font-['Outfit'] text-2xl sm:text-4xl font-extrabold text-[#292337] dark:text-white tracking-tight">
+                    Individual Tool <span class="text-[#087F8C] dark:text-[#48D9E8]">Pricing Catalog</span>
+                </h2>
+                <p class="text-xs sm:text-sm text-[#625B70] dark:text-slate-400 mt-1">See exact individual pricing models for all {{ tools|length }} tools in our registry.</p>
+            </div>
+
+            <!-- Pricing Search & Filter Tabs -->
+            <div class="flex items-center gap-2 flex-wrap">
+                <button onclick="filterPublicPricing('all', this)" class="pub-price-tab px-3.5 py-1.5 rounded-xl active bg-[#087F8C] text-white font-bold text-xs shadow-xs transition-all cursor-pointer">All Tools ({{ tools|length }})</button>
+                <button onclick="filterPublicPricing('Free', this)" class="pub-price-tab px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-[#E0D7F0] dark:border-slate-700 text-[#625B70] dark:text-slate-300 font-medium text-xs hover:bg-[#EAE4F8] hover:text-[#087F8C] transition-all cursor-pointer">Free Tools</button>
+                <button onclick="filterPublicPricing('Freemium', this)" class="pub-price-tab px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-[#E0D7F0] dark:border-slate-700 text-[#625B70] dark:text-slate-300 font-medium text-xs hover:bg-[#EAE4F8] hover:text-[#087F8C] transition-all cursor-pointer">Freemium</button>
+                <button onclick="filterPublicPricing('Pro', this)" class="pub-price-tab px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-800 border border-[#E0D7F0] dark:border-slate-700 text-[#625B70] dark:text-slate-300 font-medium text-xs hover:bg-[#EAE4F8] hover:text-[#087F8C] transition-all cursor-pointer">Pro Tools</button>
+            </div>
+        </div>
+
+        <!-- Animated Tool Pricing Grid -->
+        <div id="toolPricingGrid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+            {% for tool in tools %}
+            <div data-price-type="{{ tool.price_type or 'Free' }}" class="tool-pricing-card bg-white dark:bg-slate-900 rounded-3xl p-5 border {% if tool.is_featured %}border-[#087F8C] shadow-md shadow-[#087F8C]/10{% else %}border-[#E0D7F0] dark:border-slate-800{% endif %} flex flex-col justify-between relative overflow-hidden group">
+
+                {% if tool.is_featured %}
+                <div class="absolute top-0 right-0 bg-[#087F8C] text-white font-mono text-[9px] font-black px-3 py-0.5 rounded-bl-xl uppercase tracking-wider shadow-xs">
+                    FEATURED
+                </div>
+                {% endif %}
+
+                <div>
+                    <!-- Tool Header & Category -->
+                    <div class="flex items-center gap-3 mb-3">
+                        <div class="w-10 h-10 rounded-2xl bg-[#F0EBFA] dark:bg-slate-800 text-[#087F8C] dark:text-[#48D9E8] flex items-center justify-center shadow-xs flex-shrink-0 group-hover:scale-105 transition-transform">
+                            <span class="material-symbols-outlined text-lg">{{ tool.icon or 'build' }}</span>
+                        </div>
+                        <div class="min-w-0 flex-1">
+                            <h4 class="font-['Outfit'] text-base font-bold text-[#292337] dark:text-white group-hover:text-[#087F8C] dark:group-hover:text-[#48D9E8] transition-colors truncate">{{ tool.name }}</h4>
+                            <div class="text-[11px] text-[#625B70] dark:text-slate-400 font-mono">{{ tool.category }}</div>
+                        </div>
+                    </div>
+
+                    <!-- Price & Tier Badge -->
+                    <div class="flex items-baseline justify-between py-2.5 my-2 border-y border-[#E0D7F0] dark:border-slate-800">
+                        <div class="flex items-baseline gap-1">
+                            <span class="font-['Outfit'] text-2xl font-extrabold text-[#292337] dark:text-white">{{ tool.price or '$0' }}</span>
+                            <span class="text-[11px] text-[#625B70] dark:text-slate-400 font-mono">{{ tool.price_period or 'free' }}</span>
+                        </div>
+                        <span class="px-2.5 py-0.5 rounded-full text-[10px] font-extrabold uppercase font-mono tracking-wider {% if tool.price_type == 'Pro' %}bg-[#EAE4F8] dark:bg-purple-950/40 text-[#8B6CCF] border border-[#E0D7F0] dark:border-purple-800/40{% elif tool.price_type == 'Freemium' %}bg-[#E9E2D5] dark:bg-amber-950/40 text-[#292337] dark:text-amber-300 border border-[#E0D7F0] dark:border-amber-800/40{% else %}bg-[#EAE4F8] dark:bg-teal-950/40 text-[#087F8C] dark:text-teal-300 border border-[#E0D7F0] dark:border-teal-800/40{% endif %}">
+                            {{ tool.price_type or 'FREE' }}
+                        </span>
+                    </div>
+
+                    <!-- Features List / Description -->
+                    <p class="text-xs text-[#625B70] dark:text-slate-400 line-clamp-2 mb-3 leading-relaxed">
+                        {{ tool.description or 'Fast and private on-device utility tool.' }}
+                    </p>
+
+                    <div class="text-[11px] text-[#625B70] dark:text-slate-400 space-y-1 font-mono">
+                        {% if tool.price_features %}
+                        {% for feat in tool.price_features.split(',')[:2] %}
+                        <div class="flex items-center gap-1.5 truncate">
+                            <span class="material-symbols-outlined text-xs text-[#087F8C] dark:text-[#48D9E8]">check</span>
+                            <span class="truncate">{{ feat.strip() }}</span>
+                        </div>
+                        {% endfor %}
+                        {% else %}
+                        <div class="flex items-center gap-1.5">
+                            <span class="material-symbols-outlined text-xs text-[#087F8C] dark:text-[#48D9E8]">check</span>
+                            <span>Unlimited Client Execution</span>
+                        </div>
+                        {% endif %}
+                    </div>
+                </div>
+
+                <!-- Open Tool CTA Button -->
+                <div class="pt-4 mt-2">
+                    <a href="/tool/{{ tool.slug }}" class="w-full py-2.5 px-3 rounded-xl bg-[#292337] dark:bg-slate-800 hover:bg-[#087F8C] text-white text-xs font-bold transition-colors flex items-center justify-center gap-1.5 shadow-xs cursor-pointer">
+                        <span>Launch Tool</span>
+                        <span class="material-symbols-outlined text-xs">arrow_forward</span>
+                    </a>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+
+    <!-- FAQ Accordion Section (MUSE AI SEO Tools Style) -->
+    <section class="max-w-4xl mx-auto pt-8 border-t border-[#E0D7F0] dark:border-slate-800">
+        <div class="text-center mb-10">
+            <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#EAE4F8] dark:bg-slate-800 text-[#087F8C] dark:text-[#48D9E8] text-[11px] font-mono font-bold uppercase tracking-wider mb-2">
+                Help &amp; Answers
+            </div>
+            <h2 class="font-['Outfit'] text-2xl sm:text-3xl font-extrabold text-[#292337] dark:text-white">Frequently Asked Questions</h2>
+            <p class="text-xs sm:text-sm text-[#625B70] dark:text-slate-400 mt-1">Everything you need to know about our plans, quotas, and billing.</p>
+        </div>
+
+        <div class="space-y-4 text-xs sm:text-sm">
+            <details class="group bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E0D7F0] dark:border-slate-800 shadow-xs cursor-pointer">
+                <summary class="flex items-center justify-between font-bold text-[#292337] dark:text-white text-sm list-none select-none">
+                    <span>How does the monthly vs. annual billing toggle work?</span>
+                    <span class="material-symbols-outlined text-base text-[#087F8C] group-open:rotate-180 transition-transform">expand_more</span>
+                </summary>
+                <p class="text-[#625B70] dark:text-slate-400 leading-relaxed mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 font-normal">
+                    When you select Annual Billing, you pay upfront for 12 months at our discounted rate, saving up to {{ max_savings }}% compared to month-to-month billing. All prices displayed update instantly in real time so you see exact charges before checkout.
+                </p>
+            </details>
+
+            <details class="group bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E0D7F0] dark:border-slate-800 shadow-xs cursor-pointer">
+                <summary class="flex items-center justify-between font-bold text-[#292337] dark:text-white text-sm list-none select-none">
+                    <span>Are all tools really 100% private and client-side?</span>
+                    <span class="material-symbols-outlined text-base text-[#087F8C] group-open:rotate-180 transition-transform">expand_more</span>
+                </summary>
+                <p class="text-[#625B70] dark:text-slate-400 leading-relaxed mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 font-normal">
+                    Yes! All image optimization, PDF editing, text hashing, CSS/HTML formatters, and client-side utilities execute entirely within your browser memory sandbox. Your files and data are never sent to or stored on remote servers.
+                </p>
+            </details>
+
+            <details class="group bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E0D7F0] dark:border-slate-800 shadow-xs cursor-pointer">
+                <summary class="flex items-center justify-between font-bold text-[#292337] dark:text-white text-sm list-none select-none">
+                    <span>Can I upgrade, downgrade, or cancel at any time?</span>
+                    <span class="material-symbols-outlined text-base text-[#087F8C] group-open:rotate-180 transition-transform">expand_more</span>
+                </summary>
+                <p class="text-[#625B70] dark:text-slate-400 leading-relaxed mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 font-normal">
+                    Yes. You can switch between tiers or cancel your subscription directly from your user dashboard at any moment. There are no cancellation fees, contracts, or lock-in penalties.
+                </p>
+            </details>
+
+            <details class="group bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E0D7F0] dark:border-slate-800 shadow-xs cursor-pointer">
+                <summary class="flex items-center justify-between font-bold text-[#292337] dark:text-white text-sm list-none select-none">
+                    <span>What payment methods are supported on checkout?</span>
+                    <span class="material-symbols-outlined text-base text-[#087F8C] group-open:rotate-180 transition-transform">expand_more</span>
+                </summary>
+                <p class="text-[#625B70] dark:text-slate-400 leading-relaxed mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 font-normal">
+                    We support automated credit and debit card payments via Stripe, as well as direct manual verification methods including Bank Wire / IBAN transfers, EasyPaisa, JazzCash mobile accounts, and Crypto USDT (TRC20).
+                </p>
+            </details>
+
+            <details class="group bg-white dark:bg-slate-900 rounded-2xl p-5 border border-[#E0D7F0] dark:border-slate-800 shadow-xs cursor-pointer">
+                <summary class="flex items-center justify-between font-bold text-[#292337] dark:text-white text-sm list-none select-none">
+                    <span>How does manual payment proof approval work?</span>
+                    <span class="material-symbols-outlined text-base text-[#087F8C] group-open:rotate-180 transition-transform">expand_more</span>
+                </summary>
+                <p class="text-[#625B70] dark:text-slate-400 leading-relaxed mt-3 pt-3 border-t border-slate-100 dark:border-slate-800 font-normal">
+                    After transferring funds, simply enter your Transaction ID (and optional screenshot) on our checkout page. Our administration team verifies the reference against account statements and activates your tier entitlements.
+                </p>
+            </details>
+        </div>
+    </section>
+
+</div>
+</main>
+
+<!-- FOOTER -->
+{% include "public/footer.html" %}
+
+<!-- Pricing Page Scripts -->
+<script>
+function toggleBillingCycle(isAnnual) {
+    const monthlyLabel = document.getElementById('monthlyLabel');
+    const annualLabel  = document.getElementById('annualLabel');
+    const plusPrice    = document.getElementById('plusPriceDisplay');
+    const proPrice     = document.getElementById('proPriceDisplay');
+    const plusPeriod   = document.getElementById('plusPeriodDisplay');
+    const proPeriod    = document.getElementById('proPeriodDisplay');
+    const plusSubText  = document.getElementById('plusSubText');
+    const proSubText   = document.getElementById('proSubText');
+    const plusBtn      = document.getElementById('plusCheckoutBtn');
+    const proBtn       = document.getElementById('proCheckoutBtn');
+
+    const billing = isAnnual ? 'yearly' : 'monthly';
+
+    if (isAnnual) {
+        if (monthlyLabel) {
+            monthlyLabel.classList.remove('font-bold', 'text-[#292337]', 'dark:text-white');
+            monthlyLabel.classList.add('text-[#625B70]', 'dark:text-slate-400', 'font-normal');
+        }
+        if (annualLabel) {
+            annualLabel.classList.add('font-bold', 'text-[#292337]', 'dark:text-white');
+            annualLabel.classList.remove('text-[#625B70]', 'dark:text-slate-400', 'font-medium');
+        }
+        if (plusPeriod) plusPeriod.innerText = '/ year';
+        if (proPeriod)  proPeriod.innerText  = '/ year';
+    } else {
+        if (annualLabel) {
+            annualLabel.classList.remove('font-bold', 'text-[#292337]', 'dark:text-white');
+            annualLabel.classList.add('text-[#625B70]', 'dark:text-slate-400', 'font-medium');
+        }
+        if (monthlyLabel) {
+            monthlyLabel.classList.add('font-bold', 'text-[#292337]', 'dark:text-white');
+            monthlyLabel.classList.remove('text-[#625B70]', 'dark:text-slate-400', 'font-normal');
+        }
+        if (plusPeriod) plusPeriod.innerText = '/ month';
+        if (proPeriod)  proPeriod.innerText  = '/ month';
+    }
+
+    function formatPrice(val) {
+        if (val === undefined || val === null || isNaN(val)) return '0';
+        const num = parseFloat(val);
+        return num % 1 === 0 ? num.toFixed(0) : num.toFixed(2);
+    }
+
+    if (plusPrice) {
+        const val = isAnnual ? plusPrice.dataset.yearly : plusPrice.dataset.monthly;
+        plusPrice.innerText = '$' + formatPrice(val);
+        if (plusSubText) {
+            if (isAnnual) {
+                const perMo = (parseFloat(val) / 12).toFixed(2);
+                plusSubText.innerText = 'Billed annually ($' + perMo + '/mo effective)';
+            } else {
+                plusSubText.innerText = 'Billed monthly';
+            }
+        }
+    }
+    if (proPrice) {
+        const val = isAnnual ? proPrice.dataset.yearly : proPrice.dataset.monthly;
+        proPrice.innerText = '$' + formatPrice(val);
+        if (proSubText) {
+            if (isAnnual) {
+                const perMo = (parseFloat(val) / 12).toFixed(2);
+                proSubText.innerText = 'Billed annually ($' + perMo + '/mo effective)';
+            } else {
+                proSubText.innerText = 'Billed monthly';
+            }
+        }
+    }
+
+    if (plusBtn) plusBtn.href = '/subscription/checkout?plan=plus&billing=' + billing;
+    if (proBtn)  proBtn.href  = '/subscription/checkout?plan=pro&billing='  + billing;
+}
+
+function filterPublicPricing(tier, btn) {
+    document.querySelectorAll('.pub-price-tab').forEach(b => {
+        b.classList.remove('active', 'bg-[#087F8C]', 'text-white', 'font-bold');
+        b.classList.add('bg-white', 'dark:bg-slate-800', 'text-[#625B70]', 'dark:text-slate-300', 'border', 'border-[#E0D7F0]', 'dark:border-slate-700', 'font-medium');
+    });
+    if (btn) {
+        btn.classList.add('active', 'bg-[#087F8C]', 'text-white', 'font-bold');
+        btn.classList.remove('bg-white', 'dark:bg-slate-800', 'text-[#625B70]', 'dark:text-slate-300', 'border', 'border-[#E0D7F0]', 'dark:border-slate-700', 'font-medium');
+    }
+
+    const cards = document.querySelectorAll('.tool-pricing-card');
+    cards.forEach(card => {
+        const cardTier = card.getAttribute('data-price-type') || 'Free';
+        if (tier === 'all' || cardTier.toLowerCase() === tier.toLowerCase()) {
+            card.style.display = 'flex';
+        } else {
+            card.style.display = 'none';
+        }
+    });
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,54 @@
+<!-- Code Injector Clean 1-Line Header -->
+<div class="flex items-center justify-between gap-4 pb-1">
+    <h1 class="text-xl sm:text-2xl font-black font-outfit text-slate-900 dark:text-white tracking-tight">
+        Code Injector
+    </h1>
+    <div class="flex items-center gap-2.5">
+        <!-- Quick Presets Dropdown Button -->
+        <div class="relative group">
+            <button 
+                type="button" 
+                onclick="togglePresetDropdown()" 
+                id="presetDropdownBtn"
+                class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-200 text-xs font-bold transition flex items-center gap-1.5 border border-slate-200 dark:border-slate-700 shadow-xs cursor-pointer"
+            >
+                <span class="material-symbols-outlined text-sm text-purple-500">auto_fix_high</span>
+                <span>Presets</span>
+                <span class="material-symbols-outlined text-xs">expand_more</span>
+            </button>
+            
+            <div id="presetsMenu" class="hidden absolute right-0 top-full mt-2 w-64 p-2 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-2xl z-50 space-y-1 font-mono text-xs">
+                <button onclick="applySnippetPreset('ga4')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-indigo-600/20 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm text-amber-500">analytics</span>
+                    <span>Google Analytics 4 (GA4)</span>
+                </button>
+                <button onclick="applySnippetPreset('gtm')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-indigo-600/20 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm text-blue-500">label</span>
+                    <span>Google Tag Manager</span>
+                </button>
+                <button onclick="applySnippetPreset('meta_pixel')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-indigo-600/20 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm text-sky-500">visibility</span>
+                    <span>Meta Pixel</span>
+                </button>
+                <button onclick="applySnippetPreset('chat_widget')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-indigo-600/20 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm text-emerald-500">chat</span>
+                    <span>Live Chat Widget</span>
+                </button>
+                <button onclick="applySnippetPreset('custom_css')" class="w-full text-left px-3 py-2 rounded-xl hover:bg-indigo-50 dark:hover:bg-indigo-600/20 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-300 transition-colors flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm text-purple-500">css</span>
+                    <span>Custom CSS Override</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Add Snippet Button -->
+        <button 
+            type="button" 
+            onclick="openCreateSnippetModal()" 
+            class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-xs font-bold shadow-md shadow-indigo-500/20 transition flex items-center gap-1.5 cursor-pointer"
+        >
+            <span class="material-symbols-outlined text-sm">add</span>
+            <span>New Snippet</span>
+        </button>
+    </div>
+</div>

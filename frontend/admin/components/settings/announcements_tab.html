@@ -1,0 +1,42 @@
+<!-- TAB 4: ANNOUNCEMENTS & BANNER -->
+<div id="tabContent-announcements" class="settings-tab-content space-y-6 hidden">
+    <div class="flex items-center justify-between">
+        <div>
+            <h3 class="font-outfit text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <span class="material-symbols-outlined text-purple-500 dark:text-purple-400">campaign</span>
+                <span>Global Header Announcement Bar</span>
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Broadcast new tools, updates, or discounts across the top of every public page.</p>
+        </div>
+
+        <div class="flex items-center gap-3">
+            <span class="text-xs font-mono font-semibold text-slate-600 dark:text-slate-400">Enable Bar:</span>
+            <label class="relative inline-flex items-center cursor-pointer">
+                <input type="hidden" name="enable_announcement" value="0"/>
+                <input type="checkbox" id="announcementToggleInput" name="enable_announcement" value="1" onchange="updateAnnouncementPreview()" {% if settings.enable_announcement in ['1', 'true', True, 1] %}checked{% endif %} class="sr-only peer">
+                <div class="w-11 h-6 bg-slate-200 dark:bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-indigo-600"></div>
+            </label>
+        </div>
+    </div>
+
+    <!-- Live Banner Preview Card -->
+    <div class="p-5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800 space-y-2 shadow-inner">
+        <span class="text-[11px] font-mono uppercase text-slate-500 dark:text-slate-400 font-bold">Live Banner Preview</span>
+        <div id="announcementPreviewBar" class="p-3 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-center text-xs sm:text-sm font-mono text-white flex items-center justify-center gap-2 transition-all shadow-md">
+            <span id="previewAnnouncementText">{{ settings.announcement_text or '🚀 Welcome to ToolVerse!' }}</span>
+            <a href="#" id="previewAnnouncementLink" class="font-bold underline text-white hover:text-amber-200">Learn More &rarr;</a>
+        </div>
+    </div>
+
+    <div class="space-y-4 text-xs">
+        <div>
+            <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1.5">Announcement Text</label>
+            <input type="text" id="announcementTextInput" name="announcement_text" value="{{ settings.announcement_text or '' }}" oninput="updateAnnouncementPreview()" placeholder="e.g. 🎉 10 New AI & Media Tools added to ToolVerse!" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 shadow-inner transition-all"/>
+        </div>
+
+        <div>
+            <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1.5">Call to Action Link URL</label>
+            <input type="text" id="announcementLinkInput" name="announcement_link" value="{{ settings.announcement_link or '/all-tools' }}" oninput="updateAnnouncementPreview()" placeholder="/all-tools or https://..." class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 shadow-inner transition-all"/>
+        </div>
+    </div>
+</div>

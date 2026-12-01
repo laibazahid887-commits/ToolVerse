@@ -1,0 +1,94 @@
+<!-- 4 Balanced Glowing KPI Cards for Media Library -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    
+    <!-- KPI 1: Total Indexed Files -->
+    <div class="rounded-3xl p-5 relative overflow-hidden bg-white dark:bg-gradient-to-b dark:from-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-indigo-500/50 hover:shadow-md transition-all group">
+        <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-indigo-500/10 blur-xl group-hover:bg-indigo-500/20 transition-all pointer-events-none"></div>
+        <div class="flex items-center justify-between relative z-10">
+            <span class="text-xs font-mono text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider">Total Digital Assets</span>
+            <div class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg">perm_media</span>
+            </div>
+        </div>
+        <div class="font-outfit text-3xl font-black text-slate-900 dark:text-white mt-3 relative z-10 kpi-metric-number">{{ stats.total_items }} Assets</div>
+        <div class="text-xs text-indigo-600 dark:text-indigo-400 font-mono mt-1 flex items-center gap-1.5 relative z-10">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500 animate-pulse"></span>
+            <span>Across {{ stats.total_folders }} Folder Directories</span>
+        </div>
+    </div>
+
+    <!-- KPI 2: Storage Disk Usage -->
+    <div class="rounded-3xl p-5 relative overflow-hidden bg-white dark:bg-gradient-to-b dark:from-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-purple-500/50 hover:shadow-md transition-all group">
+        <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-purple-500/10 blur-xl group-hover:bg-purple-500/20 transition-all pointer-events-none"></div>
+        <div class="flex items-center justify-between relative z-10">
+            <span class="text-xs font-mono text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider">Storage Space Used</span>
+            <div class="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg">hard_drive</span>
+            </div>
+        </div>
+        <div class="font-outfit text-3xl font-black text-slate-900 dark:text-white mt-3 relative z-10 kpi-metric-number">{{ stats.formatted_total_size }}</div>
+        <div class="text-xs text-slate-500 font-mono mt-1 flex items-center gap-1.5 relative z-10">
+            <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+            <span>Optimized High-Performance Storage</span>
+        </div>
+    </div>
+
+    <!-- KPI 3: Images & Vector Icons -->
+    <div class="rounded-3xl p-5 relative overflow-hidden bg-white dark:bg-gradient-to-b dark:from-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-emerald-500/50 hover:shadow-md transition-all group">
+        <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-emerald-500/10 blur-xl group-hover:bg-emerald-500/20 transition-all pointer-events-none"></div>
+        <div class="flex items-center justify-between relative z-10">
+            <span class="text-xs font-mono text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider">Raster & SVG Vectors</span>
+            <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg">image</span>
+            </div>
+        </div>
+        <div class="font-outfit text-3xl font-black text-slate-900 dark:text-white mt-3 relative z-10 kpi-metric-number">{{ stats.count_images + stats.count_svg }} Files</div>
+        <div class="text-xs text-emerald-600 dark:text-emerald-400 font-mono mt-1 flex items-center gap-1.5 relative z-10 font-bold">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span>{{ stats.count_images }} Images &bull; {{ stats.count_svg }} SVGs</span>
+        </div>
+    </div>
+
+    <!-- KPI 4: Documents & Rich Media -->
+    <div class="rounded-3xl p-5 relative overflow-hidden bg-white dark:bg-gradient-to-b dark:from-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-amber-500/50 hover:shadow-md transition-all group">
+        <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-amber-500/10 blur-xl group-hover:bg-amber-500/20 transition-all pointer-events-none"></div>
+        <div class="flex items-center justify-between relative z-10">
+            <span class="text-xs font-mono text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider">Docs, Video & Audio</span>
+            <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg">video_library</span>
+            </div>
+        </div>
+        <div class="font-outfit text-3xl font-black text-slate-900 dark:text-white mt-3 relative z-10 kpi-metric-number">{{ stats.count_documents + stats.count_videos }} Files</div>
+        <div class="text-xs text-amber-600 dark:text-amber-400 font-mono mt-1 flex items-center gap-1.5 relative z-10 font-bold">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+            <span>{{ stats.count_documents }} Docs &bull; {{ stats.count_videos }} Videos</span>
+        </div>
+    </div>
+
+</div>
+
+
+<!-- Folder Quick Filter Pills -->
+{% if stats.folders and stats.folders|length > 0 %}
+<div class="flex items-center gap-2 overflow-x-auto pb-1 custom-scrollbar">
+    <span class="text-xs font-mono text-slate-500 dark:text-slate-400 font-bold flex items-center gap-1 flex-shrink-0">
+        <span class="material-symbols-outlined text-sm text-indigo-500">folder_open</span> Folders:
+    </span>
+    <a 
+        href="{{ url_for('admin.media_management', type=current_type, sort=current_sort, search=current_search) }}" 
+        class="px-3 py-1.5 rounded-xl text-xs font-mono font-semibold transition-all flex items-center gap-1.5 flex-shrink-0 {% if current_folder == 'all' %}bg-indigo-600 text-white shadow-sm font-bold{% else %}bg-slate-100 dark:bg-slate-900/80 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 shadow-sm{% endif %}"
+    >
+        <span>All Folders</span>
+        <span class="px-1.5 py-0.5 rounded-md {% if current_folder == 'all' %}bg-indigo-700/80 text-white{% else %}bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-400{% endif %} text-[10px] font-bold">{{ stats.total_items }}</span>
+    </a>
+    {% for fld in stats.folders %}
+    <a 
+        href="{{ url_for('admin.media_management', folder=fld.name, type=current_type, sort=current_sort, search=current_search) }}" 
+        class="px-3 py-1.5 rounded-xl text-xs font-mono font-semibold transition-all flex items-center gap-1.5 flex-shrink-0 {% if current_folder == fld.name %}bg-indigo-600 text-white shadow-sm font-bold{% else %}bg-slate-100 dark:bg-slate-900/80 hover:bg-slate-200 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-800 shadow-sm{% endif %}"
+    >
+        <span>{{ fld.name }}</span>
+        <span class="px-1.5 py-0.5 rounded-md {% if current_folder == fld.name %}bg-indigo-700/80 text-white{% else %}bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-400{% endif %} text-[10px] font-bold">{{ fld.count }}</span>
+    </a>
+    {% endfor %}
+</div>
+{% endif %}

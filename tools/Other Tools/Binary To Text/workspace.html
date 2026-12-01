@@ -1,0 +1,169 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="/tool/binary-to-text/style.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-6">
+<main class="main-container">
+<!-- BLOCK 2: TOOL HERO HEADER -->
+
+<!-- BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS -->
+<section class="card-wrapper">
+  <!-- WORKSPACE CARD HEADING -->
+  <div class="tool-workspace-header">
+    <div class="tool-workspace-title">
+      <div class="tool-workspace-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="4 7 4 4 20 4 20 7"/><line x1="9" y1="20" x2="15" y2="20"/><line x1="12" y1="4" x2="12" y2="20"/></svg>
+      </div>
+      <span>Binary to Text Translator</span>
+    </div>
+    <div class="tool-workspace-pill">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Ready</span>
+    </div>
+  </div>
+
+<!-- INPUT WORKSPACE -->
+<div class="calc-input-grid" style="grid-template-columns: 1fr;">
+<div class="input-group-box">
+<label class="input-label-text" for="binaryInput">Enter Binary Code (0s &amp; 1s) to Decode into Text:</label>
+<textarea class="date-picker-input" id="binaryInput" placeholder="Paste or type binary code here... e.g. 01001000 01100101 01101100 01101100 01101111" rows="5"></textarea>
+</div>
+</div>
+<!-- ACTION TRIGGER BAR -->
+<div class="cta-wrapper">
+<button class="btn-primary-cta" id="processBtn">
+<span>Decode Binary to Text</span>
+<span class="hidden" id="spinner">⏳</span>
+</button>
+</div>
+<!-- OUTPUT PANEL -->
+<div class="result-card hidden" id="resultCard">
+<div class="result-header-row">
+<h3 class="result-title">Decoded Plain Text Output</h3>
+<div style="display: flex; align-items: center; gap: 0.85rem;">
+<button class="btn-copy-action" id="copyBtn">
+<span>📋 Copy Text</span>
+</button>
+<span class="nav-badge-pill" style="font-size: 0.85rem; padding: 0.35rem 0.85rem; background: #EEF2FF; color: #4F46E5; border-color: #C7D2FE;">BINARY TO TEXT</span>
+</div>
+</div>
+<div class="input-group-box">
+<textarea class="date-picker-input" id="outputArea" readonly="" rows="6" style="background: white; font-size: 1.05rem; font-weight: 700; color: #4F46E5;"></textarea>
+</div>
+</div>
+</section>
+<!-- BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION -->
+<section class="seo-section">
+<div class="section-tag">SIMPLE WORKFLOW</div>
+<h2 class="section-h2">How to Decode Binary to Text in 3 Simple Steps</h2>
+<p class="section-sub">Translate binary code into readable plain text instantly.</p>
+<div class="steps-row">
+<div class="step-card-box">
+<div class="step-card-icon">💻</div>
+<span class="step-card-num">01</span>
+<h3 class="step-card-title">Paste Binary Code</h3>
+<p class="step-card-desc">Type or paste space-delimited or continuous binary 0s and 1s into the input box.</p>
+</div>
+<div class="step-card-box">
+<div class="step-card-icon">⚡</div>
+<span class="step-card-num">02</span>
+<h3 class="step-card-title">Click Decode</h3>
+<p class="step-card-desc">Our fast Python engine parses 8-bit byte blocks and decodes ASCII / UTF-8 characters.</p>
+</div>
+<div class="step-card-box">
+<div class="step-card-icon">📋</div>
+<span class="step-card-num">03</span>
+<h3 class="step-card-title">Copy Result</h3>
+<p class="step-card-desc">Click the Copy Text button to copy decoded plain text output to your clipboard.</p>
+</div>
+</div>
+<div style="margin-top: 4rem;">
+<div class="section-tag">ENGINE FEATURES</div>
+<h2 class="section-h2">Key Features &amp; Benefits of Binary To Text Converter</h2>
+<p class="section-sub">Built for developers, computer science students, and tech enthusiasts.</p>
+<div class="features-2x2">
+<div class="feature-box">
+<div class="feature-icon-sq">💻</div>
+<div class="feature-info">
+<h4>Pure Binary to Text Decoder</h4>
+<p>Dedicated engine specifically optimized for fast 8-bit binary to text decoding.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">⚡</div>
+<div class="feature-info">
+<h4>Smart Token Parsing</h4>
+<p>Handles space-separated, comma-separated, hyphenated, or continuous binary sequences.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">🔒</div>
+<div class="feature-info">
+<h4>100% Private Client Processing</h4>
+<p>Your binary code is processed securely in memory and never logged on any server.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">📋</div>
+<div class="feature-info">
+<h4>One-Click Copying</h4>
+<p>Direct plain text output display with instant clipboard copying.</p>
+</div>
+</div>
+</div>
+</div>
+<div style="margin-top: 4rem;">
+<div class="section-tag">GOT QUESTIONS?</div>
+<h2 class="section-h2">Frequently Asked Questions</h2>
+<p class="section-sub">Everything you need to know about binary to text decoding.</p>
+<div class="faq-accordion-list">
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">How does Binary to Text decoding work? <span>+</span></div>
+<div class="faq-card-ans hidden">Binary code (groups of 8 bits like 01001000) is converted to numerical integer value 65, which corresponds to ASCII character 'H'.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Is this Binary To Text Converter free? <span>+</span></div>
+<div class="faq-card-ans hidden">Yes, it is 100% free with zero limits and no registration required.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- BLOCK 5: RELATED TOOLS CAROUSEL & FOOTER -->
+<section class="carousel-section">
+<div class="carousel-header-row">
+<h3 class="carousel-title">Related Developer &amp; Utility Tools</h3>
+<a class="carousel-link" href="#">View All 136 Tools →</a>
+</div>
+<div class="carousel-cards-grid">
+<a class="mini-tool-card" href="/tool/text-to-binary">
+<span class="mini-tool-tag">Text Tool</span>
+<h4 class="mini-tool-title">Text To Binary</h4>
+<p class="mini-tool-desc">Convert plain text into binary 0s and 1s.</p>
+</a>
+<a class="mini-tool-card" href="/tool/credit-card-generator">
+<span class="mini-tool-tag">Generator</span>
+<h4 class="mini-tool-title">Credit Card Generator</h4>
+<p class="mini-tool-desc">Generate 100% Luhn-valid test credit cards.</p>
+</a>
+<a class="mini-tool-card" href="/tool/fake-name-generator">
+<span class="mini-tool-tag">Generator</span>
+<h4 class="mini-tool-title">Fake Name Generator</h4>
+<p class="mini-tool-desc">Generate realistic random fake names.</p>
+</a>
+<a class="mini-tool-card" href="/tool/hours-calculator">
+<span class="mini-tool-tag">Calculator</span>
+<h4 class="mini-tool-title">Hours Calculator</h4>
+<p class="mini-tool-desc">Calculate total worked hours &amp; decimal hours.</p>
+</a>
+</div>
+</section>
+</main>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/binary-to-text/app.js"></script><script src="/tool/binary-to-text/script.js"></script>
+{% endblock %}

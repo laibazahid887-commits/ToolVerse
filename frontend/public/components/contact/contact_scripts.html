@@ -1,0 +1,42 @@
+<!-- Toast Notification & Contact Form Logic -->
+<div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-2">
+    <span class="material-symbols-outlined text-base text-emerald-400">check_circle</span>
+    <span id="toastMsg">Message sent successfully!</span>
+</div>
+
+<script>
+    function handleContactSubmit(event) {
+        event.preventDefault();
+        const btn = document.getElementById('submitBtn');
+        const form = document.getElementById('contactForm');
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMsg');
+
+        if (!btn || !form) return;
+
+        btn.disabled = true;
+        btn.innerHTML = `<span class="material-symbols-outlined text-lg animate-spin">progress_activity</span> Sending...`;
+
+        setTimeout(() => {
+            btn.disabled = false;
+            btn.innerHTML = `<span class="material-symbols-outlined text-lg">check_circle</span> Message Sent!`;
+            btn.className = "w-full py-4 rounded-xl bg-emerald-600 text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition-all";
+            
+            if (toastMsg && toast) {
+                toastMsg.innerText = "Thank you! Your message has been sent to support.";
+                toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }
+
+            setTimeout(() => {
+                form.reset();
+                btn.className = "btn-gradient w-full py-4 rounded-xl text-white font-bold text-sm shadow-lg flex items-center justify-center gap-2 transition-all";
+                btn.innerHTML = `<span class="material-symbols-outlined text-lg">send</span><span>Send Message</span>`;
+                if (toast) {
+                    toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+                }
+            }, 3000);
+        }, 1000);
+    }
+
+    window.handleContactSubmit = handleContactSubmit;
+</script>

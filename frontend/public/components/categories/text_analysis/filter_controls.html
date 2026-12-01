@@ -1,0 +1,14 @@
+<!-- Search & Filter Controls: Text Analysis -->
+<section class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
+    <div class="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0">
+        <button onclick="filterTools('all')" id="filter-all" class="filter-btn px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs shadow-md transition-all">All Tools (19)</button>
+        <button onclick="filterTools('ai')" id="filter-ai" class="filter-btn px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-medium text-xs transition-all">AI Writing</button>
+        <button onclick="filterTools('analysis')" id="filter-analysis" class="filter-btn px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-medium text-xs transition-all">Text Analysis</button>
+        <button onclick="filterTools('utility')" id="filter-utility" class="filter-btn px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-medium text-xs transition-all">Formatting</button>
+    </div>
+
+    <div class="relative w-full sm:w-72">
+        <input id="toolSearch" oninput="searchTools()" type="text" placeholder="Search 19 text tools..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 shadow-sm transition-all">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-base">search</span>
+    </div>
+</section>

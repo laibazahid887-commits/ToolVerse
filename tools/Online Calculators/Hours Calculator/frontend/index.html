@@ -1,0 +1,306 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Hours Calculator Online - Calculate Worked Hours | ToolVerse</title>
+  <meta name="description" content="Calculate total work hours, minutes, and decimal hours online for free. Subtract break times and calculate overnight shift hours easily." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+    <!-- BLOCK 1: GLOBAL NAVIGATION HEADER -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="/" class="nav-brand-link" style="text-decoration: none; color: inherit;">
+          <div class="nav-brand-box">
+            <div class="nav-logo-icon">&lt;&gt;</div>
+            <div class="nav-brand-text-box">
+              <span class="nav-brand-name">ToolVerse</span>
+              <span class="nav-brand-subtitle">TIER C DEVELOPER SUITE</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="nav-center">
+        <div class="nav-search-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" placeholder="Search 136+ SaaS tools..." class="nav-search-input" />
+          <kbd class="kbd-shortcut">ctrl + K</kbd>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <button class="nav-categories-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          <span>Categories</span>
+          <span class="chevron-down" style="font-size: 0.7rem; margin-left: 2px; color: #64748B;">▼</span>
+        </button>
+
+        <button class="nav-theme-toggle" title="Toggle Theme">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+
+        <div class="nav-divider-v"></div>
+
+        <button class="nav-signup-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+          <span>Sign Up</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN 5-BLOCK CONTAINER -->
+  <main class="main-container">
+
+    <!-- BLOCK 2: TOOL HERO HEADER -->
+    <header class="hero-section">
+      <div class="breadcrumbs">
+        <a href="/">Home</a> &gt; <a href="/">Calculators</a> &gt; <span>Hours Calculator</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="hero-icon-inline">⏰</span>
+        <span>Hours Calculator Online</span>
+      </h1>
+      <p class="hero-subtitle">Calculate total elapsed work hours, minutes, and decimal hours between start and end times. Deduct unpaid breaks and compute overnight shifts effortlessly.</p>
+
+      <div class="trust-badges">
+        <span class="trust-badge">⚡ 100% Free</span>
+        <span class="trust-badge purple">🚀 Overnight Shift & Break Deduction</span>
+        <span class="trust-badge">🔒 Instant Calculation Guarantee</span>
+      </div>
+    </header>
+
+    <!-- BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS -->
+    <section class="card-wrapper">
+      <!-- TIME INPUT WORKSPACE -->
+      <div class="calc-input-grid">
+        <div class="input-group-box">
+          <label class="input-label-text" for="startTimeInput">Start Time:</label>
+          <input type="time" id="startTimeInput" class="date-picker-input" value="09:00" />
+        </div>
+        <div class="input-group-box">
+          <label class="input-label-text" for="endTimeInput">End Time:</label>
+          <input type="time" id="endTimeInput" class="date-picker-input" value="17:30" />
+        </div>
+        <div class="input-group-box" style="grid-column: span 2;">
+          <label class="input-label-text" for="breakInput">Unpaid Break Duration (Minutes):</label>
+          <input type="number" id="breakInput" class="date-picker-input" placeholder="e.g. 30" value="30" min="0" />
+        </div>
+      </div>
+
+      <!-- ACTION TRIGGER BAR -->
+      <div class="cta-wrapper">
+        <button id="processBtn" class="btn-primary-cta">
+          <span>Calculate Worked Hours</span>
+          <span id="spinner" class="hidden">⏳</span>
+        </button>
+      </div>
+
+      <!-- OUTPUT PANEL -->
+      <div id="resultCard" class="result-card hidden">
+        <div class="result-header-row">
+          <h3 class="result-title">Worked Hours Summary</h3>
+          <span id="timeRangeBadge" class="nav-badge-pill" style="font-size: 0.85rem; padding: 0.35rem 0.85rem;"></span>
+        </div>
+
+        <!-- HERO WORKED HOURS DISPLAY BADGE -->
+        <div class="hero-age-box">
+          <span class="hero-age-label">NET WORKED HOURS</span>
+          <span id="heroHoursVal" class="hero-age-val">8 Hours 0 Minutes</span>
+        </div>
+
+        <div class="stats-grid" style="grid-template-columns: repeat(4, 1fr); margin-top: 1.5rem;">
+          <div class="stat-box">
+            <span class="stat-label">Decimal Hours</span>
+            <span id="decimalHoursText" class="stat-val">8.00 hrs</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Total Minutes</span>
+            <span id="totalMinutesText" class="stat-val">480 mins</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Total Seconds</span>
+            <span id="totalSecondsText" class="stat-val">28,800 secs</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Break Deducted</span>
+            <span id="breakDeductedText" class="stat-val">30 mins</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION -->
+    <section class="seo-section">
+      <div class="section-tag">SIMPLE WORKFLOW</div>
+      <h2 class="section-h2">How to Calculate Worked Hours in 3 Simple Steps</h2>
+      <p class="section-sub">Find out exact elapsed work time for timesheets and payroll.</p>
+
+      <div class="steps-row">
+        <div class="step-card-box">
+          <div class="step-card-icon">⏰</div>
+          <span class="step-card-num">01</span>
+          <h3 class="step-card-title">Enter Start & End Times</h3>
+          <p class="step-card-desc">Select your clock-in start time and clock-out end time in the workspace inputs.</p>
+        </div>
+        <div class="step-card-box">
+          <div class="step-card-icon">☕</div>
+          <span class="step-card-num">02</span>
+          <h3 class="step-card-title">Subtract Unpaid Break</h3>
+          <p class="step-card-desc">Enter any unpaid lunch or rest break duration in minutes (e.g., 30 or 60 minutes).</p>
+        </div>
+        <div class="step-card-box">
+          <div class="step-card-icon">📊</div>
+          <span class="step-card-num">03</span>
+          <h3 class="step-card-title">Instant Timesheet Output</h3>
+          <p class="step-card-desc">View total worked hours in standard format and decimal hours ready for payroll logs.</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 4rem;">
+        <div class="section-tag">ENGINE FEATURES</div>
+        <h2 class="section-h2">Key Features & Benefits of Hours Calculator</h2>
+        <p class="section-sub">Designed for employees, freelancers, HR payroll, and shift managers.</p>
+
+        <div class="features-2x2">
+          <div class="feature-box">
+            <div class="feature-icon-sq">⏰</div>
+            <div class="feature-info">
+              <h4>Overnight Shift Calculation</h4>
+              <p>Supports shifts spanning past midnight (e.g., 10:00 PM to 6:00 AM) automatically.</p>
+            </div>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon-sq">⚡</div>
+            <div class="feature-info">
+              <h4>Decimal Hours for Payroll</h4>
+              <p>Converts hours and minutes directly into decimal format (e.g. 7 hrs 45 mins = 7.75 hrs).</p>
+            </div>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon-sq">🔒</div>
+            <div class="feature-info">
+              <h4>100% Privacy Guarantee</h4>
+              <p>Your work times are calculated locally in memory and never logged on external servers.</p>
+            </div>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon-sq">💻</div>
+            <div class="feature-info">
+              <h4>Unpaid Break Deduction</h4>
+              <p>Deducts lunch and rest breaks seamlessly from gross elapsed time for net pay accuracy.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 4rem;">
+        <div class="section-tag">GOT QUESTIONS?</div>
+        <h2 class="section-h2">Frequently Asked Questions</h2>
+        <p class="section-sub">Everything you need to know about calculating work hours.</p>
+
+        <div class="faq-accordion-list">
+          <div class="faq-card-item">
+            <div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">How do I convert hours and minutes to decimal hours? <span>+</span></div>
+            <div class="faq-card-ans hidden">Divide the minutes by 60 and add to the hours. For example, 30 minutes / 60 = 0.5, so 8 hours and 30 minutes equals 8.50 decimal hours.</div>
+          </div>
+          <div class="faq-card-item">
+            <div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">How does night shift calculation work? <span>+</span></div>
+            <div class="faq-card-ans hidden">When end time is earlier than start time (e.g. start 9 PM, end 5 AM), our engine automatically adds 24 hours to calculate true elapsed time across midnight.</div>
+          </div>
+          <div class="faq-card-item">
+            <div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Is this Hours Calculator free to use? <span>+</span></div>
+            <div class="faq-card-ans hidden">Yes, it is 100% free with unlimited calculations and zero registration required.</div>
+          </div>
+          <div class="faq-card-item">
+            <div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Is my time card data saved? <span>+</span></div>
+            <div class="faq-card-ans hidden">No! Calculations happen in real time and are never stored on any server.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 5: RELATED TOOLS CAROUSEL & FOOTER -->
+    <section class="carousel-section">
+      <div class="carousel-header-row">
+        <h3 class="carousel-title">Related Calculators</h3>
+        <a href="#" class="carousel-link">View All 136 Tools &rarr;</a>
+      </div>
+
+      <div class="carousel-cards-grid">
+        <a href="/tool/age-calculator" class="mini-tool-card">
+          <span class="mini-tool-tag">Calculator</span>
+          <h4 class="mini-tool-title">Age Calculator</h4>
+          <p class="mini-tool-desc">Calculate exact age in years, months, and days.</p>
+        </a>
+        <a href="/tool/compress-pdf-to-100kb" class="mini-tool-card">
+          <span class="mini-tool-tag">Document</span>
+          <h4 class="mini-tool-title">Compress PDF to 100KB</h4>
+          <p class="mini-tool-desc">Compress heavy PDF files under 100KB.</p>
+        </a>
+        <a href="/tool/jpeg-optimizer" class="mini-tool-card">
+          <span class="mini-tool-tag">Optimize</span>
+          <h4 class="mini-tool-title">JPEG Optimizer</h4>
+          <p class="mini-tool-desc">Optimize JPEG photos for fast web loading.</p>
+        </a>
+        <a href="/tool/crop-image" class="mini-tool-card">
+          <span class="mini-tool-tag">Edit</span>
+          <h4 class="mini-tool-title">Crop Image</h4>
+          <p class="mini-tool-desc">Crop photos with custom selection handles.</p>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="global-footer-clean">
+    <div class="footer-inner-grid">
+      <div>
+        <h4 class="footer-brand-title">ToolVerse</h4>
+        <p class="footer-brand-desc">Enterprise-grade single tool workspace ecosystem powering 136 free online file conversion and utility tools.</p>
+      </div>
+      <div>
+        <h5 class="footer-col-title">Calculators</h5>
+        <div class="footer-col-links">
+          <a href="/all-tools">Hours Calculator</a>
+          <a href="/all-tools">Age Calculator</a>
+          <a href="/all-tools">MB to KB Converter</a>
+        </div>
+      </div>
+      <div>
+        <h5 class="footer-col-title">Image Converters</h5>
+        <div class="footer-col-links">
+          <a href="/all-tools">WEBP to PNG</a>
+          <a href="/all-tools">JPG to PNG</a>
+          <a href="/all-tools">Convert To JPG</a>
+        </div>
+      </div>
+      <div>
+        <h5 class="footer-col-title">Company</h5>
+        <div class="footer-col-links">
+          <a href="#">Privacy Guarantee</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">API Documentation</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-copyright-row">
+      <span>&copy; 2026 ToolVerse Inc. All rights reserved.</span>
+      <span>100% Private Client-Side & Fast Python Processing Engine</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

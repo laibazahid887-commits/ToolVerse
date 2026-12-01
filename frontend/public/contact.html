@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <!-- Anti-Flicker Theme Init Script -->
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('toolverse_theme');
+                if (t === 'dark') {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.classList.remove('light');
+                } else {
+                    document.documentElement.classList.add('light');
+                    document.documentElement.classList.remove('dark');
+                }
+            } catch(e) {}
+        })();
+    </script>
+
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>{{ page.title if page and page.title else 'Contact Support & Community — ToolVerse' }}</title>
+    <meta name="description" content="{{ page.meta_description if page and page.meta_description else 'Get in touch with the ToolVerse support engineering team.' }}"/>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            DEFAULT: '#292337',
+                            50: '#F0EBFA',
+                            100: '#EAE4F8',
+                            800: '#292337',
+                            900: '#211D30',
+                            950: '#171522',
+                        },
+                        teal: {
+                            DEFAULT: '#087F8C',
+                            50: '#F0EBFA',
+                            100: '#EAE4F8',
+                            200: '#E0D7F0',
+                            500: '#25B8C4',
+                            600: '#087F8C',
+                            700: '#066772',
+                            800: '#292337',
+                        },
+                        page: '#F5F1FC',
+                        card: '#FFFFFF',
+                        border: '#E0D7F0',
+                        brand: {
+                            50: '#F0EBFA',
+                            100: '#EAE4F8',
+                            500: '#25B8C4',
+                            600: '#087F8C',
+                            700: '#066772',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+                        
+        :root {
+            --bg-main: #F5F1FC;
+            --bg-gradient-1: #EAE4F8;
+            --bg-gradient-2: #F5F1FC;
+            --navy: #292337;
+            --teal: #087F8C;
+            --border: #E0D7F0;
+        }
+        body,
+        body.light-mesh-gradient,
+        .light-mesh-gradient {
+            background: linear-gradient(135deg, #EAE4F8 0%, #D8C9F3 35%, #DDF5F4 68%, #F5F1FC 100%) !important;
+            background-color: #F5F1FC !important;
+            background-attachment: fixed !important;
+            color: #292337 !important;
+        }
+        .ambient-bg {
+            position: fixed !important;
+            inset: 0 !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            pointer-events: none !important;
+            z-index: -1 !important;
+            background: linear-gradient(135deg, #EAE4F8 0%, #D8C9F3 35%, #DDF5F4 68%, #F5F1FC 100%) !important;
+            background-color: #F5F1FC !important;
+            background-attachment: fixed !important;
+        }
+        .glass-card {
+            background: #FFFFFF !important;
+            border: 1px solid #E0D7F0 !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            transition: all 0.25s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            border-color: #25B8C4 !important;
+            box-shadow: 0 16px 32px -10px rgba(139, 108, 207, 0.14);
+        }
+        .btn-gradient {
+            background: #087F8C !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 4px 14px rgba(8, 127, 140, 0.25);
+            transition: all 0.2s ease;
+        }
+        .btn-gradient:hover {
+            background: #066772 !important;
+            box-shadow: 0 6px 20px rgba(72, 217, 232, 0.35);
+            transform: translateY(-1px);
+        }
+    
+        /* ==========================================================================
+           UNIVERSAL DARK THEME COMPANION ENFORCER
+           Active strictly when <html class="dark">. Light theme is 100% untouched.
+           ========================================================================== */
+        html.dark,
+        html.dark body,
+        html.dark body.light-mesh-gradient,
+        html.dark .light-mesh-gradient {
+            background: #171522; /* fallback */
+            background: linear-gradient(135deg, #171522 0%, #211D30 40%, #302541 72%, #25253B 100%) !important;
+            background-color: #171522 !important;
+            background-attachment: fixed !important;
+            color: #F4EFFA !important;
+        }
+
+        html.dark .ambient-bg {
+            position: fixed !important;
+            inset: 0 !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            pointer-events: none !important;
+            z-index: -1 !important;
+            background: #171522; /* fallback */
+            background: linear-gradient(135deg, #171522 0%, #211D30 40%, #302541 72%, #25253B 100%) !important;
+            background-color: #171522 !important;
+            background-attachment: fixed !important;
+        }
+
+        /* Dark Cards & Panels */
+        html.dark .glass-card,
+        html.dark .workspace-canvas,
+        html.dark .card-wrapper,
+        html.dark .canvas-card,
+        html.dark .calculator-card,
+        html.dark .tool-card,
+        html.dark .bento-glow-card,
+        html.dark .dir-tool-card,
+        html.dark .shelf-card,
+        html.dark .main-container > section.card-wrapper,
+        html.dark .space-y-6 > main > section.card-wrapper,
+        html.dark .space-y-6 > section.workspace-canvas {
+            background: #211D30 !important;
+            border: 1px solid #393248 !important;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4) !important;
+            backdrop-filter: blur(20px) !important;
+            -webkit-backdrop-filter: blur(20px) !important;
+            color: #C4BDD3 !important;
+        }
+
+        html.dark .glass-card:hover,
+        html.dark .workspace-canvas:hover,
+        html.dark .card-wrapper:hover,
+        html.dark .canvas-card:hover,
+        html.dark .calculator-card:hover,
+        html.dark .tool-card:hover,
+        html.dark .bento-glow-card:hover,
+        html.dark .dir-tool-card:hover {
+            background-color: #302840 !important;
+            border-color: #48D9E8 !important;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4) !important;
+        }
+
+        /* Tool Card Headings & Hover */
+        html.dark .tool-card h3,
+        html.dark .bento-glow-card h3,
+        html.dark .dir-tool-card h3 {
+            color: #F4EFFA !important;
+            -webkit-text-fill-color: #F4EFFA !important;
+        }
+
+        html.dark .tool-card:hover h3,
+        html.dark .bento-glow-card:hover h3,
+        html.dark .dir-tool-card:hover h3 {
+            color: #48D9E8 !important;
+            -webkit-text-fill-color: #48D9E8 !important;
+        }
+
+        /* Category Subtitle in Dark Mode - Clean Unboxed Text with Zero Clipping */
+        html.dark .tool-card p,
+        html.dark .bento-glow-card p,
+        html.dark .dir-tool-card p {
+            display: block !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            padding: 0 !important;
+            margin: 0.2rem 0 0 0 !important;
+            color: #C4BDD3 !important;
+            -webkit-text-fill-color: #C4BDD3 !important;
+            line-height: 1.4 !important;
+        }
+
+        html.dark .tool-card:hover p,
+        html.dark .bento-glow-card:hover p,
+        html.dark .dir-tool-card:hover p {
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            outline: none !important;
+            color: #C4BDD3 !important;
+            -webkit-text-fill-color: #C4BDD3 !important;
+        }
+
+        /* Tool Card Icons & Pill Badges */
+        html.dark .bento-icon-glow,
+        html.dark [class*="bento-icon-glow"] {
+            border-radius: 12px !important;
+            background: #302840 !important;
+            border: 1.5px solid #393248 !important;
+            color: #48D9E8 !important;
+            box-shadow: none !important;
+        }
+
+        html.dark .tool-card:hover .bento-icon-glow,
+        html.dark .bento-glow-card:hover .bento-icon-glow,
+        html.dark .dir-tool-card:hover .bento-icon-glow {
+            background: #393248 !important;
+            border-color: #48D9E8 !important;
+            color: #48D9E8 !important;
+            box-shadow: none !important;
+        }
+
+        html.dark .tool-card .w-7,
+        html.dark .bento-glow-card .w-7,
+        html.dark .dir-tool-card span.w-7 {
+            border-radius: 9999px !important;
+            width: 2.1rem !important;
+            height: 2.1rem !important;
+            min-width: 2.1rem !important;
+            background: #302840 !important;
+            border: 1px solid #393248 !important;
+            color: #48D9E8 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        html.dark .tool-card:hover .w-7,
+        html.dark .bento-glow-card:hover .w-7,
+        html.dark .dir-tool-card:hover span.w-7 {
+            background: #393248 !important;
+            border-color: #48D9E8 !important;
+            color: #48D9E8 !important;
+            transform: translateX(2px) !important;
+            box-shadow: none !important;
+        }
+
+        /* Inputs and Interactive Fields in Dark Mode */
+        html.dark .form-input-glass,
+        html.dark .form-textarea-glass,
+        html.dark .form-select-glass,
+        html.dark .url-input-field,
+        html.dark .date-picker-input,
+        html.dark .custom-input,
+        html.dark .calc-input-grid input,
+        html.dark .calc-input-grid textarea,
+        html.dark .calc-input-grid select,
+        html.dark .input-group-box input,
+        html.dark .input-group-box textarea,
+        html.dark .input-group-box select,
+        html.dark .card-wrapper input,
+        html.dark .card-wrapper textarea,
+        html.dark .card-wrapper select,
+        html.dark input[type="text"],
+        html.dark input[type="number"],
+        html.dark input[type="url"],
+        html.dark input[type="search"],
+        html.dark input[type="email"],
+        html.dark input[type="password"],
+        html.dark textarea,
+        html.dark select {
+            background-color: #302541 !important;
+            border-color: #393248 !important;
+            color: #F4EFFA !important;
+        }
+
+        html.dark .form-input-glass:focus,
+        html.dark .url-input-field:focus,
+        html.dark input:focus,
+        html.dark textarea:focus,
+        html.dark select:focus {
+            border-color: #48D9E8 !important;
+            box-shadow: 0 0 0 3px rgba(72, 217, 232, 0.25) !important;
+        }
+
+        /* Labels and Text in Dark Mode */
+        html.dark label,
+        html.dark .input-label-text,
+        html.dark .form-group label,
+        html.dark .slider-row label,
+        html.dark .dropzone-canvas h3 {
+            color: #F4EFFA !important;
+        }
+
+        html.dark h1:not([class*="bg-"]), html.dark h2:not([class*="bg-"]), html.dark h3:not([class*="bg-"]),
+        html.dark h4:not([class*="bg-"]), html.dark h5:not([class*="bg-"]), html.dark h6:not([class*="bg-"]),
+        html.dark .font-display:not([class*="bg-"]),
+        html.dark .font-outfit:not([class*="bg-"]),
+        html.dark .text-slate-900:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-slate-800:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-gray-900:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-gray-800:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]) {
+            color: #F4EFFA !important;
+            -webkit-text-fill-color: #F4EFFA !important;
+        }
+
+        html.dark .text-slate-700:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-slate-600:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-gray-700:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-gray-600:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]) {
+            color: #C4BDD3 !important;
+        }
+
+        html.dark .text-slate-500:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-slate-400:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-gray-500:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-gray-400:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]) {
+            color: #C4BDD3 !important;
+        }
+
+        html.dark .bg-white,
+        html.dark .bg-slate-50,
+        html.dark .bg-slate-100,
+        html.dark .bg-gray-50,
+        html.dark .bg-gray-100 {
+            background-color: #211D30 !important;
+        }
+
+        html.dark .border-slate-200,
+        html.dark .border-slate-100,
+        html.dark .border-gray-200,
+        html.dark .border-slate-200\/80 {
+            border-color: #393248 !important;
+        }
+
+        /* Result panels & output boxes */
+        html.dark .output-panel,
+        html.dark .result-card,
+        html.dark .output-canvas,
+        html.dark .preview-container,
+        html.dark pre,
+        html.dark code {
+            background-color: #302541 !important;
+            border-color: #393248 !important;
+            color: #F4EFFA !important;
+        }
+
+        /* FAQ accordions, SEO sections, feature cards */
+        html.dark details,
+        html.dark .faq-item,
+        html.dark .feature-card,
+        html.dark .guide-card,
+        html.dark .bg-slate-50\/80 {
+            background-color: #211D30 !important;
+            border-color: #393248 !important;
+            color: #F4EFFA !important;
+        }
+
+        /* Floating breadcrumb pill in dark mode */
+        html.dark nav.inline-flex.items-center.gap-2.bg-white\/85 {
+            background-color: #211D30 !important;
+            border-color: #393248 !important;
+            color: #C4BDD3 !important;
+        }
+
+        /* Secondary Action Buttons & Copy Buttons */
+        html.dark .btn-action-sm,
+        html.dark .btn-copy-action,
+        html.dark .btn-outline-glass,
+        html.dark .btn-code-action,
+        html.dark .btn-copy {
+            background: #211D30 !important;
+            border: 1px solid #393248 !important;
+            color: #F4EFFA !important;
+        }
+        html.dark .btn-action-sm:hover,
+        html.dark .btn-copy-action:hover,
+        html.dark .btn-outline-glass:hover,
+        html.dark .btn-code-action:hover,
+        html.dark .btn-copy:hover {
+            background: #302840 !important;
+            border-color: #48D9E8 !important;
+            color: #FFFFFF !important;
+        }
+
+        /* Dropzone / Upload Area */
+        html.dark .dropzone-canvas {
+            background: #302541 !important;
+            border-color: #393248 !important;
+        }
+        html.dark .dropzone-canvas:hover {
+            background: #211D30 !important;
+            border-color: #48D9E8 !important;
+        }
+        html.dark .drop-title-text {
+            color: #F4EFFA !important;
+        }
+        html.dark .drop-sub-text {
+            color: #C4BDD3 !important;
+        }
+        html.dark .drop-pill-tag {
+            background: #302840 !important;
+            border-color: #393248 !important;
+            color: #48D9E8 !important;
+        }
+
+        /* Links & Accents */
+        html.dark a:not(.btn-primary):not(.btn-gradient):not(.button-primary):not(.btn-teal):not(.tv-brand-link):not([class*="bg-"]) {
+            color: #48D9E8 !important;
+        }
+    </style>
+</head>
+<body class="light-mesh-gradient min-h-screen font-sans text-slate-900 flex flex-col antialiased relative">
+
+    <!-- Ambient Background Radial Gradient Blurs -->
+    <div class="ambient-bg"></div>
+
+    <!-- Header Navigation -->
+    {% include "public/header.html" %}
+
+    <!-- Main Content -->
+    <main class="relative z-10 pt-28 pb-20 flex-grow max-w-7xl mx-auto px-6 md:px-12 w-full">
+
+        <!-- Hero Title Banner -->
+        <section class="text-center max-w-3xl mx-auto mb-16 pt-4">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#EAE4F8] text-[#087F8C] border border-[#E0D7F0] text-xs font-bold uppercase tracking-wider mb-4 shadow-xs">
+                <span class="material-symbols-outlined text-sm text-[#087F8C]">forum</span>
+                <span>{{ contact_badge or '24/7 Global Support' }}</span>
+            </div>
+            <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-[#292337] tracking-tight leading-tight mb-4">
+                {{ page.hero_heading or 'We’d Love to Hear From You' }}
+            </h1>
+            <p class="text-[#625B70] text-base md:text-lg leading-relaxed max-w-xl mx-auto">
+                {{ page.hero_subheading or 'Have questions about our WASM tools, developer APIs, or custom tool requests? Drop us a message below!' }}
+            </p>
+        </section>
+
+        <!-- Grid Layout: Contact Form + Channels -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start mb-20">
+
+            <!-- Left: Contact Form -->
+            <div class="lg:col-span-7 glass-card rounded-3xl p-8 sm:p-10 border border-[#E0D7F0] bg-white shadow-xl">
+                <h2 class="font-display text-2xl font-bold text-[#292337] mb-2">Send Us a Message</h2>
+                <p class="text-xs text-[#625B70] mb-8">Fill out the details below and our team will respond {{ contact_response_time or 'within 2 hours' }}.</p>
+
+                <form id="contactForm" onsubmit="handleContactSubmit(event)" class="space-y-6">
+                    <!-- Honeypot anti-spam trap (invisible to human users) -->
+                    <input type="text" name="_hp_check" id="_hp_check" class="hidden" style="display:none !important;" tabindex="-1" autocomplete="off"/>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Full Name -->
+                        <div>
+                            <label class="block text-xs font-bold text-[#292337] uppercase tracking-wider mb-2">Your Name</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3.5 top-3 text-slate-400 text-lg">person</span>
+                                <input type="text" id="senderName" required placeholder="John Doe" class="w-full pl-10 pr-4 py-3 rounded-xl border border-[#E0D7F0] bg-white text-[#292337] text-sm focus:outline-none focus:ring-2 focus:ring-[#25B8C4] focus:border-[#087F8C] transition-all"/>
+                            </div>
+                        </div>
+
+                        <!-- Email Address -->
+                        <div>
+                            <label class="block text-xs font-bold text-[#292337] uppercase tracking-wider mb-2">Email Address</label>
+                            <div class="relative">
+                                <span class="material-symbols-outlined absolute left-3.5 top-3 text-slate-400 text-lg">mail</span>
+                                <input type="email" id="senderEmail" required placeholder="john@example.com" class="w-full pl-10 pr-4 py-3 rounded-xl border border-[#E0D7F0] bg-white text-[#292337] text-sm focus:outline-none focus:ring-2 focus:ring-[#25B8C4] focus:border-[#087F8C] transition-all"/>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Topic Dropdown -->
+                    <div>
+                        <label class="block text-xs font-bold text-[#292337] uppercase tracking-wider mb-2">Topic / Category</label>
+                        <div class="relative">
+                            <span class="material-symbols-outlined absolute left-3.5 top-3 text-slate-400 text-lg">category</span>
+                            <select id="supportTopic" class="w-full pl-10 pr-4 py-3 rounded-xl border border-[#E0D7F0] bg-white text-[#292337] text-sm focus:outline-none focus:ring-2 focus:ring-[#25B8C4] focus:border-[#087F8C] transition-all">
+                                {% for topic in contact_topics %}
+                                <option value="{{ topic }}">{{ topic }}</option>
+                                {% endfor %}
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Message Body -->
+                    <div>
+                        <label class="block text-xs font-bold text-[#292337] uppercase tracking-wider mb-2">Your Message</label>
+                        <textarea id="senderMessage" required rows="5" placeholder="Tell us how we can help you..." class="w-full p-4 rounded-xl border border-[#E0D7F0] bg-white text-[#292337] text-sm focus:outline-none focus:ring-2 focus:ring-[#25B8C4] focus:border-[#087F8C] transition-all resize-none"></textarea>
+                    </div>
+
+                    <!-- Error Alert Banner -->
+                    <div id="contactFormError" class="hidden p-3.5 rounded-xl bg-rose-50 text-rose-700 border border-rose-200 text-xs font-medium flex items-center gap-2">
+                        <span class="material-symbols-outlined text-base">error</span>
+                        <span id="contactFormErrorMsg"></span>
+                    </div>
+
+                    <!-- Success Alert Banner -->
+                    <div id="contactFormSuccess" class="hidden p-4 rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 text-xs font-medium space-y-1">
+                        <div class="flex items-center gap-2 font-bold text-sm">
+                            <span class="material-symbols-outlined text-emerald-600">check_circle</span>
+                            <span>Message Successfully Received!</span>
+                        </div>
+                        <p id="contactFormSuccessMsg" class="text-emerald-700"></p>
+                        <p class="text-[11px] font-mono text-emerald-700 font-bold" id="contactFormRefCode"></p>
+                    </div>
+
+                    <button type="submit" id="submitBtn" class="btn-gradient w-full py-4 rounded-xl text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition-all">
+                        <span class="material-symbols-outlined text-lg">send</span>
+                        <span>Send Message</span>
+                    </button>
+                </form>
+            </div>
+
+            <!-- Right: Direct Support Channels -->
+            <div class="lg:col-span-5 space-y-6">
+
+                <!-- Channel 1: Email -->
+                <div class="glass-card rounded-2xl p-6 border border-[#E0D7F0] bg-white hover:border-[#25B8C4] transition-all flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-[#F0EBFA] text-[#087F8C] flex items-center justify-center flex-shrink-0 border border-[#E0D7F0]">
+                        <span class="material-symbols-outlined text-2xl">mark_email_unread</span>
+                    </div>
+                    <div>
+                        <h4 class="font-display text-base font-bold text-[#292337] mb-1">Email Support</h4>
+                        <p class="text-xs text-[#625B70] mb-2 leading-relaxed">Direct assistance for bug reports and usage questions.</p>
+                        <a href="mailto:{{ support_email or 'support@toolverse.dev' }}" class="text-xs font-mono font-bold text-[#087F8C] hover:underline">{{ support_email or 'support@toolverse.dev' }}</a>
+                    </div>
+                </div>
+
+                <!-- Channel 2: Suggestions & Feedback -->
+                <div class="glass-card rounded-2xl p-6 border border-[#E0D7F0] bg-white hover:border-[#25B8C4] transition-all flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-[#F0EBFA] text-[#087F8C] flex items-center justify-center flex-shrink-0 border border-[#E0D7F0]">
+                        <span class="material-symbols-outlined text-2xl">lightbulb</span>
+                    </div>
+                    <div>
+                        <h4 class="font-display text-base font-bold text-[#292337] mb-1">Feature Requests</h4>
+                        <p class="text-xs text-[#625B70] mb-2 leading-relaxed">Have an idea for a new utility or tool? Let our team know.</p>
+                        <a href="{{ feature_request_url or '#contactForm' }}" class="text-xs font-semibold text-[#087F8C] hover:underline inline-flex items-center gap-1">
+                            <span>Submit a Request</span>
+                            <span class="material-symbols-outlined text-xs">arrow_forward</span>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Channel 3: Discord Community -->
+                <div class="glass-card rounded-2xl p-6 border border-[#E0D7F0] bg-white hover:border-[#25B8C4] transition-all flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-[#F0EBFA] text-[#087F8C] flex items-center justify-center flex-shrink-0 border border-[#E0D7F0]">
+                        <span class="material-symbols-outlined text-2xl">groups</span>
+                    </div>
+                    <div>
+                        <h4 class="font-display text-base font-bold text-[#292337] mb-1">Community Discord</h4>
+                        <p class="text-xs text-[#625B70] mb-2 leading-relaxed">Join developers & creators sharing custom modules.</p>
+                        <a href="{{ community_discord_link or 'https://discord.gg/toolverse' }}" target="_blank" rel="noopener noreferrer" class="text-xs font-bold text-[#087F8C] hover:underline">
+                            {{ (community_discord_link or 'discord.gg/toolverse') | replace('https://', '') | replace('http://', '') }}
+                        </a>
+                    </div>
+                </div>
+
+                {% if contact_phone %}
+                <!-- Channel 4: Phone Support -->
+                <div class="glass-card rounded-2xl p-6 border border-[#E0D7F0] bg-white hover:border-[#25B8C4] transition-all flex items-start gap-4">
+                    <div class="w-12 h-12 rounded-xl bg-[#F0EBFA] text-[#087F8C] flex items-center justify-center flex-shrink-0 border border-[#E0D7F0]">
+                        <span class="material-symbols-outlined text-2xl">call</span>
+                    </div>
+                    <div>
+                        <h4 class="font-display text-base font-bold text-[#292337] mb-1">Phone Line</h4>
+                        <p class="text-xs text-[#625B70] mb-2 leading-relaxed">Telephone support for enterprise and billing inquiries.</p>
+                        <a href="tel:{{ contact_phone }}" class="text-xs font-mono font-bold text-[#087F8C] hover:underline">{{ contact_phone }}</a>
+                    </div>
+                </div>
+                {% endif %}
+
+            </div>
+        </div>
+
+    </main>
+
+    <!-- UNIVERSAL MASTER FOOTER -->
+{% include "public/footer.html" %}
+
+    <!-- Toast Notification & Form Logic -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-2">
+        <span class="material-symbols-outlined text-base text-emerald-400">check_circle</span>
+        <span id="toastMsg">Message sent successfully!</span>
+    </div>
+
+    <script>
+        async function handleContactSubmit(event) {
+            event.preventDefault();
+            const btn = document.getElementById('submitBtn');
+            const form = document.getElementById('contactForm');
+            const errBox = document.getElementById('contactFormError');
+            const errMsg = document.getElementById('contactFormErrorMsg');
+            const succBox = document.getElementById('contactFormSuccess');
+            const succMsg = document.getElementById('contactFormSuccessMsg');
+            const refCode = document.getElementById('contactFormRefCode');
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+
+            errBox.classList.add('hidden');
+            succBox.classList.add('hidden');
+
+            const name = document.getElementById('senderName').value.trim();
+            const email = document.getElementById('senderEmail').value.trim();
+            const topic = document.getElementById('supportTopic').value.trim();
+            const message = document.getElementById('senderMessage').value.trim();
+            const hp = document.getElementById('_hp_check').value;
+
+            if (!name || !email || !message) {
+                errBox.classList.remove('hidden');
+                errMsg.innerText = "Please complete all required fields.";
+                return;
+            }
+
+            btn.disabled = true;
+            btn.innerHTML = `<span class="material-symbols-outlined text-lg animate-spin">progress_activity</span> <span>Sending Message...</span>`;
+
+            try {
+                const response = await fetch('/api/contact/submit', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        topic: topic,
+                        message: message,
+                        _hp_check: hp
+                    })
+                });
+
+                const data = await response.json();
+
+                if (response.ok && data.success) {
+                    succBox.classList.remove('hidden');
+                    succMsg.innerText = data.message || "Thank you! Your message has been received.";
+                    refCode.innerText = data.message_ref ? `Tracking Reference: ${data.message_ref}` : "";
+
+                    form.reset();
+                    btn.disabled = false;
+                    btn.innerHTML = `<span class="material-symbols-outlined text-lg">check_circle</span> <span>Message Sent</span>`;
+                    btn.className = "w-full py-4 rounded-xl bg-emerald-600 text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition-all";
+
+                    toastMsg.innerText = `Message received! Ref: ${data.message_ref}`;
+                    toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+
+                    setTimeout(() => {
+                        toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+                        btn.className = "btn-gradient w-full py-4 rounded-xl text-white font-bold text-sm shadow-md flex items-center justify-center gap-2 transition-all";
+                        btn.innerHTML = `<span class="material-symbols-outlined text-lg">send</span> <span>Send Message</span>`;
+                    }, 6000);
+                } else {
+                    btn.disabled = false;
+                    btn.innerHTML = `<span class="material-symbols-outlined text-lg">send</span> <span>Send Message</span>`;
+                    errBox.classList.remove('hidden');
+                    errMsg.innerText = data.error || "Unable to send message. Please try again.";
+                }
+            } catch (err) {
+                btn.disabled = false;
+                btn.innerHTML = `<span class="material-symbols-outlined text-lg">send</span> <span>Send Message</span>`;
+                errBox.classList.remove('hidden');
+                errMsg.innerText = "Network connection error. Please try again.";
+            }
+        }
+    </script>
+
+</body>
+</html>

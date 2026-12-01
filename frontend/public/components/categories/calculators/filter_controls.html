@@ -1,0 +1,14 @@
+<!-- Search & Filter Controls -->
+<section class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
+    <div class="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0">
+        <button onclick="filterTools('all')" id="filter-all" class="filter-btn px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs shadow-md transition-all">All Tools (16)</button>
+        <button onclick="filterTools('financial')" id="filter-financial" class="filter-btn px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-medium text-xs transition-all">Financial</button>
+        <button onclick="filterTools('date')" id="filter-date" class="filter-btn px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-medium text-xs transition-all">Date & Time</button>
+        <button onclick="filterTools('math')" id="filter-math" class="filter-btn px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-medium text-xs transition-all">Math & Science</button>
+    </div>
+
+    <div class="relative w-full sm:w-72">
+        <input id="toolSearch" oninput="searchTools()" type="text" placeholder="Search 16 calculators..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 shadow-sm transition-all">
+        <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-base">search</span>
+    </div>
+</section>

@@ -1,0 +1,152 @@
+<!-- TAB 4: MAIL CONFIGURATION (SMTP) -->
+<div id="tabContent-smtp" class="settings-tab-content space-y-6 hidden">
+    <!-- Top Card Header Strip -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-4 border-b border-slate-200 dark:border-slate-800">
+        <div>
+            <h3 class="font-outfit text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                <span class="material-symbols-outlined text-indigo-500 dark:text-indigo-400">mail</span>
+                <span>Mail Configuration (SMTP)</span>
+            </h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Configure live SMTP credentials for transactional emails, OTP verification codes, contact form alerts, and invoices.</p>
+        </div>
+
+        <div>
+            {% if smtp_configured %}
+            <span id="smtpStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/30 text-emerald-700 dark:text-emerald-400 text-xs font-mono font-bold">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>VERIFIED &amp; ACTIVE</span>
+            </span>
+            {% else %}
+            <span id="smtpStatusBadge" class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/30 text-amber-700 dark:text-amber-400 text-xs font-mono font-bold">
+                <span class="w-2 h-2 rounded-full bg-amber-500"></span>
+                <span>NOT CONFIGURED</span>
+            </span>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- SMTP Form Inputs Grid -->
+    <div class="space-y-4 text-xs font-mono">
+        <!-- Row 1: Host, Port, Encryption -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-4">
+            <div class="md:col-span-6">
+                <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1.5">SMTP Host</label>
+                <input 
+                    type="text" 
+                    id="smtpHostInput"
+                    name="smtp_host" 
+                    value="{{ settings.smtp_host or '' }}" 
+                    placeholder="e.g. smtp.titan.email or smtp.gmail.com" 
+                    class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/30 shadow-inner transition-all"
+                />
+            </div>
+
+            <div class="md:col-span-3">
+                <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1.5">SMTP Port</label>
+                <input 
+                    type="number" 
+                    id="smtpPortInput"
+                    name="smtp_port" 
+                    value="{{ settings.smtp_port or '587' }}" 
+                    placeholder="587" 
+                    class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/30 shadow-inner transition-all"
+                />
+            </div>
+
+            <div class="md:col-span-3">
+                <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1.5">Encryption</label>
+                <select 
+                    id="smtpEncryptionInput"
+                    name="smtp_encryption" 
+                    class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/30 shadow-inner transition-all cursor-pointer"
+                >
+                    <option value="tls" {% if settings.smtp_encryption == 'tls' or not settings.smtp_encryption %}selected{% endif %}>TLS (Port 587)</option>
+                    <option value="ssl" {% if settings.smtp_encryption == 'ssl' %}selected{% endif %}>SSL (Port 465)</option>
+                    <option value="none" {% if settings.smtp_encryption == 'none' %}selected{% endif %}>None / Plain (Port 25)</option>
+                </select>
+            </div>
+        </div>
+
+        <!-- Row 2: Username & Password -->
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <div>
+                <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1.5">SMTP Username / Login Email</label>
+                <input 
+                    type="text" 
+                    id="smtpUserInput"
+                    name="smtp_user" 
+                    value="{{ settings.smtp_user or '' }}" 
+                    placeholder="e.g. admin@yourdomain.com" 
+                    class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/30 shadow-inner transition-all"
+                />
+            </div>
+
+            <div>
+                <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1.5">SMTP Password</label>
+                <div class="relative">
+                    <input 
+                        type="password" 
+                        id="smtpPassInput"
+                        name="smtp_pass" 
+                        value="{{ settings.smtp_pass or '' }}" 
+                        placeholder="••••••••••••••••" 
+                        class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl pl-3.5 pr-10 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/30 shadow-inner transition-all"
+                    />
+                    <button 
+                        type="button" 
+                        onclick="toggleSmtpPasswordVisibility()" 
+                        class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-slate-200 transition-colors p-1"
+                        title="Toggle Password View"
+                    >
+                        <span class="material-symbols-outlined text-sm" id="smtpEyeIcon">visibility</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Row 3: Default Sender -->
+        <div>
+            <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] font-semibold mb-1.5">Default From Email / Sender Identity</label>
+            <input 
+                type="text" 
+                id="smtpSenderInput"
+                name="smtp_sender" 
+                value="{{ settings.smtp_sender or 'ToolVerse Security <no-reply@toolverse.com>' }}" 
+                placeholder="ToolVerse &lt;no-reply@yourdomain.com&gt;" 
+                class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/30 shadow-inner transition-all"
+            />
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 mt-1 font-sans">This email address will appear in the "From:" header for all outgoing notifications.</p>
+        </div>
+    </div>
+
+    <!-- Live Test Connection Drawer Box -->
+    <div class="p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-3.5 shadow-inner">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-indigo-500 dark:text-indigo-400 text-lg">mark_email_read</span>
+                <span class="font-outfit font-bold text-slate-900 dark:text-white text-sm">Test SMTP Connection &amp; Dispatch Live Email</span>
+            </div>
+            <span class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">Verify host, port &amp; authentication credentials in real time</span>
+        </div>
+
+        <div class="flex flex-col sm:flex-row items-center gap-2.5">
+            <input 
+                type="email" 
+                id="smtpTestRecipientInput" 
+                placeholder="Enter destination email for test (e.g. you@gmail.com)" 
+                class="flex-1 w-full bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-700 rounded-xl px-3.5 py-2 text-xs text-slate-900 dark:text-white placeholder:text-slate-400 font-mono focus:outline-none focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500/30"
+            />
+            <button 
+                type="button" 
+                onclick="runSmtpLiveTest()" 
+                id="smtpTestBtn"
+                class="w-full sm:w-auto px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-mono text-xs font-bold shadow-md shadow-indigo-600/25 transition-all inline-flex items-center justify-center gap-1.5 cursor-pointer flex-shrink-0"
+            >
+                <span class="material-symbols-outlined text-sm">send</span>
+                <span id="smtpTestBtnLabel">Send Test Email</span>
+            </button>
+        </div>
+
+        <div id="smtpTestResultAlert" class="hidden p-3 rounded-xl text-xs font-mono"></div>
+    </div>
+</div>

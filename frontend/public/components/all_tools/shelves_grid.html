@@ -1,0 +1,74 @@
+<!-- All Tools: Category Shelves & Tools Grid -->
+<div class="lg:col-span-8 xl:col-span-9 space-y-12 min-w-0">
+    <div id="categoryShelvesContainer" class="space-y-12">
+        {% if grouped_categories %}
+        {% for group in grouped_categories %}
+        <section class="category-shelf space-y-6 pt-4 pb-2" data-shelf-category="{{ group.name }}">
+            <!-- Centered Category Shelf Header -->
+            <div class="text-center pt-2 pb-1">
+                <div class="inline-flex items-center justify-center gap-2.5">
+                    <h2 class="font-['Outfit'] text-2xl md:text-3xl font-extrabold text-slate-900 dark:text-white tracking-tight">
+                        {{ group.name }}
+                    </h2>
+                    <span class="shelf-tool-count px-3 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200/60 dark:border-indigo-800/60 text-indigo-700 dark:text-indigo-300 font-mono text-xs font-bold shadow-2xs">
+                        {{ group.tool_count }} Tools
+                    </span>
+                </div>
+            </div>
+
+            <!-- Bento Glow Pill Cards Grid for This Category (Responsive 2-4 Columns) -->
+            <div class="grid grid-cols-2 sm:grid-cols-2 lg:grid-cols-3 2xl:grid-cols-4 gap-2.5 sm:gap-4 lg:gap-4.5">
+                {% for tool in group.tools %}
+                <a href="/tool/{{ tool.slug }}" data-category="{{ tool.category }}" data-name="{{ tool.name }}" data-desc="{{ tool.description }}" class="dir-tool-card bento-glow-card group flex items-center justify-between gap-3.5 cursor-pointer relative">
+                    <div class="flex items-center gap-3.5 min-w-0 flex-1">
+                        <!-- Circular Bento Glowing Icon Badge -->
+                        <div class="bento-icon-glow">
+                            <span class="material-symbols-outlined text-xl">{{ tool.icon or 'auto_awesome' }}</span>
+                        </div>
+                        <!-- Tool Name & Category Subtitle -->
+                        <div class="min-w-0 flex-1">
+                            <h3 class="font-['Outfit'] text-sm font-bold text-slate-800 dark:text-slate-100 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors truncate">
+                                {{ tool.name }}
+                            </h3>
+                            <p class="text-[10px] font-semibold text-slate-400 dark:text-slate-500 uppercase tracking-wider truncate mt-0.5">
+                                {{ tool.category }}
+                            </p>
+                        </div>
+                    </div>
+                    
+                    <div class="flex items-center gap-1.5 flex-shrink-0">
+                        {% if tool.is_featured %}
+                        <span class="px-2 py-0.5 rounded-full bg-rose-500/15 dark:bg-rose-500/20 text-rose-600 dark:text-rose-400 border border-rose-500/30 text-[9px] font-mono font-extrabold uppercase tracking-wider">
+                            NEW
+                        </span>
+                        {% endif %}
+                        <span class="w-7 h-7 rounded-full bg-slate-100/90 dark:bg-slate-800/90 flex items-center justify-center text-slate-400 group-hover:text-white group-hover:bg-indigo-600 dark:group-hover:bg-indigo-500 group-hover:shadow-xs group-hover:translate-x-0.5 transition-all">
+                            <span class="material-symbols-outlined text-xs font-bold">chevron_right</span>
+                        </span>
+                    </div>
+                </a>
+                {% endfor %}
+            </div>
+        </section>
+        {% endfor %}
+        {% else %}
+        <div class="py-16 text-center space-y-3">
+            <div class="w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto">
+                <span class="material-symbols-outlined text-3xl">build_circle</span>
+            </div>
+            <h3 class="font-['Outfit'] text-lg font-bold text-slate-800 dark:text-white">No Tools Active in Registry</h3>
+            <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto">Add your tool folder into <code class="bg-slate-100 dark:bg-slate-800 px-1.5 py-0.5 rounded font-mono text-indigo-600 dark:text-indigo-400">tools/</code> directory in the project.</p>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- No Search Results State (Hidden by default) -->
+    <div id="noResultsState" class="hidden py-16 text-center space-y-3">
+        <div class="w-16 h-16 rounded-2xl bg-slate-100 dark:bg-slate-800 text-slate-400 flex items-center justify-center mx-auto">
+            <span class="material-symbols-outlined text-3xl">search_off</span>
+        </div>
+        <h3 class="font-['Outfit'] text-lg font-bold text-slate-800 dark:text-white">No Matching Tools Found</h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400">Try searching for a different keyword or switch to another category.</p>
+        <button onclick="clearSearch()" class="px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs shadow-md hover:bg-indigo-500 transition-colors">Reset Search Filters</button>
+    </div>
+</div>

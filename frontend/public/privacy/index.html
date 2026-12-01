@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <title>Privacy Policy — 100% Private, Client-Side Utilities | Tool Shopee</title>
+    <meta name="description" content="Read Tool Shopee's Privacy Policy. Learn how our local-first WebAssembly architecture ensures your files and data never leave your browser." />
+    {% include "public/components/shared/head_meta.html" %}
+    <style>
+        .toc-link.active {
+            color: #4f46e5;
+            background-color: rgba(99, 102, 241, 0.08);
+            font-weight: 700;
+            border-left: 3px solid #4f46e5;
+        }
+        html.dark .toc-link.active {
+            color: #818cf8;
+            background-color: rgba(99, 102, 241, 0.18);
+            border-left-color: #818cf8;
+        }
+        .legal-prose p {
+            margin-bottom: 1rem;
+            line-height: 1.75;
+        }
+        .legal-prose ul {
+            margin-bottom: 1rem;
+        }
+    </style>
+</head>
+<body class="light-mesh-gradient min-h-screen font-sans text-slate-900 flex flex-col antialiased relative">
+
+    <!-- Top Announcement Bar -->
+    {% include "public/components/shared/announcement_bar.html" %}
+
+    <!-- Ambient Background Grid & Radial Glow -->
+    {% include "public/components/shared/ambient_bg.html" %}
+
+    <!-- Master Header Navigation -->
+    {% include "public/header.html" %}
+
+    <!-- Main Legal Canvas -->
+    <main class="relative z-10 pt-28 pb-20 flex-grow max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 w-full">
+
+
+        <!-- Hero Header -->
+        <section class="text-center max-w-3xl mx-auto mb-12">
+            
+            <h1 class="font-['Outfit'] text-3xl sm:text-4xl md:text-5xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight mb-4">
+                {% if page_data and page_data.hero_heading %}
+                    {{ page_data.hero_heading | safe }}
+                {% else %}
+                    Privacy <span class="text-transparent bg-clip-text bg-gradient-to-r from-emerald-600 via-teal-600 to-indigo-600">Policy</span>
+                {% endif %}
+            </h1>
+            
+            <p class="text-slate-600 dark:text-slate-300 text-sm sm:text-base leading-relaxed max-w-2xl mx-auto mb-4">
+                {{ page_data.hero_subheading if (page_data and page_data.hero_subheading) else 'Your data belongs to you. Our platform is fundamentally engineered so your files, conversions, and computations never leave your local device.' }}
+            </p>
+
+            <div class="flex flex-wrap items-center justify-center gap-3 text-xs font-mono text-slate-500 dark:text-slate-400">
+                <span class="inline-flex items-center gap-1">
+                    <span class="material-symbols-outlined text-sm text-emerald-500">verified</span>
+                    Effective: September 2026
+                </span>
+                <span>•</span>
+                <span>Version 3.2</span>
+                <span>•</span>
+                <span class="text-indigo-600 dark:text-indigo-400 font-semibold">GDPR & CCPA Compliant</span>
+            </div>
+        </section>
+
+        <!-- 4 Key Privacy Pillars Bento Grid -->
+        <section class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6 mb-12">
+            <div class="glass-card rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-emerald-50 dark:bg-emerald-950/60 text-emerald-600 dark:text-emerald-400 flex items-center justify-center mb-3 border border-emerald-200/60 dark:border-emerald-800/60">
+                        <span class="material-symbols-outlined text-xl">devices</span>
+                    </div>
+                    <h3 class="font-['Outfit'] font-bold text-sm sm:text-base text-slate-900 dark:text-white mb-1">Zero File Uploads</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        WASM converts and transforms files inside your device's memory. No bytes are ever transmitted to our cloud servers.
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] font-mono font-bold text-emerald-600 dark:text-emerald-400 flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> 100% On-Device
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mb-3 border border-indigo-200/60 dark:border-indigo-800/60">
+                        <span class="material-symbols-outlined text-xl">memory</span>
+                    </div>
+                    <h3 class="font-['Outfit'] font-bold text-sm sm:text-base text-slate-900 dark:text-white mb-1">Instant RAM Purge</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        When you close or reload the browser tab, all temporary memory allocations are instantly and completely destroyed.
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] font-mono font-bold text-indigo-600 dark:text-indigo-400 flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span> Ephemeral Memory
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-purple-50 dark:bg-purple-950/60 text-purple-600 dark:text-purple-400 flex items-center justify-center mb-3 border border-purple-200/60 dark:border-purple-800/60">
+                        <span class="material-symbols-outlined text-xl">person_off</span>
+                    </div>
+                    <h3 class="font-['Outfit'] font-bold text-sm sm:text-base text-slate-900 dark:text-white mb-1">No Data Brokers</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        We never sell, broker, or rent user telemetry or personal records to data brokers or advertising exchanges.
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] font-mono font-bold text-purple-600 dark:text-purple-400 flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span> Zero Monetized Data
+                </div>
+            </div>
+
+            <div class="glass-card rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 shadow-sm flex flex-col justify-between">
+                <div>
+                    <div class="w-10 h-10 rounded-xl bg-amber-50 dark:bg-amber-950/60 text-amber-600 dark:text-amber-400 flex items-center justify-center mb-3 border border-amber-200/60 dark:border-amber-800/60">
+                        <span class="material-symbols-outlined text-xl">shield</span>
+                    </div>
+                    <h3 class="font-['Outfit'] font-bold text-sm sm:text-base text-slate-900 dark:text-white mb-1">GDPR Sovereignty</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed">
+                        Full rights to access, rectification, portability, and complete account erasure guaranteed under GDPR & CCPA.
+                    </p>
+                </div>
+                <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 text-[11px] font-mono font-bold text-amber-600 dark:text-amber-400 flex items-center gap-1">
+                    <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> Global Rights
+                </div>
+            </div>
+        </section>
+
+        <!-- Document Grid: Sticky Table of Contents (Left) + Detailed Policy (Right) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-start">
+            
+            <!-- Sticky Quick Navigation Sidebar -->
+            <aside class="lg:col-span-4 sticky top-24 space-y-4">
+                <div class="glass-card rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 shadow-sm">
+                    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-400 dark:text-slate-500 px-3 mb-3 font-mono">
+                        Contents
+                    </h3>
+                    <nav class="flex flex-col space-y-1 text-xs">
+                        <a href="#intro" class="toc-link px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-all flex items-center gap-2">
+                            <span class="font-mono text-[11px] opacity-60">01.</span> Introduction & Scope
+                        </a>
+                        <a href="#wasm-ops" class="toc-link px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-all flex items-center gap-2">
+                            <span class="font-mono text-[11px] opacity-60">02.</span> Local WASM Processing
+                        </a>
+                        <a href="#data-collection" class="toc-link px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-all flex items-center gap-2">
+                            <span class="font-mono text-[11px] opacity-60">03.</span> Telemetry & Analytics
+                        </a>
+                        <a href="#cookies" class="toc-link px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-all flex items-center gap-2">
+                            <span class="font-mono text-[11px] opacity-60">04.</span> Cookies & LocalStorage
+                        </a>
+                        <a href="#security" class="toc-link px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-all flex items-center gap-2">
+                            <span class="font-mono text-[11px] opacity-60">05.</span> Security Standards
+                        </a>
+                        <a href="#gdpr-rights" class="toc-link px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-all flex items-center gap-2">
+                            <span class="font-mono text-[11px] opacity-60">06.</span> Your Rights (GDPR & CCPA)
+                        </a>
+                        <a href="#contact-dpo" class="toc-link px-3 py-2 rounded-xl text-slate-600 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-50 dark:hover:bg-slate-800/60 transition-all flex items-center gap-2">
+                            <span class="font-mono text-[11px] opacity-60">07.</span> Contact & Data Protection
+                        </a>
+                    </nav>
+                </div>
+
+                <!-- Quick Actions Card -->
+                <div class="glass-card rounded-2xl p-5 border border-slate-200/90 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 shadow-sm text-center space-y-3">
+                    <div class="text-xs font-bold text-slate-800 dark:text-slate-200">Legal Documents</div>
+                    <div class="flex flex-col gap-2">
+                        <a href="/terms" class="w-full py-2.5 px-3 rounded-xl bg-slate-50 dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-semibold transition-all inline-flex items-center justify-center gap-2">
+                            <span class="material-symbols-outlined text-sm">gavel</span>
+                            <span>Terms of Service</span>
+                        </a>
+                        <button onclick="window.print()" class="w-full py-2.5 px-3 rounded-xl bg-indigo-50 dark:bg-indigo-950/60 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 text-indigo-700 dark:text-indigo-300 text-xs font-bold transition-all inline-flex items-center justify-center gap-2 cursor-pointer border border-indigo-200/70 dark:border-indigo-800/70">
+                            <span class="material-symbols-outlined text-sm">print</span>
+                            <span>Print / Save Copy</span>
+                        </button>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- Detailed Document Content -->
+            <article class="lg:col-span-8 glass-card rounded-3xl p-6 sm:p-10 lg:p-12 border border-slate-200/90 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 shadow-xl space-y-10 legal-prose">
+
+                <!-- Section 1 -->
+                <section id="intro" class="scroll-mt-28 space-y-3">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="w-8 h-8 rounded-xl bg-emerald-100 dark:bg-emerald-950/70 text-emerald-700 dark:text-emerald-400 font-mono font-bold text-xs flex items-center justify-center border border-emerald-200 dark:border-emerald-800">01</span>
+                        <h2 class="font-['Outfit'] text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                            Introduction & Privacy Philosophy
+                        </h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Welcome to Tool Shopee ("ToolVerse", "we", "our", or "us"). We provide high-performance developer utilities, image processors, SEO analyzers, and calculation engines designed to make web workflows seamless.
+                    </p>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Unlike traditional web converters that require uploading your private files to remote cloud servers where they can be cached, logged, or intercepted, Tool Shopee is engineered from the ground up on a <strong class="text-slate-900 dark:text-white">local-first, client-side paradigm</strong>. This Privacy Policy details how we protect your sovereignty and transparently handle any information.
+                    </p>
+                </section>
+
+                <!-- Section 2 -->
+                <section id="wasm-ops" class="scroll-mt-28 space-y-3 pt-8 border-t border-slate-100 dark:border-slate-800">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="w-8 h-8 rounded-xl bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-400 font-mono font-bold text-xs flex items-center justify-center border border-indigo-200 dark:border-indigo-800">02</span>
+                        <h2 class="font-['Outfit'] text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                            Local WebAssembly (WASM) Processing
+                        </h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        When you use our tools (including image compressors, JSON formatters, MD5 generators, format converters, and calculators):
+                    </p>
+                    <div class="p-5 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-100 dark:border-indigo-900/50 space-y-3 text-xs sm:text-sm text-slate-700 dark:text-slate-300">
+                        <div class="flex items-start gap-2.5">
+                            <span class="material-symbols-outlined text-indigo-600 dark:text-indigo-400 text-lg shrink-0 mt-0.5">check_circle</span>
+                            <div><strong>Execution in Browser RAM:</strong> Your device downloads our compiled WASM execution bundle once and runs calculations entirely within your browser's sandboxed memory.</div>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <span class="material-symbols-outlined text-indigo-600 dark:text-indigo-400 text-lg shrink-0 mt-0.5">check_circle</span>
+                            <div><strong>Zero Server Transmission:</strong> The contents of your files, images, code snippets, or documents are NEVER uploaded over HTTP to our servers or any third-party infrastructure.</div>
+                        </div>
+                        <div class="flex items-start gap-2.5">
+                            <span class="material-symbols-outlined text-indigo-600 dark:text-indigo-400 text-lg shrink-0 mt-0.5">check_circle</span>
+                            <div><strong>Zero Server Disk Storage:</strong> Because files never touch our servers, our disks hold 0 bytes of your documents or processed output.</div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3 -->
+                <section id="data-collection" class="scroll-mt-28 space-y-3 pt-8 border-t border-slate-100 dark:border-slate-800">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="w-8 h-8 rounded-xl bg-purple-100 dark:bg-purple-950/70 text-purple-700 dark:text-purple-400 font-mono font-bold text-xs flex items-center justify-center border border-purple-200 dark:border-purple-800">03</span>
+                        <h2 class="font-['Outfit'] text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                            Telemetry & Aggregate Analytics
+                        </h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        To maintain service reliability, monitor platform uptime, and fix broken browser engines, we collect anonymous aggregate metrics:
+                    </p>
+                    <ul class="list-disc pl-5 space-y-2 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                        <li><strong>Tool Usage Counters:</strong> Anonymous counter of which utilities were opened (e.g. "Image Compressor was launched 1,200 times today").</li>
+                        <li><strong>Performance Diagnostics:</strong> Time required for WASM bundle initialization across browsers (Chrome, Safari, Firefox) to detect runtime bugs.</li>
+                        <li><strong>Technical System Attributes:</strong> Operating system family, screen resolution, and approximate country-level geolocation for CDN routing.</li>
+                    </ul>
+                    <div class="p-4 rounded-xl bg-slate-100/80 dark:bg-slate-800/70 font-mono text-xs text-slate-700 dark:text-slate-300 border border-slate-200 dark:border-slate-700">
+                        ⚠️ Note: We do not log IP addresses in raw user activity sessions, and we never combine telemetry with personal accounts.
+                    </div>
+                </section>
+
+                <!-- Section 4 -->
+                <section id="cookies" class="scroll-mt-28 space-y-3 pt-8 border-t border-slate-100 dark:border-slate-800">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="w-8 h-8 rounded-xl bg-amber-100 dark:bg-amber-950/70 text-amber-700 dark:text-amber-400 font-mono font-bold text-xs flex items-center justify-center border border-amber-200 dark:border-amber-800">04</span>
+                        <h2 class="font-['Outfit'] text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                            Cookies & Local Browser Storage
+                        </h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        We use standard browser features like <code class="px-2 py-0.5 rounded bg-slate-100 dark:bg-slate-800 font-mono text-xs text-indigo-600 dark:text-indigo-400">localStorage</code> exclusively for essential interface preferences:
+                    </p>
+                    <ul class="list-disc pl-5 space-y-1.5 text-xs sm:text-sm text-slate-600 dark:text-slate-300">
+                        <li><strong>Theme Preference:</strong> Storing whether you prefer Light Mode or Dark Mode (<code class="font-mono text-xs">toolverse_theme</code>).</li>
+                        <li><strong>Recent Tools:</strong> Saving shortcuts to your recently used utilities directly on your device.</li>
+                        <li><strong>Authentication Sessions:</strong> Secure, encrypted HTTP-only session cookies when you log into your Pro or Admin account.</li>
+                    </ul>
+                </section>
+
+                <!-- Section 5 -->
+                <section id="security" class="scroll-mt-28 space-y-3 pt-8 border-t border-slate-100 dark:border-slate-800">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="w-8 h-8 rounded-xl bg-teal-100 dark:bg-teal-950/70 text-teal-700 dark:text-teal-400 font-mono font-bold text-xs flex items-center justify-center border border-teal-200 dark:border-teal-800">05</span>
+                        <h2 class="font-['Outfit'] text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                            Security Standards & SSL/TLS
+                        </h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        All interactions with Tool Shopee are encrypted in transit using 256-bit TLS (Transport Layer Security) with modern cipher suites and Strict-Transport-Security (HSTS) headers. Our deployment servers are hardened and audited against common web vulnerabilities.
+                    </p>
+                </section>
+
+                <!-- Section 6 -->
+                <section id="gdpr-rights" class="scroll-mt-28 space-y-3 pt-8 border-t border-slate-100 dark:border-slate-800">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="w-8 h-8 rounded-xl bg-blue-100 dark:bg-blue-950/70 text-blue-700 dark:text-blue-400 font-mono font-bold text-xs flex items-center justify-center border border-blue-200 dark:border-blue-800">06</span>
+                        <h2 class="font-['Outfit'] text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                            Your Rights Under GDPR & CCPA
+                        </h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        Regardless of where you reside globally, we grant all users the following fundamental privacy rights:
+                    </p>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs sm:text-sm">
+                        <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40">
+                            <strong class="text-slate-900 dark:text-white block mb-1">Right to Access</strong>
+                            <span class="text-slate-500 dark:text-slate-400">Request a copy of any personal data stored in connection with your account.</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40">
+                            <strong class="text-slate-900 dark:text-white block mb-1">Right to Erasure</strong>
+                            <span class="text-slate-500 dark:text-slate-400">Request instant, permanent deletion of your profile, email, and subscription records.</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40">
+                            <strong class="text-slate-900 dark:text-white block mb-1">Right to Portability</strong>
+                            <span class="text-slate-500 dark:text-slate-400">Export your account data in standard machine-readable JSON format.</span>
+                        </div>
+                        <div class="p-3.5 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50/60 dark:bg-slate-800/40">
+                            <strong class="text-slate-900 dark:text-white block mb-1">Right to Non-Discrimination</strong>
+                            <span class="text-slate-500 dark:text-slate-400">Equal service quality and access regardless of exercising your privacy rights.</span>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 7 -->
+                <section id="contact-dpo" class="scroll-mt-28 space-y-4 pt-8 border-t border-slate-100 dark:border-slate-800">
+                    <div class="flex items-center gap-3 mb-2">
+                        <span class="w-8 h-8 rounded-xl bg-indigo-100 dark:bg-indigo-950/70 text-indigo-700 dark:text-indigo-400 font-mono font-bold text-xs flex items-center justify-center border border-indigo-200 dark:border-indigo-800">07</span>
+                        <h2 class="font-['Outfit'] text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                            Data Protection Officer & Contact
+                        </h2>
+                    </div>
+                    <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+                        If you have questions, inquiries regarding this policy, or wish to exercise your data erasure rights, contact our Data Protection Officer directly:
+                    </p>
+                    <div class="p-6 rounded-2xl bg-gradient-to-br from-indigo-50/80 via-white to-purple-50/80 dark:from-indigo-950/40 dark:via-slate-900 dark:to-purple-950/40 border border-indigo-200/80 dark:border-indigo-800/60 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+                        <div>
+                            <div class="text-xs font-bold uppercase tracking-wider text-indigo-600 dark:text-indigo-400 font-mono mb-1">Privacy & Compliance Office</div>
+                            <div class="font-['Outfit'] font-bold text-slate-900 dark:text-white text-base">Tool Shopee Engineering</div>
+                            <div class="text-xs text-slate-500 dark:text-slate-400 mt-1">📍 Perth, Western Australia • ✉️ support@museai-tools.com</div>
+                        </div>
+                        <a href="/contact" class="px-5 py-2.5 rounded-xl btn-gradient text-white text-xs font-bold whitespace-nowrap shadow-md hover:shadow-lg transition-all inline-flex items-center gap-1.5 shrink-0">
+                            <span>Open Support Inquiry</span>
+                            <span class="material-symbols-outlined text-xs">arrow_forward</span>
+                        </a>
+                    </div>
+                </section>
+
+            </article>
+        </div>
+
+    </main>
+
+    <!-- Global Footer -->
+    {% include "public/footer.html" %}
+
+    <!-- ScrollSpy Script for Table of Contents -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            var links = document.querySelectorAll('.toc-link');
+            var sections = document.querySelectorAll('article section[id]');
+
+            function highlightNav() {
+                var scrollY = window.pageYOffset;
+                sections.forEach(function(sec) {
+                    var top = sec.offsetTop - 150;
+                    var height = sec.offsetHeight;
+                    var id = sec.getAttribute('id');
+                    if (scrollY >= top && scrollY < top + height) {
+                        links.forEach(function(link) {
+                            link.classList.remove('active');
+                            if (link.getAttribute('href') === '#' + id) {
+                                link.classList.add('active');
+                            }
+                        });
+                    }
+                });
+            }
+
+            window.addEventListener('scroll', highlightNav);
+            highlightNav();
+        });
+    </script>
+</body>
+</html>

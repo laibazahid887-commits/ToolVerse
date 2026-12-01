@@ -1,0 +1,361 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Domain Hosting Checker - Real-Time Server & WHOIS Audit Tool</title>
+  <meta name="description" content="Free online Domain Hosting Checker tool. Instantly inspect web hosting provider ASN, server IP, registrar, name servers, creation date, and expiration timeline in real-time.">
+  
+  <!-- CSS Stylesheets -->
+  <link rel="stylesheet" href="css/style.css">
+  <link rel="stylesheet" href="css/components.css">
+  
+  <!-- Supabase CDN Client -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- ==========================================
+       BLOCK 1: GLOBAL NAVIGATION HEADER (EXACT MATCH PICTURE 3)
+       ========================================== -->
+  <header class="global-header">
+    <div class="app-container">
+      <div class="header-inner">
+        <!-- Logo -->
+        <a href="index.html" class="brand-logo-container">
+          <div class="brand-icon-box">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+              <polyline points="16 18 22 12 16 6"/>
+              <polyline points="8 6 2 12 8 18"/>
+            </svg>
+          </div>
+          <div class="brand-text-col">
+            <span class="brand-title">ToolVerse</span>
+            <span class="brand-subtitle">TIER C DEVELOPER SUITE</span>
+          </div>
+        </a>
+
+        <!-- Center Search Trigger -->
+        <div class="navbar-search-bar" id="search-trigger-btn" aria-label="Search tools">
+          <div class="search-left-group">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: #94A3B8;">
+              <circle cx="11" cy="11" r="8"/>
+              <line x1="21" y1="21" x2="16.65" y2="16.65"/>
+            </svg>
+            <span>Search 136+ SaaS tools...</span>
+          </div>
+          <span class="kbd-badge">ctrl + K</span>
+        </div>
+
+        <!-- Right Actions -->
+        <div class="nav-right-actions">
+          <button class="nav-dropdown-btn">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
+            </svg>
+            <span>Categories</span>
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+              <polyline points="6 9 12 15 18 9"/>
+            </svg>
+          </button>
+
+          <button class="theme-toggle-btn" id="theme-toggle-btn" title="Toggle Light/Dark Theme" aria-label="Theme Toggle">
+            ☀️
+          </button>
+
+          <div class="v-divider"></div>
+
+          <button class="btn-signup">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+              <path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/>
+              <circle cx="8.5" cy="7" r="4"/>
+              <line x1="20" y1="8" x2="20" y2="14"/>
+              <line x1="17" y1="11" x2="23" y2="11"/>
+            </svg>
+            <span>Sign Up</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Main Container -->
+  <main class="app-container">
+
+    <!-- ==========================================
+         BLOCK 2: TOOL HERO HEADER
+         ========================================== -->
+    <section class="hero-section">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="#">Home</a>
+        <span>&rsaquo;</span>
+        <a href="#">Domains Tools</a>
+        <span>&rsaquo;</span>
+        <span style="color: var(--text-main); font-weight: 600;">Domain Hosting Checker</span>
+      </nav>
+
+      <div class="hero-title-container">
+        <div class="hero-icon-glow">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="2" width="20" height="8" rx="2" ry="2"/>
+            <rect x="2" y="14" width="20" height="8" rx="2" ry="2"/>
+            <line x1="6" y1="6" x2="6.01" y2="6"/>
+            <line x1="6" y1="18" x2="6.01" y2="18"/>
+          </svg>
+        </div>
+        <h1 class="hero-title">Domain Hosting Checker</h1>
+      </div>
+
+      <p class="hero-subtitle">
+        Uncover web hosting provider details, ASN info, server IP address, domain registrar, name servers, creation, and expiration dates in real-time.
+      </p>
+    </section>
+
+    <!-- ==========================================
+         BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS
+         ========================================== -->
+    <section class="glass-card workspace-card">
+      <div class="input-label-row">
+        <span class="input-title">
+          <span>🌐</span> Enter Website Domain or URL
+        </span>
+      </div>
+
+      <div class="domain-input-box">
+        <span class="input-leading-icon">🔍</span>
+        <input type="text" id="domain-input" placeholder="Enter website domain name or URL..." value="" autocomplete="off">
+        <button class="input-clear-btn" id="clear-input-btn" title="Clear input">&times;</button>
+      </div>
+
+      <!-- Action Trigger Bar -->
+      <div class="action-trigger-bar">
+        <button class="btn btn-primary cta-check-btn" id="process-check-btn">
+          <span>Process Check Domain</span>
+        </button>
+        <button class="btn btn-secondary cta-clear-btn" id="clear-btn-main" title="Clear input and results">
+          <span>🧹 Clear</span>
+        </button>
+      </div>
+
+
+      <!-- Output Panel: Table Matching Screenshot -->
+      <div class="result-container" id="result-container">
+        <div class="result-header-bar">
+          <h2 class="result-title">Result</h2>
+        </div>
+
+        <!-- Styled Dark Table Box -->
+        <div class="hosting-result-table-wrapper">
+          <table class="hosting-result-table">
+            <tbody id="result-table-body">
+              <!-- Dynamically rendered via JS -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+
+
+    <!-- ==========================================
+         BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION
+         ========================================== -->
+    <section class="seo-section">
+      <h2 class="section-title">How to use Domain Hosting Checker in 3 Simple Steps</h2>
+      
+      <div class="steps-grid">
+        <div class="glass-card step-card">
+          <div class="step-number">1</div>
+          <h3>Input Website URL</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">
+            Type or paste any target website domain name or full URL in the input search field.
+          </p>
+        </div>
+
+        <div class="glass-card step-card">
+          <div class="step-number">2</div>
+          <h3>Click Process Check</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">
+            Our automated scanner queries live DNS records, WHOIS databases, and ASN registries.
+          </p>
+        </div>
+
+        <div class="glass-card step-card">
+          <div class="step-number">3</div>
+          <h3>Review & Export</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">
+            View hosting details, IP address, registrar, and dates in a clean table, then copy or export to CSV.
+          </p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Key Features & Benefits</h2>
+      <div class="features-grid">
+        <div class="glass-card feature-card">
+          <div class="feature-icon">🏢</div>
+          <h3>ASN & Hosting Provider Audit</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">
+            Accurately identifies the underlying host provider (e.g. Hostinger, Cloudflare, AWS, Hetzner, DigitalOcean) and ASN specification.
+          </p>
+        </div>
+
+        <div class="glass-card feature-card">
+          <div class="feature-icon">📡</div>
+          <h3>Real-Time Live Updates</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">
+            Real-time data synchronization ensures instant feedback and live activity logs across connected client sessions.
+          </p>
+        </div>
+
+        <div class="glass-card feature-card">
+          <div class="feature-icon">📅</div>
+          <h3>WHOIS Expiration Timeline</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">
+            Track domain creation, last updated timestamp, and upcoming expiration dates to prevent accidental domain loss.
+          </p>
+        </div>
+
+        <div class="glass-card feature-card">
+          <div class="feature-icon">🔒</div>
+          <h3>Zero Data Logging Privacy</h3>
+          <p style="color: var(--text-muted); font-size: 0.9rem;">
+            Your queries are processed securely without storing personal access credentials or sensitive search metadata.
+          </p>
+        </div>
+      </div>
+
+      <h2 class="section-title">Frequently Asked Questions</h2>
+      <div class="faq-accordion-list">
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>What is a Domain Hosting Checker?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            A Domain Hosting Checker is an online tool that identifies the web hosting company, web server IP address, name servers, domain registrar, and key WHOIS lifecycle dates for any given domain URL.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>How does the tool determine who is hosting a website?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            The tool performs a DNS resolution to find the domain's server IP address, then queries global IP ASN registries to determine the organization and hosting provider managing that IP block.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Can I export the audit results?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            Yes! You can copy the result table directly to your clipboard or download a structured CSV report with one click.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button class="faq-question">
+            <span>Is this service completely free to use?</span>
+            <span>+</span>
+          </button>
+          <div class="faq-answer">
+            Yes, this tool is 100% free with unlimited domain searches and real-time report generation.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==========================================
+         BLOCK 5: RELATED TOOLS CAROUSEL & FOOTER
+         ========================================== -->
+    <section class="related-tools-carousel">
+      <h3 style="margin-bottom: 1.25rem; font-size: 1.35rem;">Related Domain Tools</h3>
+      <div class="carousel-track">
+        <a href="#" class="glass-card tool-card">
+          <span style="font-size: 1.5rem;">📊</span>
+          <strong>Domain Authority Checker</strong>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">Check DA, PA & Spam Score metrics.</span>
+        </a>
+
+        <a href="#" class="glass-card tool-card">
+          <span style="font-size: 1.5rem;">🔍</span>
+          <strong>WHOIS Lookup Tool</strong>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">Detailed registrant ownership lookup.</span>
+        </a>
+
+        <a href="#" class="glass-card tool-card">
+          <span style="font-size: 1.5rem;">🌍</span>
+          <strong>DNS Propagation Checker</strong>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">Verify global DNS record changes.</span>
+        </a>
+
+        <a href="#" class="glass-card tool-card">
+          <span style="font-size: 1.5rem;">📍</span>
+          <strong>IP Address Location Tool</strong>
+          <span style="font-size: 0.82rem; color: var(--text-muted);">Find server IP geolocation & ISP.</span>
+        </a>
+      </div>
+    </section>
+
+    <!-- Global Footer -->
+    <footer class="footer">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <div class="brand-logo" style="margin-bottom: 1rem;">
+            <img src="assets/logo.svg" alt="ToolVerse Logo">
+            <span>ToolVerse</span>
+          </div>
+          <p>Universal web tools for developers, webmasters, and digital professionals.</p>
+        </div>
+
+        <div class="footer-col">
+          <h4>Domains Tools</h4>
+          <ul>
+            <li><a href="#">Domain Hosting Checker</a></li>
+            <li><a href="#">WHOIS Lookup</a></li>
+            <li><a href="#">DNS Record Audit</a></li>
+            <li><a href="#">Domain Age Calculator</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h4>Platform & Legal</h4>
+          <ul>
+            <li><a href="#">API Access</a></li>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+          </ul>
+        </div>
+
+      </div>
+
+      <div style="text-align: center; border-top: 1px solid var(--glass-border); padding-top: 1.5rem;">
+        &copy; 2026 ToolVerse. All rights reserved. Real-Time Domain Hosting Checker.
+      </div>
+    </footer>
+
+  </main>
+
+  <!-- Ctrl+K Search Modal -->
+  <div class="search-modal-overlay" id="search-modal">
+    <div class="glass-card search-modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 1rem;">
+        <h3>Quick Tool Search</h3>
+        <button id="close-modal-btn" style="background: none; border: none; font-size: 1.25rem; cursor: pointer; color: var(--text-muted);">&times;</button>
+      </div>
+      <input type="text" id="modal-search-input" placeholder="Search 130+ tools..." style="width: 100%; padding: 0.85rem; border-radius: 8px; border: 1px solid var(--glass-border); font-size: 1rem;">
+      <div style="margin-top: 1rem; font-size: 0.85rem; color: var(--text-muted);">
+        Popular: Domain Hosting Checker, WHOIS Lookup, Image Compressor, JSON Formatter
+      </div>
+    </div>
+  </div>
+
+  <!-- JavaScript Scripts -->
+  <script src="js/supabase-config.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>

@@ -1,0 +1,390 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="/tool/website-seo-score-checker/css/styles.css" rel="stylesheet"/>
+<style>
+  /* Harmonize standalone tool styles with ToolVerse Master Theme */
+  .workspace-card-clean {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: 1.5rem;
+    padding: 2.25rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+    max-width: 52rem;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 1.25rem;
+  }
+  .score-banner-card {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: 1.5rem;
+    padding: 2rem;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.03);
+  }
+  .category-card, .table-card, .keyword-audit-box {
+    background: rgba(255, 255, 255, 0.95);
+    border: 1px solid rgba(226, 232, 240, 0.9);
+    border-radius: 1.25rem;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.02);
+  }
+  .results-dashboard {
+    max-width: 52rem;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+  .educational-section {
+    max-width: 52rem;
+    width: 100%;
+    margin: 0 auto;
+    display: flex;
+    flex-direction: column;
+    gap: 3rem;
+  }
+</style>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-8 w-full max-w-4xl mx-auto">
+
+  <!-- Workspace Input Card -->
+  <div class="workspace-card-clean">
+  <!-- WORKSPACE CARD HEADING -->
+  <div class="tool-workspace-header">
+    <div class="tool-workspace-title">
+      <div class="tool-workspace-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      </div>
+      <span>Website SEO Score & Health Audit</span>
+    </div>
+    <div class="tool-workspace-pill">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Ready</span>
+    </div>
+  </div>
+
+    <div class="input-label-row">
+      <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13.828 10.172a4 4 0 00-5.656 0l-4 4a4 4 0 105.656 5.656l1.102-1.101m-.758-4.899a4 4 0 005.656 0l4-4a4 4 0 00-5.656-5.656l-1.1 1.1"/>
+      </svg>
+      <span>Target Website URL & Keyword</span>
+    </div>
+
+    <form id="searchForm" class="search-form-clean">
+      <div class="input-grid-clean">
+        <div class="input-wrapper-clean">
+          <svg class="input-icon-clean" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M2 12h20M12 2a15.3 15.3 0 014 10 15.3 15.3 0 01-4 10 15.3 15.3 0 01-4-10 15.3 15.3 0 014-10z"/>
+          </svg>
+          <input type="text" id="urlInput" class="input-pill-field" placeholder="Enter target website URL (e.g. https://wikipedia.org)..." required />
+        </div>
+
+        <div class="input-wrapper-clean">
+          <svg class="input-icon-clean" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>
+          </svg>
+          <input type="text" id="keywordInput" class="input-pill-field" placeholder="Enter target focus keyword (optional)..." />
+        </div>
+      </div>
+
+      <div class="form-actions-clean">
+        <button type="submit" id="btnAnalyze" class="btn-pill-cta">
+          <span id="btnAnalyzeText" style="display:flex; align-items:center; gap:0.5rem;">
+            <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+            <span>Analyze Website SEO</span>
+          </span>
+        </button>
+
+        <button type="button" class="btn-pill-clear" onclick="clearFormInputs()" title="Clear form inputs">
+          <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16"/>
+          </svg>
+          <span>Clear</span>
+        </button>
+      </div>
+    </form>
+
+    <div id="errorBanner" class="error-banner" style="display: none;">
+      <svg width="20" height="20" fill="none" stroke="currentColor" viewBox="0 0 24 24" style="flex-shrink:0;">
+        <circle cx="12" cy="12" r="10"/><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4m0 4h.01"/>
+      </svg>
+      <div id="errorMessageText"></div>
+    </div>
+  </div>
+
+  <!-- OUTPUT PANEL (RESULTS DASHBOARD) -->
+  <div id="resultsDashboard" class="results-dashboard" style="display: none;">
+
+    <!-- Score Banner Card -->
+    <div class="score-banner-card">
+      <div class="score-grid">
+        
+        <!-- Score Circular Gauge Meter Wheel -->
+        <div class="gauge-wrapper">
+          <div class="gauge-circle-container">
+            <svg id="scoreGaugeSvg" class="gauge-svg" viewBox="0 0 120 120">
+              <!-- Gauge injected by JS -->
+            </svg>
+            <div class="gauge-center-text">
+              <span id="scoreValueText" class="score-number">0</span>
+              <span class="score-max">/ 100</span>
+            </div>
+          </div>
+          <div id="scoreBadgeText" class="score-badge good">Good SEO</div>
+        </div>
+
+        <!-- Overview & Results Header -->
+        <div style="display: flex; flex-direction: column; gap: 1.25rem;">
+          <div style="display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 0.75rem; border-bottom: 1px solid #f1f5f9; padding-bottom: 1rem;">
+            <div class="domain-heading-box">
+              <h2 id="domainText" class="audit-target-title">example.com</h2>
+              <a id="fullUrlLink" href="#" target="_blank" rel="noreferrer" class="audit-url-link">
+                <span>https://example.com</span>
+                <svg width="14" height="14" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14"/></svg>
+              </a>
+            </div>
+
+            <div>
+              <span id="targetKeywordTag" class="keyword-pill" style="display: none;">Target Keyword</span>
+            </div>
+          </div>
+
+          <!-- 4 Metric Cards -->
+          <div class="metrics-row">
+            <div class="metric-card">
+              <div class="metric-header">
+                <span>Passed</span>
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" class="text-emerald"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M5 13l4 4L19 7"/></svg>
+              </div>
+              <div id="passedCountText" class="metric-value">0</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span>Warnings</span>
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" class="text-amber"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/></svg>
+              </div>
+              <div id="warningsCountText" class="metric-value">0</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span>Errors</span>
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" class="text-rose"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M6 18L18 6M6 6l12 12"/></svg>
+              </div>
+              <div id="errorsCountText" class="metric-value">0</div>
+            </div>
+
+            <div class="metric-card">
+              <div class="metric-header">
+                <span>TTFB Speed</span>
+                <svg width="16" height="16" fill="none" stroke="currentColor" viewBox="0 0 24 24" class="text-accent-blue"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+              </div>
+              <div id="speedCountText" class="metric-value">0 ms</div>
+            </div>
+          </div>
+
+          <!-- Tech Badges Grid -->
+          <div class="tech-tags-grid">
+            <div class="tech-tag-item">
+              <span class="tech-tag-label">Text-to-HTML Ratio:</span>
+              <span id="textToHtmlRatioText" class="tech-tag-val">0%</span>
+            </div>
+            <div class="tech-tag-item">
+              <span class="tech-tag-label">GZIP / Brotli:</span>
+              <span id="gzipStatusText" class="tech-tag-val">Active</span>
+            </div>
+            <div class="tech-tag-item">
+              <span class="tech-tag-label">Schema.org Data:</span>
+              <span id="schemaStatusText" class="tech-tag-val">Detected</span>
+            </div>
+            <div class="tech-tag-item">
+              <span class="tech-tag-label">HTTPS SSL:</span>
+              <span id="httpsStatusText" class="tech-tag-val">Active</span>
+            </div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- Target Keyword Audit Card -->
+    <div id="keywordAuditSection" class="keyword-audit-box" style="display: none;"></div>
+
+    <!-- Top Extracted Keywords Table -->
+    <div id="topKeywordsSection" class="table-card" style="display: none;">
+      <div class="table-header">
+        <svg width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24" class="text-accent-blue"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M7 7h.01M7 3h5c.512 0 1.024.195 1.414.586l7 7a2 2 0 010 2.828l-7 7a2 2 0 01-2.828 0l-7-7A1.994 1.994 0 013 12V7a4 4 0 014-4z"/></svg>
+        <span>Top Extracted Keywords & Density Table</span>
+      </div>
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>Keyword</th>
+            <th>Frequency</th>
+            <th>Density</th>
+          </tr>
+        </thead>
+        <tbody id="topKeywordsTableBody"></tbody>
+      </table>
+    </div>
+
+    <!-- Filter Bar -->
+    <div class="filter-bar no-print">
+      <div class="filter-tabs">
+        <button class="tab-btn active" data-filter="all" onclick="setFilter('all')">
+          All Checks
+        </button>
+        <button class="tab-btn tab-error" data-filter="error" onclick="setFilter('error')">
+          Errors
+        </button>
+        <button class="tab-btn tab-warning" data-filter="warning" onclick="setFilter('warning')">
+          Warnings
+        </button>
+        <button class="tab-btn tab-passed" data-filter="passed" onclick="setFilter('passed')">
+          Passed
+        </button>
+      </div>
+    </div>
+
+    <!-- Category Checks Container -->
+    <div id="categoriesContainer" style="display: flex; flex-direction: column; gap: 1.5rem;"></div>
+
+  </div>
+
+</div>
+{% endblock %}
+
+{% block seo_content %}
+<div class="w-full max-w-4xl mx-auto mt-12">
+  <!-- EDUCATIONAL CONTENT & SEO SECTION -->
+  <section id="featuresSection" class="educational-section">
+    
+    <!-- 1. 3 Simple Steps Section -->
+    <div>
+      <h2 class="section-h2-title">How to use Website SEO Score Checker in 3 Simple Steps</h2>
+      <p class="section-h2-subtitle">Instantly audit, optimize, and rank your web pages with our automated deep scanner.</p>
+      
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3 class="step-title">Enter Target URL & Keyword</h3>
+          <p class="step-desc">Input any web page URL along with your optional target focus keyword to trigger deep element extraction.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3 class="step-title">Automated Audit Scan</h3>
+          <p class="step-desc">Our high-speed engine checks meta tags, GZIP headers, Text-to-HTML ratio, JSON-LD schema, and SSL security.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3 class="step-title">Fix Recommendations & Insights</h3>
+          <p class="step-desc">Review your overall 0-100 score meter, keyword density breakdown, and actionable fix recommendations.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2. Key Features & Benefits (4-Card Grid) -->
+    <div>
+      <h2 class="section-h2-title">Key Features & Benefits of Website SEO Score Checker</h2>
+      <p class="section-h2-subtitle">Everything you need to troubleshoot technical SEO issues and outrank competitors.</p>
+
+      <div class="features-grid-4">
+        <div class="feature-card">
+          <div class="feature-icon" style="color: #4f46e5;">
+            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
+          </div>
+          <h3 class="feature-title">Target Keyword Audit</h3>
+          <p class="feature-desc">Analyzes keyword placement across Title, Meta Description, H1 headers, URL slug, and exact keyword density.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" style="color: #10b981;">
+            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/></svg>
+          </div>
+          <h3 class="feature-title">Security & Tech SEO</h3>
+          <p class="feature-desc">Validates HTTPS SSL certificates, HSTS headers, JSON-LD Schema structured data, canonical tags, and robots directives.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" style="color: #f59e0b;">
+            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/></svg>
+          </div>
+          <h3 class="feature-title">GZIP & Server Speed</h3>
+          <p class="feature-desc">Inspects GZIP / Brotli compression status, browser cache control headers, server response TTFB latency, and HTML footprint.</p>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon" style="color: #7c3aed;">
+            <svg width="24" height="24" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4"/></svg>
+          </div>
+          <h3 class="feature-title">Schema & Meta Tags</h3>
+          <p class="feature-desc">Extracts OpenGraph, Twitter Cards, canonical URL tags, viewport setup, and JSON-LD structured metadata.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. Frequently Asked Questions (Accordion) -->
+    <div>
+      <h2 class="section-h2-title">Frequently Asked Questions</h2>
+      <p class="section-h2-subtitle">Common questions about website auditing and keyword optimization.</p>
+
+      <div class="faq-accordion-container">
+        <div class="faq-item">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">
+            <span>How is the overall SEO Score (0-100) calculated?</span>
+            <svg class="faq-chevron" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer">
+            Our scoring engine assigns weighted values across key SEO dimensions: Meta Tags & Content (35%), Server Performance & Speed (25%), Security & SSL (20%), and Schema / Crawlability (20%). Passed tests contribute to your score while errors reduce it.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">
+            <span>Why is target keyword density important for search rankings?</span>
+            <svg class="faq-chevron" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer">
+            Keyword density helps search engines understand the central topic of your content. Maintaining an optimal density (1% - 3%) ensures search engines associate your page with relevant queries without triggering over-optimization penalties.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">
+            <span>Is my scanned website data kept private?</span>
+            <svg class="faq-chevron" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer">
+            Yes, absolutely! We do not store full raw web page contents or sensitive server information. Audits are processed in real-time in memory.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <button type="button" class="faq-question" onclick="toggleFaq(this)">
+            <span>How often should I audit my website?</span>
+            <svg class="faq-chevron" width="18" height="18" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M19 9l-7 7-7-7"/></svg>
+          </button>
+          <div class="faq-answer">
+            We recommend performing an audit whenever you update page titles, publish new content, make server infrastructure changes, or launch major design updates.
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </section>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/website-seo-score-checker/js/app.js"></script>
+{% endblock %}

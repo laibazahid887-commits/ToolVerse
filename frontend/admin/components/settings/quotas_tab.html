@@ -1,0 +1,61 @@
+<!-- TAB 2: QUOTAS & MONETIZATION -->
+<div id="tabContent-quotas" class="settings-tab-content space-y-6 hidden">
+    <div>
+        <h3 class="font-outfit text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+            <span class="material-symbols-outlined text-amber-500 dark:text-amber-400">payments</span>
+            <span>Execution Limits, Quotas & Pro Pricing</span>
+        </h3>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Control usage limits for guests, free users, and define membership pricing.</p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-5 text-xs">
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-3 shadow-sm">
+            <div class="flex items-center gap-2 text-indigo-600 dark:text-indigo-400 font-bold font-mono">
+                <span class="material-symbols-outlined text-base">person</span>
+                <span>Free Tier Daily Execution Limit</span>
+            </div>
+            <input type="number" name="free_daily_limit" min="1" max="999999" value="{{ settings.free_daily_limit or '5' }}" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 shadow-inner"/>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">Number of tool runs standard registered free users receive every 24 hours.</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-3 shadow-sm">
+            <div class="flex items-center gap-2 text-amber-600 dark:text-amber-400 font-bold font-mono">
+                <span class="material-symbols-outlined text-base">star</span>
+                <span>Starter Tier Daily Execution Limit</span>
+            </div>
+            <input type="number" name="starter_daily_limit" min="1" max="999999" value="{{ settings.starter_daily_limit or '50' }}" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 shadow-inner"/>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">Intermediate paid tier quota.</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-3 shadow-sm">
+            <div class="flex items-center gap-2 text-purple-600 dark:text-purple-400 font-bold font-mono">
+                <span class="material-symbols-outlined text-base">bolt</span>
+                <span>Pro Plan Monthly Price ($ USD)</span>
+            </div>
+            <div class="relative">
+                <span class="absolute left-3.5 top-2 text-slate-400 dark:text-slate-500 font-mono font-bold">$</span>
+                <input type="text" name="pro_price_monthly" value="{{ settings.pro_price_monthly or '9.99' }}" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl pl-8 pr-3.5 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-purple-500 focus:ring-2 focus:ring-purple-500/20 shadow-inner"/>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">Displayed across pricing modals and upgrade triggers.</p>
+        </div>
+
+        <div class="p-5 rounded-2xl bg-white dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 space-y-3 shadow-sm">
+            <div class="flex items-center justify-between">
+                <div class="flex items-center gap-2 text-emerald-600 dark:text-emerald-400 font-bold font-mono">
+                    <span class="material-symbols-outlined text-base">public</span>
+                    <span>Guest Non-Login Tool Runs</span>
+                </div>
+                <label class="relative inline-flex items-center cursor-pointer">
+                    <input type="hidden" name="allow_guest_runs" value="0"/>
+                    <input type="checkbox" name="allow_guest_runs" value="1" {% if settings.allow_guest_runs in ['1', 'true', True, 1] %}checked{% endif %} class="sr-only peer">
+                    <div class="w-10 h-5 bg-slate-200 dark:bg-slate-800 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-emerald-600"></div>
+                </label>
+            </div>
+            <div>
+                <label class="block text-slate-700 dark:text-slate-300 font-mono text-[11px] mb-1 font-semibold">Guest Daily IP Limit</label>
+                <input type="number" name="guest_daily_limit" min="0" max="100" value="{{ settings.guest_daily_limit or '3' }}" class="w-full bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 shadow-inner"/>
+            </div>
+            <p class="text-[11px] text-slate-500 dark:text-slate-400 font-mono">Allow visitors to test tools before signing up.</p>
+        </div>
+    </div>
+</div>

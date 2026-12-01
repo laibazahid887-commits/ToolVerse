@@ -1,0 +1,76 @@
+<!-- Toast Notification -->
+<div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-2">
+    <span class="material-symbols-outlined text-base text-emerald-400">check_circle</span>
+    <span id="toastMsg">Tool Loaded</span>
+</div>
+
+<script>
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMsg');
+        if (!toast) return;
+        toastMsg.innerText = msg;
+        toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+            toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+        }, 3000);
+    }
+
+    function generateRandomHex() {
+        return '#' + Math.floor(Math.random()*16777215).toString(16).padStart(6, '0').toUpperCase();
+    }
+
+    function generateRandomPalette() {
+        const hexes = [generateRandomHex(), generateRandomHex(), generateRandomHex(), generateRandomHex(), generateRandomHex()];
+        const grid = document.getElementById('paletteGrid');
+        if (grid) {
+            grid.innerHTML = hexes.map(hex => `
+                <div onclick="copyHex('${hex}')" class="group cursor-pointer rounded-2xl overflow-hidden border border-slate-200 transition-transform hover:scale-105">
+                    <div class="h-24 w-full flex items-end justify-center pb-2" style="background-color: ${hex}">
+                        <span class="text-[10px] font-mono font-bold text-white bg-black/40 px-2 py-0.5 rounded opacity-0 group-hover:opacity-100 transition-opacity">Copy</span>
+                    </div>
+                    <div class="p-2.5 bg-white text-center font-mono text-xs font-bold text-slate-800">${hex}</div>
+                </div>
+            `).join('');
+        }
+
+        showToast("Generated new harmonized color palette!");
+    }
+
+    function copyHex(hex) {
+        navigator.clipboard.writeText(hex);
+        showToast(`Hex code ${hex} copied to clipboard!`);
+    }
+
+    function filterTools(cat) {
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.className = "filter-btn px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-medium text-xs transition-all";
+        });
+        const activeBtn = document.getElementById(`filter-${cat}`);
+        if (activeBtn) activeBtn.className = "filter-btn px-4 py-2 rounded-xl bg-purple-600 text-white font-bold text-xs shadow-md transition-all";
+
+        document.querySelectorAll('.tool-card').forEach(card => {
+            if (cat === 'all' || card.dataset.category === cat) {
+                card.classList.remove('hidden');
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+    }
+
+    function searchTools() {
+        const query = document.getElementById('toolSearch').value.toLowerCase().trim();
+        document.querySelectorAll('.tool-card').forEach(card => {
+            const title = card.dataset.title.toLowerCase();
+            if (title.includes(query)) {
+                card.classList.remove('hidden');
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+    }
+
+    function launchToolModal(name) {
+        showToast(`Launching ${name} in WASM Sandbox...`);
+    }
+</script>

@@ -1,0 +1,42 @@
+<!-- SECTION 3: DEVELOPER SCRIPTS -->
+<div class="glass-card rounded-2xl sm:rounded-3xl p-6 border border-slate-800/90 space-y-4">
+    
+    <div>
+        <h3 class="font-outfit text-base font-bold text-white tracking-tight">Developer Scripts</h3>
+        <p class="text-[11px] text-slate-500 font-mono mt-0.5">Inject CSS/JS specifically for this document.</p>
+    </div>
+
+    <!-- HEAD CUSTOM CODE (<head>) -->
+    <div class="space-y-1.5">
+        <label class="text-[10px] font-mono font-bold uppercase text-slate-400">HEAD CUSTOM CODE (&lt;head&gt;)</label>
+        <textarea 
+            id="headCustomCodeInput" 
+            rows="2" 
+            placeholder="<style> .custom-callout { border-color: #06B6D4; } </style>"
+            class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2 text-[11px] text-slate-300 placeholder-slate-600 focus:outline-none focus:border-cyan-500 font-mono"
+        >{{ post.custom_head_code if post and post.custom_head_code else '' }}</textarea>
+    </div>
+
+    <!-- BODY CUSTOM CODE (TOP OF <body>) -->
+    <div class="space-y-1.5">
+        <label class="text-[10px] font-mono font-bold uppercase text-slate-400">BODY CUSTOM CODE (TOP OF &lt;body&gt;)</label>
+        <textarea 
+            id="bodyCustomCodeInput" 
+            rows="2" 
+            placeholder="<!-- Custom analytics / tag container -->"
+            class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2 text-[11px] text-slate-300 placeholder-slate-600 focus:outline-none focus:border-cyan-500 font-mono"
+        >{{ post.custom_body_code if post and post.custom_body_code else '' }}</textarea>
+    </div>
+
+    <!-- FOOTER CUSTOM CODE (BOTTOM OF </body>) -->
+    <div class="space-y-1.5">
+        <label class="text-[10px] font-mono font-bold uppercase text-slate-400">FOOTER CUSTOM CODE (BOTTOM OF &lt;/body&gt;)</label>
+        <textarea 
+            id="footerCustomCodeInput" 
+            rows="2" 
+            placeholder="<script> console.log('ToolVerse Article Loaded'); </script>"
+            class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-3.5 py-2 text-[11px] text-slate-300 placeholder-slate-600 focus:outline-none focus:border-cyan-500 font-mono"
+        >{{ post.custom_footer_code if post and post.custom_footer_code else '' }}</textarea>
+    </div>
+
+</div>

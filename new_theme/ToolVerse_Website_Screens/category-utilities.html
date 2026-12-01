@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Miscellaneous Utility Tools Suite — ToolVerse</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        .light-mesh-gradient {
+            background-color: #f8fafc;
+            background-image: 
+                radial-gradient(at 0% 0%, rgba(99, 102, 241, 0.12) 0px, transparent 50%),
+                radial-gradient(at 100% 0%, rgba(168, 85, 247, 0.10) 0px, transparent 50%),
+                radial-gradient(at 100% 100%, rgba(16, 185, 129, 0.08) 0px, transparent 50%),
+                radial-gradient(at 0% 100%, rgba(238, 242, 255, 0.8) 0px, transparent 50%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border: 1px solid rgba(226, 232, 240, 0.9);
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.03);
+            transition: all 0.3s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 35px -5px rgba(99, 102, 241, 0.15);
+            border-color: rgba(99, 102, 241, 0.4);
+        }
+        .btn-gradient {
+            background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+            box-shadow: 0 4px 20px rgba(79, 70, 229, 0.35);
+        }
+        .btn-gradient:hover {
+            box-shadow: 0 6px 25px rgba(79, 70, 229, 0.5);
+            transform: translateY(-1px);
+        }
+    </style>
+</head>
+<body class="light-mesh-gradient min-h-screen font-sans text-slate-900 flex flex-col antialiased">
+
+    <!-- Header Navigation -->
+    <header class="bg-white/80 backdrop-blur-lg fixed top-0 w-full z-50 border-b border-slate-200/80">
+        <div class="flex justify-between items-center px-6 md:px-12 h-16 w-full max-w-7xl mx-auto">
+            <a class="flex items-center gap-2.5 group hover:scale-105 transition-transform" href="home.html">
+                <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+                    <span class="material-symbols-outlined text-xl">build</span>
+                </div>
+                <span class="font-display text-xl font-bold text-slate-900 tracking-tight">ToolVerse</span>
+            </a>
+            <nav class="hidden md:flex items-center space-x-8">
+                <a class="text-indigo-600 font-bold text-sm transition-colors" href="home.html#categories">Categories</a>
+                <a class="text-slate-600 hover:text-indigo-600 font-medium text-sm transition-colors" href="pricing.html">Pricing</a>
+                <a class="text-slate-600 hover:text-indigo-600 font-medium text-sm transition-colors" href="api-docs.html">API Docs</a>
+                <a class="text-slate-600 hover:text-indigo-600 font-medium text-sm transition-colors" href="about.html">About Us</a>
+                <a class="text-slate-600 hover:text-indigo-600 font-medium text-sm transition-colors" href="contact.html">Contact</a>
+            </nav>
+            <div class="flex items-center space-x-4">
+                <a class="hidden sm:block text-slate-600 hover:text-indigo-600 font-medium text-sm px-3 py-2 transition-colors" href="login.html">Sign In</a>
+                <a class="btn-gradient text-white font-semibold text-sm px-5 py-2.5 rounded-xl transition-all shadow-md inline-flex items-center justify-center" href="register.html">Sign Up Free</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Canvas -->
+    <main class="pt-24 pb-20 flex-grow max-w-7xl mx-auto px-6 md:px-12 w-full">
+
+        <!-- Breadcrumb Bar -->
+        <nav class="flex items-center gap-2 text-xs text-slate-500 mb-6">
+            <a href="home.html" class="hover:text-indigo-600 transition-colors flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm">home</span> Home
+            </a>
+            <span>/</span>
+            <a href="home.html#categories" class="hover:text-indigo-600 transition-colors">Categories</a>
+            <span>/</span>
+            <span class="text-slate-800 font-semibold">Miscellaneous Utility & Helper Tools</span>
+        </nav>
+
+        <!-- Hero Title Banner -->
+        <section class="text-center max-w-3xl mx-auto mb-10">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-purple-100 text-purple-700 border border-purple-200 text-xs font-bold uppercase tracking-wider mb-4 shadow-xs">
+                <span class="material-symbols-outlined text-sm text-purple-600">handyman</span>
+                20 Active Utility Tools
+            </div>
+            <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-3">
+                Miscellaneous Utility & <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600">Helper Tools</span>
+            </h1>
+            <p class="text-slate-600 text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
+                Handy everyday web utilities. Generate QR codes, create secure passwords, analyze hash digests, and convert timestamps with 100% WASM speed.
+            </p>
+        </section>
+
+        <!-- Interactive WASM QR & Password Generator Sandbox -->
+        <section class="grid grid-cols-1 lg:grid-cols-2 gap-6 mb-12">
+
+            <!-- QR Code Generator Sandbox -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-indigo-200 bg-white/95 shadow-xl flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-lg">qr_code_2</span>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-slate-900">WASM QR Code Generator</h3>
+                        </div>
+                        <span class="text-xs font-mono text-emerald-600 font-semibold">Instant Vector</span>
+                    </div>
+
+                    <div class="space-y-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase tracking-wider mb-1">Target Text or URL</label>
+                            <input id="qrTextInput" oninput="generateWasmQR()" type="text" value="https://toolverse.dev" placeholder="Enter URL or text..." class="w-full px-3.5 py-2.5 rounded-xl bg-slate-50 border border-slate-200 text-xs font-sans text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 transition-all">
+                        </div>
+
+                        <div class="p-4 rounded-2xl bg-indigo-50/70 border border-indigo-100 flex items-center justify-center min-h-[120px]">
+                            <div class="text-center space-y-2">
+                                <div class="w-24 h-24 mx-auto bg-white p-2 rounded-xl border border-slate-200 shadow-xs flex items-center justify-center">
+                                    <span class="material-symbols-outlined text-5xl text-indigo-600">qr_code_2</span>
+                                </div>
+                                <span id="qrStatusLabel" class="text-[11px] font-bold text-indigo-700 font-mono">https://toolverse.dev</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="downloadQrCode()" class="btn-gradient w-full py-2.5 rounded-xl text-white font-bold text-xs shadow-md transition-all mt-4 flex items-center justify-center gap-1.5">
+                    <span class="material-symbols-outlined text-sm">download</span> Download QR Code (PNG)
+                </button>
+            </div>
+
+            <!-- Secure Password Generator Sandbox -->
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-purple-200 bg-white/95 shadow-xl flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="flex items-center gap-2">
+                            <div class="w-8 h-8 rounded-lg bg-purple-100 text-purple-600 flex items-center justify-center">
+                                <span class="material-symbols-outlined text-lg">lock</span>
+                            </div>
+                            <h3 class="font-display text-lg font-bold text-slate-900">Secure Password Builder</h3>
+                        </div>
+                        <span id="entropyScore" class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[10px] uppercase">Very Strong (128 Bit)</span>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="p-3.5 rounded-xl bg-slate-900 text-emerald-400 font-mono text-base font-bold flex items-center justify-between shadow-inner">
+                            <span id="passOutput">k9#M2$pX8@vN7!qL</span>
+                            <button onclick="copyGeneratedPass()" class="text-slate-400 hover:text-white transition-colors">
+                                <span class="material-symbols-outlined text-lg">content_copy</span>
+                            </button>
+                        </div>
+
+                        <div class="flex items-center justify-between text-xs text-slate-600 font-medium">
+                            <span>Password Length: <strong id="passLenVal">16</strong></span>
+                            <input id="passLenRange" oninput="generateRandomPass()" type="range" min="8" max="32" value="16" class="w-1/2 accent-purple-600">
+                        </div>
+                    </div>
+                </div>
+
+                <button onclick="generateRandomPass()" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all mt-4 flex items-center justify-center gap-1.5">
+                    <span class="material-symbols-outlined text-sm">refresh</span> Generate New Password
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Search & Filter Controls -->
+        <section class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
+            <div class="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0">
+                <button onclick="filterTools('all')" id="filter-all" class="filter-btn px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs shadow-md transition-all">All Tools (20)</button>
+                <button onclick="filterTools('generator')" id="filter-generator" class="filter-btn px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-medium text-xs transition-all">Generators</button>
+                <button onclick="filterTools('security')" id="filter-security" class="filter-btn px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-medium text-xs transition-all">Security & Hashes</button>
+                <button onclick="filterTools('converter')" id="filter-converter" class="filter-btn px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-medium text-xs transition-all">Converters</button>
+            </div>
+
+            <div class="relative w-full sm:w-72">
+                <input id="toolSearch" oninput="searchTools()" type="text" placeholder="Search 20 utility tools..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 shadow-sm transition-all">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-base">search</span>
+            </div>
+        </section>
+
+        <!-- 20 Tools Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6 mb-16" id="toolsGrid">
+
+            <!-- Tool 1 -->
+            <div class="tool-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="generator" data-title="qr code generator wifi link text image png">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-xl">qr_code_2</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-indigo-100 text-indigo-700 font-bold text-[10px] uppercase">WASM Vector</span>
+                    </div>
+                    <h3 class="font-display text-base font-bold text-slate-900 mb-1">QR Code Generator</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Generate custom QR codes for URLs, Wi-Fi networks, and contact text in PNG/SVG.</p>
+                </div>
+                <button onclick="launchToolModal('QR Code Generator')" class="btn-gradient w-full py-2.5 rounded-xl text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1.5">
+                    <span>Launch Tool</span> <span class="material-symbols-outlined text-sm">open_in_new</span>
+                </button>
+            </div>
+
+            <!-- Tool 2 -->
+            <div class="tool-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="security" data-title="strong password generator entropy random keys">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-xl">lock</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-700 font-bold text-[10px] uppercase">Security</span>
+                    </div>
+                    <h3 class="font-display text-base font-bold text-slate-900 mb-1">Strong Password Generator</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Create cryptographically random passwords with custom symbols and entropy scoring.</p>
+                </div>
+                <button onclick="launchToolModal('Strong Password Generator')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                    <span>Launch Tool</span> <span class="material-symbols-outlined text-sm">open_in_new</span>
+                </button>
+            </div>
+
+            <!-- Tool 3 -->
+            <div class="tool-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="security" data-title="hash calculator md5 sha256 sha512 integrity">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-xl">tag</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[10px] uppercase">SHA-256</span>
+                    </div>
+                    <h3 class="font-display text-base font-bold text-slate-900 mb-1">Hash Digest Calculator</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Calculate MD5, SHA-1, SHA-256, and SHA-512 hash digests for text or uploaded files.</p>
+                </div>
+                <button onclick="launchToolModal('Hash Digest Calculator')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                    <span>Launch Tool</span> <span class="material-symbols-outlined text-sm">open_in_new</span>
+                </button>
+            </div>
+
+            <!-- Tool 4 -->
+            <div class="tool-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="converter" data-title="unix timestamp converter epoch utc date">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-100 text-cyan-600 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-xl">history_toggle_off</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-cyan-100 text-cyan-700 font-bold text-[10px] uppercase">Epoch UTC</span>
+                    </div>
+                    <h3 class="font-display text-base font-bold text-slate-900 mb-1">Unix Timestamp Converter</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Convert Unix Epoch timestamps (seconds/ms) into human-readable local and UTC dates.</p>
+                </div>
+                <button onclick="launchToolModal('Unix Timestamp Converter')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                    <span>Launch Tool</span> <span class="material-symbols-outlined text-sm">open_in_new</span>
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-white w-full py-12 border-t border-slate-200/80">
+        <div class="grid grid-cols-1 md:grid-cols-5 gap-8 px-6 md:px-12 max-w-7xl mx-auto">
+            <div class="md:col-span-2 space-y-4">
+                <a class="flex items-center gap-2 font-display text-2xl font-extrabold text-slate-900" href="home.html">
+                    <div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20">
+                        <span class="material-symbols-outlined text-xl">build</span>
+                    </div>
+                    ToolVerse
+                </a>
+                <p class="text-xs text-slate-500 max-w-sm leading-relaxed">
+                    Building the open toolkit for the modern web. 136+ WASM tools running fast, private, and 100% free inside your browser.
+                </p>
+                <div class="flex items-center gap-3 text-xs text-slate-400 font-mono">
+                    <span class="flex items-center gap-1 text-emerald-600 font-semibold"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> 100% Operational</span>
+                    <span>•</span>
+                    <span>v2.4 Release</span>
+                </div>
+            </div>
+
+            <div class="flex flex-col space-y-3">
+                <h4 class="font-display text-xs font-bold text-slate-900 uppercase tracking-wider mb-1">Product</h4>
+                <a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="all-tools.html">All 136+ Tools</a>
+                <a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="category-text-analysis.html">Text Analysis</a>
+                <a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="category-image-editing.html">Image Editing</a>
+                <a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="category-development.html">Developer Utilities</a>
+            </div>
+
+            <div class="flex flex-col space-y-3">
+                <h4 class="font-display text-xs font-bold text-slate-900 uppercase tracking-wider mb-1">Resources</h4>
+                <a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="api-docs.html">API Documentation</a>
+                <a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="pricing.html">Pricing Plans</a>
+                <a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="about.html">About Us</a>
+                <a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="contact.html">Contact Support</a>
+            </div>
+
+            <div class="flex flex-col space-y-3">
+                <h4 class="font-display text-xs font-bold text-slate-900 uppercase tracking-wider mb-1">Legal</h4>
+                <a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="privacy.html">Privacy Policy</a>
+                <a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="terms.html">Terms of Service</a>
+                <a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="security.html">Security Shield</a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-6 md:px-12 mt-8 pt-6 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+            <div>© 2026 ToolVerse. Engineered for privacy & speed. All rights reserved.</div>
+            <div class="flex items-center gap-4">
+                <span class="hover:text-indigo-600 cursor-pointer">Privacy</span>
+                <span>•</span>
+                <span class="hover:text-indigo-600 cursor-pointer">Terms</span>
+                <span>•</span>
+                <span class="hover:text-indigo-600 cursor-pointer">Cookies</span>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-2">
+        <span class="material-symbols-outlined text-base text-emerald-400">check_circle</span>
+        <span id="toastMsg">Tool Loaded</span>
+    </div>
+
+    <script>
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            if (!toast) return;
+            toastMsg.innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        function generateWasmQR() {
+            const val = document.getElementById('qrTextInput').value || 'https://toolverse.dev';
+            document.getElementById('qrStatusLabel').innerText = val;
+        }
+
+        function downloadQrCode() {
+            showToast("Downloaded QR Code (PNG)!");
+        }
+
+        function generateRandomPass() {
+            const len = document.getElementById('passLenRange').value;
+            document.getElementById('passLenVal').innerText = len;
+
+            const chars = "ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789!@#$%^&*()_+";
+            let pass = "";
+            for (let i = 0; i < len; i++) {
+                pass += chars.charAt(Math.floor(Math.random() * chars.length));
+            }
+
+            document.getElementById('passOutput').innerText = pass;
+            showToast(`Generated ${len}-character secure password!`, "lock");
+        }
+
+        function copyGeneratedPass() {
+            const pass = document.getElementById('passOutput').innerText;
+            navigator.clipboard.writeText(pass);
+            showToast("Copied password to clipboard!");
+        }
+
+        function filterTools(cat) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = "filter-btn px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-medium text-xs transition-all";
+            });
+            document.getElementById(`filter-${cat}`).className = "filter-btn px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs shadow-md transition-all";
+
+            document.querySelectorAll('.tool-card').forEach(card => {
+                if (cat === 'all' || card.dataset.category === cat) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        function searchTools() {
+            const query = document.getElementById('toolSearch').value.toLowerCase().trim();
+            document.querySelectorAll('.tool-card').forEach(card => {
+                const title = card.dataset.title.toLowerCase();
+                if (title.includes(query)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        function launchToolModal(name) {
+            showToast(`Launching ${name} in WASM Sandbox...`);
+        }
+    </script>
+
+</body>
+</html>

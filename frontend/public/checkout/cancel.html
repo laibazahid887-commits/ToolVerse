@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    {% include "public/components/shared/head_meta.html" %}
+    <title>Checkout Cancelled — ToolVerse Subscription</title>
+</head>
+<body class="min-h-screen bg-slate-50 dark:bg-[#0B0F19] font-sans flex flex-col justify-between selection:bg-indigo-500 selection:text-white antialiased">
+    {% include "public/components/shared/announcement_bar.html" %}
+    {% include "public/components/shared/ambient_bg.html" %}
+    {% include "public/header.html" %}
+
+    <main class="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 pt-28 pb-20 text-center">
+        <div class="glass-card rounded-3xl p-8 sm:p-12 border border-slate-200 dark:border-slate-800 bg-white/90 dark:bg-slate-900/90 shadow-2xl space-y-6">
+            <div class="w-16 h-16 rounded-full bg-amber-100 dark:bg-amber-500/20 text-amber-600 dark:text-amber-400 mx-auto flex items-center justify-center shadow-lg shadow-amber-500/10">
+                <span class="material-symbols-outlined text-3xl font-bold">cancel</span>
+            </div>
+
+            <div class="space-y-2">
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-amber-600 dark:text-amber-400">Checkout Cancelled</span>
+                <h1 class="font-outfit text-3xl sm:text-4xl font-black text-slate-900 dark:text-white tracking-tight">
+                    Payment Was Not Completed
+                </h1>
+                <p class="text-sm text-slate-600 dark:text-slate-400 font-sans max-w-lg mx-auto">
+                    Your checkout session was cancelled. No charges were made to your card or account. You can review plan options or retry whenever you're ready.
+                </p>
+            </div>
+
+            <div class="pt-4 flex flex-col sm:flex-row items-center justify-center gap-3">
+                <a href="/subscription/checkout" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-outfit font-bold text-sm shadow-md shadow-indigo-500/25 transition-all">
+                    Return to Checkout
+                </a>
+                <a href="/pricing" class="w-full sm:w-auto px-6 py-3 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-800 dark:text-white font-mono text-xs font-bold transition-all">
+                    Compare All Plans
+                </a>
+            </div>
+        </div>
+    </main>
+
+    {% include "public/footer.html" %}
+</body>
+</html>

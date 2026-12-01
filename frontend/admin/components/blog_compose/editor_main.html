@@ -1,0 +1,191 @@
+<!-- SECTION 1: MAIN ARTICLE DETAILS -->
+<div class="glass-card rounded-2xl sm:rounded-3xl p-6 border border-slate-800/90 space-y-5">
+    
+    <!-- Presets Bar -->
+    {% include "admin/components/blog_compose/presets_bar.html" %}
+
+    <!-- H1 HEADLINE* -->
+    <div class="space-y-1.5">
+        <label class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-300 flex items-center justify-between">
+            <span>H1 HEADLINE*</span>
+            <span class="text-[10px] text-slate-500 font-mono">Primary Article Title</span>
+        </label>
+        <input 
+            type="text" 
+            id="h1HeadlineInput" 
+            required
+            value="{{ post.title if post else '' }}"
+            placeholder="e.g. AVIF vs WebP vs JPG: The Ultimate 2026 Image Format Comparison Guide" 
+            class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-4 py-3 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 font-outfit font-semibold transition-all shadow-inner"
+            oninput="handleH1Input(this.value)"
+        />
+    </div>
+
+    <!-- META TITLE & META DESCRIPTION (SEARCH ENGINE METADATA) -->
+    <div class="p-4 sm:p-5 rounded-2xl bg-slate-950/70 border border-indigo-500/20 space-y-4">
+        <div class="flex items-center justify-between pb-2 border-b border-slate-800/80">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-indigo-400 text-lg">search</span>
+                <span class="text-xs font-mono font-bold uppercase tracking-wider text-slate-200">Search Engine Metadata (SEO)</span>
+            </div>
+            <button type="button" onclick="autoGenerateMetaTags()" class="px-2.5 py-1 rounded-lg bg-indigo-500/10 hover:bg-indigo-500/20 border border-indigo-500/30 text-indigo-400 hover:text-indigo-300 text-[11px] font-mono font-semibold transition-all inline-flex items-center gap-1 cursor-pointer" title="Auto-fill Meta Title & Description from Headline and Content">
+                <span class="material-symbols-outlined text-xs">auto_awesome</span>
+                <span>Auto-Generate</span>
+            </button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Meta Title -->
+            <div class="space-y-1.5">
+                <label class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-300 flex items-center justify-between">
+                    <span>Meta Title Tag*</span>
+                    <span id="metaTitleCounter" class="text-[10px] text-slate-500 font-mono">0 / 60</span>
+                </label>
+                <input 
+                    type="text" 
+                    id="seoTitleInput" 
+                    value="{{ post.seo_title if post and post.seo_title else '' }}"
+                    placeholder="e.g. AVIF vs WebP vs JPG: Complete Comparison Guide | ToolVerse"
+                    class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500 font-sans transition-all shadow-inner"
+                    oninput="updateMetaTitleCount(this.value)"
+                />
+            </div>
+
+            <!-- URL Slug Preview -->
+            <div class="space-y-1.5">
+                <label class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-300 flex items-center justify-between">
+                    <span>Target URL Slug</span>
+                    <span class="text-[10px] text-emerald-400 font-mono">Canonical Link</span>
+                </label>
+                <div class="flex items-center">
+                    <span class="px-3 py-2.5 bg-slate-900 border border-r-0 border-slate-800 rounded-l-xl text-slate-500 text-xs font-mono select-none">/blog/</span>
+                    <input 
+                        type="text" 
+                        id="urlSlugInputMirror"
+                        value="{{ post.slug if post else '' }}"
+                        placeholder="avif-vs-webp-vs-jpg-guide"
+                        class="w-full bg-slate-900 border border-slate-800 rounded-r-xl px-3 py-2.5 text-xs text-cyan-400 placeholder-slate-600 focus:outline-none focus:border-indigo-500 font-mono"
+                        oninput="document.getElementById('urlSlugInput').value = this.value;"
+                    />
+                </div>
+            </div>
+        </div>
+
+        <!-- Meta Description -->
+        <div class="space-y-1.5">
+            <label class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-300 flex items-center justify-between">
+                <span>Meta Description*</span>
+                <span id="metaDescCounter" class="text-[10px] text-slate-500 font-mono">0 / 160</span>
+            </label>
+            <textarea 
+                id="metaDescriptionInput" 
+                rows="2" 
+                placeholder="e.g. Learn how AVIF and WebP compress images up to 70% better than standard JPG. Fast, private, and efficient image optimization guide with benchmarks."
+                class="w-full bg-slate-900 border border-slate-800 rounded-xl px-3.5 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-indigo-500 font-sans leading-relaxed shadow-inner"
+                oninput="updateMetaDescCount(this.value)"
+            >{{ post.meta_description if post and post.meta_description else '' }}</textarea>
+        </div>
+    </div>
+
+    <!-- ARTICLE BODY (VISUAL RICH EDITOR)* -->
+    <div class="space-y-2">
+        <div class="flex items-center justify-between">
+            <label class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-300">
+                ARTICLE BODY (VISUAL RICH EDITOR)*
+            </label>
+            <span class="text-[10px] text-cyan-400 font-mono">Visual WYSIWYG Mode (Formatted Clean Text)</span>
+        </div>
+
+        <!-- WYSIWYG Formatting Bar -->
+        <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-slate-950 border border-slate-800">
+            <div class="flex flex-wrap items-center gap-1.5 text-xs font-mono">
+                <!-- History Undo/Redo -->
+                <button type="button" onclick="execCmd('undo')" class="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-colors" title="Undo">
+                    <span class="material-symbols-outlined text-sm">undo</span>
+                </button>
+                <button type="button" onclick="execCmd('redo')" class="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-colors" title="Redo">
+                    <span class="material-symbols-outlined text-sm">redo</span>
+                </button>
+
+                <span class="w-px h-5 bg-slate-800 mx-1"></span>
+
+                <!-- Format Dropdown with Clean Blog Text Blocks -->
+                <select id="formatBlockSelect" onchange="applyVisualFormat(this.value); this.value='';" class="bg-slate-900 border border-slate-800 text-slate-200 rounded-lg px-2.5 py-1 text-xs font-mono focus:outline-none focus:border-cyan-500 cursor-pointer">
+                    <option value="" disabled selected>Format Text Block...</option>
+                    <option value="p">Normal Paragraph</option>
+                    <option value="h2">Section Heading (H2)</option>
+                    <option value="h3">Subheading (H3)</option>
+                    <option value="quote">Pro-Tip / Highlight Note</option>
+                    <option value="ul">Bullet Points List</option>
+                    <option value="ol">Numbered Steps List</option>
+                </select>
+
+                <span class="w-px h-5 bg-slate-800 mx-1"></span>
+
+                <!-- Text Formatting (B / I / U / S) -->
+                <button type="button" onclick="execCmd('bold')" class="w-7 h-7 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 font-bold border border-slate-800 transition-colors flex items-center justify-center" title="Bold">B</button>
+                <button type="button" onclick="execCmd('italic')" class="w-7 h-7 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 italic border border-slate-800 transition-colors flex items-center justify-center font-serif" title="Italic">I</button>
+                <button type="button" onclick="execCmd('underline')" class="w-7 h-7 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 underline border border-slate-800 transition-colors flex items-center justify-center" title="Underline">U</button>
+                <button type="button" onclick="execCmd('strikeThrough')" class="w-7 h-7 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-200 line-through border border-slate-800 transition-colors flex items-center justify-center" title="Strikethrough">S</button>
+
+                <span class="w-px h-5 bg-slate-800 mx-1"></span>
+
+                <!-- Lists -->
+                <button type="button" onclick="execCmd('insertUnorderedList')" class="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-colors" title="Bullet List">
+                    <span class="material-symbols-outlined text-sm">format_list_bulleted</span>
+                </button>
+                <button type="button" onclick="execCmd('insertOrderedList')" class="p-1.5 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-300 border border-slate-800 transition-colors" title="Numbered List">
+                    <span class="material-symbols-outlined text-sm">format_list_numbered</span>
+                </button>
+
+                <span class="w-px h-5 bg-slate-800 mx-1"></span>
+
+                <!-- Media / Link Buttons -->
+                <button type="button" onclick="insertVisualLink()" class="px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-cyan-400 border border-slate-800 inline-flex items-center gap-1 transition-colors" title="Insert Hyperlink">
+                    <span class="material-symbols-outlined text-xs">link</span>
+                    <span class="text-[11px]">Link</span>
+                </button>
+                <button type="button" onclick="openInsertImageModal()" class="px-2 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-emerald-400 border border-slate-800 inline-flex items-center gap-1 transition-colors" title="Upload Image from Computer or URL">
+                    <span class="material-symbols-outlined text-xs">image</span>
+                    <span class="text-[11px]">Image / Upload</span>
+                </button>
+            </div>
+
+            <!-- Source Toggle -->
+            <button type="button" id="toggleSourceBtn" onclick="toggleSourceView()" class="px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800 text-[11px] font-mono transition-colors">
+                &lt;/&gt; HTML Source
+            </button>
+        </div>
+
+        <!-- VISUAL RICH EDITOR CONTAINER (Human-Readable Formatted Text) -->
+        <div 
+            id="visualEditor" 
+            contenteditable="true" 
+            class="w-full min-h-[420px] max-h-[620px] overflow-y-auto bg-slate-950/90 border border-slate-800 rounded-xl p-6 text-sm text-slate-200 focus:outline-none focus:border-cyan-500 leading-relaxed shadow-inner blog-article-body space-y-4 font-sans select-text"
+            oninput="syncVisualToHidden()"
+        ></div>
+
+        <!-- Hidden raw HTML textarea used when toggling source or submitting -->
+        <textarea 
+            id="articleBodyInput" 
+            rows="16" 
+            class="hidden w-full bg-slate-950/90 border border-slate-800 rounded-xl p-4 text-xs font-mono text-slate-200 placeholder-slate-600 focus:outline-none focus:border-cyan-500 leading-relaxed shadow-inner"
+            oninput="syncSourceToVisual()"
+        >{{ post.content if post else '' }}</textarea>
+    </div>
+
+    <!-- SHORT EXCERPT SUMMARY* -->
+    <div class="space-y-1.5 pt-1">
+        <label class="text-[11px] font-mono font-bold uppercase tracking-wider text-slate-300 flex items-center justify-between">
+            <span>SHORT EXCERPT SUMMARY*</span>
+            <span class="text-[10px] text-slate-500 font-mono">Card Narrative</span>
+        </label>
+        <textarea 
+            id="shortExcerptInput" 
+            rows="3" 
+            placeholder="e.g. Discover how ToolVerse executes image transcoding, PDF encryption, and developer utilities directly in browser WebAssembly memory with zero server latency."
+            class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-4 py-3 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-cyan-500 font-sans leading-relaxed shadow-inner"
+        >{{ post.excerpt if post else '' }}</textarea>
+    </div>
+
+</div>

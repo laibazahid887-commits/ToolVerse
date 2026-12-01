@@ -1,0 +1,27 @@
+<!-- About: Hero Mission & Vision Banner -->
+<section class="text-center max-w-4xl mx-auto mb-16 pt-6">
+
+    <h1 class="font-display text-4xl sm:text-5xl md:text-6xl font-extrabold text-slate-900 dark:text-white tracking-tight leading-tight mb-6">
+        {% if page_data and page_data.hero_heading %}
+            {{ page_data.hero_heading | safe }}
+        {% else %}
+            Empowering Millions with <br />
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600">Free, Privacy-First</span> Online Tools
+        {% endif %}
+    </h1>
+
+    <p class="text-slate-600 dark:text-slate-400 text-base md:text-lg leading-relaxed max-w-2xl mx-auto mb-8 font-normal">
+        {{ page_data.hero_subheading if (page_data and page_data.hero_subheading) else 'We believe digital tools should never compromise your security or sell your private data. ToolVerse engineers lightning-fast browser tools that execute 100% locally using WebAssembly.' }}
+    </p>
+
+    <div class="flex flex-wrap items-center justify-center gap-4">
+        <a href="{{ page_data.cta_link if (page_data and page_data.cta_link) else '/all-tools' }}" class="btn-gradient text-white font-semibold text-sm px-6 py-3.5 rounded-xl shadow-lg inline-flex items-center gap-2 transition-all">
+            <span>{{ page_data.cta_text if (page_data and page_data.cta_text) else 'Explore All Tools' }}</span>
+            <span class="material-symbols-outlined text-lg">arrow_forward</span>
+        </a>
+        <a href="/contact" class="px-6 py-3.5 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-indigo-600 dark:hover:text-indigo-400 border border-slate-200 dark:border-slate-700 hover:border-indigo-300 text-sm font-semibold transition-all shadow-xs inline-flex items-center gap-2">
+            <span class="material-symbols-outlined text-lg text-indigo-600 dark:text-indigo-400">mail</span>
+            <span>Contact Support</span>
+        </a>
+    </div>
+</section>

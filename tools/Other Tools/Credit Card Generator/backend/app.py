@@ -1,0 +1,54 @@
+import os
+import json
+from flask import Flask, request, jsonify, send_from_directory
+from flask_cors import CORS
+from services.generator import generate_credit_card
+
+app = Flask(__name__, static_folder='../frontend', static_url_path='')
+CORS(app)
+
+@app.route('/')
+def index():
+    return send_from_directory(app.static_folder, 'index.html')
+
+@app.route('/<path:path>')
+def static_files(path):
+    return send_from_directory(app.static_folder, path)
+
+@app.route('/health', methods=['GET'])
+@app.route('/api/health', methods=['GET'])
+def health():
+    return jsonify({
+        'status': 'ok',
+        'service': 'Credit Card Generator API (Python)',
+    })
+
+@app.route('/api/convert', methods=['POST', 'GET'])
+@app.route('/api/generate', methods=['POST', 'GET'])
+def generate():
+    try:
+        if request.method == 'POST':
+            data = request.get_json(silent=True) or request.form
+        else:
+            data = request.args
+
+        brand = data.get('brand', 'visa')
+        mode = data.get('mode', 'basic')
+        count = int(data.get('count', 1))
+        custom_data = data.get('customData')
+
+        result = generate_credit_card(brand, mode, count, custom_data)
+        return jsonify(result)
+
+    except Exception as e:
+        print("Credit Card Generator handled exception:", str(e))
+        return jsonify({'success': False, 'error': 'Could not generate test credit card numbers. Please try again.'})
+
+@app.errorhandler(Exception)
+def handle_global_exception(e):
+    return jsonify({'success': False, 'error': 'An unexpected error occurred. Please try again.'})
+
+if __name__ == '__main__':
+    port = int(os.environ.get('PORT', 5036))
+    print(f"Credit Card Generator Backend running on http://localhost:{port}")
+    app.run(host='0.0.0.0', port=port, debug=False)

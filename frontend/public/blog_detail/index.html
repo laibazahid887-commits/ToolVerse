@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <!-- Common Head Meta, Fonts & Styles -->
+    {% include "public/components/shared/head_meta.html" %}
+    <title>{{ post.seo_title if post.seo_title else post.title }} — ToolVerse Insights</title>
+    <meta name="description" content="{{ post.meta_description if post.meta_description else post.excerpt }}" />
+    <meta name="robots" content="{{ post.robots_matrix if post.robots_matrix else 'index, follow' }}" />
+    
+    <!-- OpenGraph / Social Meta -->
+    <meta property="og:title" content="{{ post.og_title if post.og_title else post.title }}" />
+    <meta property="og:description" content="{{ post.og_description if post.og_description else post.excerpt }}" />
+    <meta property="og:image" content="{{ post.og_image_url if post.og_image_url else url_for('static', filename='images/blog_hero_bg.jpg') }}" />
+    <meta property="og:type" content="article" />
+    
+    {% if post.custom_head_code %}{{ post.custom_head_code | safe }}{% endif %}
+</head>
+<body class="min-h-screen flex flex-col antialiased selection:bg-indigo-500 selection:text-white bg-slate-950 dark:bg-slate-950 text-slate-100">
+
+    <!-- Top Announcement Bar (Dynamic Settings) -->
+    {% include "public/components/shared/announcement_bar.html" %}
+
+    <!-- Ambient Glow Effect -->
+    <div class="ambient-bg"></div>
+
+    <!-- Universal Header Navbar -->
+    {% include "public/header.html" %}
+
+    <!-- Main Editorial Article Container -->
+    <main class="flex-grow pt-24 pb-20">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 space-y-10">
+            
+            <!-- 1. Full-Width Top Hero Section (Breadcrumbs, Badges, Title, Byline, Hero Banner) -->
+            {% include "public/components/blog_detail/article_hero.html" %}
+
+            <!-- 2. Two-Column Editorial Grid (70% Article Column + 30% Sticky Sidebar) -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-start">
+                
+                <!-- Main Article Column (Left, 8 Cols) -->
+                <div class="lg:col-span-8 space-y-8">
+                    
+                    <!-- Quick-Jump Table of Contents Bar -->
+                    {% include "public/components/blog_detail/toc_bar.html" %}
+
+                    <!-- Article Content Body with Rich Prose Typography -->
+                    <article class="article-body">
+                        {{ post.content | safe }}
+                    </article>
+
+                    <!-- Key Performance Benchmark Metric Grid -->
+                    {% include "public/components/blog_detail/metric_grid.html" %}
+
+                    <!-- Bottom CTA Box -->
+                    {% include "public/components/blog_detail/bottom_cta.html" %}
+
+                    <!-- Author Profile & Social Footprint Card -->
+                    {% include "public/components/blog_detail/author_card.html" %}
+
+                </div>
+
+                <!-- Sticky Sidebar Column (Right, 4 Cols) -->
+                <div class="lg:col-span-4">
+                    {% include "public/components/blog_detail/article_sidebar.html" %}
+                </div>
+
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Universal Footer -->
+    {% include "public/footer.html" %}
+
+    <!-- Reactions, Progress Bar & Scripts -->
+    {% include "public/components/blog_detail/detail_scripts.html" %}
+
+    {% if post.custom_footer_code %}{{ post.custom_footer_code | safe }}{% endif %}
+</body>
+</html>

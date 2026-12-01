@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+
+{% block title %}Code Injector Studio (Header / Footer / CSS) — ToolVerse Control Center{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Header Banner & Presets Bar -->
+    {% include "admin/components/code_injector/header_actions.html" %}
+
+    <!-- 4 KPI Metrics Cards -->
+    {% include "admin/components/code_injector/kpi_cards.html" %}
+
+    <!-- Main Injector Board & Snippets Cards -->
+    {% include "admin/components/code_injector/injector_board.html" %}
+</div>
+
+<!-- Create / Edit Snippet Modal -->
+{% include "admin/components/code_injector/injector_modals.html" %}
+{% endblock %}
+
+{% block extra_scripts %}
+{% include "admin/components/code_injector/injector_scripts.html" %}
+{% endblock %}

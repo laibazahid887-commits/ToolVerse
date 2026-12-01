@@ -1,0 +1,229 @@
+<!-- ULTRA-MODERN HIGH-PERFORMANCE NAVIGATION LINK MODAL (DUAL-THEME & SCREEN-FITTED) -->
+<div id="menuModal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 dark:bg-black/85 backdrop-blur-md hidden transition-all duration-300" onclick="closeMenuModal()">
+    
+    <!-- Modal Dialog Card (Max-Height Constrained to 90vh to Always Fit Screen) -->
+    <div class="relative w-full max-w-2xl max-h-[92vh] flex flex-col rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 shadow-2xl overflow-hidden backdrop-blur-2xl transition-all scale-100" onclick="event.stopPropagation()">
+        
+        <!-- Top Gradient Glow Accent -->
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 z-20"></div>
+        <div class="absolute -top-12 -right-12 w-48 h-48 rounded-full bg-indigo-500/10 dark:bg-indigo-600/20 blur-3xl pointer-events-none"></div>
+        <div class="absolute -bottom-12 -left-12 w-48 h-48 rounded-full bg-purple-500/10 dark:bg-purple-600/15 blur-3xl pointer-events-none"></div>
+
+        <!-- 1. STICKY HEADER -->
+        <div class="px-6 py-4.5 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between flex-shrink-0 bg-white/95 dark:bg-slate-900/95 relative z-10">
+            <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 p-0.5 shadow-md shadow-indigo-500/20 flex-shrink-0">
+                    <div class="w-full h-full bg-white dark:bg-slate-950 rounded-[14px] flex items-center justify-center">
+                        <span class="material-symbols-outlined text-xl text-indigo-600 dark:text-white" id="modalIcon">add_link</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <h3 class="font-outfit text-lg font-bold text-slate-900 dark:text-white tracking-tight" id="modalHeading">Add Navigation Link</h3>
+                        <span class="px-2 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/25 text-indigo-600 dark:text-indigo-400 text-[10px] font-mono font-bold">Studio Hub</span>
+                    </div>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-mono mt-0.5">Configure route target, layout placement, and visual icon</p>
+                </div>
+            </div>
+            
+            <button 
+                type="button" 
+                onclick="closeMenuModal()" 
+                class="w-9 h-9 rounded-2xl bg-slate-100 dark:bg-slate-800/80 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center border border-slate-200/80 dark:border-slate-700/80 transition-all cursor-pointer shadow-sm hover:scale-105 active:scale-95"
+                title="Close modal"
+            >
+                <span class="material-symbols-outlined text-base">close</span>
+            </button>
+        </div>
+
+        <!-- 2. SCROLLABLE FORM BODY -->
+        <div class="flex-1 overflow-y-auto custom-scrollbar p-5 sm:p-6 space-y-5 relative z-10">
+            
+            <!-- Quick Route Presets Bar -->
+            <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 space-y-2">
+                <div class="flex items-center justify-between">
+                    <span class="text-[11px] font-mono font-bold text-slate-700 dark:text-slate-300 uppercase tracking-wider flex items-center gap-1.5">
+                        <span class="material-symbols-outlined text-xs text-indigo-500">auto_fix_high</span>
+                        <span>Quick Route Presets</span>
+                    </span>
+                    <span class="text-[10px] text-slate-400 dark:text-slate-500 font-mono">1-click autofill</span>
+                </div>
+                <div class="flex flex-wrap gap-1.5">
+                    <button type="button" onclick="quickFillMenu('All Tools', '/all-tools', 'apps', 'header')" class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white text-xs font-mono transition-all cursor-pointer inline-flex items-center gap-1 shadow-sm">
+                        <span class="material-symbols-outlined text-[13px] text-indigo-500">apps</span> All Tools
+                    </button>
+                    <button type="button" onclick="quickFillMenu('Categories', '#categories', 'category', 'header')" class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white text-xs font-mono transition-all cursor-pointer inline-flex items-center gap-1 shadow-sm">
+                        <span class="material-symbols-outlined text-[13px] text-purple-500">category</span> Categories
+                    </button>
+                    <button type="button" onclick="quickFillMenu('Pricing', '/pricing', 'payments', 'header')" class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white text-xs font-mono transition-all cursor-pointer inline-flex items-center gap-1 shadow-sm">
+                        <span class="material-symbols-outlined text-[13px] text-amber-500">payments</span> Pricing
+                    </button>
+                    <button type="button" onclick="quickFillMenu('About Us', '/about', 'info', 'header')" class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white text-xs font-mono transition-all cursor-pointer inline-flex items-center gap-1 shadow-sm">
+                        <span class="material-symbols-outlined text-[13px] text-blue-500">info</span> About
+                    </button>
+                    <button type="button" onclick="quickFillMenu('Blog', '/blog', 'article', 'header')" class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white text-xs font-mono transition-all cursor-pointer inline-flex items-center gap-1 shadow-sm">
+                        <span class="material-symbols-outlined text-[13px] text-purple-500">article</span> Blog
+                    </button>
+                    <button type="button" onclick="quickFillMenu('Contact', '/contact', 'mail', 'header')" class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500 hover:bg-indigo-50 dark:hover:bg-indigo-950/40 text-slate-700 dark:text-slate-300 hover:text-indigo-600 dark:hover:text-white text-xs font-mono transition-all cursor-pointer inline-flex items-center gap-1 shadow-sm">
+                        <span class="material-symbols-outlined text-[13px] text-emerald-500">mail</span> Contact
+                    </button>
+                    <button type="button" onclick="quickFillMenu('Privacy Policy', '/privacy', 'policy', 'footer_legal')" class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-400 dark:hover:border-cyan-500 hover:bg-cyan-50 dark:hover:bg-cyan-950/40 text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-white text-xs font-mono transition-all cursor-pointer inline-flex items-center gap-1 shadow-sm">
+                        <span class="material-symbols-outlined text-[13px] text-cyan-500">policy</span> Privacy
+                    </button>
+                    <button type="button" onclick="quickFillMenu('Terms of Service', '/terms', 'gavel', 'footer_legal')" class="px-2.5 py-1 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-cyan-400 dark:hover:border-cyan-500 hover:bg-cyan-50 dark:hover:bg-cyan-950/40 text-slate-700 dark:text-slate-300 hover:text-cyan-600 dark:hover:text-white text-xs font-mono transition-all cursor-pointer inline-flex items-center gap-1 shadow-sm">
+                        <span class="material-symbols-outlined text-[13px] text-cyan-500">gavel</span> Terms
+                    </button>
+                </div>
+            </div>
+
+            <!-- Main Form Controls -->
+            <form id="menuForm" onsubmit="submitMenuForm(event)" class="space-y-4">
+                <input type="hidden" id="menuId" value=""/>
+
+                <!-- Row 1: Title & Target URL (2-Column Grid) -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] mb-1.5 font-bold">
+                            Link Title / Label <span class="text-rose-500">*</span>
+                        </label>
+                        <div class="relative">
+                            <input 
+                                type="text" 
+                                id="menuTitle" 
+                                required 
+                                placeholder="e.g. Developer Tools" 
+                                class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 focus:border-indigo-500 rounded-2xl px-4 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500/20 shadow-inner transition-all"
+                            />
+                        </div>
+                    </div>
+
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] mb-1.5 font-bold">
+                            Target Route / URL <span class="text-rose-500">*</span>
+                        </label>
+                        <div class="relative">
+                            <input 
+                                type="text" 
+                                id="menuUrl" 
+                                required 
+                                placeholder="e.g. /all-tools or https://..." 
+                                class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 focus:border-indigo-500 rounded-2xl px-4 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500/20 shadow-inner transition-all"
+                            />
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Row 2: Placement & Icon Picker -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] mb-1.5 font-bold">
+                            Navigation Placement <span class="text-rose-500">*</span>
+                        </label>
+                        <select 
+                            id="menuPlacement" 
+                            class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 focus:border-indigo-500 rounded-2xl px-4 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500/20 cursor-pointer shadow-inner transition-all"
+                        >
+                            <option value="header">🌐 Header Main Navbar</option>
+                            <option value="footer_quick">⚡ Footer Quick Links & Tools</option>
+                            <option value="footer_legal">⚖️ Footer Legal & Support</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] mb-1.5 font-bold">
+                            Material Symbol Icon
+                        </label>
+                        <div class="flex items-center gap-2">
+                            <input 
+                                type="text" 
+                                id="menuIcon" 
+                                placeholder="e.g. link, build, info" 
+                                value="link" 
+                                oninput="updateModalIconPreview()"
+                                class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 focus:border-indigo-500 rounded-2xl px-4 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500/20 shadow-inner transition-all"
+                            />
+                            <div class="w-10 h-10 rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-500/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center flex-shrink-0 shadow-inner">
+                                <span class="material-symbols-outlined text-xl" id="liveIconPreviewBox">link</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Visual Quick Icon Selector Chips -->
+                <div class="p-3.5 rounded-2xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 space-y-2">
+                    <div class="flex items-center justify-between">
+                        <span class="text-[11px] font-mono text-slate-700 dark:text-slate-300 font-bold uppercase flex items-center gap-1.5">
+                            <span class="material-symbols-outlined text-xs text-indigo-500">category</span>
+                            <span>Popular Icons Picker</span>
+                        </span>
+                        <span class="text-[10px] text-slate-400 dark:text-slate-500 font-mono">Click to choose</span>
+                    </div>
+                    <div class="grid grid-cols-8 sm:grid-cols-12 gap-1.5 p-2 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 max-h-24 overflow-y-auto custom-scrollbar">
+                        {% for ic in ['link', 'build', 'payments', 'info', 'article', 'mail', 'code', 'picture_as_pdf', 'photo_library', 'calculate', 'policy', 'gavel', 'security', 'api', 'support_agent', 'grid_view', 'bolt', 'home', 'star', 'folder', 'help', 'shield', 'lock', 'terminal'] %}
+                        <button 
+                            type="button" 
+                            onclick="selectIconChip('{{ ic }}')" 
+                            class="w-8 h-8 rounded-xl bg-slate-50 dark:bg-slate-950 hover:bg-indigo-50 dark:hover:bg-indigo-600/30 text-slate-600 dark:text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-300 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 dark:hover:border-indigo-500/50 flex items-center justify-center cursor-pointer transition-all hover:scale-110 active:scale-95 shadow-sm" 
+                            title="{{ ic }}"
+                        >
+                            <span class="material-symbols-outlined text-base">{{ ic }}</span>
+                        </button>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Row 3: Target Window & Status -->
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] mb-1.5 font-bold">Target Browser Window</label>
+                        <select 
+                            id="menuTarget" 
+                            class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 focus:border-indigo-500 rounded-2xl px-4 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500/20 cursor-pointer shadow-inner transition-all"
+                        >
+                            <option value="_self">Current Tab (_self)</option>
+                            <option value="_blank">New Tab (_blank ↗)</option>
+                        </select>
+                    </div>
+
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 font-mono uppercase text-[11px] mb-1.5 font-bold">Visibility Status</label>
+                        <select 
+                            id="menuStatus" 
+                            class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 focus:border-indigo-500 rounded-2xl px-4 py-2.5 text-xs sm:text-sm text-slate-900 dark:text-white font-mono focus:outline-none focus:ring-2 focus:ring-indigo-500/20 cursor-pointer shadow-inner transition-all"
+                        >
+                            <option value="1">🟢 Active & Publicly Visible</option>
+                            <option value="0">🟡 Hidden / Unpublished Draft</option>
+                        </select>
+                    </div>
+                </div>
+            </form>
+        </div>
+
+        <!-- 3. STICKY FOOTER ACTION BAR -->
+        <div class="px-6 py-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between flex-shrink-0 bg-slate-50/90 dark:bg-slate-950/90 relative z-10">
+            <span class="text-[11px] font-mono text-slate-500 dark:text-slate-400 hidden sm:inline">
+                Changes apply across public pages immediately.
+            </span>
+            
+            <div class="flex items-center gap-3 w-full sm:w-auto justify-end">
+                <button 
+                    type="button" 
+                    onclick="closeMenuModal()" 
+                    class="px-5 py-2.5 rounded-2xl bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white text-xs sm:text-sm font-semibold transition-all border border-slate-200 dark:border-slate-800 cursor-pointer shadow-sm hover:scale-[1.02] active:scale-[0.98]"
+                >
+                    Cancel
+                </button>
+                <button 
+                    type="button" 
+                    onclick="document.getElementById('menuForm').requestSubmit()" 
+                    id="saveMenuBtn" 
+                    class="px-6 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:via-purple-500 hover:to-pink-500 text-white text-xs sm:text-sm font-bold shadow-xl shadow-indigo-600/25 hover:shadow-indigo-600/40 hover:scale-[1.02] active:scale-[0.98] transition-all cursor-pointer inline-flex items-center gap-2 ring-1 ring-white/20"
+                >
+                    <span class="material-symbols-outlined text-base">save</span>
+                    <span>Save Navigation Link</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+</div>

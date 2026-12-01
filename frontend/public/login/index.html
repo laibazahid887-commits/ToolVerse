@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+    <!-- Common Head Meta, Fonts & Styles -->
+    {% include "public/components/shared/head_meta.html" %}
+    <title>Sign In — ToolVerse</title>
+</head>
+<body class="min-h-screen font-sans flex flex-col justify-between relative overflow-x-hidden selection:bg-[#087F8C] selection:text-white">
+
+    <!-- Ambient Glowing Radial Background -->
+    {% include "public/components/shared/ambient_bg.html" %}
+
+    <!-- Universal Master Header Navbar -->
+    {% include "public/header.html" %}
+
+    <!-- Main Content: Centered Auth Card -->
+    <main class="relative z-10 pt-28 pb-16 flex-grow flex items-center justify-center px-4 sm:px-6 md:px-8 w-full">
+        {% include "public/components/auth/login_form.html" %}
+    </main>
+
+    <!-- Universal Master Footer -->
+    {% include "public/footer.html" %}
+
+</body>
+</html>

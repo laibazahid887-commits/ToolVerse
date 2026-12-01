@@ -1,0 +1,433 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Unlock PDF Online - Remove PDF Password & Restrictions</title>
+    <meta name="description" content="Unlock password-protected PDF documents online. Remove PDF passwords, printing blocks, and editing restrictions permanently with instant high-speed decryption.">
+
+    <!-- Anti-flicker Theme Script -->
+    <script>
+        (function() {
+            var saved = localStorage.getItem('tv_theme');
+            var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (saved === 'dark' || (!saved && dark)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+    </script>
+
+    <!-- Google Fonts Universal Optimization -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+
+    <!-- Design System Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="light-mesh-gradient">
+    <!-- Atmospheric Background Mists -->
+    <div class="ambient-bg"></div>
+
+<!-- Main Content Container with 1:1 Optical Vertical Rhythm (pt-28 = ~104px) -->
+    <main class="container-max" style="padding-top: 2.5rem;">
+
+        <!-- ==========================================================================
+             BLOCK 2: STANDARDIZED HERO HEADER (max-w-4xl centered)
+             ========================================================================== -->
+        <header class="tool-hero" style="max-width: 896px; margin: 0 auto 2.5rem auto;">
+            <!-- Floating Glass Breadcrumb Pill -->
+            <nav class="breadcrumb-pill">
+                <a href="/" style="display: inline-flex; align-items: center; gap: 0.25rem;">
+                    <span class="material-symbols-outlined" style="font-size: 1rem;">home</span>
+                    <span>Home</span>
+                </a>
+                <span>/</span>
+                <span>Online PDF Tools</span>
+                <span>/</span>
+                <span style="color: var(--accent-indigo); font-weight: 700; display: inline-flex; align-items: center; gap: 0.35rem;">
+                    <span class="pulse-dot"></span>
+                    <span>Unlock PDF</span>
+                </span>
+            </nav>
+
+            <!-- Interactive Tool Icon & Master Title -->
+            <div class="hero-title-wrap">
+                <div class="hero-icon-box">
+                    <span class="material-symbols-outlined">lock_open</span>
+                </div>
+                <h1 class="hero-heading">Unlock PDF Online</h1>
+            </div>
+
+            <!-- Clean Subtitle -->
+            <p class="hero-subtitle">
+                Remove passwords, encryption, and permission restrictions from your PDF files. Enjoy uninhibited access to your documents in seconds.
+            </p>
+        </header>
+
+        <!-- ==========================================================================
+             BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS (Archetype 3: max-w-5xl 1024px)
+             ========================================================================== -->
+        <section class="workspace-wrapper" id="workspace" style="max-width: 1024px; margin-left: auto; margin-right: auto; margin-bottom: 3.5rem;">
+            <div class="glass-card workspace-canvas">
+
+                <!-- File Upload Dropzone -->
+                <div class="dropzone-container" id="dropzone">
+                    <div class="dropzone-content">
+                        <div class="dropzone-icon">
+                            <span class="material-symbols-outlined">cloud_upload</span>
+                        </div>
+                        <h2 class="dropzone-title">Select or Drop Password-Protected PDF Here</h2>
+                        <p class="dropzone-desc">Drag and drop your encrypted file or click to browse from device</p>
+                        <div class="dropzone-badges-row">
+                            <span class="dropzone-badge-pill">
+                                <span>📄</span>
+                                <span>Protected PDF</span>
+                            </span>
+                            <span class="dropzone-badge-pill">
+                                <span>🔑</span>
+                                <span>Instant Unlock</span>
+                            </span>
+                            <button type="button" class="dropzone-badge-pill sample-btn" id="samplePdfBtn">
+                                <span>🚀</span>
+                                <span>Try Sample PDF</span>
+                            </button>
+                        </div>
+                    </div>
+                    <input type="file" id="fileInput" accept=".pdf,application/pdf">
+                </div>
+
+                <!-- Interactive Unlock Studio -->
+                <div class="unlock-studio" id="unlockStudio">
+
+                    <!-- Document Security Status Card -->
+                    <div class="doc-status-card">
+                        <div class="doc-info-group">
+                            <div class="doc-lock-icon-box" id="docLockIcon">
+                                <span class="material-symbols-outlined">lock</span>
+                            </div>
+                            <div class="doc-details">
+                                <h3 class="doc-title" id="docTitle">document.pdf</h3>
+                                <div class="doc-meta mono-font" id="docMeta">0 KB</div>
+                            </div>
+                        </div>
+
+                        <div style="display: flex; align-items: center; gap: 0.75rem;">
+                            <span class="status-badge encrypted" id="statusBadge">
+                                <span class="material-symbols-outlined" style="font-size: 1rem;">lock</span>
+                                <span>Password Protected</span>
+                            </span>
+                            <button type="button" class="btn-secondary" id="clearDocBtn" style="padding: 0.45rem 0.85rem; font-size: 0.825rem; color: #EF4444;" title="Upload Different File">
+                                <span class="material-symbols-outlined" style="font-size: 1.1rem;">close</span>
+                                <span>Clear</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Credential Input Form Card -->
+                    <div class="credential-panel">
+                        <div class="input-row" id="passwordGroup">
+                            <label for="passwordInput" class="input-label">Enter Document Password</label>
+                            <div class="password-input-wrapper">
+                                <span class="material-symbols-outlined input-icon">key</span>
+                                <input type="password" 
+                                       id="passwordInput" 
+                                       class="credential-input" 
+                                       placeholder="Type password to unlock document..." 
+                                       autocomplete="current-password">
+                                <button type="button" class="eye-toggle-btn" id="togglePasswordBtn" title="Toggle password visibility">
+                                    <span class="material-symbols-outlined" id="eyeIcon">visibility</span>
+                                </button>
+                            </div>
+                            <span style="font-size: 0.78rem; color: var(--text-muted); margin-top: 0.2rem;">
+                                Enter the password used to encrypt this file. Security will be permanently removed.
+                            </span>
+                        </div>
+
+                        <div class="input-row">
+                            <label for="outputFilename" class="input-label">Output Filename</label>
+                            <input type="text" 
+                                   id="outputFilename" 
+                                   class="credential-input" 
+                                   style="padding-left: 1.25rem;" 
+                                   value="unlocked_document.pdf" 
+                                   placeholder="e.g. statement_unlocked.pdf">
+                        </div>
+                    </div>
+
+                    <!-- Action Trigger & Progress Bar -->
+                    <div class="action-trigger-bar">
+                        <button type="button" class="btn-primary-cta" id="unlockBtn" style="width: 100%; max-width: 340px; font-size: 1.05rem;">
+                            <span class="material-symbols-outlined">lock_open</span>
+                            <span>Unlock & Decrypt PDF</span>
+                        </button>
+
+                        <div class="progress-container" id="progressContainer">
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="progressBarFill"></div>
+                            </div>
+                            <div class="progress-status-text" id="progressStatusText">
+                                Verifying encryption credentials...
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Result Success Output Panel -->
+                <div class="output-panel" id="outputPanel">
+                    <div class="result-card">
+                        <div class="result-icon-badge">
+                            <span class="material-symbols-outlined">task_alt</span>
+                        </div>
+                        <div>
+                            <h3 class="result-title">PDF Unlocked Successfully!</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.25rem;">
+                                Security passwords, owner blocks, and editing restrictions have been permanently removed.
+                            </p>
+                        </div>
+
+                        <div class="result-summary-row">
+                            <div class="result-metric-box">
+                                <span class="result-metric-label">Total Pages</span>
+                                <span class="result-metric-value mono-font" id="resultTotalPages">0</span>
+                            </div>
+                            <div class="result-metric-box">
+                                <span class="result-metric-label">Original Size</span>
+                                <span class="result-metric-value mono-font" id="resultOriginalSize">0 KB</span>
+                            </div>
+                            <div class="result-metric-box">
+                                <span class="result-metric-label">Unlocked Size</span>
+                                <span class="result-metric-value mono-font" id="resultOutputSize">0 KB</span>
+                            </div>
+                        </div>
+
+                        <div class="result-buttons">
+                            <button type="button" class="btn-primary-cta" id="downloadUnlockedBtn">
+                                <span class="material-symbols-outlined">download</span>
+                                <span>Download Unlocked PDF</span>
+                            </button>
+                            <button type="button" class="btn-secondary" id="previewUnlockedBtn">
+                                <span class="material-symbols-outlined">visibility</span>
+                                <span>Preview Document</span>
+                            </button>
+                            <button type="button" class="btn-secondary" id="resetStudioBtn">
+                                <span class="material-symbols-outlined">restart_alt</span>
+                                <span>Unlock Another Document</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION
+             ========================================================================== -->
+        <section class="educational-section" id="how-to">
+            <div class="section-header">
+                <h2 class="section-title">How to Unlock PDFs in 3 Simple Steps</h2>
+                <p class="section-subtitle">Remove restrictive password protections and open your files anywhere.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="glass-card step-card">
+                    <div class="step-number-badge">1</div>
+                    <h3 class="step-card-title">Upload Encrypted PDF</h3>
+                    <p class="step-card-desc">
+                        Drag and drop your password-protected PDF document into the upload zone or choose it from storage.
+                    </p>
+                </div>
+
+                <div class="glass-card step-card">
+                    <div class="step-number-badge">2</div>
+                    <h3 class="step-card-title">Enter Password</h3>
+                    <p class="step-card-desc">
+                        Type the correct document password into the credential input field to authenticate access.
+                    </p>
+                </div>
+
+                <div class="glass-card step-card">
+                    <div class="step-number-badge">3</div>
+                    <h3 class="step-card-title">Download Free Document</h3>
+                    <p class="step-card-desc">
+                        Click the unlock button and download your document with all security barriers permanently stripped.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Features Section (Div Arrangement & Sizing matching Image 2) -->
+        <section class="educational-section" id="features">
+            <div class="section-header" style="text-align: center; margin-bottom: 2rem;">
+                <div class="enterprise-badge">ENTERPRISE GRADE</div>
+                <h2 class="section-title">Key Features & Benefits of Unlock PDF</h2>
+                <p class="section-subtitle">Engineered for high accuracy, lightning speed, and effortless usability.</p>
+            </div>
+
+            <div class="features-grid">
+                <!-- Card 1: Privacy Shield -->
+                <div class="feature-card-v2">
+                    <div class="feature-card-header">
+                        <div class="feature-icon-box-v2 icon-purple">
+                            <span class="material-symbols-outlined">lock</span>
+                        </div>
+                        <span class="feature-badge badge-blue">Privacy Shield</span>
+                    </div>
+                    <h3 class="feature-card-title">100% Private & Secure</h3>
+                    <p class="feature-card-desc">
+                        Data is processed securely with zero persistent server storage, safeguarding your proprietary information.
+                    </p>
+                </div>
+
+                <!-- Card 2: Instant Speed -->
+                <div class="feature-card-v2">
+                    <div class="feature-card-header">
+                        <div class="feature-icon-box-v2 icon-indigo">
+                            <span class="material-symbols-outlined">bolt</span>
+                        </div>
+                        <span class="feature-badge badge-purple">Instant</span>
+                    </div>
+                    <h3 class="feature-card-title">Lightning Fast Performance</h3>
+                    <p class="feature-card-desc">
+                        Optimized computation engine delivers sub-second response times for maximum productivity.
+                    </p>
+                </div>
+
+                <!-- Card 3: Cross-Platform -->
+                <div class="feature-card-v2">
+                    <div class="feature-card-header">
+                        <div class="feature-icon-box-v2 icon-emerald">
+                            <span class="material-symbols-outlined">smartphone</span>
+                        </div>
+                        <span class="feature-badge badge-green">Cross-Platform</span>
+                    </div>
+                    <h3 class="feature-card-title">Fully Responsive UI</h3>
+                    <p class="feature-card-desc">
+                        Seamless experience across all devices including mobile phones, tablets, laptops, and 4K desktop screens.
+                    </p>
+                </div>
+
+                <!-- Card 4: Unlimited Free -->
+                <div class="feature-card-v2">
+                    <div class="feature-card-header">
+                        <div class="feature-icon-box-v2 icon-amber">
+                            <span class="material-symbols-outlined">check_circle</span>
+                        </div>
+                        <span class="feature-badge badge-amber">Unlimited</span>
+                    </div>
+                    <h3 class="feature-card-title">100% Free Forever</h3>
+                    <p class="feature-card-desc">
+                        Unlimited daily usage with zero hidden paywalls, subscriptions, or credit card requirements.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Frequently Asked Questions Accordion -->
+        <section class="educational-section" id="faqs">
+            <div class="section-header">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle">Common questions about unlocking and decrypting PDF documents.</p>
+            </div>
+
+            <div class="faq-list">
+                <div class="glass-card faq-item">
+                    <button type="button" class="faq-question-btn">
+                        <span>Will I ever need to enter the password again after unlocking?</span>
+                        <span class="material-symbols-outlined faq-chevron">expand_more</span>
+                    </button>
+                    <div class="faq-answer">
+                        No! The downloaded document is completely unencrypted. You and anyone you share the document with can open, print, edit, and copy from it without entering a password.
+                    </div>
+                </div>
+
+                <div class="glass-card faq-item">
+                    <button type="button" class="faq-question-btn">
+                        <span>Can this tool unlock owner-restricted permissions?</span>
+                        <span class="material-symbols-outlined faq-chevron">expand_more</span>
+                    </button>
+                    <div class="faq-answer">
+                        Yes. Many PDF files allow viewing but block printing or copying. Our decryption engine strips away these permission limitations completely.
+                    </div>
+                </div>
+
+                <div class="glass-card faq-item">
+                    <button type="button" class="faq-question-btn">
+                        <span>Is my password or file content saved anywhere?</span>
+                        <span class="material-symbols-outlined faq-chevron">expand_more</span>
+                    </button>
+                    <div class="faq-answer">
+                        Never. Your files and credentials are held only in temporary volatile memory during the active decryption process and are purged the instant your download is delivered.
+                    </div>
+                </div>
+
+                <div class="glass-card faq-item">
+                    <button type="button" class="faq-question-btn">
+                        <span>What if I do not remember the original password?</span>
+                        <span class="material-symbols-outlined faq-chevron">expand_more</span>
+                    </button>
+                    <div class="faq-answer">
+                        For strongly encrypted user-locked documents, the valid password is required to decrypt the document streams and rebuild the readable pages.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             BLOCK 5: RELATED TOOLS CAROUSEL & MASTER UNIVERSAL FOOTER
+             ========================================================================== -->
+        <section class="related-tools-section" id="related">
+            <div class="section-header">
+                <h2 class="section-title">Explore Related Document Tools</h2>
+                <p class="section-subtitle">Complementary utilities to organize, convert, and secure your files.</p>
+            </div>
+
+            <div class="related-grid">
+                <a href="#workspace" class="glass-card related-card">
+                    <div class="related-icon">
+                        <span class="material-symbols-outlined">call_merge</span>
+                    </div>
+                    <div class="related-title">Merge PDF</div>
+                    <div class="related-desc">Combine multiple PDF files into a single organized document.</div>
+                </a>
+
+                <a href="#workspace" class="glass-card related-card">
+                    <div class="related-icon">
+                        <span class="material-symbols-outlined">screen_rotation</span>
+                    </div>
+                    <div class="related-title">Rotate PDF</div>
+                    <div class="related-desc">Rotate specific pages or entire documents permanently.</div>
+                </a>
+
+                <a href="#workspace" class="glass-card related-card">
+                    <div class="related-icon">
+                        <span class="material-symbols-outlined">call_split</span>
+                    </div>
+                    <div class="related-title">Split PDF</div>
+                    <div class="related-desc">Extract individual pages or divide documents into smaller files.</div>
+                </a>
+
+                <a href="#workspace" class="glass-card related-card">
+                    <div class="related-icon">
+                        <span class="material-symbols-outlined">lock</span>
+                    </div>
+                    <div class="related-title">Protect PDF</div>
+                    <div class="related-desc">Encrypt confidential documents with strong password security.</div>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+<!-- Toast Notification Anchor -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Core Application Logic -->
+    <script src="js/app.js"></script>
+</body>
+</html>

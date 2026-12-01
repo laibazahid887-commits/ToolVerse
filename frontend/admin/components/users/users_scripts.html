@@ -1,0 +1,187 @@
+<script>
+    // --- PLAN MODAL ---
+    function openEditPlanModal(userId, userName, currentPlan, dailyLimit) {
+        const idEl = document.getElementById('editUserId');
+        const nameEl = document.getElementById('editUserName');
+        const planEl = document.getElementById('editPlanSelect');
+        const limitEl = document.getElementById('editDailyLimit');
+        const modalEl = document.getElementById('editPlanModal');
+
+        if (idEl) idEl.value = userId || '';
+        if (nameEl) nameEl.value = userName || '';
+        if (planEl) {
+            const planVal = (currentPlan || 'Free').trim();
+            let matched = false;
+            for (let opt of planEl.options) {
+                if (opt.value.toLowerCase() === planVal.toLowerCase()) {
+                    planEl.value = opt.value;
+                    matched = true;
+                    break;
+                }
+            }
+            if (!matched) planEl.value = 'Free';
+        }
+        if (limitEl) limitEl.value = dailyLimit || 5;
+        if (modalEl) modalEl.classList.remove('hidden');
+    }
+
+    function closeEditPlanModal() {
+        const modalEl = document.getElementById('editPlanModal');
+        if (modalEl) modalEl.classList.add('hidden');
+    }
+
+    function handlePlanSelectChange() {
+        const planEl = document.getElementById('editPlanSelect');
+        const limitInput = document.getElementById('editDailyLimit');
+        if (!planEl || !limitInput) return;
+        const plan = planEl.value;
+        if (plan === 'Pro') limitInput.value = 999999;
+        else if (plan === 'Starter') limitInput.value = 50;
+        else limitInput.value = 5;
+    }
+
+    async function submitPlanUpdate(e) {
+        e.preventDefault();
+        const userId = document.getElementById('editUserId')?.value;
+        const plan = document.getElementById('editPlanSelect')?.value;
+        const dailyLimit = document.getElementById('editDailyLimit')?.value;
+        const btn = document.getElementById('savePlanBtn');
+        if (!userId) return;
+
+        if (btn) {
+            btn.disabled = true;
+            btn.innerText = "Saving...";
+        }
+
+        try {
+            const res = await fetch(`/admin/api/users/${encodeURIComponent(userId)}/plan`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({plan: plan, daily_limit: dailyLimit})
+            });
+            const data = await res.json();
+            if (data.success) {
+                closeEditPlanModal();
+                location.reload();
+            } else {
+                alert(data.error || "Failed to update plan");
+            }
+        } catch(err) {
+            alert("Connection error");
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerText = "Save Changes";
+            }
+        }
+    }
+
+    async function resetUserQuota(userId, userName) {
+        if (!userId) return;
+        if (!confirm(`Reset today's execution quota for "${userName || 'User'}" to 0?`)) return;
+        try {
+            const res = await fetch(`/admin/api/users/${encodeURIComponent(userId)}/reset-quota`, {method: 'POST'});
+            const data = await res.json();
+            if (data.success) {
+                location.reload();
+            } else {
+                alert(data.error || "Failed to reset quota");
+            }
+        } catch(err) {
+            alert("Failed to reset quota");
+        }
+    }
+
+    async function toggleUserStatus(userId, currentStatus) {
+        if (!userId) return;
+        const nextStatus = (currentStatus || '').toLowerCase() === 'suspended' ? 'Active' : 'Suspended';
+        if (!confirm(`Are you sure you want to set this user status to ${nextStatus}?`)) return;
+
+        try {
+            const res = await fetch(`/admin/api/users/${encodeURIComponent(userId)}/status`, {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({status: nextStatus})
+            });
+            const data = await res.json();
+            if (data.success) {
+                location.reload();
+            } else {
+                alert(data.error || "Failed to update status");
+            }
+        } catch(err) {
+            alert("Failed to update status");
+        }
+    }
+
+    async function deleteUserAccount(userId, userName) {
+        if (!userId) return;
+        if (!confirm(`Are you sure you want to PERMANENTLY delete user "${userName || 'User'}"? This cannot be undone.`)) return;
+
+        try {
+            const res = await fetch(`/admin/api/users/${encodeURIComponent(userId)}`, {method: 'DELETE'});
+            const data = await res.json();
+            if (data.success) {
+                location.reload();
+            } else {
+                alert(data.error || "Failed to delete user");
+            }
+        } catch(err) {
+            alert("Connection error");
+        }
+    }
+
+    // --- CREATE USER MODAL HANDLERS ---
+    function openCreateUserModal() {
+        const modal = document.getElementById('createUserModal');
+        if (modal) modal.classList.remove('hidden');
+    }
+
+    function closeCreateUserModal() {
+        const modal = document.getElementById('createUserModal');
+        if (modal) modal.classList.add('hidden');
+    }
+
+    async function submitCreateUser(e) {
+        e.preventDefault();
+        const name = document.getElementById('createUserName')?.value.trim();
+        const email = document.getElementById('createUserEmail')?.value.trim();
+        const password = document.getElementById('createUserPassword')?.value.trim() || 'Password123!';
+        const role = document.getElementById('createUserRole')?.value || 'user';
+        const plan = document.getElementById('createUserPlan')?.value || 'Free';
+        const daily_limit = document.getElementById('createUserDailyLimit')?.value || 5;
+        const btn = document.getElementById('submitCreateUserBtn');
+
+        if (!name || !email) {
+            alert('Name and Email are required.');
+            return;
+        }
+
+        if (btn) {
+            btn.disabled = true;
+            btn.innerText = 'Creating...';
+        }
+
+        try {
+            const res = await fetch('/admin/api/users', {
+                method: 'POST',
+                headers: {'Content-Type': 'application/json'},
+                body: JSON.stringify({ name, email, password, role, plan, daily_limit })
+            });
+            const data = await res.json();
+            if (data.success) {
+                closeCreateUserModal();
+                location.reload();
+            } else {
+                alert(data.error || 'Failed to create user account');
+            }
+        } catch (err) {
+            alert('Connection error while creating user');
+        } finally {
+            if (btn) {
+                btn.disabled = false;
+                btn.innerText = 'Create Account';
+            }
+        }
+    }
+</script>

@@ -1,0 +1,36 @@
+<!-- Workspace Top Bar: Current Page Info & Mode Switcher Tabs (1 Clean Horizontal Line) -->
+<div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-3 border-b border-slate-200 dark:border-slate-800">
+    <!-- Left: Page Identity & Route in 1 Line -->
+    <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 flex-shrink-0">
+            <span class="material-symbols-outlined text-lg" id="currentIcon">home</span>
+        </div>
+        <div class="flex items-center gap-2 min-w-0 flex-wrap sm:flex-nowrap">
+            <h2 class="font-outfit text-base font-bold text-slate-900 dark:text-white tracking-tight truncate max-w-[200px] sm:max-w-none" id="currentPageHeading">Home</h2>
+            <span class="px-2 py-0.5 rounded-full text-[10px] font-mono font-bold bg-emerald-50 dark:bg-emerald-500/15 text-emerald-600 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/30 shrink-0" id="currentStatusBadge">Published</span>
+            <span class="text-slate-400 dark:text-slate-600 hidden sm:inline">•</span>
+            <div class="flex items-center gap-1.5 text-xs text-slate-500 dark:text-slate-400 font-mono shrink-0">
+                <span id="currentPageSlug" class="text-indigo-600 dark:text-indigo-400 font-semibold">/</span>
+                <a id="currentExternalLink" href="/" target="_blank" class="hover:text-indigo-600 dark:hover:text-white transition-colors flex items-center" title="Open Public URL">
+                    <span class="material-symbols-outlined text-xs">open_in_new</span>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Right: Mode Switcher Tabs (Single Line Compact Capsule) -->
+    <div class="flex items-center p-1 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800/90 gap-1 shrink-0 overflow-x-auto custom-scrollbar">
+        <button onclick="switchTab('content')" id="tabBtn-content" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all bg-indigo-600 text-white shadow-sm flex items-center gap-1.5 whitespace-nowrap">
+            <span class="material-symbols-outlined text-sm">edit_note</span>
+            <span>Content</span>
+        </button>
+        <button onclick="switchTab('preview')" id="tabBtn-preview" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5 whitespace-nowrap">
+            <span class="material-symbols-outlined text-sm">desktop_windows</span>
+            <span>Preview</span>
+        </button>
+        <button onclick="switchTab('seo')" id="tabBtn-seo" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition-all text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center gap-1.5 whitespace-nowrap">
+            <span class="material-symbols-outlined text-sm">travel_explore</span>
+            <span>SEO</span>
+        </button>
+    </div>
+</div>

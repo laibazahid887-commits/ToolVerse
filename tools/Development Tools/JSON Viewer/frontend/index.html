@@ -1,0 +1,296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JSON Viewer & Formatter - Free Online Interactive Tree View | ToolVerse</title>
+  <meta name="description" content="View, format, validate, and inspect JSON data online for free. Interactive collapsible tree view with syntax highlighting and zero server logging." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- BLOCK 1: GLOBAL NAVIGATION HEADER -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <div class="nav-brand-box">
+          <div class="nav-logo-icon">&lt;&gt;</div>
+          <div class="nav-brand-text-box">
+            <span class="nav-brand-name">ToolVerse</span>
+            <span class="nav-brand-subtitle">TIER C DEVELOPER SUITE</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="nav-center">
+        <div class="nav-search-pill">
+          <span class="search-icon" style="color: #94A3B8; font-size: 0.95rem;">🔍</span>
+          <input type="text" placeholder="Search 136+ SaaS tools..." class="nav-search-input" />
+          <kbd class="kbd-shortcut">ctrl + K</kbd>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <button class="nav-categories-btn">
+          <span class="cat-icon">🥞</span>
+          <span>Categories</span>
+          <span class="chevron-down" style="font-size: 0.75rem; margin-left: 2px;">▼</span>
+        </button>
+
+        <button class="nav-theme-toggle" title="Toggle Theme">
+          <span>☀️</span>
+        </button>
+
+        <div class="nav-divider-v"></div>
+
+        <button class="nav-signup-btn">
+          <span style="font-size: 0.95rem;">👤+</span>
+          <span>Sign Up</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+
+  <!-- MAIN 5-BLOCK CONTAINER -->
+  <main class="main-container">
+
+    <!-- BLOCK 2: TOOL HERO HEADER -->
+    <header class="hero-section">
+      <div class="breadcrumbs">
+        <a href="/">Home</a> &gt; <a href="/">Developer Tools</a> &gt; <span>JSON Viewer</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="hero-icon-inline">🔍</span>
+        <span>JSON Viewer & Formatter</span>
+      </h1>
+      <p class="hero-subtitle">Parse, format, and inspect your JSON with interactive <strong>Collapsible Tree View</strong>, syntax highlighting, and item count badges.</p>
+
+      <div class="trust-badges">
+        <span class="trust-badge">⚡ 100% Free</span>
+        <span class="trust-badge purple">🚀 Interactive Collapsible Tree View</span>
+        <span class="trust-badge">🔒 100% Private Client-Side</span>
+      </div>
+    </header>
+
+    <!-- BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS -->
+    <section class="card-wrapper">
+
+      <!-- INPUT WORKSPACE -->
+      <div class="calc-input-grid" style="grid-template-columns: 1fr;">
+        <div class="input-group-box">
+          <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.25rem;">
+            <label class="input-label-text" for="jsonInput">Paste or Type Raw JSON Payload:</label>
+            <button id="sampleBtn" class="btn-copy-action" style="padding: 0.25rem 0.75rem; font-size: 0.78rem;">Load Sample JSON</button>
+          </div>
+          <textarea id="jsonInput" class="date-picker-input" rows="8" placeholder='{"firstName": "John", "lastName": "Smith", "gender": "man", "age": 30, "address": {"streetAddress": "150", "city": "San Diego", "state": "CA", "postalCode": "263142"}}'></textarea>
+        </div>
+      </div>
+
+      <!-- ACTION TRIGGER BAR (SINGLE CTA BUTTON ONLY) -->
+      <div class="cta-wrapper">
+        <button id="processBtn" class="btn-primary-cta">
+          <span>View JSON</span>
+          <span id="spinner" class="hidden">⏳</span>
+        </button>
+      </div>
+
+      <!-- OUTPUT PANEL -->
+      <div id="resultCard" class="result-card hidden">
+        <div class="result-header-row">
+          <h3 class="result-title" id="resultTitle">Interactive JSON Tree View</h3>
+          <div style="display: flex; align-items: center; gap: 0.85rem;">
+            <button id="copyBtn" class="btn-copy-action">
+              <span>📋 Copy JSON</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- INTERACTIVE COLLAPSIBLE TREE VIEW CONTAINER -->
+        <div id="treeViewWrapper" class="tree-view-wrapper">
+          <div id="jsonTreeContainer" class="json-tree-container"></div>
+        </div>
+
+        <!-- STATS BREAKDOWN GRID -->
+        <div class="stats-grid" style="grid-template-columns: repeat(3, 1fr); margin-top: 1.5rem;">
+          <div class="stat-box">
+            <span class="stat-label">Total Keys</span>
+            <span id="keysCountText" class="stat-val" style="font-size: 1.1rem;">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Max Depth</span>
+            <span id="depthText" class="stat-val" style="font-size: 1.1rem;">0</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Payload Size</span>
+            <span id="sizeText" class="stat-val" style="font-size: 1.1rem;">0 Bytes</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION -->
+    <section class="seo-section">
+      <div class="section-tag">SIMPLE WORKFLOW</div>
+      <h2 class="section-h2">How to View Interactive JSON Tree in 3 Simple Steps</h2>
+      <p class="section-sub">Format and inspect collapsible JSON objects with syntax coloring.</p>
+
+      <div class="steps-row">
+        <div class="step-card-box">
+          <div class="step-card-icon">🔍</div>
+          <span class="step-card-num">01</span>
+          <h3 class="step-card-title">Paste Raw JSON</h3>
+          <p class="step-card-desc">Paste your API response or JSON text string into the input workspace.</p>
+        </div>
+        <div class="step-card-box">
+          <div class="step-card-icon">⚡</div>
+          <span class="step-card-num">02</span>
+          <h3 class="step-card-title">Click View JSON</h3>
+          <p class="step-card-desc">Our engine generates a collapsible tree with item counts like object {5} and address {4}.</p>
+        </div>
+        <div class="step-card-box">
+          <div class="step-card-icon">📋</div>
+          <span class="step-card-num">03</span>
+          <h3 class="step-card-title">Inspect & Copy</h3>
+          <p class="step-card-desc">Expand or collapse nodes and click Copy JSON button to copy formatted output.</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 4rem;">
+        <div class="section-tag">ENGINE FEATURES</div>
+        <h2 class="section-h2">Key Features & Benefits of JSON Viewer</h2>
+        <p class="section-sub">Built for web developers, API engineers, software testers, and data analysts.</p>
+
+        <div class="features-2x2">
+          <div class="feature-box">
+            <div class="feature-icon-sq">🔍</div>
+            <div class="feature-info">
+              <h4>Collapsible Tree Structure</h4>
+              <p>Expand or collapse nested objects with arrow toggles and item count badges.</p>
+            </div>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon-sq">⚡</div>
+            <div class="feature-info">
+              <h4>Syntax Highlighting</h4>
+              <p>Color codes strings (green), numbers (red/orange), booleans (blue), and keys for instant readability.</p>
+            </div>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon-sq">🔒</div>
+            <div class="feature-info">
+              <h4>100% Private Client Processing</h4>
+              <p>Your JSON data is parsed securely in memory and never stored or logged on any server.</p>
+            </div>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon-sq">💻</div>
+            <div class="feature-info">
+              <h4>JSON Statistics</h4>
+              <p>View total keys count, max depth nesting level, and exact payload size in bytes.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 4rem;">
+        <div class="section-tag">GOT QUESTIONS?</div>
+        <h2 class="section-h2">Frequently Asked Questions</h2>
+        <p class="section-sub">Everything you need to know about JSON viewing and key-value extraction.</p>
+
+        <div class="faq-accordion-list">
+          <div class="faq-card-item">
+            <div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">How does the Interactive Tree View work? <span>+</span></div>
+            <div class="faq-card-ans hidden">Tree view parses JSON objects into clickable tree nodes (object {5}, address {4}) with syntax coloring for strings, numbers, and booleans.</div>
+          </div>
+          <div class="faq-card-item">
+            <div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Is my JSON data kept private? <span>+</span></div>
+            <div class="faq-card-ans hidden">Yes! JSON parsing is done locally in your browser memory and Python API without logging any API keys or secrets.</div>
+          </div>
+          <div class="faq-card-item">
+            <div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Is this JSON Viewer free? <span>+</span></div>
+            <div class="faq-card-ans hidden">Yes, it is 100% free with unlimited JSON inspections and no registration required.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 5: RELATED TOOLS CAROUSEL & FOOTER -->
+    <section class="carousel-section">
+      <div class="carousel-header-row">
+        <h3 class="carousel-title">Related Developer & Utility Tools</h3>
+        <a href="#" class="carousel-link">View All 136 Tools &rarr;</a>
+      </div>
+
+      <div class="carousel-cards-grid">
+        <a href="/tool/binary-to-text" class="mini-tool-card">
+          <span class="mini-tool-tag">Text Tool</span>
+          <h4 class="mini-tool-title">Binary To Text</h4>
+          <p class="mini-tool-desc">Decode binary 0s and 1s back into plain text.</p>
+        </a>
+        <a href="/tool/text-to-binary" class="mini-tool-card">
+          <span class="mini-tool-tag">Text Tool</span>
+          <h4 class="mini-tool-title">Text To Binary</h4>
+          <p class="mini-tool-desc">Convert plain text into binary 0s and 1s.</p>
+        </a>
+        <a href="/tool/credit-card-generator" class="mini-tool-card">
+          <span class="mini-tool-tag">Generator</span>
+          <h4 class="mini-tool-title">Credit Card Generator</h4>
+          <p class="mini-tool-desc">Generate 100% Luhn-valid test credit cards.</p>
+        </a>
+        <a href="/tool/fake-name-generator" class="mini-tool-card">
+          <span class="mini-tool-tag">Generator</span>
+          <h4 class="mini-tool-title">Fake Name Generator</h4>
+          <p class="mini-tool-desc">Generate realistic random fake names.</p>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="global-footer-clean">
+    <div class="footer-inner-grid">
+      <div>
+        <h4 class="footer-brand-title">ToolVerse</h4>
+        <p class="footer-brand-desc">Enterprise-grade single tool workspace ecosystem powering 136 free online file conversion and utility tools.</p>
+      </div>
+      <div>
+        <h5 class="footer-col-title">Developer Tools</h5>
+        <div class="footer-col-links">
+          <a href="/all-tools">JSON Viewer</a>
+          <a href="/all-tools">Binary To Text</a>
+          <a href="/all-tools">Text To Binary</a>
+        </div>
+      </div>
+      <div>
+        <h5 class="footer-col-title">Generators</h5>
+        <div class="footer-col-links">
+          <a href="/all-tools">Credit Card Generator</a>
+          <a href="/all-tools">Fake Name Generator</a>
+        </div>
+      </div>
+      <div>
+        <h5 class="footer-col-title">Company</h5>
+        <div class="footer-col-links">
+          <a href="#">Privacy Guarantee</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">API Documentation</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-copyright-row">
+      <span>&copy; 2026 ToolVerse Inc. All rights reserved.</span>
+      <span>100% Private Client-Side & Fast Python Processing Engine</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

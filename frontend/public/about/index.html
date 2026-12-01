@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>{{ page_data.title if (page_data and page_data.title) else 'About Us — Mission & Speed Engineering | Tool Shopee' }}</title>
+    <meta name="description" content="{{ page_data.meta_description if (page_data and page_data.meta_description) else 'Learn how Tool Shopee builds fast, privacy-first tools directly in your browser.' }}"/>
+    <meta name="keywords" content="{{ page_data.keywords if (page_data and page_data.keywords) else 'about tool shopee, on-device utilities, privacy tools' }}"/>
+    <!-- Common Head Meta, Fonts & Styles -->
+    {% include "public/components/shared/head_meta.html" %}
+</head>
+<body class="light-mesh-gradient min-h-screen font-sans text-slate-900 flex flex-col antialiased relative">
+
+    <!-- Top Announcement Bar (Dynamic Settings) -->
+    {% include "public/components/shared/announcement_bar.html" %}
+
+    <!-- Ambient Glowing Radial Background -->
+    {% include "public/components/shared/ambient_bg.html" %}
+
+    <!-- Global Navigation Header -->
+    {% include "public/header.html" %}
+
+    <!-- Main About Page Content -->
+    <main class="relative z-10 pt-28 pb-20 flex-grow max-w-7xl mx-auto px-6 md:px-12 w-full">
+
+        <!-- 1. Hero Mission & Vision Banner -->
+        {% include "public/components/about/hero_mission.html" %}
+
+        <!-- 2. Core Engineering Values Section -->
+        {% include "public/components/about/values_grid.html" %}
+
+        <!-- 3. Final CTA Banner -->
+        {% include "public/components/about/cta_banner.html" %}
+
+    </main>
+
+    <!-- Global Footer -->
+    {% include "public/footer.html" %}
+
+    <!-- Toast Notification & Benchmark Scripts -->
+    {% include "public/components/about/about_scripts.html" %}
+
+</body>
+</html>

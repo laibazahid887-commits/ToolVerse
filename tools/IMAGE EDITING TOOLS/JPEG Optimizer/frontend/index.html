@@ -1,0 +1,299 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>JPEG Optimizer Online - Free Lossless JPEG Compression | ToolVerse</title>
+  <meta name="description" content="Optimize JPEG & JPG images online for free. Strip EXIF data, apply progressive compression, and reduce file size with max visual clarity." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+    <!-- BLOCK 1: GLOBAL NAVIGATION HEADER -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="/" class="nav-brand-link" style="text-decoration: none; color: inherit;">
+          <div class="nav-brand-box">
+            <div class="nav-logo-icon">&lt;&gt;</div>
+            <div class="nav-brand-text-box">
+              <span class="nav-brand-name">ToolVerse</span>
+              <span class="nav-brand-subtitle">TIER C DEVELOPER SUITE</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="nav-center">
+        <div class="nav-search-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" placeholder="Search 136+ SaaS tools..." class="nav-search-input" />
+          <kbd class="kbd-shortcut">ctrl + K</kbd>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <button class="nav-categories-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          <span>Categories</span>
+          <span class="chevron-down" style="font-size: 0.7rem; margin-left: 2px; color: #64748B;">▼</span>
+        </button>
+
+        <button class="nav-theme-toggle" title="Toggle Theme">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+
+        <div class="nav-divider-v"></div>
+
+        <button class="nav-signup-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+          <span>Sign Up</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN 5-BLOCK CONTAINER -->
+  <main class="main-container">
+
+    <!-- BLOCK 2: TOOL HERO HEADER -->
+    <header class="hero-section">
+      <div class="breadcrumbs">
+        <a href="/">Home</a> &gt; <a href="/">Image Tools</a> &gt; <span>JPEG Optimizer</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="hero-icon-inline">🚀</span>
+        <span>JPEG Optimizer Online</span>
+      </h1>
+      <p class="hero-subtitle">Optimize your JPEG and JPG photos for faster web loading speeds. Progressive encoding and EXIF metadata stripping deliver maximum file size reduction with zero visual quality loss.</p>
+
+      <div class="trust-badges">
+        <span class="trust-badge">⚡ 100% Free</span>
+        <span class="trust-badge purple">🚀 Progressive JPEG Encoding</span>
+        <span class="trust-badge">🔒 No File Storage Privacy Guarantee</span>
+      </div>
+    </header>
+
+    <!-- BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS -->
+    <section class="card-wrapper">
+      <!-- INPUT PANEL: DROPZONE -->
+      <div id="dropzone" class="dropzone-canvas">
+        <input type="file" id="fileInput" accept="image/jpeg,image/jpg,.jpeg,.jpg" hidden />
+        <div class="drop-cloud-icon">☁️</div>
+        <h3 class="drop-title-text">Drag & Drop your JPEG image here to optimize</h3>
+        <p class="drop-sub-text">or click to browse files from your computer (JPG, JPEG)</p>
+        <div class="drop-pill-row">
+            <span class="drop-pill-tag">🖼️ JPG / JPEG Format</span>
+            <span class="drop-pill-tag">⚖️ Max 5MB</span>
+            <span class="drop-pill-tag sample" id="samplePill">🚀 Try Sample Image</span>
+        </div>
+      </div>
+
+      <!-- ACTION TRIGGER BAR -->
+      <div class="cta-wrapper">
+        <button id="processBtn" class="btn-primary-cta">
+          <span>Optimize JPEG Now</span>
+          <span id="spinner" class="hidden">⏳</span>
+        </button>
+      </div>
+
+      <!-- OUTPUT PANEL -->
+      <div id="resultCard" class="result-card hidden">
+        <div class="result-header-row">
+          <h3 class="result-title">Optimized JPEG Output Result</h3>
+          <div class="result-actions">
+            <a id="downloadBtn" class="btn-action-sm success" href="#" download="optimized.jpg">Download Optimized JPEG</a>
+          </div>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">Original Size</span>
+            <span id="origSizeText" class="stat-val">0 KB</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Optimized Size</span>
+            <span id="optimizedSizeText" class="stat-val">0 KB</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Space Saved</span>
+            <span id="savingsText" class="stat-val">0%</span>
+          </div>
+        </div>
+        <div class="result-preview-box">
+          <img id="convertedImg" src="" alt="Optimized JPEG Preview" />
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION -->
+    <section class="seo-section">
+      <div class="section-tag">SIMPLE WORKFLOW</div>
+      <h2 class="section-h2">How to Optimize JPEG Images in 3 Simple Steps</h2>
+      <p class="section-sub">Shrink JPEG file sizes without compromising picture quality in seconds.</p>
+
+      <div class="steps-row">
+        <div class="step-card-box">
+          <div class="step-card-icon">📁</div>
+          <span class="step-card-num">01</span>
+          <h3 class="step-card-title">Upload JPEG Photo</h3>
+          <p class="step-card-desc">Drag and drop your JPEG photo into the interactive workspace canvas above.</p>
+        </div>
+        <div class="step-card-box">
+          <div class="step-card-icon">🚀</div>
+          <span class="step-card-num">02</span>
+          <h3 class="step-card-title">Smart Python Optimization</h3>
+          <p class="step-card-desc">Our Python engine strips EXIF tags, applies Huffman table optimization, and encodes progressive scans.</p>
+        </div>
+        <div class="step-card-box">
+          <div class="step-card-icon">📥</div>
+          <span class="step-card-num">03</span>
+          <h3 class="step-card-title">Download Optimized File</h3>
+          <p class="step-card-desc">Instantly download your lightweight JPEG ready for ultra-fast website loading.</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 4rem;">
+        <div class="section-tag">ENGINE FEATURES</div>
+        <h2 class="section-h2">Key Features & Benefits of JPEG Optimizer</h2>
+        <p class="section-sub">Designed for web performance engineers, SEO specialists, and webmasters.</p>
+
+        <div class="features-2x2">
+          <div class="feature-box">
+            <div class="feature-icon-sq">🚀</div>
+            <div class="feature-info">
+              <h4>Progressive JPEG Encoding</h4>
+              <p>Renders low-resolution preview scans first for superior web user experience on slow mobile networks.</p>
+            </div>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon-sq">⚡</div>
+            <div class="feature-info">
+              <h4>EXIF Metadata Stripping</h4>
+              <p>Removes unneeded camera details, location data, and thumbnails to save up to 40% byte size.</p>
+            </div>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon-sq">🔒</div>
+            <div class="feature-info">
+              <h4>100% Privacy Guarantee</h4>
+              <p>Your photos are processed securely in memory and never stored permanently on cloud servers.</p>
+            </div>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon-sq">💻</div>
+            <div class="feature-info">
+              <h4>High Fidelity Visual Retention</h4>
+              <p>Retains 100% sharp visual edges, color accuracy, and details while dramatically shrinking KB size.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 4rem;">
+        <div class="section-tag">GOT QUESTIONS?</div>
+        <h2 class="section-h2">Frequently Asked Questions</h2>
+        <p class="section-sub">Everything you need to know about optimizing JPEG images.</p>
+
+        <div class="faq-accordion-list">
+          <div class="faq-card-item">
+            <div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">What is JPEG Optimization? <span>+</span></div>
+            <div class="faq-card-ans hidden">JPEG optimization compresses the underlying quantization tables and removes invisible metadata without degrading visible image quality.</div>
+          </div>
+          <div class="faq-card-item">
+            <div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">How much file size can I save? <span>+</span></div>
+            <div class="faq-card-ans hidden">Most standard JPEG images from digital cameras or stock photos see 30% to 70% reduction in file size!</div>
+          </div>
+          <div class="faq-card-item">
+            <div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Is this JPEG Optimizer free to use? <span>+</span></div>
+            <div class="faq-card-ans hidden">Yes, it is 100% free with unlimited photo optimizations and zero registration required.</div>
+          </div>
+          <div class="faq-card-item">
+            <div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Is my privacy protected? <span>+</span></div>
+            <div class="faq-card-ans hidden">Yes! Images are processed in memory and immediately discarded. No files are uploaded or stored permanently.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 5: RELATED TOOLS CAROUSEL & FOOTER -->
+    <section class="carousel-section">
+      <div class="carousel-header-row">
+        <h3 class="carousel-title">Related Compression Tools</h3>
+        <a href="#" class="carousel-link">View All 136 Tools &rarr;</a>
+      </div>
+
+      <div class="carousel-cards-grid">
+        <a href="/tool/compress-image-to-1mb" class="mini-tool-card">
+          <span class="mini-tool-tag">Compress</span>
+          <h4 class="mini-tool-title">Compress Image To 1MB</h4>
+          <p class="mini-tool-desc">Compress photos down to under 1MB.</p>
+        </a>
+        <a href="/tool/compress-image-to-50kb" class="mini-tool-card">
+          <span class="mini-tool-tag">Compress</span>
+          <h4 class="mini-tool-title">Compress Image To 50KB</h4>
+          <p class="mini-tool-desc">Compress photos down to under 50KB.</p>
+        </a>
+        <a href="/tool/convert-to-jpg" class="mini-tool-card">
+          <span class="mini-tool-tag">Format</span>
+          <h4 class="mini-tool-title">Convert To JPG</h4>
+          <p class="mini-tool-desc">Convert any image format to standard JPG.</p>
+        </a>
+        <a href="/tool/crop-image" class="mini-tool-card">
+          <span class="mini-tool-tag">Edit</span>
+          <h4 class="mini-tool-title">Crop Image</h4>
+          <p class="mini-tool-desc">Crop photos with custom selection handles.</p>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- GLOBAL FOOTER -->
+  <footer class="global-footer-clean">
+    <div class="footer-inner-grid">
+      <div>
+        <h4 class="footer-brand-title">ToolVerse</h4>
+        <p class="footer-brand-desc">Enterprise-grade single tool workspace ecosystem powering 136 free online file conversion and utility tools.</p>
+      </div>
+      <div>
+        <h5 class="footer-col-title">Compression Tools</h5>
+        <div class="footer-col-links">
+          <a href="/all-tools">JPEG Optimizer</a>
+          <a href="/all-tools">Compress Image To 1MB</a>
+          <a href="/all-tools">Compress Image To 50KB</a>
+          <a href="/all-tools">Compress Image To 20KB</a>
+        </div>
+      </div>
+      <div>
+        <h5 class="footer-col-title">Image Converters</h5>
+        <div class="footer-col-links">
+          <a href="/all-tools">WEBP to PNG</a>
+          <a href="/all-tools">Convert To JPG</a>
+          <a href="/all-tools">JPG to PNG</a>
+          <a href="/all-tools">HEIC to PNG</a>
+        </div>
+      </div>
+      <div>
+        <h5 class="footer-col-title">Company</h5>
+        <div class="footer-col-links">
+          <a href="#">Privacy Guarantee</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">API Documentation</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-copyright-row">
+      <span>&copy; 2026 ToolVerse Inc. All rights reserved.</span>
+      <span>100% Private Client-Side & Fast Python Processing Engine</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

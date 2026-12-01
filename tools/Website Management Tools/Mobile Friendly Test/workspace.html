@@ -1,0 +1,251 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="/tool/mobile-friendly-test/styles.css" rel="stylesheet"/>
+<style>
+  .gradient-text {
+    background: linear-gradient(135deg, #4f46e5 0%, #7c3aed 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .device-btn.active {
+    background-color: #0f172a;
+    color: #ffffff;
+  }
+</style>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-8 w-full max-w-5xl mx-auto">
+
+  <!-- INPUT PANEL CARD -->
+  <div class="glass-card p-6 sm:p-8 space-y-6">
+  <!-- WORKSPACE CARD HEADING -->
+  <div class="tool-workspace-header">
+    <div class="tool-workspace-title">
+      <div class="tool-workspace-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><circle cx="8.5" cy="8.5" r="1.5"/><polyline points="21 15 16 10 5 21"/></svg>
+      </div>
+      <span>Mobile Friendly Responsive Audit</span>
+    </div>
+    <div class="tool-workspace-pill">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Ready</span>
+    </div>
+  </div>
+
+    <div class="border-b border-slate-100 pb-4">
+      <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 tracking-tight flex items-center gap-2">
+        <i data-lucide="globe" class="w-5 h-5 text-indigo-600"></i>
+        <span>Target Website URL</span>
+      </h2>
+      <p class="text-xs text-slate-500 font-medium mt-1">Enter any public website URL to run live mobile responsiveness audit</p>
+    </div>
+
+    <!-- Audit Form -->
+    <form id="audit-form" class="space-y-4">
+      <div class="relative flex-1 w-full">
+        <i data-lucide="search" class="absolute left-4 top-1/2 -translate-y-1/2 w-5 h-5 text-slate-400"></i>
+        <input 
+          type="text" 
+          id="url-input" 
+          placeholder="https://example.com" 
+          required 
+          class="w-full pl-12 pr-10 py-3.5 bg-slate-50/80 hover:bg-white focus:bg-white border border-slate-300 focus:border-indigo-600 focus:ring-4 focus:ring-indigo-600/10 rounded-xl text-sm sm:text-base text-slate-900 font-medium transition duration-200 outline-none shadow-inner font-mono"
+        />
+        <button 
+          type="button" 
+          id="clear-input-btn" 
+          class="absolute right-3 top-1/2 -translate-y-1/2 p-1.5 rounded-lg text-slate-400 hover:text-slate-700 hover:bg-slate-200/80 transition hidden cursor-pointer" 
+          title="Clear input"
+        >
+          <i data-lucide="x" class="w-4 h-4"></i>
+        </button>
+      </div>
+
+      <!-- ACTION TRIGGER BAR -->
+      <div class="flex flex-col sm:flex-row items-center justify-center gap-3 pt-2">
+        <button 
+          type="submit" 
+          id="submit-btn" 
+          class="w-full sm:w-auto px-8 py-4 bg-gradient-to-r from-indigo-600 via-indigo-700 to-violet-600 hover:from-indigo-700 hover:to-violet-700 active:scale-[0.99] text-white font-extrabold text-sm sm:text-base rounded-xl shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 transition duration-200 flex items-center justify-center gap-2.5 cursor-pointer tracking-wide"
+        >
+          <span id="btn-text">Process Audit Engine</span>
+          <i data-lucide="arrow-right" class="w-5 h-5" id="btn-icon"></i>
+        </button>
+        <button 
+          type="button" 
+          id="clear-btn" 
+          class="w-full sm:w-auto px-6 py-4 bg-slate-100 hover:bg-slate-200 active:scale-[0.99] text-slate-700 font-bold text-sm sm:text-base rounded-xl border border-slate-200 transition duration-200 flex items-center justify-center gap-2 cursor-pointer"
+        >
+          <i data-lucide="rotate-ccw" class="w-4 h-4 text-slate-500"></i>
+          <span>Clear</span>
+        </button>
+      </div>
+    </form>
+  </div>
+
+  <!-- OUTPUT PANEL (DYNAMIC RESULTS) -->
+  <div id="results-container" class="space-y-8 hidden animate-in fade-in duration-300">
+    
+    <!-- Instant Result Action Header -->
+    <div class="glass-card p-4 sm:p-5 flex items-center justify-between gap-4">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-indigo-50 border border-indigo-200 text-indigo-600 flex items-center justify-center shrink-0">
+          <i data-lucide="sparkles" class="w-5 h-5"></i>
+        </div>
+        <div>
+          <span class="text-xs font-bold text-slate-400 uppercase tracking-wider block font-mono">Audit Complete</span>
+          <span id="analyzed-url-text" class="text-sm font-black text-slate-900 truncate max-w-md block font-mono"></span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Scores & Status Cards -->
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+      
+      <!-- Page Speed Circular Gauge -->
+      <div class="glass-card p-6 flex flex-col items-center justify-center text-center">
+        <div class="relative flex items-center justify-center">
+          <svg class="w-36 h-36 transform -rotate-90">
+            <circle cx="72" cy="72" r="56" stroke="currentColor" stroke-width="12" class="text-slate-100" fill="transparent"></circle>
+            <circle id="speed-gauge-circle" cx="72" cy="72" r="56" stroke="currentColor" stroke-width="12" stroke-dasharray="351.8" stroke-dashoffset="351.8" stroke-linecap="round" class="text-indigo-600 transition-all duration-1000 ease-out" fill="transparent"></circle>
+          </svg>
+          <div class="absolute inset-0 flex flex-col items-center justify-center">
+            <span id="speed-score-val" class="text-3xl font-black text-slate-900 tracking-tight">0</span>
+            <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest font-mono">/ 100</span>
+          </div>
+        </div>
+        <span class="text-sm font-extrabold text-slate-900 mt-3">Page Speed Score</span>
+        <span id="speed-sublabel" class="text-xs font-semibold text-slate-500 mt-0.5">Moderate Load</span>
+      </div>
+
+      <!-- Mobile Friendliness Status & Mobile Score -->
+      <div class="md:col-span-2 glass-card p-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+        <div class="flex items-center gap-4">
+          <div id="status-icon-box" class="w-16 h-16 rounded-2xl flex items-center justify-center shrink-0 border bg-emerald-50 text-emerald-600 border-emerald-200">
+            <i data-lucide="smartphone" class="w-8 h-8"></i>
+          </div>
+          <div>
+            <h3 class="text-lg font-black text-slate-900">
+              Is your page mobile friendly?
+            </h3>
+            <div class="mt-1 flex items-center gap-2">
+              <span id="status-badge" class="inline-flex items-center gap-1 text-xs font-extrabold px-3 py-1 rounded-full bg-emerald-100 text-emerald-800 border border-emerald-300">
+                <i data-lucide="check-circle-2" class="w-3.5 h-3.5"></i>
+                <span>YES! Page is mobile friendly</span>
+              </span>
+            </div>
+            <p class="mt-2 text-xs text-slate-500 leading-relaxed max-w-sm">
+              Passed mobile viewport & responsive grid checks.
+            </p>
+          </div>
+        </div>
+
+        <!-- Mobile Score Circular Meter -->
+        <div class="shrink-0 flex flex-col items-center justify-center text-center">
+          <div class="relative flex items-center justify-center">
+            <svg class="w-36 h-36 transform -rotate-90">
+              <circle cx="72" cy="72" r="56" stroke="currentColor" stroke-width="12" class="text-slate-100" fill="transparent"></circle>
+              <circle id="mobile-gauge-circle" cx="72" cy="72" r="56" stroke="currentColor" stroke-width="12" stroke-dasharray="351.8" stroke-dashoffset="351.8" stroke-linecap="round" class="text-emerald-500 transition-all duration-1000 ease-out" fill="transparent"></circle>
+            </svg>
+            <div class="absolute inset-0 flex flex-col items-center justify-center">
+              <span id="mobile-score-val" class="text-3xl font-black text-slate-900 tracking-tight">0</span>
+              <span class="text-[10px] font-extrabold text-slate-400 uppercase tracking-widest font-mono">/ 100</span>
+            </div>
+          </div>
+          <span class="text-sm font-extrabold text-slate-900 mt-3">Mobile Score</span>
+          <span id="mobile-sublabel" class="text-xs font-semibold text-slate-500 mt-0.5">Passed Audit</span>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- Mobile Smartphone Viewport Simulator -->
+    <div class="glass-card p-6 space-y-6">
+      <div class="border-b border-slate-200 pb-4 text-center">
+        <h3 class="text-lg font-extrabold text-slate-900 tracking-tight">
+          Interactive Smartphone Preview
+        </h3>
+        <p class="text-xs text-slate-500 mt-0.5">Live viewport rendering simulator</p>
+      </div>
+
+      <div class="flex flex-col items-center w-full">
+        <!-- Device Switcher Bar -->
+        <div class="flex flex-wrap items-center justify-between w-full max-w-2xl mb-4 px-4 py-2 bg-slate-100/80 rounded-xl border border-slate-200 gap-2">
+          <div class="flex items-center gap-2">
+            <span class="text-xs font-bold text-slate-600 uppercase tracking-wider font-mono">Device:</span>
+            <div class="flex items-center bg-white p-1 rounded-lg border border-slate-200 shadow-2xs gap-1">
+              <button type="button" id="btn-iphone" class="device-btn flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-md active bg-slate-900 text-white cursor-pointer transition">
+                <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                <span>iPhone (375px)</span>
+              </button>
+              <button type="button" id="btn-android" class="device-btn flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-md text-slate-600 hover:bg-slate-100 cursor-pointer transition">
+                <i data-lucide="smartphone" class="w-3.5 h-3.5"></i>
+                <span>Android (412px)</span>
+              </button>
+              <button type="button" id="btn-tablet" class="device-btn flex items-center gap-1.5 px-3 py-1 text-xs font-bold rounded-md text-slate-600 hover:bg-slate-100 cursor-pointer transition">
+                <i data-lucide="tablet" class="w-3.5 h-3.5"></i>
+                <span>Tablet (640px)</span>
+              </button>
+            </div>
+          </div>
+          <div class="flex items-center gap-1">
+            <button type="button" id="refresh-frame-btn" class="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-200 rounded-lg transition cursor-pointer" title="Reload Preview">
+              <i data-lucide="refresh-cw" class="w-4 h-4"></i>
+            </button>
+            <a id="external-preview-link" href="#" target="_blank" rel="noopener noreferrer" class="p-2 text-slate-600 hover:text-slate-900 hover:bg-slate-200 rounded-lg transition" title="Open in new tab">
+              <i data-lucide="external-link" class="w-4 h-4"></i>
+            </a>
+          </div>
+        </div>
+
+        <!-- Smartphone Shell Mockup -->
+        <div id="device-frame-shell" class="relative bg-slate-900 p-3 sm:p-4 rounded-[40px] shadow-2xl border-4 border-slate-300 w-[375px] h-[640px] max-w-full transition-all duration-300">
+          <!-- Top Speaker & Notch -->
+          <div class="absolute top-4 left-1/2 -translate-x-1/2 z-20 flex items-center justify-center gap-2 w-28 h-3.5 bg-slate-900 rounded-b-xl border-t-0">
+            <div class="w-8 h-1 bg-slate-800 rounded-full"></div>
+            <div class="w-2 h-2 bg-slate-800 rounded-full"></div>
+          </div>
+
+          <!-- Screen Container -->
+          <div class="relative w-full h-full bg-white rounded-[28px] overflow-hidden border border-slate-800 flex flex-col">
+            <div class="bg-slate-100 border-b border-slate-200 px-3 py-2 flex items-center justify-between text-xs text-slate-600">
+              <div class="flex items-center gap-1.5 truncate max-w-[85%] bg-white px-2 py-0.5 rounded border border-slate-200 font-mono">
+                <i data-lucide="lock" class="w-3 h-3 text-emerald-600 shrink-0"></i>
+                <span id="frame-address-url" class="truncate text-[11px] text-slate-800 font-medium"></span>
+              </div>
+              <span id="frame-width-indicator" class="text-[10px] font-bold text-slate-400 uppercase font-mono">375px</span>
+            </div>
+            <div class="relative flex-1 bg-slate-50">
+              <iframe id="mobile-iframe" src="about:blank" class="w-full h-full border-0" sandbox="allow-scripts allow-same-origin allow-forms"></iframe>
+            </div>
+            <!-- Bottom Home Indicator Bar -->
+            <div class="bg-slate-100 py-1.5 flex justify-center">
+              <div class="w-24 h-1 bg-slate-400 rounded-full"></div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+    <!-- Diagnostic Audit Checks -->
+    <div class="glass-card p-6 space-y-4">
+      <h3 class="text-base font-extrabold text-slate-900 tracking-tight flex items-center gap-2 border-b border-slate-100 pb-3">
+        <i data-lucide="shield-check" class="w-5 h-5 text-indigo-600"></i>
+        <span>Detailed Audit Diagnostic Checks</span>
+      </h3>
+      <div id="diagnostics-list" class="divide-y divide-slate-100">
+        <!-- Rendered via JS -->
+      </div>
+    </div>
+
+  </div>
+
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/mobile-friendly-test/app.js"></script>
+{% endblock %}

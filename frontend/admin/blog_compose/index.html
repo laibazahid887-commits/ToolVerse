@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+
+{% block title %}{% if post %}Edit Article: {{ post.title }}{% else %}Compose Intelligence Article{% endif %} — ToolVerse Admin{% endblock %}
+
+{% block extra_head %}
+{% include "admin/components/blog_compose/compose_styles.html" %}
+{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+    <!-- MAIN PAGE TITLE WITH BACK NAVIGATION -->
+    {% include "admin/components/blog_compose/header_nav.html" %}
+
+    <!-- 2-COLUMN MAIN COMPOSER LAYOUT -->
+    <form id="composeArticleForm" onsubmit="event.preventDefault(); deployPayload();" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <input type="hidden" id="articleId" value="{{ post.id if post else '' }}" />
+
+        <!-- LEFT COLUMN: MAIN ARTICLE DRAFTING & SEO (8 Cols) -->
+        <div class="lg:col-span-8 space-y-6">
+            {% include "admin/components/blog_compose/presets_bar.html" %}
+            {% include "admin/components/blog_compose/editor_main.html" %}
+            {% include "admin/components/blog_compose/seo_social_box.html" %}
+        </div>
+
+        <!-- RIGHT COLUMN: AI BRAINSTORM, DEPLOYMENT & SCRIPTS (4 Cols) -->
+        <div class="lg:col-span-4 space-y-6">
+            {% include "admin/components/blog_compose/sidebar_gemini_ai.html" %}
+            {% include "admin/components/blog_compose/sidebar_deployment.html" %}
+            {% include "admin/components/blog_compose/sidebar_developer_scripts.html" %}
+        </div>
+
+    </form>
+
+</div>
+
+<!-- MODALS & NOTIFICATIONS -->
+{% include "admin/components/blog_compose/compose_modals.html" %}
+
+{% endblock %}
+
+{% block extra_scripts %}
+{% include "admin/components/blog_compose/compose_scripts.html" %}
+{% endblock %}

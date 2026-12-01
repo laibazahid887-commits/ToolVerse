@@ -1,0 +1,298 @@
+<script>
+// ==========================================
+// UNIFIED CUSTOMER 360 DRAWER SYSTEM
+// ==========================================
+let currentCustomerData = null;
+
+function closeCustomer360Drawer() {
+    const overlay = document.getElementById('customer360DrawerOverlay');
+    const panel = document.getElementById('customer360DrawerPanel');
+    if (panel) {
+        panel.classList.add('translate-x-full');
+        setTimeout(() => {
+            if (overlay) overlay.classList.add('hidden');
+        }, 300);
+    } else if (overlay) {
+        overlay.classList.add('hidden');
+    }
+}
+
+function openDeleteUserFromCustomer360() {
+    if (!currentCustomerData || !currentCustomerData.customer) return;
+    const cust = currentCustomerData.customer;
+    if (cust.id && typeof openDeleteUserModal === 'function') {
+        openDeleteUserModal(cust.id, cust.name || 'Customer', cust.email || '');
+    }
+}
+
+async function openCustomer360Drawer(userId, orderId) {
+    const overlay = document.getElementById('customer360DrawerOverlay');
+    const panel = document.getElementById('customer360DrawerPanel');
+    const loadingEl = document.getElementById('c360LoadingState');
+    const errorEl = document.getElementById('c360ErrorState');
+    const contentEl = document.getElementById('c360ContentContainer');
+
+    // Immediately display drawer with smooth transition
+    if (overlay && panel) {
+        overlay.classList.remove('hidden');
+        requestAnimationFrame(() => {
+            panel.classList.remove('translate-x-full');
+        });
+    }
+
+    // Reset view state to loading
+    if (loadingEl) loadingEl.classList.remove('hidden');
+    if (errorEl) errorEl.classList.add('hidden');
+    if (contentEl) contentEl.classList.add('hidden');
+
+    // Normalize IDs to handle None, null, empty strings
+    const cleanUserId = (userId !== null && userId !== undefined && String(userId).trim() !== '' && String(userId) !== 'None' && String(userId) !== 'null') ? String(userId).trim() : null;
+    const cleanOrderId = (orderId !== null && orderId !== undefined && String(orderId).trim() !== '' && String(orderId) !== 'None' && String(orderId) !== 'null') ? String(orderId).trim() : null;
+
+    // Attach retry button behavior
+    const retryBtn = document.getElementById('c360RetryBtn');
+    if (retryBtn) {
+        retryBtn.onclick = () => openCustomer360Drawer(userId, orderId);
+    }
+
+    // Determine appropriate API endpoint:
+    // When opened in an order context, prefer by-order to inspect true customer of that transaction.
+    // When opened from Users or without an order, query by user_id.
+    let url = '';
+    if (cleanOrderId) {
+        url = `/admin/api/customers/by-order/${encodeURIComponent(cleanOrderId)}/details`;
+    } else if (cleanUserId) {
+        url = `/admin/api/customers/${encodeURIComponent(cleanUserId)}/details`;
+    } else {
+        if (loadingEl) loadingEl.classList.add('hidden');
+        if (errorEl) {
+            errorEl.classList.remove('hidden');
+            const msgEl = document.getElementById('c360ErrorMessage');
+            if (msgEl) msgEl.innerText = 'Customer identifier could not be determined.';
+        }
+        return;
+    }
+
+    try {
+        const res = await fetch(url);
+        if (!res.ok) {
+            throw new Error(`Server returned HTTP ${res.status}`);
+        }
+        const data = await res.json();
+        if (!data.success) {
+            throw new Error(data.error || 'Customer profile not found.');
+        }
+
+        renderCustomer360(data);
+
+        // Hide loading indicator, reveal populated content
+        if (loadingEl) loadingEl.classList.add('hidden');
+        if (contentEl) contentEl.classList.remove('hidden');
+    } catch(err) {
+        console.error('[Customer 360 Error]:', err);
+        if (loadingEl) loadingEl.classList.add('hidden');
+        if (contentEl) contentEl.classList.add('hidden');
+        if (errorEl) {
+            errorEl.classList.remove('hidden');
+            const msgEl = document.getElementById('c360ErrorMessage');
+            if (msgEl) msgEl.innerText = err.message || 'Error loading customer 360 details.';
+        }
+    }
+}
+
+function renderCustomer360(data) {
+    currentCustomerData = data;
+    const cust = data.customer || {};
+    const sub = data.subscription || {};
+    const orders = data.orders || [];
+    const logs = data.activity_logs || [];
+
+    // 1. Identity & Profile
+    const nameEl = document.getElementById('c360CustomerName');
+    const emailEl = document.getElementById('c360CustomerEmail');
+    const avatarEl = document.getElementById('c360Avatar');
+    const roleBadge = document.getElementById('c360RoleBadge');
+    const statusBadge = document.getElementById('c360StatusBadge');
+    const idEl = document.getElementById('c360UserId');
+    const createdEl = document.getElementById('c360CreatedAt');
+    const lastLoginEl = document.getElementById('c360LastLogin');
+    const linkEl = document.getElementById('c360CustomersLink');
+
+    if (nameEl) nameEl.innerText = cust.name || 'Customer';
+    if (emailEl) emailEl.innerText = cust.email || 'No email';
+    if (avatarEl) avatarEl.innerText = (cust.name || 'U').charAt(0).toUpperCase();
+    if (roleBadge) roleBadge.innerText = cust.role || 'user';
+    if (idEl) idEl.innerText = cust.id ? `#USR-${cust.id}` : 'Guest / Unlinked';
+    if (createdEl) createdEl.innerText = cust.created_at ? cust.created_at.slice(0, 10) : 'Recent';
+    if (lastLoginEl) lastLoginEl.innerText = cust.last_login ? cust.last_login.slice(0, 16) : 'Never';
+    if (linkEl && cust.email) {
+        linkEl.href = `/admin/users?search=${encodeURIComponent(cust.email)}`;
+    }
+
+    const deleteBtn = document.getElementById('c360DeleteUserBtn');
+    if (deleteBtn) {
+        if (!cust.id || (cust.role || '').toLowerCase() === 'admin') {
+            deleteBtn.classList.add('hidden');
+        } else {
+            deleteBtn.classList.remove('hidden');
+            deleteBtn.setAttribute('data-user-id', cust.id);
+            deleteBtn.setAttribute('data-user-name', cust.name || 'Customer');
+            deleteBtn.setAttribute('data-user-email', cust.email || '');
+        }
+    }
+
+    if (statusBadge) {
+        const st = (cust.status || 'Active').toLowerCase();
+        if (st === 'active') {
+            statusBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-lg font-mono text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20';
+            statusBadge.innerText = 'Active';
+        } else {
+            statusBadge.className = 'inline-flex items-center px-2 py-0.5 rounded-lg font-mono text-[10px] font-bold bg-slate-500/10 text-slate-600 dark:text-slate-400 border border-slate-500/20';
+            statusBadge.innerText = cust.status || 'Registered';
+        }
+    }
+
+    // 2. Subscription Details
+    const planBadge = document.getElementById('c360PlanBadge');
+    const subStatusEl = document.getElementById('c360SubStatus');
+    const expiryEl = document.getElementById('c360PlanExpiry');
+    const limitEl = document.getElementById('c360DailyLimit');
+    const usageEl = document.getElementById('c360TodayUsage');
+    const totalRunsEl = document.getElementById('c360TotalRuns');
+
+    const pName = sub.current_plan || 'Free Starter';
+    if (planBadge) {
+        if (pName.toLowerCase().includes('pro')) {
+            planBadge.className = 'px-2.5 py-0.5 rounded-lg border font-mono text-[10px] font-bold bg-[#F0EBFA] text-[#8B6CCF] dark:bg-[#302541] dark:text-[#A78BFA] border-[#8B6CCF]/30';
+        } else if (pName.toLowerCase().includes('plus')) {
+            planBadge.className = 'px-2.5 py-0.5 rounded-lg border font-mono text-[10px] font-bold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border-cyan-500/20';
+        } else {
+            planBadge.className = 'px-2.5 py-0.5 rounded-lg border font-mono text-[10px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20';
+        }
+        planBadge.innerText = pName;
+    }
+    if (subStatusEl) subStatusEl.innerText = sub.status || 'active';
+    if (expiryEl) expiryEl.innerText = sub.expiry || 'Lifetime';
+    if (limitEl) limitEl.innerText = `${sub.daily_limit || 10} runs/day`;
+    if (usageEl) usageEl.innerText = `${sub.today_usage || 0} runs`;
+    if (totalRunsEl) totalRunsEl.innerText = `${sub.total_runs !== undefined ? sub.total_runs : (cust.total_runs || 0)} runs`;
+
+    // 3. Duplicates Alert
+    const dupAlert = document.getElementById('c360DuplicatesAlert');
+    const dupText = document.getElementById('c360DuplicatesText');
+    if (dupAlert) {
+        if (data.duplicates_detected && data.duplicate_flags && data.duplicate_flags.length > 0) {
+            dupAlert.classList.remove('hidden');
+            const summary = data.duplicate_flags.map(d => `${d.reason}`).join(' | ');
+            dupText.innerText = `Flagged for Admin Inspection: ${summary}. These may represent repeated test executions or duplicate checkout submissions. Existing records are preserved for your review.`;
+        } else {
+            dupAlert.classList.add('hidden');
+        }
+    }
+
+    // 4. Order History Table
+    const countEl = document.getElementById('c360OrderCount');
+    if (countEl) countEl.innerText = orders.length;
+
+    const tbody = document.getElementById('c360OrdersTableBody');
+    if (tbody) {
+        tbody.innerHTML = '';
+        if (orders.length === 0) {
+            tbody.innerHTML = `<tr><td colspan="6" class="py-6 text-center text-[#8A829A]">No orders recorded for this customer.</td></tr>`;
+        } else {
+            orders.forEach(ord => {
+                const tr = document.createElement('tr');
+                tr.className = `hover:bg-[#F0EBFA]/50 dark:hover:bg-[#2A2338]/40 transition-colors ${ord.is_suspected_duplicate ? 'bg-amber-500/5' : ''}`;
+                
+                const st = (ord.status || 'pending').toLowerCase();
+                let statusBadgeHtml = '';
+                if (st === 'approved' || st === 'paid') {
+                    statusBadgeHtml = `<span class="inline-flex items-center px-1.5 py-0.2 rounded text-[9px] font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">Approved</span>`;
+                } else if (st === 'rejected') {
+                    statusBadgeHtml = `<span class="inline-flex items-center px-1.5 py-0.2 rounded text-[9px] font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">Rejected</span>`;
+                } else if (st === 'refunded') {
+                    statusBadgeHtml = `<span class="inline-flex items-center px-1.5 py-0.2 rounded text-[9px] font-bold bg-slate-500/10 text-slate-600 dark:text-slate-400 border border-slate-500/20">Refunded</span>`;
+                } else {
+                    statusBadgeHtml = `<span class="inline-flex items-center px-1.5 py-0.2 rounded text-[9px] font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">Pending</span>`;
+                }
+
+                const dupeTag = ord.is_suspected_duplicate ? `<span class="ml-1 text-[9px] text-amber-600 dark:text-amber-400 font-bold" title="${(ord.duplicate_reasons || []).join('; ')}">[DUPLICATE TX]</span>` : '';
+
+                tr.innerHTML = `
+                    <td class="py-2.5 px-2.5 align-middle whitespace-nowrap">
+                        <div class="font-bold text-[#292337] dark:text-[#F4EFFA]">${ord.order_code} ${dupeTag}</div>
+                        <div class="text-[10px] text-[#8A829A]">${(ord.created_at || '').slice(0, 10)}</div>
+                    </td>
+                    <td class="py-2.5 px-2.5 align-middle whitespace-nowrap">
+                        <div class="font-bold text-[#292337] dark:text-[#F4EFFA]">${ord.plan}</div>
+                        <div class="text-[10px] text-[#8A829A]">${ord.billing_cycle || 'monthly'}</div>
+                    </td>
+                    <td class="py-2.5 px-2.5 align-middle whitespace-nowrap font-bold text-[#292337] dark:text-[#F4EFFA]">
+                        $${ord.amount} ${ord.currency || 'USD'}
+                    </td>
+                    <td class="py-2.5 px-2.5 align-middle whitespace-nowrap">
+                        <div class="text-[10px] text-[#625B70] dark:text-[#C4BDD3]">${ord.payment_method || 'direct'}</div>
+                        <div class="text-[9px] text-[#8A829A] font-mono">${ord.transaction_id || 'N/A'}</div>
+                    </td>
+                    <td class="py-2.5 px-2.5 align-middle text-center whitespace-nowrap">
+                        ${statusBadgeHtml}
+                    </td>
+                    <td class="py-2.5 px-2.5 align-middle text-right whitespace-nowrap">
+                        ${typeof openOrderDrawer === 'function' ? `
+                            <button 
+                                type="button" 
+                                onclick="closeCustomer360Drawer(); openOrderDrawer(${ord.id});" 
+                                class="px-2 py-1 rounded bg-[#F0EBFA] dark:bg-[#302541] hover:bg-[#EAE4F8] dark:hover:bg-[#393248] text-[#087F8C] dark:text-[#48D9E8] text-[10px] font-bold border border-[#E0D7F0] dark:border-[#393248] transition-colors"
+                            >
+                                View Order
+                            </button>
+                        ` : `
+                            <a href="/admin/subscription-orders?search=${encodeURIComponent(ord.order_code)}" class="px-2 py-1 rounded bg-[#F0EBFA] dark:bg-[#302541] hover:bg-[#EAE4F8] dark:hover:bg-[#393248] text-[#087F8C] dark:text-[#48D9E8] text-[10px] font-bold border border-[#E0D7F0] dark:border-[#393248] transition-colors">
+                                View Order
+                            </a>
+                        `}
+                    </td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+    }
+
+    // 5. Account Audit & Activity Log List
+    const logList = document.getElementById('c360AuditLogList');
+    if (logList) {
+        logList.innerHTML = '';
+        if (logs.length === 0) {
+            logList.innerHTML = `<p class="text-[11px] text-[#8A829A] py-2">No security audit logs recorded for this account identifier.</p>`;
+        } else {
+            logs.forEach(l => {
+                const item = document.createElement('div');
+                item.className = 'p-2.5 rounded-lg bg-[#FFFFFF] dark:bg-[#211D30] border border-[#E0D7F0] dark:border-[#393248] flex items-center justify-between text-[11px]';
+                item.innerHTML = `
+                    <div class="space-y-0.5">
+                        <div class="font-bold text-[#292337] dark:text-[#F4EFFA] flex items-center gap-1.5">
+                            <span class="w-1.5 h-1.5 rounded-full bg-[#087F8C]"></span>
+                            <span>${l.event_type}</span>
+                        </div>
+                        <div class="text-[10px] text-[#8A829A]">${l.details || ''} • IP: ${l.client_ip || 'N/A'}</div>
+                    </div>
+                    <div class="text-[10px] font-mono text-[#8A829A]">${(l.timestamp || '').slice(0, 16)}</div>
+                `;
+                logList.appendChild(item);
+            });
+        }
+    }
+}
+
+// Global delegated click listener for customer 360 triggers
+document.addEventListener('click', function(e) {
+    const trigger = e.target.closest('[data-c360-trigger]');
+    if (trigger) {
+        e.stopPropagation();
+        const uid = trigger.getAttribute('data-user-id') || null;
+        const oid = trigger.getAttribute('data-order-id') || null;
+        openCustomer360Drawer(uid, oid);
+    }
+});
+</script>
+

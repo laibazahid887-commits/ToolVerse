@@ -1,0 +1,738 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <!-- Anti-Flicker Theme Init Script: Default to Light Mode -->
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('toolverse_theme') || localStorage.getItem('tv_admin_theme');
+                if (t === 'dark') {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.classList.remove('light');
+                } else {
+                    document.documentElement.classList.remove('dark');
+                    document.documentElement.classList.add('light');
+                }
+            } catch(e) {}
+        })();
+    </script>
+
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>My Account & Workspace Dashboard — ToolVerse</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        tv: {
+                            page: '#F4F7FA',
+                            card: '#FFFFFF',
+                            heading: '#292337',
+                            teal: '#087F8C',
+                            'teal-hover': '#066772',
+                            body: '#334155',
+                            secondary: '#625B70',
+                            border: '#DCE4EC',
+                            hover: '#E6F5F4'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --tv-page-bg: #F4F7FA;
+            --tv-card-bg: #FFFFFF;
+            --tv-heading: #292337;
+            --tv-teal: #087F8C;
+            --tv-teal-hover: #066772;
+            --tv-body: #334155;
+            --tv-secondary: #625B70;
+            --tv-border: #DCE4EC;
+            --tv-hover: #E6F5F4;
+        }
+
+        body {
+            background-color: #F4F7FA !important;
+            background: #F4F7FA !important;
+            color: #334155 !important;
+            font-family: 'Inter', sans-serif;
+            transition: background-color 0.2s ease, color 0.2s ease;
+        }
+
+        .ambient-bg {
+            display: none !important;
+        }
+
+        /* User Dashboard Core Cards and Panels */
+        .glass-card,
+        .ud-card {
+            background-color: #FFFFFF !important;
+            border: 1px solid #DCE4EC !important;
+            border-radius: 1.5rem !important;
+            box-shadow: 0 1px 3px 0 rgba(23, 43, 77, 0.04), 0 1px 2px -1px rgba(23, 43, 77, 0.02) !important;
+            transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+
+        .glass-card:hover,
+        .ud-card:hover {
+            border-color: #B8CBDD !important;
+            box-shadow: 0 6px 16px -2px rgba(23, 43, 77, 0.06), 0 2px 6px -1px rgba(23, 43, 77, 0.03) !important;
+        }
+
+        /* Form Inputs */
+        .custom-input {
+            background-color: #FFFFFF !important;
+            border: 1px solid #DCE4EC !important;
+            color: #334155 !important;
+            border-radius: 0.75rem !important;
+            transition: all 0.2s ease;
+        }
+
+        .custom-input:focus {
+            border-color: #087F8C !important;
+            box-shadow: 0 0 0 3px rgba(8, 127, 140, 0.15) !important;
+            outline: none !important;
+        }
+
+        .custom-input:disabled {
+            background-color: #F4F7FA !important;
+            border-color: #DCE4EC !important;
+            color: #64748B !important;
+            opacity: 0.85;
+        }
+
+        /* Custom Buttons */
+        .btn-teal {
+            background-color: #087F8C !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 2px 6px rgba(8, 127, 140, 0.25) !important;
+            transition: all 0.2s ease;
+        }
+
+        .btn-teal:hover {
+            background-color: #066772 !important;
+            box-shadow: 0 4px 12px rgba(8, 127, 140, 0.35) !important;
+            transform: translateY(-1px);
+        }
+
+        .btn-subtle {
+            background-color: #F4F7FA !important;
+            border: 1px solid #DCE4EC !important;
+            color: #625B70 !important;
+            transition: all 0.2s ease;
+        }
+
+        .btn-subtle:hover {
+            background-color: #E6F5F4 !important;
+            border-color: #087F8C !important;
+            color: #087F8C !important;
+        }
+
+        .btn-teal-soft {
+            background-color: #E6F5F4 !important;
+            color: #087F8C !important;
+            border: 1px solid rgba(8, 127, 140, 0.2) !important;
+            transition: all 0.2s ease;
+        }
+
+        .btn-teal-soft:hover {
+            background-color: #087F8C !important;
+            color: #FFFFFF !important;
+            border-color: #087F8C !important;
+        }
+
+        /* Active Navigation Tab */
+        .ud-nav-tab.active {
+            background-color: #087F8C !important;
+            color: #FFFFFF !important;
+            border-color: #087F8C !important;
+            box-shadow: 0 2px 6px rgba(8, 127, 140, 0.2) !important;
+        }
+
+        /* Table Styling */
+        .ud-table thead th {
+            background-color: #F8FAFC;
+            color: #625B70;
+            border-bottom: 1px solid #DCE4EC;
+            font-weight: 600;
+        }
+
+        .ud-table tbody tr {
+            border-bottom: 1px solid #DCE4EC;
+            transition: background-color 0.15s ease;
+        }
+
+        .ud-table tbody tr:hover {
+            background-color: #E6F5F4;
+        }
+
+        /* ==========================================================================
+           COMPANION DARK THEME ENFORCER
+           Active only when user explicitly toggles theme to <html class="dark">
+           ========================================================================== */
+        html.dark,
+        html.dark body {
+            background: #171522 !important;
+            background-color: #171522 !important;
+            color: #F4EFFA !important;
+        }
+
+        html.dark .glass-card,
+        html.dark .ud-card {
+            background-color: #211D30 !important;
+            border-color: #393248 !important;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4) !important;
+            color: #C4BDD3 !important;
+        }
+
+        html.dark .custom-input {
+            background-color: #302541 !important;
+            border-color: #393248 !important;
+            color: #F4EFFA !important;
+        }
+
+        html.dark .custom-input:focus {
+            border-color: #48D9E8 !important;
+            box-shadow: 0 0 0 3px rgba(72, 217, 232, 0.25) !important;
+        }
+
+        html.dark .custom-input:disabled {
+            background-color: #252233 !important;
+            border-color: #393248 !important;
+            color: #8C829E !important;
+        }
+
+        html.dark h1:not([class*="bg-"]), html.dark h2:not([class*="bg-"]), html.dark h3:not([class*="bg-"]),
+        html.dark .font-display {
+            color: #F4EFFA !important;
+        }
+
+        html.dark .btn-subtle {
+            background-color: #252233 !important;
+            border-color: #393248 !important;
+            color: #C4BDD3 !important;
+        }
+
+        html.dark .btn-subtle:hover {
+            background-color: #302840 !important;
+            border-color: #48D9E8 !important;
+            color: #48D9E8 !important;
+        }
+
+        html.dark .btn-teal-soft {
+            background-color: #302840 !important;
+            border-color: #393248 !important;
+            color: #48D9E8 !important;
+        }
+
+        html.dark .ud-table thead th {
+            background-color: #1E1A2B !important;
+            color: #C4BDD3 !important;
+            border-color: #393248 !important;
+        }
+
+        html.dark .ud-table tbody tr {
+            border-color: #393248 !important;
+        }
+
+        html.dark .ud-table tbody tr:hover {
+            background-color: #2D263B !important;
+        }
+    </style>
+</head>
+<body class="min-h-screen font-sans flex flex-col justify-between selection:bg-[#087F8C] selection:text-white">
+
+    <div class="ambient-bg"></div>
+
+    <!-- UNIVERSAL HEADER NAVBAR -->
+    {% include "public/header.html" %}
+
+    <!-- MAIN DASHBOARD CONTENT -->
+    <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-24 pb-16 space-y-8">
+
+        <!-- 1. USER PROFILE HEADER BANNER -->
+        <section class="glass-card rounded-3xl p-6 sm:p-8 flex flex-col md:flex-row md:items-center justify-between gap-6 relative overflow-hidden bg-white border border-[#DCE4EC]">
+            <div class="flex items-center gap-4 sm:gap-5">
+                <div class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-[#087F8C] text-white flex items-center justify-center font-['Outfit'] text-2xl sm:text-3xl font-black shadow-md shadow-[#087F8C]/20 flex-shrink-0">
+                    {{ (user.name or 'U')[:1].upper() }}
+                </div>
+                <div class="space-y-1">
+                    <div class="flex flex-wrap items-center gap-2.5">
+                        <h1 class="font-['Outfit'] text-xl sm:text-2xl lg:text-3xl font-extrabold text-[#292337] dark:text-[#F4EFFA] tracking-tight">
+                            {{ user.name }}
+                        </h1>
+                        {% if (user.plan or 'Free').lower() == 'pro' %}
+                        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#E6F5F4] text-[#087F8C] dark:bg-[#302840] dark:text-[#48D9E8] border border-[#087F8C]/20">
+                            <span class="material-symbols-outlined text-xs">bolt</span> PRO SUBSCRIBER
+                        </span>
+                        {% else %}
+                        <span class="inline-flex items-center gap-1 px-3 py-1 rounded-full text-xs font-mono font-bold bg-[#F4F7FA] text-[#625B70] dark:bg-[#302840] dark:text-[#C4BDD3] border border-[#DCE4EC] dark:border-[#393248]">
+                            FREE PLAN
+                        </span>
+                        {% endif %}
+
+                        {% if user.role == 'admin' %}
+                        <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-amber-50 text-amber-700 dark:bg-amber-950/40 dark:text-amber-300 border border-amber-200 dark:border-amber-800">
+                            ADMINISTRATOR
+                        </span>
+                        {% endif %}
+                    </div>
+                    <p class="text-xs sm:text-sm text-[#625B70] dark:text-[#C4BDD3] font-mono">
+                        {{ user.email }} • Member since {{ (user.created_at or '')[:10] }}
+                    </p>
+                </div>
+            </div>
+
+            <!-- Profile Quick Action Buttons -->
+            <div class="flex flex-wrap items-center gap-3">
+                {% if user.role == 'admin' %}
+                <a href="/admin/dashboard" class="btn-teal px-4 py-2.5 rounded-2xl text-white text-xs sm:text-sm font-bold shadow-md transition-all inline-flex items-center gap-2">
+                    <span class="material-symbols-outlined text-base">admin_panel_settings</span>
+                    <span>Admin Dashboard &rarr;</span>
+                </a>
+                {% endif %}
+
+                {% if (user.plan or 'Free').lower() != 'pro' %}
+                <a href="/pricing" class="btn-teal px-4 py-2.5 rounded-2xl text-white text-xs sm:text-sm font-bold shadow-md transition-all inline-flex items-center gap-2">
+                    <span class="material-symbols-outlined text-base">upgrade</span>
+                    <span>Upgrade to Pro ($9/mo)</span>
+                </a>
+                {% endif %}
+
+                <a href="/logout" class="btn-subtle px-4 py-2.5 rounded-2xl text-xs sm:text-sm font-semibold transition-all inline-flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-base text-rose-500">logout</span>
+                    <span>Sign Out</span>
+                </a>
+            </div>
+        </section>
+
+        <!-- 2. WORKSPACE NAVIGATION SIDEBAR / TABS -->
+        <div class="flex items-center justify-between gap-3 overflow-x-auto pb-1 border-b border-[#DCE4EC] dark:border-[#393248]">
+            <nav class="flex items-center gap-2 py-1">
+                <button type="button" onclick="switchUserDashboardTab('overview')" id="udTabBtn-overview" class="ud-nav-tab active px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all inline-flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm">dashboard</span>
+                    <span>Overview</span>
+                </button>
+                <button type="button" onclick="switchUserDashboardTab('activity')" id="udTabBtn-activity" class="ud-nav-tab btn-subtle px-4 py-2 rounded-xl text-xs font-mono font-medium transition-all inline-flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm">history</span>
+                    <span>Activity ({{ recent_runs|length }})</span>
+                </button>
+                <button type="button" onclick="switchUserDashboardTab('favorites')" id="udTabBtn-favorites" class="ud-nav-tab btn-subtle px-4 py-2 rounded-xl text-xs font-mono font-medium transition-all inline-flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm">bookmark</span>
+                    <span>Favorites ({{ favorites|length }})</span>
+                </button>
+                <button type="button" onclick="switchUserDashboardTab('plan')" id="udTabBtn-plan" class="ud-nav-tab btn-subtle px-4 py-2 rounded-xl text-xs font-mono font-medium transition-all inline-flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm">loyalty</span>
+                    <span>Plan &amp; Quota</span>
+                </button>
+                <button type="button" onclick="switchUserDashboardTab('settings')" id="udTabBtn-settings" class="ud-nav-tab btn-subtle px-4 py-2 rounded-xl text-xs font-mono font-medium transition-all inline-flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm">manage_accounts</span>
+                    <span>Settings</span>
+                </button>
+            </nav>
+            <div class="hidden sm:flex items-center gap-2 text-xs font-mono text-[#625B70] dark:text-[#C4BDD3]">
+                <span class="w-2 h-2 rounded-full bg-[#087F8C] animate-pulse"></span>
+                <span>Customer Workspace</span>
+            </div>
+        </div>
+
+        <!-- 3. 4 BENTO KPI STAT CARDS -->
+        <section id="udSection-kpi" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+            
+            <!-- Card 1: Daily Execution Quota -->
+            <div class="glass-card rounded-3xl p-5 space-y-3 bg-white border border-[#DCE4EC]">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-mono font-semibold text-[#625B70] dark:text-[#C4BDD3]">Daily Execution Quota</span>
+                    <div class="w-8 h-8 rounded-xl bg-[#E6F5F4] text-[#087F8C] dark:bg-[#302840] dark:text-[#48D9E8] flex items-center justify-center">
+                        <span class="material-symbols-outlined text-base">timelapse</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="font-['Outfit'] text-2xl font-black text-[#292337] dark:text-[#F4EFFA]">
+                        {{ stats.today_usage }} <span class="text-xs font-mono font-semibold text-[#625B70] dark:text-[#C4BDD3]">/ {{ 'Unlimited' if (stats.plan|lower == 'pro' or stats.daily_limit >= 999999) else stats.daily_limit }} runs</span>
+                    </div>
+                    {% if stats.plan|lower != 'pro' and stats.daily_limit < 999999 %}
+                    {% set pct = (stats.today_usage / stats.daily_limit * 100) if stats.daily_limit > 0 else 0 %}
+                    <div class="w-full bg-[#DCE4EC] dark:bg-slate-800 h-2 rounded-full overflow-hidden mt-2">
+                        <div class="h-full bg-[#087F8C] rounded-full transition-all duration-300" style="width: {{ 100 if pct > 100 else pct }}%;"></div>
+                    </div>
+                    <div class="text-[11px] text-[#625B70] dark:text-[#C4BDD3] mt-1.5 font-mono">Resets daily at 00:00 UTC</div>
+                    {% else %}
+                    <div class="text-[11px] text-[#087F8C] dark:text-[#48D9E8] font-mono mt-1.5 font-semibold flex items-center gap-1">
+                        <span class="material-symbols-outlined text-xs">bolt</span>
+                        <span>Unlimited 24/7 Access Active</span>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Card 2: Current Plan Tier -->
+            <div class="glass-card rounded-3xl p-5 space-y-3 bg-white border border-[#DCE4EC]">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-mono font-semibold text-[#625B70] dark:text-[#C4BDD3]">Account Tier</span>
+                    <div class="w-8 h-8 rounded-xl bg-[#E6F5F4] text-[#087F8C] dark:bg-[#302840] dark:text-[#48D9E8] flex items-center justify-center">
+                        <span class="material-symbols-outlined text-base">military_tech</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="font-['Outfit'] text-2xl font-black text-[#087F8C] dark:text-[#48D9E8]">{{ stats.plan }} Tier</div>
+                    <div class="text-[11px] text-[#625B70] dark:text-[#C4BDD3] mt-1">
+                        {% if stats.plan|lower == 'pro' %}
+                        Full unlocked access to all 68+ utilities.
+                        {% else %}
+                        Standard speed • 5 daily executions
+                        {% endif %}
+                    </div>
+                </div>
+            </div>
+
+            <!-- Card 3: Lifetime Runs -->
+            <div class="glass-card rounded-3xl p-5 space-y-3 bg-white border border-[#DCE4EC]">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-mono font-semibold text-[#625B70] dark:text-[#C4BDD3]">Lifetime Runs</span>
+                    <div class="w-8 h-8 rounded-xl bg-[#E6F5F4] text-[#087F8C] dark:bg-[#302840] dark:text-[#48D9E8] flex items-center justify-center">
+                        <span class="material-symbols-outlined text-base">monitoring</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="font-['Outfit'] text-2xl font-black text-[#292337] dark:text-[#F4EFFA]">{{ stats.total_runs }} Runs</div>
+                    <div class="text-[11px] text-[#625B70] dark:text-[#C4BDD3] mt-1">Processed locally on your machine</div>
+                </div>
+            </div>
+
+            <!-- Card 4: Bookmarks / Favorites -->
+            <div class="glass-card rounded-3xl p-5 space-y-3 bg-white border border-[#DCE4EC]">
+                <div class="flex items-center justify-between">
+                    <span class="text-xs font-mono font-semibold text-[#625B70] dark:text-[#C4BDD3]">Saved Favorites</span>
+                    <div class="w-8 h-8 rounded-xl bg-[#E6F5F4] text-[#087F8C] dark:bg-[#302840] dark:text-[#48D9E8] flex items-center justify-center">
+                        <span class="material-symbols-outlined text-base">bookmark</span>
+                    </div>
+                </div>
+                <div>
+                    <div class="font-['Outfit'] text-2xl font-black text-[#292337] dark:text-[#F4EFFA]">{{ stats.favorite_count }} Tools</div>
+                    <div class="text-[11px] text-[#625B70] dark:text-[#C4BDD3] mt-1">Bookmarked for 1-click execution</div>
+                </div>
+            </div>
+
+        </section>
+
+        <!-- 4. MAIN WORKSPACE (2-COLUMN GRID) -->
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
+            
+            <!-- LEFT COLUMN (8 COLS): Activity & Quick Tools -->
+            <div id="udCol-left" class="lg:col-span-8 space-y-6">
+
+                <!-- Recent Tool Activity Table -->
+                <section id="udSection-activity" class="glass-card rounded-3xl p-6 space-y-5 bg-white border border-[#DCE4EC]">
+                    <div class="flex items-center justify-between pb-3 border-b border-[#DCE4EC] dark:border-[#393248]">
+                        <div class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-[#087F8C]">history</span>
+                            <h2 class="font-['Outfit'] text-lg font-bold text-[#292337] dark:text-[#F4EFFA]">Recent Tool Activity</h2>
+                        </div>
+                        <a href="/all-tools" class="text-xs font-mono font-bold text-[#087F8C] dark:text-[#48D9E8] hover:underline inline-flex items-center gap-1">
+                            <span>Explore All (68)</span>
+                            <span class="material-symbols-outlined text-xs">arrow_forward</span>
+                        </a>
+                    </div>
+
+                    {% if recent_runs %}
+                    <div class="overflow-x-auto">
+                        <table class="ud-table w-full text-left text-xs">
+                            <thead>
+                                <tr>
+                                    <th class="py-2.5 px-3 rounded-l-xl">Tool</th>
+                                    <th class="py-2.5 px-3">Category</th>
+                                    <th class="py-2.5 px-3">Execution Date</th>
+                                    <th class="py-2.5 px-3 text-right rounded-r-xl">Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-[#DCE4EC] dark:divide-[#393248]">
+                                {% for item in recent_runs %}
+                                <tr>
+                                    <td class="py-3 px-3">
+                                        <div class="flex items-center gap-2.5">
+                                            <div class="w-8 h-8 rounded-lg bg-[#E6F5F4] text-[#087F8C] dark:bg-[#302840] dark:text-[#48D9E8] flex items-center justify-center flex-shrink-0">
+                                                <span class="material-symbols-outlined text-base">{{ item.icon or 'build' }}</span>
+                                            </div>
+                                            <span class="font-bold text-[#292337] dark:text-[#F4EFFA]">{{ item.name or item.tool_id }}</span>
+                                        </div>
+                                    </td>
+                                    <td class="py-3 px-3">
+                                        <span class="px-2.5 py-1 rounded-full bg-[#F4F7FA] text-[#625B70] dark:bg-[#302840] dark:text-[#C4BDD3] border border-[#DCE4EC] dark:border-[#393248] font-mono text-[10px] font-semibold">
+                                            {{ item.category or 'Utility' }}
+                                        </span>
+                                    </td>
+                                    <td class="py-3 px-3 font-mono text-[#625B70] dark:text-[#C4BDD3]">
+                                        {{ item.run_date }}
+                                    </td>
+                                    <td class="py-3 px-3 text-right">
+                                        <a href="/tool/{{ item.slug or item.tool_id }}/" class="btn-teal-soft px-3 py-1.5 rounded-xl font-mono font-bold text-[11px] inline-flex items-center gap-1 transition-all">
+                                            <span>Launch</span>
+                                            <span class="material-symbols-outlined text-xs">open_in_new</span>
+                                        </a>
+                                    </td>
+                                </tr>
+                                {% endfor %}
+                            </tbody>
+                        </table>
+                    </div>
+                    {% else %}
+                    <!-- Empty State for Recent Activity -->
+                    <div class="py-12 text-center space-y-3.5">
+                        <div class="w-14 h-14 rounded-2xl bg-[#E6F5F4] text-[#087F8C] dark:bg-[#302840] dark:text-[#48D9E8] flex items-center justify-center mx-auto shadow-sm">
+                            <span class="material-symbols-outlined text-3xl">rocket_launch</span>
+                        </div>
+                        <h3 class="font-['Outfit'] text-base font-bold text-[#292337] dark:text-[#F4EFFA]">No Tool Executions Recorded Yet</h3>
+                        <p class="text-xs text-[#625B70] dark:text-[#C4BDD3] max-w-sm mx-auto leading-relaxed">
+                            Launch any utility from the directory to start building your private on-device activity history.
+                        </p>
+                        <div class="pt-1">
+                            <a href="/all-tools" class="btn-teal inline-flex items-center gap-2 px-4 py-2.5 rounded-xl text-white font-bold text-xs shadow-md transition-all">
+                                <span>Browse 68+ Tools</span>
+                                <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                            </a>
+                        </div>
+                    </div>
+                    {% endif %}
+                </section>
+
+                <!-- Quick Access Tool Suite (Favorite Tools Grid) -->
+                <!-- Favorites Tab Section -->
+                <section id="udSection-favorites" class="glass-card rounded-3xl p-6 space-y-5 bg-white border border-[#DCE4EC]">
+                    <div class="flex items-center justify-between pb-3 border-b border-[#DCE4EC] dark:border-[#393248]">
+                        <div class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-rose-500" style="font-variation-settings: 'FILL' 1;">favorite</span>
+                            <h2 class="font-['Outfit'] text-lg font-bold text-[#292337] dark:text-[#F4EFFA]">Saved Favorite Tools</h2>
+                        </div>
+                        <span class="text-xs font-mono font-semibold text-[#625B70] dark:text-[#C4BDD3]">{{ favorites|length }} Saved</span>
+                    </div>
+
+                    {% if favorites and favorites|length > 0 %}
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                        {% for tool in favorites %}
+                        <a href="/tool/{{ tool.slug or tool.tool_id }}/" class="p-3.5 rounded-2xl bg-white dark:bg-[#252233] border border-[#DCE4EC] dark:border-[#393248] hover:border-[#087F8C] hover:bg-[#E6F5F4] dark:hover:bg-[#302840] transition-all flex items-center justify-between group">
+                            <div class="flex items-center gap-3 min-w-0">
+                                <div class="w-9 h-9 rounded-xl bg-rose-50 text-rose-500 dark:bg-[#302028] dark:text-rose-400 group-hover:bg-rose-500 group-hover:text-white flex items-center justify-center transition-all shrink-0">
+                                    <span class="material-symbols-outlined text-lg">{{ tool.icon or 'build' }}</span>
+                                </div>
+                                <div class="min-w-0">
+                                    <div class="font-bold text-xs text-[#292337] dark:text-[#F4EFFA] group-hover:text-[#087F8C] dark:group-hover:text-[#48D9E8] transition-colors truncate">
+                                        {{ tool.name or tool.tool_id }}
+                                    </div>
+                                    <div class="text-[10px] text-[#625B70] dark:text-[#C4BDD3] font-mono truncate">
+                                        {{ tool.category or 'Custom Tool' }}
+                                    </div>
+                                </div>
+                            </div>
+                            <span class="material-symbols-outlined text-sm text-[#A0AEC0] group-hover:text-[#087F8C] group-hover:translate-x-0.5 transition-all">chevron_right</span>
+                        </a>
+                        {% endfor %}
+                    </div>
+                    {% else %}
+                    <div class="py-12 text-center space-y-3">
+                        <div class="w-14 h-14 mx-auto rounded-2xl bg-[#F0EBFA] dark:bg-[#251F33] flex items-center justify-center text-[#625B70] dark:text-[#A8A1B7]">
+                            <span class="material-symbols-outlined text-2xl">favorite_border</span>
+                        </div>
+                        <h3 class="font-['Outfit'] text-base font-bold text-[#292337] dark:text-[#F4EFFA]">No Favorite Tools Saved Yet</h3>
+                        <p class="text-xs text-[#625B70] dark:text-[#C4BDD3] max-w-sm mx-auto leading-relaxed">
+                            Click the heart icon near the title of any tool page to pin it here for 1-click execution.
+                        </p>
+                        <a href="/all-tools" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-[#087F8C] hover:bg-[#066772] text-white text-xs font-bold transition-all shadow-sm">
+                            <span class="material-symbols-outlined text-sm">explore</span>
+                            Browse Tool Suite
+                        </a>
+                    </div>
+                    {% endif %}
+                </section>
+
+            </div>
+
+            <!-- RIGHT COLUMN / SIDEBAR PANEL (4 COLS): Plan Benefits & Account Settings -->
+            <div id="udCol-right" class="lg:col-span-4 space-y-6">
+
+                <!-- Plan Benefits Panel -->
+                <section id="udSection-plan" class="glass-card rounded-3xl p-6 space-y-4 bg-white border border-[#DCE4EC]">
+                    <div class="flex items-center justify-between pb-2 border-b border-[#DCE4EC] dark:border-[#393248]">
+                        <h3 class="font-['Outfit'] text-base font-bold text-[#292337] dark:text-[#F4EFFA]">Plan Benefits</h3>
+                        <span class="font-mono text-xs font-bold px-2.5 py-0.5 rounded-full bg-[#E6F5F4] text-[#087F8C] border border-[#087F8C]/20">{{ stats.plan }}</span>
+                    </div>
+
+                    <ul class="space-y-2.5 text-xs text-[#334155] dark:text-[#C4BDD3]">
+                        <li class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-[#087F8C] text-sm shrink-0">check_circle</span>
+                            <span>100% Client-Side WebAssembly</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-[#087F8C] text-sm shrink-0">check_circle</span>
+                            <span>Zero Cloud File Storage</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined text-[#087F8C] text-sm shrink-0">check_circle</span>
+                            <span>Access to all 68+ Native Utilities</span>
+                        </li>
+                        <li class="flex items-center gap-2.5">
+                            <span class="material-symbols-outlined {{ 'text-[#087F8C]' if stats.plan|lower == 'pro' else 'text-[#94A3B8]' }} text-sm shrink-0">
+                                {{ 'check_circle' if stats.plan|lower == 'pro' else 'lock' }}
+                            </span>
+                            <span class="{{ 'font-bold text-[#292337] dark:text-[#F4EFFA]' if stats.plan|lower == 'pro' else 'text-[#64748B]' }}">
+                                Unlimited Daily Executions
+                            </span>
+                        </li>
+                    </ul>
+
+                    {% if stats.plan|lower != 'pro' %}
+                    <div class="pt-2">
+                        <a href="/pricing" class="btn-teal w-full py-2.5 rounded-2xl text-xs font-bold text-white flex items-center justify-center gap-2 transition-all shadow-md shadow-[#087F8C]/20">
+                            <span>Upgrade to Pro ($9/mo)</span>
+                            <span class="material-symbols-outlined text-sm">arrow_forward</span>
+                        </a>
+                    </div>
+                    {% endif %}
+                </section>
+
+                <!-- Quick Account Profile Settings Form -->
+                <section id="udSection-settings" class="glass-card rounded-3xl p-6 space-y-4 bg-white border border-[#DCE4EC]">
+                    <div class="pb-2 border-b border-[#DCE4EC] dark:border-[#393248]">
+                        <h3 class="font-['Outfit'] text-base font-bold text-[#292337] dark:text-[#F4EFFA]">Account Settings</h3>
+                        <p class="text-xs text-[#625B70] dark:text-[#C4BDD3]">Update your profile display name</p>
+                    </div>
+
+                    <form id="profileForm" onsubmit="handleProfileUpdate(event)" class="space-y-3.5">
+                        <div id="profileAlert" class="hidden p-3 rounded-xl text-xs font-semibold"></div>
+                        
+                        <div>
+                            <label class="block text-xs font-mono font-semibold text-[#334155] dark:text-[#C4BDD3] mb-1">Full Name</label>
+                            <input type="text" id="profName" value="{{ user.name }}" required class="custom-input w-full px-3.5 py-2 text-xs sm:text-sm"/>
+                        </div>
+                        
+                        <div>
+                            <label class="block text-xs font-mono font-semibold text-[#334155] dark:text-[#C4BDD3] mb-1">Email (Read-only)</label>
+                            <input type="email" value="{{ user.email }}" disabled class="custom-input w-full px-3.5 py-2 text-xs sm:text-sm"/>
+                        </div>
+                        
+                        <button type="submit" id="saveProfBtn" class="btn-teal w-full py-2.5 rounded-xl text-white text-xs font-bold transition-all shadow-sm">
+                            Save Changes
+                        </button>
+                    </form>
+                </section>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- UNIVERSAL FOOTER -->
+    {% include "public/footer.html" %}
+
+    <!-- DASHBOARD INTERACTION JAVASCRIPT -->
+    <script>
+        // Workspace Tab Switcher
+        function switchUserDashboardTab(tab) {
+            const tabs = ['overview', 'activity', 'favorites', 'plan', 'settings'];
+            const leftCol = document.getElementById('udCol-left');
+            const rightCol = document.getElementById('udCol-right');
+            const secActivity = document.getElementById('udSection-activity');
+            const secFavorites = document.getElementById('udSection-favorites');
+            const secPlan = document.getElementById('udSection-plan');
+            const secSettings = document.getElementById('udSection-settings');
+
+            // Update Tab Button Styles
+            tabs.forEach(t => {
+                const btn = document.getElementById('udTabBtn-' + t);
+                if (!btn) return;
+                if (t === tab) {
+                    btn.className = 'ud-nav-tab active px-4 py-2 rounded-xl text-xs font-mono font-bold transition-all inline-flex items-center gap-2';
+                } else {
+                    btn.className = 'ud-nav-tab btn-subtle px-4 py-2 rounded-xl text-xs font-mono font-medium transition-all inline-flex items-center gap-2';
+                }
+            });
+
+            // Adjust Visibility
+            if (tab === 'overview') {
+                leftCol.className = 'lg:col-span-8 space-y-6';
+                rightCol.className = 'lg:col-span-4 space-y-6';
+                leftCol.style.display = 'block';
+                rightCol.style.display = 'block';
+                secActivity.style.display = 'block';
+                secFavorites.style.display = 'block';
+                secPlan.style.display = 'block';
+                secSettings.style.display = 'block';
+            } else if (tab === 'activity') {
+                leftCol.className = 'lg:col-span-12 space-y-6';
+                leftCol.style.display = 'block';
+                rightCol.style.display = 'none';
+                secActivity.style.display = 'block';
+                secFavorites.style.display = 'none';
+            } else if (tab === 'favorites') {
+                leftCol.className = 'lg:col-span-12 space-y-6';
+                leftCol.style.display = 'block';
+                rightCol.style.display = 'none';
+                secActivity.style.display = 'none';
+                secFavorites.style.display = 'block';
+            } else if (tab === 'plan') {
+                leftCol.style.display = 'none';
+                rightCol.className = 'lg:col-span-12 max-w-xl mx-auto space-y-6';
+                rightCol.style.display = 'block';
+                secPlan.style.display = 'block';
+                secSettings.style.display = 'none';
+            } else if (tab === 'settings') {
+                leftCol.style.display = 'none';
+                rightCol.className = 'lg:col-span-12 max-w-xl mx-auto space-y-6';
+                rightCol.style.display = 'block';
+                secPlan.style.display = 'none';
+                secSettings.style.display = 'block';
+            }
+        }
+
+        // Handle Profile Update API
+        async function handleProfileUpdate(e) {
+            e.preventDefault();
+            const btn = document.getElementById('saveProfBtn');
+            const alert = document.getElementById('profileAlert');
+            const name = document.getElementById('profName').value.trim();
+
+            btn.disabled = true;
+            btn.innerText = "Saving...";
+
+            try {
+                const res = await fetch('/api/user/profile', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({name: name})
+                });
+                const data = await res.json();
+                if (data.success) {
+                    alert.className = "p-3 rounded-xl text-xs font-semibold bg-[#E6F5F4] border border-[#087F8C]/30 text-[#087F8C] block";
+                    alert.innerText = "Profile updated successfully!";
+                    setTimeout(() => location.reload(), 800);
+                } else {
+                    alert.className = "p-3 rounded-xl text-xs font-semibold bg-rose-50 border border-rose-200 text-rose-700 block";
+                    alert.innerText = data.error || "Failed to update profile";
+                }
+            } catch(err) {
+                alert.className = "p-3 rounded-xl text-xs font-semibold bg-rose-50 border border-rose-200 text-rose-700 block";
+                alert.innerText = "Connection error";
+            } finally {
+                btn.disabled = false;
+                btn.innerText = "Save Changes";
+            }
+        }
+    </script>
+</body>
+</html>

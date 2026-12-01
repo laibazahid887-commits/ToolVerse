@@ -1,0 +1,81 @@
+<!-- 4 Ultra-Stylish KPI Cards for Subscribers & Tool Users -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    
+    <!-- KPI 1: Total Users -->
+    <div class="rounded-3xl p-5 relative overflow-hidden bg-white dark:bg-gradient-to-b dark:from-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-indigo-500/50 hover:shadow-md transition-all group">
+        <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-indigo-500/10 blur-2xl group-hover:bg-indigo-500/20 transition-all pointer-events-none"></div>
+        <div class="flex items-center justify-between relative z-10">
+            <span class="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Registered</span>
+            <div class="w-10 h-10 rounded-2xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-xl">group</span>
+            </div>
+        </div>
+        <div class="mt-4 flex items-baseline gap-2 relative z-10">
+            <span class="font-outfit text-3xl font-black text-slate-900 dark:text-white tracking-tight kpi-metric-number">{{ metrics.total_users if metrics and metrics.total_users is not none else 0 }}</span>
+            <span class="text-indigo-600 dark:text-indigo-400 text-xs font-mono font-bold">Subscribers</span>
+        </div>
+        <div class="text-xs text-slate-500 mt-1 flex items-center gap-1.5 relative z-10">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+            <span>Platform-wide registered visitors</span>
+        </div>
+    </div>
+
+    <!-- KPI 2: Pro Users -->
+    <div class="rounded-3xl p-5 relative overflow-hidden bg-white dark:bg-gradient-to-b dark:from-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-purple-500/50 hover:shadow-md transition-all group">
+        <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-purple-500/10 blur-2xl group-hover:bg-purple-500/20 transition-all pointer-events-none"></div>
+        <div class="flex items-center justify-between relative z-10">
+            <span class="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Pro Tier Subscribers</span>
+            <div class="w-10 h-10 rounded-2xl bg-purple-50 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-xl">workspace_premium</span>
+            </div>
+        </div>
+        <div class="mt-4 flex items-baseline gap-2 relative z-10">
+            <span class="font-outfit text-3xl font-black text-slate-900 dark:text-white tracking-tight kpi-metric-number">{{ metrics.pro_users if metrics and metrics.pro_users is not none else 0 }}</span>
+            <span class="text-purple-600 dark:text-purple-400 text-xs font-mono font-bold">Pro Tier</span>
+        </div>
+        <div class="text-xs text-slate-500 mt-1 flex items-center gap-1.5 relative z-10">
+            <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+            <span>Unlimited / High-quota access</span>
+        </div>
+    </div>
+
+    <!-- KPI 3: Free Users -->
+    <div class="rounded-3xl p-5 relative overflow-hidden bg-white dark:bg-gradient-to-b dark:from-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-cyan-500/50 hover:shadow-md transition-all group">
+        <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-cyan-500/10 blur-2xl group-hover:bg-cyan-500/20 transition-all pointer-events-none"></div>
+        <div class="flex items-center justify-between relative z-10">
+            <span class="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Free Tier Users</span>
+            <div class="w-10 h-10 rounded-2xl bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200 dark:border-cyan-500/20 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-xl">person_pin</span>
+            </div>
+        </div>
+        <div class="mt-4 flex items-baseline gap-2 relative z-10">
+            <span class="font-outfit text-3xl font-black text-slate-900 dark:text-white tracking-tight kpi-metric-number">{{ metrics.free_users if metrics and metrics.free_users is not none else 0 }}</span>
+            <span class="text-cyan-600 dark:text-cyan-400 text-xs font-mono font-bold">Free Tier</span>
+        </div>
+        <div class="text-xs text-slate-500 mt-1 flex items-center gap-1.5 relative z-10">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>
+            <span>Standard daily quota limits</span>
+        </div>
+    </div>
+
+    <!-- KPI 4: Today Tool Runs -->
+    <div class="rounded-3xl p-5 relative overflow-hidden bg-white dark:bg-gradient-to-b dark:from-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-emerald-500/50 hover:shadow-md transition-all group">
+        <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-emerald-500/10 blur-2xl group-hover:bg-emerald-500/20 transition-all pointer-events-none"></div>
+        <div class="flex items-center justify-between relative z-10">
+            <span class="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Today Tool Executions</span>
+            <div class="w-10 h-10 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-xl">bolt</span>
+            </div>
+        </div>
+        <div class="mt-4 flex items-baseline gap-2 relative z-10">
+            <span class="font-outfit text-3xl font-black text-slate-900 dark:text-white tracking-tight kpi-metric-number">{{ metrics.today_runs if metrics and metrics.today_runs is not none else 0 }}</span>
+            <span class="text-emerald-600 dark:text-emerald-400 text-xs font-mono font-bold">Runs Today</span>
+        </div>
+        <div class="text-xs text-slate-500 mt-1 flex items-center gap-1.5 relative z-10">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+            <span>Live executions across platform today</span>
+        </div>
+    </div>
+
+</div>
+

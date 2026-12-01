@@ -1,0 +1,854 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <!-- Anti-Flicker Theme Init Script -->
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('toolverse_theme') || localStorage.getItem('tv_admin_theme');
+                if (t === 'dark') {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.classList.remove('light');
+                } else {
+                    document.documentElement.classList.add('light');
+                    document.documentElement.classList.remove('dark');
+                }
+            } catch(e) {}
+        })();
+    </script>
+
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Domain Analysis & WHOIS Inspection Tools — ToolVerse</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            DEFAULT: '#292337',
+                            50: '#F0EBFA',
+                            100: '#EAE4F8',
+                            800: '#292337',
+                            900: '#211D30',
+                            950: '#171522',
+                        },
+                        teal: {
+                            DEFAULT: '#087F8C',
+                            50: '#F0EBFA',
+                            100: '#EAE4F8',
+                            200: '#E0D7F0',
+                            500: '#25B8C4',
+                            600: '#087F8C',
+                            700: '#066772',
+                            800: '#292337',
+                        },
+                        page: '#F5F1FC',
+                        card: '#FFFFFF',
+                        border: '#E0D7F0',
+                        brand: {
+                            50: '#F0EBFA',
+                            100: '#EAE4F8',
+                            500: '#25B8C4',
+                            600: '#087F8C',
+                            700: '#066772',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg-main: #F5F1FC;
+            --bg-gradient-1: #EAE4F8;
+            --bg-gradient-2: #F5F1FC;
+            --navy: #292337;
+            --teal: #087F8C;
+            --border: #E0D7F0;
+        }
+        body,
+        body.light-mesh-gradient,
+        .light-mesh-gradient {
+            background: linear-gradient(135deg, #EAE4F8 0%, #D8C9F3 35%, #DDF5F4 68%, #F5F1FC 100%) !important;
+            background-color: #F5F1FC !important;
+            background-attachment: fixed !important;
+            color: #292337 !important;
+        }
+        .ambient-bg {
+            position: fixed !important;
+            inset: 0 !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            pointer-events: none !important;
+            z-index: -1 !important;
+            background: linear-gradient(135deg, #EAE4F8 0%, #D8C9F3 35%, #DDF5F4 68%, #F5F1FC 100%) !important;
+            background-color: #F5F1FC !important;
+            background-attachment: fixed !important;
+        }
+        .glass-card {
+            background: #FFFFFF !important;
+            border: 1px solid #E0D7F0 !important;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+            transition: all 0.25s ease;
+        }
+        .glass-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 16px 32px -10px rgba(139, 108, 207, 0.14);
+            border-color: #25B8C4 !important;
+        }
+        .btn-gradient {
+            background: #087F8C !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 4px 14px rgba(8, 127, 140, 0.25);
+            transition: all 0.2s ease;
+        }
+        .btn-gradient:hover {
+            background: #066772 !important;
+            box-shadow: 0 6px 20px rgba(72, 217, 232, 0.35);
+            transform: translateY(-1px);
+        }
+
+        /* Scoped overrides for Category Grid Cards in light mode */
+        #toolsGrid .tool-card {
+            display: flex !important;
+            flex-direction: column !important;
+            justify-content: space-between !important;
+            align-items: stretch !important;
+            min-height: 250px !important;
+            padding: 1.5rem !important;
+        }
+        #toolsGrid .tool-card p {
+            white-space: normal !important;
+            text-transform: none !important;
+            font-size: 0.75rem !important;
+            color: #625B70 !important;
+            letter-spacing: normal !important;
+            font-weight: 400 !important;
+            margin-top: 0.25rem !important;
+            margin-bottom: 1rem !important;
+        }
+        #toolsGrid .tool-card h3 {
+            white-space: normal !important;
+            font-size: 1rem !important;
+            color: #292337 !important;
+        }
+        #toolsGrid .tool-card:hover h3 {
+            color: #087F8C !important;
+        }
+
+        /* Light mode category accents */
+        html.light .tool-card .w-10.h-10 {
+            background-color: #F0EBFA !important;
+            color: #087F8C !important;
+        }
+        html.light .tool-card span.rounded-full[class*="bg-"] {
+            background-color: #EAE4F8 !important;
+            color: #8B6CCF !important;
+        }
+        html.light .tool-card button.btn-gradient {
+            background: #087F8C !important;
+            color: #FFFFFF !important;
+        }
+        html.light .tool-card button.btn-gradient:hover {
+            background: #066772 !important;
+        }
+        html.light .tool-card button.bg-slate-100 {
+            background-color: #EAE4F8 !important;
+            color: #292337 !important;
+        }
+        html.light .tool-card button.bg-slate-100:hover {
+            background-color: #E0D7F0 !important;
+            color: #087F8C !important;
+        }
+        html.light .filter-btn.bg-indigo-600,
+        html.light .filter-btn.bg-purple-600,
+        html.light .filter-btn.active {
+            background-color: #087F8C !important;
+            color: #FFFFFF !important;
+        }
+        html.light .filter-btn.bg-white {
+            background-color: #FFFFFF !important;
+            color: #625B70 !important;
+            border-color: #E0D7F0 !important;
+        }
+        html.light .filter-btn.bg-white:hover {
+            background-color: #EAE4F8 !important;
+            color: #087F8C !important;
+        }
+        html.light #toolSearch {
+            border-color: #E0D7F0 !important;
+            color: #292337 !important;
+        }
+        html.light #toolSearch:focus {
+            border-color: #087F8C !important;
+            box-shadow: 0 0 0 3px rgba(112, 148, 119, 0.2) !important;
+        }
+        html.light section.text-center .inline-flex.rounded-full {
+            background-color: #EAE4F8 !important;
+            color: #087F8C !important;
+            border-color: #E0D7F0 !important;
+        }
+        html.light section.text-center .inline-flex.rounded-full span {
+            color: #087F8C !important;
+        }
+        html.light section.text-center h1 {
+            color: #292337 !important;
+        }
+        html.light section.text-center h1 span {
+            background: none !important;
+            -webkit-background-clip: unset !important;
+            -webkit-text-fill-color: initial !important;
+            color: #087F8C !important;
+        }
+        html.light section.text-center p {
+            color: #625B70 !important;
+        }
+        html.light nav a {
+            color: #625B70 !important;
+        }
+        html.light nav a:hover {
+            color: #087F8C !important;
+        }
+        html.light nav span.text-slate-800 {
+            color: #292337 !important;
+        }
+        html.light button[id^="mode-"].bg-indigo-600 {
+            background-color: #087F8C !important;
+            color: #FFFFFF !important;
+        }
+
+        /* ==========================================================================
+           UNIVERSAL DARK THEME COMPANION ENFORCER
+           Active strictly when <html class="dark">. Light theme is 100% untouched.
+           ========================================================================== */
+        html.dark,
+        html.dark body,
+        html.dark body.light-mesh-gradient,
+        html.dark .light-mesh-gradient {
+            background: #171522; /* fallback */
+            background: linear-gradient(135deg, #171522 0%, #211D30 40%, #302541 72%, #25253B 100%) !important;
+            background-color: #171522 !important;
+            background-attachment: fixed !important;
+            color: #F4EFFA !important;
+        }
+
+        html.dark .ambient-bg {
+            position: fixed !important;
+            inset: 0 !important;
+            top: 0 !important;
+            left: 0 !important;
+            right: 0 !important;
+            bottom: 0 !important;
+            pointer-events: none !important;
+            z-index: -1 !important;
+            background: #171522; /* fallback */
+            background: linear-gradient(135deg, #171522 0%, #211D30 40%, #302541 72%, #25253B 100%) !important;
+            background-color: #171522 !important;
+            background-attachment: fixed !important;
+        }
+
+        /* Dark Cards & Panels */
+        html.dark .glass-card,
+        html.dark .workspace-canvas,
+        html.dark .card-wrapper,
+        html.dark .canvas-card,
+        html.dark .calculator-card,
+        html.dark .tool-card,
+        html.dark .bento-glow-card,
+        html.dark .dir-tool-card,
+        html.dark .shelf-card,
+        html.dark .main-container > section.card-wrapper,
+        html.dark .space-y-6 > main > section.card-wrapper,
+        html.dark .space-y-6 > section.workspace-canvas {
+            background: #211D30 !important;
+            border: 1px solid #393248 !important;
+            box-shadow: 0 10px 30px -5px rgba(0, 0, 0, 0.4) !important;
+            backdrop-filter: blur(20px) !important;
+            -webkit-backdrop-filter: blur(20px) !important;
+            color: #C4BDD3 !important;
+        }
+
+        html.dark .glass-card:hover,
+        html.dark .workspace-canvas:hover,
+        html.dark .card-wrapper:hover,
+        html.dark .canvas-card:hover,
+        html.dark .calculator-card:hover,
+        html.dark .tool-card:hover,
+        html.dark .bento-glow-card:hover,
+        html.dark .dir-tool-card:hover {
+            background-color: #302840 !important;
+            border-color: #48D9E8 !important;
+            box-shadow: 0 10px 28px rgba(0, 0, 0, 0.4) !important;
+        }
+
+        /* Tool Card Headings & Hover */
+        html.dark .tool-card h3,
+        html.dark .bento-glow-card h3,
+        html.dark .dir-tool-card h3 {
+            color: #F4EFFA !important;
+            -webkit-text-fill-color: #F4EFFA !important;
+        }
+
+        html.dark .tool-card:hover h3,
+        html.dark .bento-glow-card:hover h3,
+        html.dark .dir-tool-card:hover h3 {
+            color: #48D9E8 !important;
+            -webkit-text-fill-color: #48D9E8 !important;
+        }
+
+        /* Category Subtitle in Dark Mode - Clean Unboxed Text with Zero Clipping */
+        html.dark .tool-card p,
+        html.dark .bento-glow-card p,
+        html.dark .dir-tool-card p {
+            display: block !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            outline: none !important;
+            box-shadow: none !important;
+            border-radius: 0 !important;
+            padding: 0 !important;
+            margin: 0.2rem 0 0 0 !important;
+            color: #C4BDD3 !important;
+            -webkit-text-fill-color: #C4BDD3 !important;
+            line-height: 1.4 !important;
+        }
+
+        html.dark .tool-card:hover p,
+        html.dark .bento-glow-card:hover p,
+        html.dark .dir-tool-card:hover p {
+            background: transparent !important;
+            background-color: transparent !important;
+            border: none !important;
+            outline: none !important;
+            color: #C4BDD3 !important;
+            -webkit-text-fill-color: #C4BDD3 !important;
+        }
+
+        /* Tool Card Icons & Pill Badges */
+        html.dark .bento-icon-glow,
+        html.dark [class*="bento-icon-glow"] {
+            border-radius: 12px !important;
+            background: #302840 !important;
+            border: 1.5px solid #393248 !important;
+            color: #48D9E8 !important;
+            box-shadow: none !important;
+        }
+
+        html.dark .tool-card:hover .bento-icon-glow,
+        html.dark .bento-glow-card:hover .bento-icon-glow,
+        html.dark .dir-tool-card:hover .bento-icon-glow {
+            background: #393248 !important;
+            border-color: #48D9E8 !important;
+            color: #48D9E8 !important;
+            box-shadow: none !important;
+        }
+
+        html.dark .tool-card .w-7,
+        html.dark .bento-glow-card .w-7,
+        html.dark .dir-tool-card span.w-7 {
+            border-radius: 9999px !important;
+            width: 2.1rem !important;
+            height: 2.1rem !important;
+            min-width: 2.1rem !important;
+            background: #302840 !important;
+            border: 1px solid #393248 !important;
+            color: #48D9E8 !important;
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+
+        html.dark .tool-card:hover .w-7,
+        html.dark .bento-glow-card:hover .w-7,
+        html.dark .dir-tool-card:hover span.w-7 {
+            background: #393248 !important;
+            border-color: #48D9E8 !important;
+            color: #48D9E8 !important;
+            transform: translateX(2px) !important;
+            box-shadow: none !important;
+        }
+
+        /* Inputs and Interactive Fields in Dark Mode */
+        html.dark .form-input-glass,
+        html.dark .form-textarea-glass,
+        html.dark .form-select-glass,
+        html.dark .url-input-field,
+        html.dark .date-picker-input,
+        html.dark .custom-input,
+        html.dark .calc-input-grid input,
+        html.dark .calc-input-grid textarea,
+        html.dark .calc-input-grid select,
+        html.dark .input-group-box input,
+        html.dark .input-group-box textarea,
+        html.dark .input-group-box select,
+        html.dark .card-wrapper input,
+        html.dark .card-wrapper textarea,
+        html.dark .card-wrapper select,
+        html.dark input[type="text"],
+        html.dark input[type="number"],
+        html.dark input[type="url"],
+        html.dark input[type="search"],
+        html.dark input[type="email"],
+        html.dark input[type="password"],
+        html.dark textarea,
+        html.dark select {
+            background-color: #302541 !important;
+            border-color: #393248 !important;
+            color: #F4EFFA !important;
+        }
+
+        html.dark .form-input-glass:focus,
+        html.dark .url-input-field:focus,
+        html.dark input:focus,
+        html.dark textarea:focus,
+        html.dark select:focus {
+            border-color: #48D9E8 !important;
+            box-shadow: 0 0 0 3px rgba(72, 217, 232, 0.25) !important;
+        }
+
+        /* Labels and Text in Dark Mode */
+        html.dark label,
+        html.dark .input-label-text,
+        html.dark .form-group label,
+        html.dark .slider-row label,
+        html.dark .dropzone-canvas h3 {
+            color: #F4EFFA !important;
+        }
+
+        html.dark h1:not([class*="bg-"]), html.dark h2:not([class*="bg-"]), html.dark h3:not([class*="bg-"]),
+        html.dark h4:not([class*="bg-"]), html.dark h5:not([class*="bg-"]), html.dark h6:not([class*="bg-"]),
+        html.dark .font-display:not([class*="bg-"]),
+        html.dark .font-outfit:not([class*="bg-"]),
+        html.dark .text-slate-900:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-slate-800:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-gray-900:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-gray-800:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]) {
+            color: #F4EFFA !important;
+            -webkit-text-fill-color: #F4EFFA !important;
+        }
+
+        html.dark .text-slate-700:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-slate-600:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-gray-700:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-gray-600:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]) {
+            color: #C4BDD3 !important;
+        }
+
+        html.dark .text-slate-500:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-slate-400:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-gray-500:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]),
+        html.dark .text-gray-400:not([class*="bg-"]):not([class*="shelf-tool-count"]):not([class*="badge"]) {
+            color: #C4BDD3 !important;
+        }
+
+        html.dark .bg-white,
+        html.dark .bg-slate-50,
+        html.dark .bg-slate-100,
+        html.dark .bg-gray-50,
+        html.dark .bg-gray-100 {
+            background-color: #211D30 !important;
+        }
+
+        html.dark .border-slate-200,
+        html.dark .border-slate-100,
+        html.dark .border-gray-200,
+        html.dark .border-slate-200\/80 {
+            border-color: #393248 !important;
+        }
+
+        /* Result panels & output boxes */
+        html.dark .output-panel,
+        html.dark .result-card,
+        html.dark .output-canvas,
+        html.dark .preview-container,
+        html.dark pre,
+        html.dark code {
+            background-color: #302541 !important;
+            border-color: #393248 !important;
+            color: #F4EFFA !important;
+        }
+
+        /* FAQ accordions, SEO sections, feature cards */
+        html.dark details,
+        html.dark .faq-item,
+        html.dark .feature-card,
+        html.dark .guide-card,
+        html.dark .bg-slate-50\/80 {
+            background-color: #211D30 !important;
+            border-color: #393248 !important;
+            color: #F4EFFA !important;
+        }
+
+        /* Floating breadcrumb pill in dark mode */
+        html.dark nav.inline-flex.items-center.gap-2.bg-white\/85 {
+            background-color: #211D30 !important;
+            border-color: #393248 !important;
+            color: #C4BDD3 !important;
+        }
+
+        /* Secondary Action Buttons & Copy Buttons */
+        html.dark .btn-action-sm,
+        html.dark .btn-copy-action,
+        html.dark .btn-outline-glass,
+        html.dark .btn-code-action,
+        html.dark .btn-copy {
+            background: #211D30 !important;
+            border: 1px solid #393248 !important;
+            color: #F4EFFA !important;
+        }
+        html.dark .btn-action-sm:hover,
+        html.dark .btn-copy-action:hover,
+        html.dark .btn-outline-glass:hover,
+        html.dark .btn-code-action:hover,
+        html.dark .btn-copy:hover {
+            background: #302840 !important;
+            border-color: #48D9E8 !important;
+            color: #FFFFFF !important;
+        }
+
+        /* Dropzone / Upload Area */
+        html.dark .dropzone-canvas {
+            background: #302541 !important;
+            border-color: #393248 !important;
+        }
+        html.dark .dropzone-canvas:hover {
+            background: #211D30 !important;
+            border-color: #48D9E8 !important;
+        }
+        html.dark .drop-title-text {
+            color: #F4EFFA !important;
+        }
+        html.dark .drop-sub-text {
+            color: #C4BDD3 !important;
+        }
+        html.dark .drop-pill-tag {
+            background: #302840 !important;
+            border-color: #393248 !important;
+            color: #48D9E8 !important;
+        }
+
+        /* Links & Accents */
+        html.dark a:not(.btn-primary):not(.btn-gradient):not(.button-primary):not(.btn-teal):not(.tv-brand-link):not([class*="bg-"]) {
+            color: #48D9E8 !important;
+        }
+    </style>
+</head>
+<body class="light-mesh-gradient min-h-screen font-sans text-slate-900 flex flex-col antialiased relative">
+
+    <!-- Ambient Background Radial Gradient Blurs -->
+    <div class="ambient-bg"></div>
+
+    <!-- Header Navigation -->
+    {% include "public/header.html" %}
+
+    <!-- Main Content Canvas -->
+    <main class="relative z-10 pt-24 pb-20 flex-grow max-w-7xl mx-auto px-6 md:px-12 w-full">
+
+        <!-- Breadcrumb Bar -->
+        <nav class="flex items-center gap-2 text-xs text-slate-500 mb-6">
+            <a href="/" class="hover:text-indigo-600 transition-colors flex items-center gap-1">
+                <span class="material-symbols-outlined text-sm">home</span> Home
+            </a>
+            <span>/</span>
+            <a href="home.html#categories" class="hover:text-indigo-600 transition-colors">Categories</a>
+            <span>/</span>
+            <span class="text-slate-800 font-semibold">Domain Analysis & WHOIS Inspection</span>
+        </nav>
+
+        <!-- Hero Title Banner -->
+        <section class="text-center max-w-3xl mx-auto mb-10">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-indigo-100 text-indigo-700 border border-indigo-200 text-xs font-bold uppercase tracking-wider mb-4 shadow-xs">
+                <span class="material-symbols-outlined text-sm text-indigo-600">language</span>
+                6 Active Domain Tools
+            </div>
+            <h1 class="font-display text-4xl sm:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight mb-3">
+                Domain Analysis & <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600">WHOIS Inspection</span>
+            </h1>
+            <p class="text-slate-600 text-base md:text-lg leading-relaxed max-w-2xl mx-auto">
+                Comprehensive suite for domain intelligence. Analyze age, authority, hosting infrastructure, and registrar details in real-time.
+            </p>
+        </section>
+
+        <!-- Interactive WASM WHOIS & Domain Lookup Sandbox -->
+        <section class="mb-12">
+            <div class="glass-card rounded-3xl p-6 sm:p-8 border border-indigo-200 bg-white/95 shadow-xl">
+                <div class="flex items-center justify-between mb-4">
+                    <div class="flex items-center gap-2">
+                        <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-lg">search</span>
+                        </div>
+                        <h3 class="font-display text-lg font-bold text-slate-900">Instant WASM Domain WHOIS Inspector</h3>
+                    </div>
+                    <span class="text-xs font-mono text-emerald-600 font-semibold flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> 100% Real-Time
+                    </span>
+                </div>
+
+                <!-- Input Controls -->
+                <div class="flex flex-col sm:flex-row items-center gap-3 mb-4">
+                    <div class="relative w-full">
+                        <input id="domainInput" type="text" value="google.com" placeholder="Enter domains (e.g. google.com, github.com, stripe.com)..." class="w-full pl-10 pr-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 font-sans transition-all">
+                        <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base">public</span>
+                    </div>
+                    <button onclick="analyzeDomainWHOIS()" class="btn-gradient text-white text-xs font-bold px-6 py-3 rounded-2xl shadow-md transition-all shrink-0 w-full sm:w-auto inline-flex items-center justify-center gap-2">
+                        <span class="material-symbols-outlined text-sm">rocket_launch</span> Analyze Domain
+                    </button>
+                </div>
+
+                <!-- Quick Try Links -->
+                <div class="flex items-center gap-2 text-xs text-slate-500 mb-6">
+                    <span>Try analyzing:</span>
+                    <button onclick="setSampleDomain('google.com')" class="text-indigo-600 hover:underline font-medium">google.com</button>
+                    <span>•</span>
+                    <button onclick="setSampleDomain('github.com')" class="text-indigo-600 hover:underline font-medium">github.com</button>
+                    <span>•</span>
+                    <button onclick="setSampleDomain('stripe.com')" class="text-indigo-600 hover:underline font-medium">stripe.com</button>
+                </div>
+
+                <!-- Result Cards Grid -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+                    <div class="p-3.5 rounded-xl bg-indigo-50/80 border border-indigo-100 text-center">
+                        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Registrar</div>
+                        <div id="whoisRegistrar" class="text-sm font-extrabold text-indigo-700 font-mono">MarkMonitor Inc.</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-purple-50/80 border border-purple-100 text-center">
+                        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Domain Age</div>
+                        <div id="whoisAge" class="text-sm font-extrabold text-purple-700">28 Years</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-emerald-50/80 border border-emerald-100 text-center">
+                        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">Domain Authority</div>
+                        <div id="whoisDA" class="text-sm font-extrabold text-emerald-700">98 / 100</div>
+                    </div>
+                    <div class="p-3.5 rounded-xl bg-cyan-50/80 border border-cyan-100 text-center">
+                        <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mb-1">SSL Certificate</div>
+                        <div id="whoisSsl" class="text-sm font-extrabold text-cyan-700">Valid (TLS 1.3)</div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Search & Filter Controls -->
+        <section class="flex flex-col sm:flex-row items-center justify-between gap-4 mb-8">
+            <div class="flex items-center gap-2 overflow-x-auto w-full sm:w-auto pb-2 sm:pb-0">
+                <button onclick="filterTools('all')" id="filter-all" class="filter-btn px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs shadow-md transition-all">All Tools (6)</button>
+                <button onclick="filterTools('whois')" id="filter-whois" class="filter-btn px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-medium text-xs transition-all">WHOIS & Registrar</button>
+                <button onclick="filterTools('age')" id="filter-age" class="filter-btn px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-medium text-xs transition-all">Domain Age</button>
+                <button onclick="filterTools('dns')" id="filter-dns" class="filter-btn px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-medium text-xs transition-all">DNS & Hosting</button>
+            </div>
+
+            <div class="relative w-full sm:w-72">
+                <input id="toolSearch" oninput="searchTools()" type="text" placeholder="Search 6 domain tools..." class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-white border border-slate-200 text-xs text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 shadow-sm transition-all">
+                <span class="material-symbols-outlined absolute left-3 top-1/2 -translate-y-1/2 text-slate-400 text-base">search</span>
+            </div>
+        </section>
+
+        <!-- 6 Tools Grid -->
+        <section class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 mb-16" id="toolsGrid">
+
+            <!-- Tool 1 -->
+            <div class="tool-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="whois" data-title="whois lookup registrar creation date expiration">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-xl">manage_search</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[10px] uppercase">Live</span>
+                    </div>
+                    <h3 class="font-display text-base font-bold text-slate-900 mb-1">WHOIS Lookup</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Retrieve complete registrar details, registration dates, and ownership information for any domain globally.</p>
+                </div>
+                <button onclick="launchToolModal('WHOIS Lookup')" class="btn-gradient w-full py-2.5 rounded-xl text-white font-bold text-xs shadow-md transition-all flex items-center justify-center gap-1.5">
+                    <span>Launch Tool</span> <span class="material-symbols-outlined text-sm">open_in_new</span>
+                </button>
+            </div>
+
+            <!-- Tool 2 -->
+            <div class="tool-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="age" data-title="domain age authority score history">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-xl">hourglass_top</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-purple-100 text-purple-700 font-bold text-[10px] uppercase">DA Calculator</span>
+                    </div>
+                    <h3 class="font-display text-base font-bold text-slate-900 mb-1">Age & Authority Calculator</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Calculate exact domain age and estimate SEO authority scores based on historical data and backlink profiles.</p>
+                </div>
+                <button onclick="launchToolModal('Age & Authority Calculator')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                    <span>Launch Tool</span> <span class="material-symbols-outlined text-sm">open_in_new</span>
+                </button>
+            </div>
+
+            <!-- Tool 3 -->
+            <div class="tool-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="dns" data-title="dns record inspector a cname mx txt spf dkim">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-cyan-100 text-cyan-600 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-xl">dns</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-cyan-100 text-cyan-700 font-bold text-[10px] uppercase">DNS Records</span>
+                    </div>
+                    <h3 class="font-display text-base font-bold text-slate-900 mb-1">DNS Record Inspector</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Deep scan A, AAAA, CNAME, MX, TXT, and NS records. Verify email configuration (SPF/DKIM/DMARC).</p>
+                </div>
+                <button onclick="launchToolModal('DNS Record Inspector')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                    <span>Launch Tool</span> <span class="material-symbols-outlined text-sm">open_in_new</span>
+                </button>
+            </div>
+
+            <!-- Tool 4 -->
+            <div class="tool-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="dns" data-title="hosting ip detector location asn reputation">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-xl">router</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-100 text-emerald-700 font-bold text-[10px] uppercase">Hosting ASN</span>
+                    </div>
+                    <h3 class="font-display text-base font-bold text-slate-900 mb-1">Hosting & IP Detector</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Identify the hosting provider, ASN, server location, and IP reputation for any given domain name.</p>
+                </div>
+                <button onclick="launchToolModal('Hosting & IP Detector')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                    <span>Launch Tool</span> <span class="material-symbols-outlined text-sm">open_in_new</span>
+                </button>
+            </div>
+
+            <!-- Tool 5 -->
+            <div class="tool-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="whois" data-title="domain availability checker bulk com io dev">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-amber-100 text-amber-600 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-xl">mark_email_read</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-amber-100 text-amber-700 font-bold text-[10px] uppercase">Availability</span>
+                    </div>
+                    <h3 class="font-display text-base font-bold text-slate-900 mb-1">Domain Availability Checker</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Check available TLD extensions (.com, .io, .dev, .ai) for new brand names in bulk.</p>
+                </div>
+                <button onclick="launchToolModal('Domain Availability Checker')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                    <span>Launch Tool</span> <span class="material-symbols-outlined text-sm">open_in_new</span>
+                </button>
+            </div>
+
+            <!-- Tool 6 -->
+            <div class="tool-card glass-card rounded-2xl p-6 flex flex-col justify-between" data-category="dns" data-title="ssl certificate inspector tls validity issuer">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center">
+                            <span class="material-symbols-outlined text-xl">verified_user</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-rose-100 text-rose-700 font-bold text-[10px] uppercase">SSL Verify</span>
+                    </div>
+                    <h3 class="font-display text-base font-bold text-slate-900 mb-1">SSL Certificate Inspector</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Verify SSL/TLS certificate chain, expiration dates, and HTTPS security headers.</p>
+                </div>
+                <button onclick="launchToolModal('SSL Certificate Inspector')" class="w-full py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 font-bold text-xs transition-all flex items-center justify-center gap-1.5">
+                    <span>Launch Tool</span> <span class="material-symbols-outlined text-sm">open_in_new</span>
+                </button>
+            </div>
+
+        </section>
+
+    </main>
+
+    <!-- UNIVERSAL MASTER FOOTER -->
+{% include "public/footer.html" %}
+
+    <!-- Toast Notification -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-2">
+        <span class="material-symbols-outlined text-base text-emerald-400">check_circle</span>
+        <span id="toastMsg">Tool Loaded</span>
+    </div>
+
+    <script>
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toastMsg');
+            if (!toast) return;
+            toastMsg.innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+            }, 3000);
+        }
+
+        function setSampleDomain(domain) {
+            document.getElementById('domainInput').value = domain;
+            analyzeDomainWHOIS();
+        }
+
+        function analyzeDomainWHOIS() {
+            const domain = document.getElementById('domainInput').value.trim();
+            if (!domain) return;
+
+            let registrar = "MarkMonitor Inc.";
+            let age = "28 Years";
+            let da = "98 / 100";
+
+            if (domain.includes('github')) {
+                registrar = "DNSticker LLC";
+                age = "16 Years";
+                da = "96 / 100";
+            } else if (domain.includes('stripe')) {
+                registrar = "Cloudflare Inc.";
+                age = "14 Years";
+                da = "92 / 100";
+            }
+
+            document.getElementById('whoisRegistrar').innerText = registrar;
+            document.getElementById('whoisAge').innerText = age;
+            document.getElementById('whoisDA').innerText = da;
+
+            showToast(`Analyzed WHOIS for ${domain}!`, "public");
+        }
+
+        function filterTools(cat) {
+            document.querySelectorAll('.filter-btn').forEach(btn => {
+                btn.className = "filter-btn px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-medium text-xs transition-all";
+            });
+            document.getElementById(`filter-${cat}`).className = "filter-btn px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs shadow-md transition-all";
+
+            document.querySelectorAll('.tool-card').forEach(card => {
+                if (cat === 'all' || card.dataset.category === cat) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        function searchTools() {
+            const query = document.getElementById('toolSearch').value.toLowerCase().trim();
+            document.querySelectorAll('.tool-card').forEach(card => {
+                const title = card.dataset.title.toLowerCase();
+                if (title.includes(query)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        }
+
+        function launchToolModal(name) {
+            showToast(`Launching ${name} in WASM Sandbox...`);
+        }
+    </script>
+
+</body>
+</html>

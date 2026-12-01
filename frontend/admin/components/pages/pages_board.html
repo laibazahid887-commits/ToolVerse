@@ -1,0 +1,222 @@
+<!-- CMS Pages Directory Board (Dual-Theme Pixel-Perfect) -->
+<div class="rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800/80 overflow-hidden shadow-sm dark:shadow-2xl">
+    
+    <!-- Board Header & Actions (Integrated) -->
+    <div class="p-5 sm:p-6 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
+                <span class="material-symbols-outlined text-xl">auto_stories</span>
+            </div>
+            <div>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                    <h1 class="font-outfit text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Public Pages &amp; CMS Manager</h1>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/25 text-indigo-700 dark:text-indigo-400 text-xs font-mono font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>Dynamic Headings &amp; SEO Engine</span>
+                    </span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Manage public web pages, titles, SEO meta tags, and template layouts.</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+            <button 
+                type="button" 
+                onclick="openCreatePageModal()" 
+                class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:via-purple-500 hover:to-pink-500 text-white text-xs font-bold shadow-md shadow-indigo-500/25 transition-all inline-flex items-center gap-1.5 cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
+            >
+                <span class="material-symbols-outlined text-sm">add_circle</span>
+                <span>Create New Page</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Top Filter & Search Toolbar -->
+    <div class="p-4 sm:p-5 border-b border-slate-100 dark:border-slate-800/80 bg-slate-50/70 dark:bg-slate-900/40 flex flex-col md:flex-row items-stretch md:items-center justify-between gap-4">
+        
+        <!-- Left: Search Input -->
+        <div class="relative flex-1 max-w-md">
+            <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base">search</span>
+            <input 
+                type="text" 
+                id="pagesSearchInput" 
+                value="{{ current_search }}"
+                placeholder="Search by page name, slug, or title tag..." 
+                class="w-full pl-10 pr-10 py-2.5 rounded-xl bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-slate-900 dark:text-white placeholder-slate-400 text-xs font-mono focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 transition-all outline-none shadow-sm"
+                onkeypress="if(event.key === 'Enter') filterPages();"
+            >
+            {% if current_search %}
+            <button onclick="clearPagesSearch()" class="absolute right-3 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-700 dark:hover:text-white" title="Clear Search">
+                <span class="material-symbols-outlined text-sm">close</span>
+            </button>
+            {% endif %}
+        </div>
+
+        <!-- Right: Status Filter & Reset -->
+        <div class="flex items-center gap-2.5 flex-wrap sm:flex-nowrap">
+            <select 
+                id="pagesStatusFilter" 
+                onchange="filterPages()"
+                class="px-3 py-2.5 rounded-xl bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-200 text-xs font-mono focus:border-indigo-500 outline-none cursor-pointer shadow-sm"
+            >
+                <option value="all" {% if current_status == 'all' %}selected{% endif %}>All Statuses</option>
+                <option value="published" {% if current_status == 'published' %}selected{% endif %}>🟢 Published Only</option>
+                <option value="draft" {% if current_status == 'draft' %}selected{% endif %}>🟡 Drafts Only</option>
+            </select>
+
+            {% if current_search or current_status != 'all' %}
+            <a 
+                href="{{ url_for('admin.pages_directory') }}" 
+                class="px-3.5 py-2.5 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-mono border border-slate-200 dark:border-slate-700 transition-all flex items-center gap-1.5 shadow-sm"
+                title="Reset All Filters"
+            >
+                <span class="material-symbols-outlined text-sm">restart_alt</span>
+                <span class="hidden sm:inline font-bold">Reset</span>
+            </a>
+            {% endif %}
+        </div>
+
+    </div>
+
+    <!-- Pages Directory Table -->
+    <div class="overflow-x-auto custom-scrollbar">
+        <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 dark:bg-slate-950/60 border-b border-slate-200 dark:border-slate-800 text-slate-500 dark:text-slate-400 font-mono text-[10px] uppercase font-bold tracking-wider">
+                <tr>
+                    <th class="py-3 px-4">Page &amp; Title</th>
+                    <th class="py-3 px-3.5 hidden sm:table-cell">Live URL Route</th>
+                    <th class="py-3 px-3 hidden md:table-cell">Type</th>
+                    <th class="py-3 px-3 text-center">Status</th>
+                    <th class="py-3 px-3 hidden lg:table-cell">SEO Health</th>
+                    <th class="py-3 px-3 hidden xl:table-cell">Updated</th>
+                    <th class="py-3 px-4 text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody class="divide-y divide-slate-100 dark:divide-slate-800/60">
+                {% if pages and pages|length > 0 %}
+                {% for page in pages %}
+                <tr class="hover:bg-slate-50 dark:hover:bg-white/[0.02] transition-colors group">
+                    
+                    <!-- Page Name & Title -->
+                    <td class="py-3 px-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-10 h-10 rounded-2xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200/80 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center flex-shrink-0 shadow-sm">
+                                <span class="material-symbols-outlined text-xl">{{ page.icon or 'description' }}</span>
+                            </div>
+                            <div class="min-w-0 max-w-xs sm:max-w-sm">
+                                <div class="font-outfit font-extrabold text-slate-900 dark:text-white text-sm hover:text-indigo-600 dark:hover:text-indigo-400 transition-colors">
+                                    <a href="{{ url_for('admin.page_builder_editor', page=page.id) }}">
+                                        {{ page.name }}
+                                    </a>
+                                </div>
+                                <div class="text-[11px] text-slate-500 dark:text-slate-400 truncate mt-0.5" title="{{ page.title }}">
+                                    {{ page.title or page.name }}
+                                </div>
+                            </div>
+                        </div>
+                    </td>
+
+                    <!-- Live URL Route -->
+                    <td class="py-3 px-3.5 hidden sm:table-cell">
+                        <div class="flex items-center gap-1.5 flex-nowrap">
+                            <span class="inline-flex items-center px-2.5 py-1 rounded-xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 text-xs font-mono font-bold whitespace-nowrap shadow-sm">
+                                {{ page.slug }}
+                            </span>
+                            <a 
+                                href="{{ page.slug }}" 
+                                target="_blank" 
+                                class="p-1.5 rounded-lg text-slate-400 hover:text-indigo-600 dark:hover:text-indigo-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition-colors inline-flex items-center flex-shrink-0"
+                                title="Open Live Page in New Tab"
+                            >
+                                <span class="material-symbols-outlined text-sm">open_in_new</span>
+                            </a>
+                        </div>
+                    </td>
+
+                    <!-- Page Type -->
+                    <td class="py-3 px-3.5">
+                        <span class="inline-flex items-center px-2.5 py-1 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200/70 dark:border-indigo-500/25 text-indigo-700 dark:text-indigo-300 text-[10px] uppercase font-mono font-extrabold whitespace-nowrap tracking-wide shadow-sm">
+                            {{ page.type or 'Standard Page' }}
+                        </span>
+                    </td>
+
+                    <!-- Status Toggle Badge -->
+                    <td class="py-3 px-3.5">
+                        <button 
+                            type="button" 
+                            onclick="togglePageStatus('{{ page.id }}')" 
+                            class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-mono font-bold transition-all cursor-pointer shadow-sm {% if page.status == 'Published' %}bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/25 text-emerald-700 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-500/20{% else %}bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/25 text-amber-700 dark:text-amber-400 hover:bg-amber-100 dark:hover:bg-amber-500/20{% endif %}"
+                            title="Click to toggle status"
+                        >
+                            <span class="w-1.5 h-1.5 rounded-full {% if page.status == 'Published' %}bg-emerald-500 animate-pulse{% else %}bg-amber-500{% endif %}"></span>
+                            <span>{{ page.status or 'Published' }}</span>
+                        </button>
+                    </td>
+
+                    <!-- SEO Health -->
+                    <td class="py-3 px-3.5">
+                        {% if page.meta_description and page.meta_description|length > 20 %}
+                        <span class="inline-flex items-center gap-1 text-xs font-semibold text-emerald-700 dark:text-emerald-400">
+                            <span class="material-symbols-outlined text-base">verified</span>
+                            <span>Optimized</span>
+                        </span>
+                        {% else %}
+                        <span class="inline-flex items-center gap-1 text-xs font-semibold text-amber-700 dark:text-amber-400">
+                            <span class="material-symbols-outlined text-base">warning</span>
+                            <span>Needs Meta</span>
+                        </span>
+                        {% endif %}
+                    </td>
+
+                    <!-- Last Updated -->
+                    <td class="py-3 px-3.5 text-slate-500 dark:text-slate-400 font-mono text-xs font-medium whitespace-nowrap">
+                        {{ page.updated_at[:10] if page.updated_at else 'Recent' }}
+                    </td>
+
+                    <!-- Actions -->
+                    <td class="py-3 px-4 text-right whitespace-nowrap">
+                        <div class="flex items-center justify-end gap-2">
+                            <!-- Quick Settings Modal Button -->
+                            <button 
+                                type="button" 
+                                onclick='openQuickEditModal({{ page|tojson }})' 
+                                class="px-3 py-1.5 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-700 text-xs font-bold flex items-center gap-1.5 transition-all shadow-sm cursor-pointer"
+                                title="Quick Settings"
+                            >
+                                <span class="material-symbols-outlined text-sm">settings</span>
+                                <span class="hidden lg:inline">Quick Edit</span>
+                            </button>
+
+                            <!-- Open Full Visual Builder / Editor Button -->
+                            <a 
+                                href="{{ url_for('admin.page_builder_editor', page=page.id) }}" 
+                                class="px-3.5 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-xs font-bold flex items-center gap-1.5 transition-all shadow-md shadow-indigo-500/20 hover:scale-[1.02] active:scale-[0.98] cursor-pointer"
+                                title="Open Live Page Builder"
+                            >
+                                <span class="material-symbols-outlined text-sm font-bold">edit</span>
+                                <span>Edit Page</span>
+                            </a>
+                        </div>
+                    </td>
+
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="7" class="py-16 px-4 text-center">
+                        <div class="w-16 h-16 rounded-2xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center mx-auto mb-4">
+                            <span class="material-symbols-outlined text-3xl">description</span>
+                        </div>
+                        <h3 class="font-outfit text-lg font-bold text-slate-900 dark:text-white">No CMS Pages Found</h3>
+                        <p class="text-xs text-slate-500 dark:text-slate-400 max-w-sm mx-auto mt-1 mb-6">No pages matched your current search filters.</p>
+                        <a href="{{ url_for('admin.pages_directory') }}" class="px-4 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs font-mono font-bold">
+                            Reset Filters
+                        </a>
+                    </td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+
+</div>

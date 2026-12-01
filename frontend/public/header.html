@@ -1,0 +1,659 @@
+{% if custom_css_code %}
+<style id="tv-injected-custom-css">
+{{ custom_css_code|safe }}
+</style>
+{% endif %}
+{% if head_code %}
+{{ head_code|safe }}
+{% endif %}
+{% if body_start_code %}
+{{ body_start_code|safe }}
+{% endif %}
+<style>
+    /* ==========================================================================
+       TOOLVERSE UNIVERSAL MASTER NAVBAR (Forest Green & Warm Neutrals)
+       100% Solid White, #E0D7F0 Borders, #087F8C Interactive
+       ========================================================================== */
+    #mainNavbar {
+        position: fixed !important;
+        top: 0 !important;
+        left: 0 !important;
+        right: 0 !important;
+        width: 100% !important;
+        height: 64px !important;
+        min-height: 64px !important;
+        max-height: 64px !important;
+        background-color: #ffffff !important;
+        border-bottom: 1px solid #E0D7F0 !important;
+        z-index: 99999 !important;
+        box-sizing: border-box !important;
+        box-shadow: 0 1px 3px 0 rgba(41, 35, 55, 0.05) !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        display: block !important;
+        font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    }
+    #mainNavbar .tv-navbar-container {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: space-between !important;
+        height: 64px !important;
+        max-width: 1280px !important;
+        margin: 0 auto !important;
+        padding: 0 24px !important;
+        box-sizing: border-box !important;
+    }
+    #mainNavbar .tv-brand {
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 10px !important;
+        text-decoration: none !important;
+        color: #292337 !important;
+        font-weight: 800 !important;
+        font-size: 20px !important;
+        letter-spacing: -0.02em !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        padding: 0 !important;
+        margin: 0 !important;
+    }
+    #mainNavbar .tv-brand-icon {
+        width: 36px !important;
+        height: 36px !important;
+        border-radius: 8px !important;
+        background: #087F8C !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        color: #ffffff !important;
+        box-shadow: 0 4px 12px rgba(8, 127, 140, 0.25) !important;
+        flex-shrink: 0 !important;
+    }
+    #mainNavbar .tv-brand-text {
+        font-family: 'Outfit', 'Inter', sans-serif !important;
+        font-weight: 800 !important;
+        font-size: 21px !important;
+        color: #292337 !important;
+        letter-spacing: -0.02em !important;
+    }
+    #mainNavbar .tv-nav-menu {
+        display: flex !important;
+        align-items: center !important;
+        gap: 28px !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        list-style: none !important;
+        background: transparent !important;
+        border: none !important;
+    }
+    @media (max-width: 900px) {
+        #mainNavbar .tv-nav-menu {
+            display: none !important;
+        }
+    }
+    #mainNavbar .tv-nav-link {
+        color: #625B70 !important;
+        font-size: 14px !important;
+        font-weight: 500 !important;
+        text-decoration: none !important;
+        transition: color 0.15s ease !important;
+        padding: 8px 0 !important;
+        margin: 0 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        background: transparent !important;
+        border: none !important;
+        box-shadow: none !important;
+        cursor: pointer !important;
+        line-height: normal !important;
+    }
+    #mainNavbar .tv-nav-link:hover {
+        color: #087F8C !important;
+    }
+    #mainNavbar .tv-dropdown {
+        position: relative !important;
+    }
+    #mainNavbar .tv-dropdown-menu {
+        position: absolute !important;
+        top: 100% !important;
+        left: 0 !important;
+        width: 300px !important;
+        padding-top: 8px !important;
+        opacity: 0 !important;
+        visibility: hidden !important;
+        transform: translateY(4px) !important;
+        transition: all 0.18s cubic-bezier(0.16, 1, 0.3, 1) !important;
+        z-index: 100000 !important;
+        box-sizing: border-box !important;
+    }
+    #mainNavbar .tv-dropdown:hover .tv-dropdown-menu {
+        opacity: 1 !important;
+        visibility: visible !important;
+        transform: translateY(0) !important;
+    }
+    #mainNavbar .tv-dropdown:hover .tv-arrow {
+        transform: rotate(180deg) !important;
+    }
+    #mainNavbar .tv-arrow {
+        transition: transform 0.2s ease !important;
+    }
+    #mainNavbar .tv-dropdown-card {
+        background-color: #ffffff !important;
+        border: 1px solid #E0D7F0 !important;
+        border-radius: 10px !important;
+        padding: 8px !important;
+        box-shadow: 0 10px 25px -5px rgba(139, 108, 207, 0.15) !important;
+        box-sizing: border-box !important;
+    }
+    #mainNavbar .tv-cat-item {
+        display: flex !important;
+        align-items: center !important;
+        justify-content: flex-start !important;
+        gap: 8px !important;
+        padding: 8px 12px !important;
+        border-radius: 6px !important;
+        text-decoration: none !important;
+        color: #292337 !important;
+        font-size: 13px !important;
+        font-weight: 600 !important;
+        transition: all 0.15s ease !important;
+        margin-bottom: 2px !important;
+        box-sizing: border-box !important;
+        background: transparent !important;
+    }
+    #mainNavbar .tv-cat-item:hover {
+        background-color: #EAE4F8 !important;
+        color: #087F8C !important;
+    }
+    #mainNavbar .tv-actions {
+        display: flex !important;
+        align-items: center !important;
+        gap: 12px !important;
+    }
+    #mainNavbar .tv-btn-signin {
+        color: #625B70 !important;
+        font-size: 14px !important;
+        font-weight: 600 !important;
+        text-decoration: none !important;
+        padding: 8px 14px !important;
+        transition: color 0.15s ease !important;
+        background: transparent !important;
+        border: none !important;
+        display: inline-flex !important;
+        align-items: center !important;
+    }
+    #mainNavbar .tv-btn-signin:hover {
+        color: #087F8C !important;
+    }
+    #mainNavbar .tv-btn-explore {
+        background: #087F8C !important;
+        color: #ffffff !important;
+        font-size: 14px !important;
+        font-weight: 700 !important;
+        text-decoration: none !important;
+        padding: 9px 20px !important;
+        border-radius: 8px !important;
+        box-shadow: 0 4px 14px rgba(8, 127, 140, 0.25) !important;
+        transition: background 0.15s ease, box-shadow 0.15s ease !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        border: none !important;
+        cursor: pointer !important;
+    }
+    #mainNavbar .tv-btn-explore:hover {
+        background: #066772 !important;
+        box-shadow: 0 6px 20px rgba(8, 127, 140, 0.35) !important;
+        color: #ffffff !important;
+    }
+    #mainNavbar .tv-theme-toggle {
+        width: 38px !important;
+        height: 38px !important;
+        border-radius: 8px !important;
+        border: 1px solid #E0D7F0 !important;
+        background: #FFFFFF !important;
+        color: #625B70 !important;
+        display: inline-flex !important;
+        align-items: center !important;
+        justify-content: center !important;
+        cursor: pointer !important;
+        transition: all 0.2s cubic-bezier(0.4, 0, 0.2, 1) !important;
+        padding: 0 !important;
+        flex-shrink: 0 !important;
+    }
+    #mainNavbar .tv-theme-toggle:hover {
+        background: #EAE4F8 !important;
+        border-color: #25B8C4 !important;
+        color: #087F8C !important;
+    }
+    html.dark #mainNavbar {
+        background-color: rgba(23, 21, 34, 0.95) !important;
+        border-bottom: 1px solid #393248 !important;
+    }
+    html.dark #mainNavbar .tv-brand-text {
+        color: #F4EFFA !important;
+    }
+    html.dark #mainNavbar .tv-nav-link {
+        color: #C4BDD3 !important;
+    }
+    html.dark #mainNavbar .tv-nav-link:hover {
+        color: #48D9E8 !important;
+    }
+    html.dark #mainNavbar .tv-theme-toggle {
+        background: #211D30 !important;
+        border: 1px solid #393248 !important;
+        color: #48D9E8 !important;
+    }
+    html.dark #mainNavbar .tv-theme-toggle:hover {
+        background: #302840 !important;
+        border-color: #48D9E8 !important;
+        color: #F4EFFA !important;
+    }
+    html.dark #mainNavbar .tv-dropdown-card {
+        background-color: #211D30 !important;
+        border: 1px solid #393248 !important;
+    }
+    html.dark #mainNavbar .tv-cat-item {
+        color: #F4EFFA !important;
+    }
+    html.dark #mainNavbar .tv-cat-item:hover {
+        background-color: #302840 !important;
+        color: #48D9E8 !important;
+    }
+    html.dark #mainNavbar .tv-btn-signin {
+        color: #C4BDD3 !important;
+    }
+    html.dark #mainNavbar .tv-btn-signin:hover {
+        color: #48D9E8 !important;
+    }
+    html.dark #tvMobileDrawer {
+        background-color: #211D30 !important;
+        border-bottom: 1px solid #393248 !important;
+    }
+    html.dark #mainNavbar .tv-mobile-toggle {
+        color: #F4EFFA !important;
+    }
+    html.dark #mainNavbar .tv-mobile-toggle:hover {
+        color: #48D9E8 !important;
+    }
+
+    #mainNavbar .tv-mobile-toggle {
+        display: none !important;
+        background: transparent !important;
+        border: none !important;
+        padding: 8px !important;
+        color: #625B70 !important;
+        cursor: pointer !important;
+        border-radius: 8px !important;
+    }
+    @media (max-width: 900px) {
+        #mainNavbar .tv-mobile-toggle {
+            display: inline-flex !important;
+            align-items: center !important;
+            justify-content: center !important;
+        }
+        #mainNavbar .tv-btn-signin {
+            display: none !important;
+        }
+    }
+    @media (min-width: 481px) and (max-width: 640px) {
+        #mainNavbar .tv-navbar-container {
+            padding: 0 16px !important;
+        }
+        #mainNavbar .tv-btn-explore {
+            padding: 7px 12px !important;
+            font-size: 12px !important;
+        }
+    }
+    @media (max-width: 480px) {
+        #mainNavbar .tv-navbar-container {
+            padding: 0 12px !important;
+        }
+        #mainNavbar .tv-brand {
+            gap: 6px !important;
+            font-size: 18px !important;
+        }
+        #mainNavbar .tv-brand-icon {
+            width: 32px !important;
+            height: 32px !important;
+        }
+        #mainNavbar .tv-brand-text {
+            font-size: 18px !important;
+        }
+        #mainNavbar .tv-btn-explore {
+            display: none !important;
+        }
+        #mainNavbar .tv-actions {
+            gap: 8px !important;
+        }
+    }
+    #tvMobileDrawer {
+        display: none;
+        position: fixed;
+        top: 64px;
+        left: 0;
+        right: 0;
+        background: #ffffff;
+        border-bottom: 1px solid #E0D7F0;
+        padding: 16px 24px;
+        box-shadow: 0 20px 40px rgba(0, 0, 0, 0.1);
+        z-index: 99998;
+        max-height: calc(100vh - 64px);
+        overflow-y: auto;
+    }
+    @media (max-width: 480px) {
+        #tvMobileDrawer {
+            padding: 12px 14px !important;
+        }
+    }
+    #tvMobileDrawer.show {
+        display: block !important;
+    }
+
+    /* Mobile Drawer Category Links */
+    .tv-drawer-cat-grid {
+        display: grid !important;
+        grid-template-columns: 1fr 1fr !important;
+        gap: 8px !important;
+        margin-top: 8px !important;
+    }
+    .tv-drawer-cat-link {
+        display: flex !important;
+        align-items: center !important;
+        gap: 6px !important;
+        font-size: 12px !important;
+        color: #292337 !important;
+        text-decoration: none !important;
+        padding: 8px 10px !important;
+        border-radius: 6px !important;
+        background: #FFFFFF !important;
+        border: 1px solid #E0D7F0 !important;
+        font-weight: 600 !important;
+        min-width: 0 !important;
+        transition: all 0.15s ease !important;
+    }
+    .tv-drawer-cat-link:hover {
+        background: #F0EBFA !important;
+        border-color: #087F8C !important;
+        color: #087F8C !important;
+    }
+    .tv-drawer-cat-link span {
+        white-space: normal !important;
+        line-height: 1.3 !important;
+        word-break: break-word !important;
+    }
+    @media (max-width: 420px) {
+        .tv-drawer-cat-grid {
+            grid-template-columns: 1fr !important;
+        }
+    }
+    html.dark .tv-drawer-cat-link {
+        background: #171522 !important;
+        border-color: #393248 !important;
+        color: #F4EFFA !important;
+    }
+    html.dark .tv-drawer-cat-link:hover {
+        background: #302840 !important;
+        border-color: #48D9E8 !important;
+        color: #48D9E8 !important;
+    }
+
+    html.dark #mainNavbar .tv-btn-explore {
+        background: #48D9E8 !important;
+        color: #171522 !important;
+        box-shadow: 0 4px 14px rgba(72, 217, 232, 0.3) !important;
+    }
+    html.dark #mainNavbar .tv-btn-explore:hover {
+        background: #6BE4F0 !important;
+        color: #171522 !important;
+    }
+    html.dark #mainNavbar .tv-brand-icon {
+        background: #48D9E8 !important;
+        color: #171522 !important;
+    }
+    html.dark #mainNavbar .tv-brand-icon span {
+        color: #171522 !important;
+    }
+
+</style>
+
+<!-- Anti-Flicker Theme Init Script -->
+<script>
+    (function() {
+        try {
+            var t = localStorage.getItem('toolverse_theme');
+            if (t === 'dark') {
+                document.documentElement.classList.add('dark');
+                document.documentElement.classList.remove('light');
+            } else {
+                document.documentElement.classList.add('light');
+                document.documentElement.classList.remove('dark');
+            }
+        } catch(e) {}
+    })();
+</script>
+
+<!-- UNIVERSAL MASTER NAVBAR -->
+<header id="mainNavbar">
+    <div class="tv-navbar-container">
+        
+        <!-- Brand / Logo (Instant Inline SVG Icon - ZERO FLICKER) -->
+        <a class="tv-brand" href="/">
+            <div class="tv-brand-icon">
+                <svg class="w-5 h-5" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"></path>
+                </svg>
+            </div>
+            <span class="tv-brand-text">{{ app_name or 'ToolVerse' }}</span>
+        </a>
+
+        <!-- Desktop Navigation Menu Links -->
+        <nav class="tv-nav-menu">
+            <a class="tv-nav-link" href="/all-tools">All Tools</a>
+            
+            <!-- Categories Dropdown (Solid Opaque Card, Clean Typography) -->
+            <div class="tv-dropdown">
+                <button type="button" class="tv-nav-link">
+                    <span>Categories</span>
+                    <svg class="tv-arrow" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </button>
+                
+                <div class="tv-dropdown-menu">
+                    <div class="tv-dropdown-card">
+                        {% if categories %}
+                        {% for cat in categories %}
+                        <a href="/all-tools?category={{ cat.name }}" class="tv-cat-item">
+                            <div style="display: flex; align-items: center; gap: 8px; overflow: hidden;">
+                                <div style="width: 26px; height: 26px; border-radius: 0; background: #F0EBFA; color: #087F8C; display: flex; align-items: center; justify-content: center; flex-shrink: 0;">
+                                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                        <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+                                    </svg>
+                                </div>
+                                <span style="white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ cat.name }}</span>
+                            </div>
+                        </a>
+                        {% endfor %}
+                        {% else %}
+                        <div style="padding: 12px; text-align: center; font-size: 12px; color: #859084;">No categories found</div>
+                        {% endif %}
+                        <div style="padding-top: 6px; margin-top: 4px; border-top: 1px solid #E0D7F0;">
+                            <a href="/all-tools" style="display: block; text-align: center; padding: 6px; font-size: 12px; font-weight: 700; color: #087F8C; text-decoration: none;">View All Categories &rarr;</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <a class="tv-nav-link" href="/pricing">Pricing</a>
+            <a class="tv-nav-link" href="/about">About Us</a>
+            <a class="tv-nav-link" href="/blog">Blog</a>
+            <a class="tv-nav-link" href="/contact">Contact</a>
+            {% if current_user and current_user.role == 'admin' %}
+            <a class="tv-nav-link {% if active_page == 'admin' %}active{% endif %}" href="/admin/dashboard">Admin Panel</a>
+            {% endif %}
+        </nav>
+
+        <!-- Right Side Actions & Dynamic Auth State -->
+        <div class="tv-actions">
+            
+            <!-- Universal Light / Dark Mode Switcher Button -->
+            <button id="themeToggleBtn" onclick="togglePlatformTheme()" type="button" class="tv-theme-toggle" title="Toggle Light / Dark Mode" aria-label="Toggle Theme">
+                <svg id="themeIconSun" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="display: none;">
+                    <circle cx="12" cy="12" r="5"></circle>
+                    <line x1="12" y1="1" x2="12" y2="3"></line>
+                    <line x1="12" y1="21" x2="12" y2="23"></line>
+                    <line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line>
+                    <line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line>
+                    <line x1="1" y1="12" x2="3" y2="12"></line>
+                    <line x1="21" y1="12" x2="23" y2="12"></line>
+                    <line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line>
+                    <line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line>
+                </svg>
+                <svg id="themeIconMoon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"></path>
+                </svg>
+            </button>
+
+            {% if current_user %}
+            <div class="tv-dropdown">
+                <button type="button" style="display: flex; align-items: center; gap: 8px; color: #292337; font-weight: 600; font-size: 13px; padding: 6px 12px; border-radius: 10px; background: rgba(240, 235, 250, 0.4); border: 1px solid #E0D7F0; cursor: pointer; transition: all 0.15s ease;" class="tv-user-dropdown-btn">
+                    <div style="width: 28px; height: 28px; border-radius: 7px; background: #087F8C; color: white; display: flex; align-items: center; justify-content: center; font-size: 12px; font-weight: 800;">
+                        {{ 'A' if current_user.role == 'admin' else current_user.name[:1].upper() }}
+                    </div>
+                    <span style="max-width: 110px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ 'Admin' if current_user.role == 'admin' else current_user.name }}</span>
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5">
+                        <polyline points="6 9 12 15 18 9"></polyline>
+                    </svg>
+                </button>
+                <div class="tv-dropdown-menu" style="right: 0; left: auto; width: 220px;">
+                    <div class="tv-dropdown-card" style="padding: 6px; border-radius: 12px;">
+                        <div style="padding: 8px 12px; border-bottom: 1px solid #E0D7F0; margin-bottom: 4px;">
+                            <p style="font-size: 13px; font-weight: 700; color: #292337; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ 'Admin' if current_user.role == 'admin' else current_user.name }}</p>
+                            <p style="font-size: 11px; color: #625B70; margin: 0; white-space: nowrap; overflow: hidden; text-overflow: ellipsis;">{{ current_user.email }}</p>
+                        </div>
+                        {% if current_user.role == 'admin' %}
+                        <a href="/admin/dashboard" class="tv-cat-item">
+                            <span>Admin Dashboard</span>
+                        </a>
+                        {% else %}
+                        <a href="/user-dashboard" class="tv-cat-item">
+                            <span>My Dashboard</span>
+                        </a>
+                        {% endif %}
+                        <div style="padding-top: 4px; margin-top: 4px; border-top: 1px solid #E0D7F0;">
+                            <a href="/logout" class="tv-cat-item" style="color: #e11d48 !important;">
+                                <span>Sign Out</span>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            {% else %}
+            <a class="tv-btn-signin" href="/login">Sign In</a>
+            {% endif %}
+
+
+            <a class="tv-btn-explore" href="/all-tools">Explore Tools</a>
+            
+            <!-- Mobile Menu Toggle Button -->
+            <button onclick="toggleTvMobileMenu()" type="button" class="tv-mobile-toggle" aria-label="Toggle Navigation Menu">
+                <svg id="tvMenuIconSvg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <line x1="3" y1="12" x2="21" y2="12"></line>
+                    <line x1="3" y1="6" x2="21" y2="6"></line>
+                    <line x1="3" y1="18" x2="21" y2="18"></line>
+                </svg>
+            </button>
+        </div>
+    </div>
+
+    <!-- Mobile Drawer Menu (Hidden by Default) -->
+    <div id="tvMobileDrawer">
+        <a class="tv-nav-link" style="display: block !important; padding: 10px 0 !important; font-size: 15px !important;" href="/all-tools">All Tools ({{ tools|length }})</a>
+        <div style="padding: 10px 0;">
+            <span style="font-size: 11px; font-weight: 800; text-transform: uppercase; letter-spacing: 0.05em; color: #8B6CCF;">Categories</span>
+            <div class="tv-drawer-cat-grid">
+                {% for cat in categories %}
+                <a class="tv-drawer-cat-link" href="/all-tools?category={{ cat.name }}">
+                    <span>{{ cat.name }}</span>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 4px; padding-top: 10px; border-top: 1px solid #E0D7F0;">
+            <a class="tv-nav-link" href="/pricing">Pricing</a>
+            <a class="tv-nav-link" href="/about">About Us</a>
+            <a class="tv-nav-link" href="/blog">Blog</a>
+            <a class="tv-nav-link" href="/contact">Contact</a>
+            {% if current_user and current_user.role == 'admin' %}
+            {% if current_user and current_user.role == 'admin' %}
+            <a class="tv-nav-link {% if active_page == 'admin' %}active{% endif %}" href="/admin/dashboard">Admin Panel</a>
+            {% endif %}
+            {% endif %}
+            {% if current_user %}
+            <a class="tv-nav-link" href="/user-dashboard">My Dashboard</a>
+            <a class="tv-nav-link" href="/logout" style="color: #e11d48 !important;">Sign Out</a>
+            {% else %}
+            <a class="tv-nav-link" href="/login">Sign In</a>
+            {% endif %}
+        </div>
+    </div>
+</header>
+
+<script>
+    function toggleTvMobileMenu() {
+        var drawer = document.getElementById('tvMobileDrawer');
+        if (drawer) {
+            drawer.classList.toggle('show');
+        }
+    }
+
+    function applyPlatformTheme(theme) {
+        var sun = document.getElementById('themeIconSun');
+        var moon = document.getElementById('themeIconMoon');
+        if (theme === 'dark') {
+            document.documentElement.classList.add('dark');
+            document.documentElement.classList.remove('light');
+            if (sun) sun.style.display = 'inline-block';
+            if (moon) moon.style.display = 'none';
+            try { 
+                localStorage.setItem('toolverse_theme', 'dark'); 
+                localStorage.setItem('tv_admin_theme', 'dark');
+                localStorage.setItem('tv_theme', 'dark');
+            } catch(e){}
+        } else {
+            document.documentElement.classList.remove('dark');
+            document.documentElement.classList.add('light');
+            if (sun) sun.style.display = 'none';
+            if (moon) moon.style.display = 'inline-block';
+            try { 
+                localStorage.setItem('toolverse_theme', 'light'); 
+                localStorage.setItem('tv_admin_theme', 'light');
+                localStorage.setItem('tv_theme', 'light');
+            } catch(e){}
+        }
+    }
+
+    function togglePlatformTheme() {
+        var isDark = document.documentElement.classList.contains('dark');
+        applyPlatformTheme(isDark ? 'light' : 'dark');
+    }
+
+    // Sync button state on initial render
+    document.addEventListener('DOMContentLoaded', function() {
+        var isDark = document.documentElement.classList.contains('dark');
+        var sun = document.getElementById('themeIconSun');
+        var moon = document.getElementById('themeIconMoon');
+        if (sun && moon) {
+            if (isDark) {
+                sun.style.display = 'inline-block';
+                moon.style.display = 'none';
+            } else {
+                sun.style.display = 'none';
+                moon.style.display = 'inline-block';
+            }
+        }
+    });
+</script>

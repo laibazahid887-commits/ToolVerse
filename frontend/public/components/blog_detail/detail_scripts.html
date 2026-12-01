@@ -1,0 +1,63 @@
+<!-- Toast Notification & Blog Detail Scripts -->
+<div id="copyToast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-2xl border border-cyan-500/40 flex items-center gap-2.5">
+    <span class="material-symbols-outlined text-base text-cyan-400">check_circle</span>
+    <span>Article link copied to clipboard!</span>
+</div>
+
+<script>
+    // Reading Progress Indicator
+    window.addEventListener('scroll', () => {
+        const winScroll = document.documentElement.scrollTop;
+        const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+        const scrolled = (winScroll / height) * 100;
+        const bar = document.getElementById('readingProgressBar');
+        if (bar) bar.style.width = scrolled + '%';
+    });
+
+    // Clap Reaction Counter
+    let claps = 148;
+    function handleClap() {
+        claps++;
+        const el = document.getElementById('clapCountText');
+        if (el) {
+            el.innerText = claps;
+            el.classList.add('text-white', 'scale-125');
+            setTimeout(() => el.classList.remove('text-white', 'scale-125'), 200);
+        }
+    }
+
+    // Bookmark Toggle
+    let isBookmarked = false;
+    function toggleBookmark(btn) {
+        isBookmarked = !isBookmarked;
+        if (isBookmarked) {
+            btn.classList.add('text-amber-400', 'bg-amber-500/20');
+            showToast('Article saved to your reading list!');
+        } else {
+            btn.classList.remove('text-amber-400', 'bg-amber-500/20');
+            showToast('Removed from reading list.');
+        }
+    }
+
+    // Copy Link Action
+    function copyArticleUrl() {
+        navigator.clipboard.writeText(window.location.href);
+        showToast('Article link copied to clipboard!');
+    }
+
+    function showToast(msg) {
+        const toast = document.getElementById('copyToast');
+        if (!toast) return;
+        toast.querySelector('span:last-child').innerText = msg;
+        toast.classList.remove('translate-y-20', 'opacity-0');
+        setTimeout(() => {
+            toast.classList.add('translate-y-20', 'opacity-0');
+        }, 2800);
+    }
+
+    // Expose to window
+    window.handleClap = handleClap;
+    window.toggleBookmark = toggleBookmark;
+    window.copyArticleUrl = copyArticleUrl;
+    window.showToast = showToast;
+</script>

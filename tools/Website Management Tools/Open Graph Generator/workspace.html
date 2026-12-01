@@ -1,0 +1,128 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="/tool/open-graph-generator/css/styles.css" rel="stylesheet"/>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-6">
+<section class="workspace-canvas glass-card">
+  <!-- WORKSPACE CARD HEADING -->
+  <div class="tool-workspace-header">
+    <div class="tool-workspace-title">
+      <div class="tool-workspace-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="1" y="4" width="22" height="16" rx="2" ry="2"/><line x1="1" y1="10" x2="23" y2="10"/></svg>
+      </div>
+      <span>Open Graph Meta Tag Studio</span>
+    </div>
+    <div class="tool-workspace-pill">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Ready</span>
+    </div>
+  </div>
+
+<!-- Auto-fill URL Inspector -->
+<div class="scraper-section">
+<form class="scraper-form" id="scrapeForm">
+<div class="scraper-input-wrap">
+<svg class="input-icon" fill="none" height="16" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="16">
+<circle cx="12" cy="12" r="10"></circle>
+<line x1="2" x2="22" y1="12" y2="12"></line>
+<path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"></path>
+</svg>
+<input id="scrapeUrlInput" placeholder="Auto-fill from URL e.g. https://yourwebsite.com" required="" type="url"/>
+</div>
+<button class="btn btn-gradient btn-md" id="scrapeBtn" type="submit">
+<svg fill="none" height="15" id="scrapeBtnIcon" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="15">
+<path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"></path>
+</svg>
+<span id="scrapeBtnText">Import OG Tags</span>
+</button>
+</form>
+</div>
+<div class="workspace-divider"></div>
+<!-- INPUT PANEL -->
+<div class="workspace-form-grid">
+<div class="form-col-left">
+<div class="form-group">
+<label for="inputTitle">Title (og:title)</label>
+<input class="form-input-glass" id="inputTitle" placeholder="Enter page title..." type="text"/>
+</div>
+<div class="form-group">
+<label for="inputSiteName">Site Name (og:site_name)</label>
+<input class="form-input-glass" id="inputSiteName" placeholder="Enter site name..." type="text"/>
+</div>
+<div class="form-group">
+<label for="inputSiteUrl">Site URL (og:url)</label>
+<input class="form-input-glass" id="inputSiteUrl" placeholder="https://example.com" type="text"/>
+</div>
+</div>
+<div class="form-col-right">
+<div class="form-group full-height">
+<label for="inputDescription">Description (og:description)</label>
+<textarea class="form-textarea-glass" id="inputDescription" placeholder="Up to 10,000 characters."></textarea>
+</div>
+</div>
+</div>
+<!-- Dynamic Options Row -->
+<div class="form-options-row">
+<div class="form-group col-third">
+<label for="selectOgType">Type (og:type)</label>
+<select class="form-select-glass" id="selectOgType">
+<option selected="" value="Article">Article</option>
+<option value="Website">Website</option>
+<option value="Blog">Blog</option>
+<option value="Book">Book</option>
+<option value="Profile">Profile</option>
+<option value="Product">Product</option>
+</select>
+</div>
+<div class="form-group col-third">
+<label for="selectNumImages">Number of Images</label>
+<select class="form-select-glass" id="selectNumImages">
+<option selected="" value="1">1</option>
+<option value="2">2</option>
+<option value="3">3</option>
+<option value="4">4</option>
+<option value="5">5</option>
+</select>
+</div>
+<div class="form-group col-third-dyn" id="imageInputsContainer">
+<!-- Dynamically generated image inputs -->
+</div>
+</div>
+<!-- ACTION TRIGGER BAR -->
+<div class="action-trigger-bar">
+<button class="btn btn-outline-glass" id="resetBtn" type="button">Reset Form</button>
+<button class="btn btn-gradient-cta" id="processBtn" type="button">
+<svg fill="none" height="18" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="18">
+<polygon points="5 3 19 12 5 21 5 3"></polygon>
+</svg>
+          Process Open Graph Tags
+        </button>
+</div>
+<!-- RESULT CODE VIEWER -->
+<div class="result-code-section">
+<div class="output-header">
+<h3 class="output-title">Result</h3>
+<button class="btn btn-code-action" id="copyCodeBtn">
+<svg fill="none" height="14" stroke="currentColor" stroke-width="2" viewbox="0 0 24 24" width="14">
+<rect height="13" rx="2" ry="2" width="13" x="9" y="9"></rect>
+<path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+</svg>
+<span id="copyBtnText">Copy Output</span>
+</button>
+</div>
+<div class="code-box-glass">
+<div class="code-display-content" id="formattedCodeContainer">
+<!-- Rendered HTML tags with precise syntax colors -->
+</div>
+</div>
+</div>
+</section>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/open-graph-generator/js/app.js"></script>
+{% endblock %}

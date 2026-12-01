@@ -1,0 +1,851 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+
+<head>
+    <!-- Anti-Flicker Theme Init Script -->
+    <script>
+        (function() {
+            try {
+                var t = localStorage.getItem('toolverse_theme');
+                if (t === 'dark') {
+                    document.documentElement.classList.add('dark');
+                    document.documentElement.classList.remove('light');
+                } else {
+                    document.documentElement.classList.add('light');
+                    document.documentElement.classList.remove('dark');
+                }
+            } catch(e) {}
+        })();
+    </script>
+
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{{ post.seo_title if post.seo_title else post.title }} — ToolVerse Insights</title>
+    <meta name="description" content="{{ post.meta_description if post.meta_description else post.excerpt }}" />
+    <meta name="robots" content="{{ post.robots_matrix if post.robots_matrix else 'index, follow' }}" />
+    
+    <!-- OpenGraph / Social Meta -->
+    <meta property="og:title" content="{{ post.og_title if post.og_title else post.title }}" />
+    <meta property="og:description" content="{{ post.og_description if post.og_description else post.excerpt }}" />
+    {% if post.og_image_url %}<meta property="og:image" content="{{ post.og_image_url }}" />{% elif post.featured_image_url %}<meta property="og:image" content="{{ post.featured_image_url }}" />{% endif %}
+    <meta property="og:type" content="article" />
+    
+    {% if post.custom_head_code %}{{ post.custom_head_code | safe }}{% endif %}
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&family=JetBrains+Mono:wght@500;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}"/>
+    
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        display: ['Outfit', 'sans-serif'],
+                        mono: ['JetBrains Mono', 'monospace'],
+                    },
+                    colors: {
+                        navy: {
+                            DEFAULT: '#292337',
+                            50: '#F0EBFA',
+                            100: '#EAE4F8',
+                            800: '#292337',
+                            900: '#211D30',
+                            950: '#171522',
+                        },
+                        teal: {
+                            DEFAULT: '#087F8C',
+                            50: '#F0EBFA',
+                            100: '#EAE4F8',
+                            200: '#E0D7F0',
+                            500: '#25B8C4',
+                            600: '#087F8C',
+                            700: '#066772',
+                            800: '#292337',
+                        },
+                        page: '#F5F1FC',
+                        card: '#FFFFFF',
+                        border: '#E0D7F0',
+                        brand: {
+                            50: '#F0EBFA',
+                            100: '#EAE4F8',
+                            500: '#25B8C4',
+                            600: '#087F8C',
+                            700: '#066772',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --bg-main: #F5F1FC;
+            --bg-gradient-1: #EAE4F8;
+            --bg-gradient-2: #F5F1FC;
+            --navy: #292337;
+            --teal: #087F8C;
+            --border: #E0D7F0;
+        }
+
+        body,
+        body.light-mesh-gradient,
+        .light-mesh-gradient {
+            background: linear-gradient(135deg, #EAE4F8 0%, #D8C9F3 35%, #DDF5F4 68%, #F5F1FC 100%) !important;
+            background-color: #F5F1FC !important;
+            background-attachment: fixed !important;
+            color: #292337 !important;
+            font-family: 'Inter', sans-serif;
+            margin: 0;
+            padding: 0;
+            scroll-behavior: smooth;
+        }
+
+        .ambient-glow {
+            display: none !important;
+        }
+
+        #readingProgressBar {
+            background: #087F8C !important;
+        }
+
+        /* Numbered Pill Section Headings */
+        .article-section-pill {
+            margin-top: 3rem;
+            margin-bottom: 1.5rem;
+            padding: 1rem 1.75rem;
+            border-radius: 1rem;
+            background: #FFFFFF;
+            border: 1px solid #E0D7F0;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.04);
+            scroll-margin-top: 90px;
+        }
+        .article-section-pill h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: #292337;
+            margin: 0;
+            letter-spacing: -0.01em;
+        }
+
+        /* Lead text */
+        .lead-text {
+            font-size: 1.05rem;
+            line-height: 1.85;
+            color: #625B70;
+            margin-bottom: 1.5rem;
+            border-left: 3px solid #087F8C;
+            padding-left: 1rem;
+        }
+
+        .article-body h2 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.45rem;
+            font-weight: 800;
+            color: #292337;
+            margin-top: 2.75rem;
+            margin-bottom: 1rem;
+            letter-spacing: -0.01em;
+            border-bottom: 1px solid #E0D7F0;
+            padding-bottom: 0.65rem;
+        }
+
+        .article-body h3 {
+            font-family: 'Outfit', sans-serif;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: #087F8C;
+            margin-top: 1.75rem;
+            margin-bottom: 0.65rem;
+        }
+
+        .article-body p {
+            font-size: 1rem;
+            line-height: 1.85;
+            color: #625B70;
+            margin-bottom: 1.35rem;
+        }
+
+        .article-body ul, .article-body ol {
+            margin: 1.35rem 0;
+            padding-left: 1.65rem;
+            display: flex;
+            flex-direction: column;
+            gap: 0.65rem;
+            color: #625B70;
+        }
+
+        .article-body ul {
+            list-style-type: disc;
+        }
+
+        .article-body ol {
+            list-style-type: decimal;
+        }
+
+        .article-body li {
+            font-size: 0.975rem;
+            line-height: 1.75;
+        }
+
+        .article-body blockquote {
+            margin: 1.5rem 0;
+            padding-left: 1rem;
+            background: transparent;
+            border-left: 3px solid #087F8C;
+            box-shadow: none;
+            color: #625B70;
+            font-size: 1rem;
+            line-height: 1.85;
+            font-style: normal;
+        }
+
+        .article-body strong {
+            color: #292337;
+            font-weight: 700;
+        }
+
+        .article-body a {
+            color: #087F8C;
+            text-decoration: underline;
+        }
+
+        /* Feature Checklist with Circle Icons */
+        .feature-checklist {
+            list-style: none;
+            padding: 0;
+            margin: 1.75rem 0;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .feature-checklist li {
+            display: flex;
+            align-items: flex-start;
+            gap: 0.85rem;
+            font-size: 0.95rem;
+            color: #625B70;
+            line-height: 1.6;
+        }
+        .feature-checklist .check-icon {
+            width: 1.4rem;
+            height: 1.4rem;
+            border-radius: 9999px;
+            background: #F0EBFA;
+            border: 1px solid #E0D7F0;
+            color: #087F8C;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 0.15rem;
+        }
+        .feature-checklist .check-icon span {
+            font-size: 0.85rem;
+            font-weight: 800;
+        }
+
+        /* Code Block Card */
+        .article-code-card {
+            margin: 2rem 0;
+            border-radius: 1rem;
+            background-color: #FFFFFF;
+            border: 1px solid #E0D7F0;
+            overflow: hidden;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+        }
+        .article-code-card .code-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0.75rem 1.25rem;
+            background: #F5F1FC;
+            border-bottom: 1px solid #E0D7F0;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.75rem;
+            color: #625B70;
+        }
+        .article-code-card .copy-btn {
+            background: #EAE4F8;
+            color: #087F8C;
+            padding: 0.25rem 0.65rem;
+            border-radius: 0.375rem;
+            font-size: 0.7rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+        .article-code-card .copy-btn:hover {
+            background: #087F8C;
+            color: #FFFFFF;
+        }
+        .article-code-card pre {
+            margin: 0;
+            padding: 1.25rem;
+            font-family: 'JetBrains Mono', monospace;
+            font-size: 0.825rem;
+            line-height: 1.7;
+            color: #292337;
+            overflow-x: auto;
+        }
+
+        /* Bottom Glowing CTA Framework Box */
+        .bottom-cta-box {
+            position: relative;
+            margin-top: 4rem;
+            padding: 3.5rem 2rem;
+            border-radius: 1.75rem;
+            background: linear-gradient(180deg, #FFFFFF 0%, #F5F1FC 100%);
+            border: 1px solid #E0D7F0;
+            box-shadow: 0 10px 35px rgba(139, 108, 207, 0.08);
+            text-align: center;
+            overflow: hidden;
+        }
+        .bottom-cta-box h3 {
+            color: #292337;
+        }
+        .bottom-cta-box p {
+            color: #625B70;
+        }
+        .btn-cta-blue {
+            background: #087F8C;
+            color: #FFFFFF !important;
+            box-shadow: 0 4px 14px rgba(8, 127, 140, 0.25);
+            transition: all 0.25s ease;
+        }
+        .btn-cta-blue:hover {
+            background: #F5F1FC;
+            box-shadow: 0 6px 20px rgba(72, 217, 232, 0.35);
+            transform: translateY(-4px);
+        }
+
+        /* Redesigned Compact Floating Share Toolbar (Desktop) */
+        .tv-floating-share-toolbar {
+            position: fixed;
+            left: max(1rem, calc(50vw - 448px - 64px));
+            top: 48%;
+            transform: translateY(-50%);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 6px;
+            width: 46px;
+            border-radius: 16px;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid #E0D7F0;
+            box-shadow: 0 8px 24px rgba(41, 35, 55, 0.08);
+            z-index: 40;
+            transition: all 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+        @media (max-width: 1200px) {
+            .tv-floating-share-toolbar {
+                display: none !important;
+            }
+        }
+        .tv-share-btn {
+            width: 34px;
+            height: 34px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #625B70;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            text-decoration: none;
+            transition: all 0.18s ease;
+            position: relative;
+        }
+        .tv-share-btn:hover {
+            color: #087F8C;
+            background: #F0EBFA;
+            transform: scale(1.08);
+        }
+        .tv-share-clap {
+            flex-direction: column;
+            height: auto;
+            padding: 5px 0;
+            gap: 2px;
+        }
+        .tv-clap-badge {
+            font-size: 10px;
+            font-family: 'JetBrains Mono', monospace;
+            font-weight: 700;
+            color: #087F8C;
+        }
+        .tv-share-divider {
+            width: 20px;
+            height: 1px;
+            background: #E0D7F0;
+            margin: 2px 0;
+        }
+
+        /* Tooltip styling */
+        .tv-share-btn[title]::after {
+            content: attr(title);
+            position: absolute;
+            left: 100%;
+            top: 50%;
+            transform: translateY(-50%) translateX(8px);
+            padding: 4px 8px;
+            font-size: 11px;
+            font-family: 'Inter', sans-serif;
+            font-weight: 600;
+            white-space: nowrap;
+            background: #292337;
+            color: #ffffff;
+            border-radius: 6px;
+            opacity: 0;
+            pointer-events: none;
+            transition: opacity 0.15s ease, transform 0.15s ease;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            z-index: 50;
+        }
+        .tv-share-btn:hover[title]::after {
+            opacity: 1;
+            transform: translateY(-50%) translateX(12px);
+        }
+
+        /* Dark Mode */
+        html.dark .tv-floating-share-toolbar {
+            background: rgba(30, 25, 43, 0.95) !important;
+            border-color: #393248 !important;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4) !important;
+        }
+        html.dark .tv-share-btn {
+            color: #A8A1B7 !important;
+        }
+        html.dark .tv-share-btn:hover {
+            color: #25B8C4 !important;
+            background: #302541 !important;
+        }
+        html.dark .tv-clap-badge {
+            color: #25B8C4 !important;
+        }
+        html.dark .tv-share-divider {
+            background: #393248 !important;
+        }
+        html.dark .tv-share-btn[title]::after {
+            background: #15111E !important;
+            border: 1px solid #393248 !important;
+            color: #F4EFFA !important;
+        }
+        /* Quick-Jump TOC Bar */
+        .toc-pill-item {
+            padding: 0.4rem 0.85rem;
+            border-radius: 0.65rem;
+            font-size: 0.75rem;
+            font-family: 'JetBrains Mono', monospace;
+            color: #625B70;
+            background: #EAE4F8;
+            border: 1px solid #E0D7F0;
+            transition: all 0.15s ease;
+            white-space: nowrap;
+        }
+        .toc-pill-item:hover, .toc-pill-item.active {
+            color: #FFFFFF;
+            background: #087F8C;
+            border-color: #087F8C;
+        }
+
+        /* ==========================================================================
+           UNIVERSAL DARK THEME COMPANION ENFORCER (Task 1 Compliant)
+           ========================================================================== */
+        html.dark,
+        html.dark body,
+        html.dark body.light-mesh-gradient,
+        html.dark .light-mesh-gradient {
+            background: #171522 !important;
+            background: linear-gradient(135deg, #171522 0%, #211D30 40%, #302541 72%, #25253B 100%) !important;
+            background-color: #171522 !important;
+            background-attachment: fixed !important;
+            color: #F4EFFA !important;
+        }
+
+        html.dark .article-section-pill {
+            background: #211D30 !important;
+            border: 1px solid #393248 !important;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25) !important;
+        }
+        html.dark .article-section-pill h2 {
+            color: #F4EFFA !important;
+        }
+
+        html.dark .lead-text {
+            color: #C4BDD3 !important;
+            border-left-color: #48D9E8 !important;
+        }
+
+        html.dark .article-body h2 {
+            color: #F4EFFA !important;
+            border-bottom: 1px solid #393248 !important;
+        }
+        html.dark .article-body h3 {
+            color: #48D9E8 !important;
+        }
+        html.dark .article-body strong {
+            color: #F4EFFA !important;
+        }
+        html.dark .article-body a {
+            color: #48D9E8 !important;
+        }
+        html.dark .article-body p,
+        html.dark .article-body ul, 
+        html.dark .article-body ol,
+        html.dark .article-body li {
+            color: #C4BDD3 !important;
+        }
+        html.dark .article-body blockquote {
+            color: #C4BDD3 !important;
+            border-left: 3px solid #48D9E8 !important;
+        }
+
+        html.dark .feature-checklist li {
+            color: #C4BDD3 !important;
+        }
+        html.dark .feature-checklist .check-icon {
+            background: #302840 !important;
+            border-color: #393248 !important;
+            color: #48D9E8 !important;
+            box-shadow: none !important;
+        }
+
+        html.dark .article-code-card {
+            background-color: #302541 !important;
+            border-color: #393248 !important;
+        }
+        html.dark .article-code-card .code-header {
+            background: #302541 !important;
+            border-bottom-color: #393248 !important;
+            color: #C4BDD3 !important;
+        }
+        html.dark .article-code-card .copy-btn {
+            background: #302840 !important;
+            color: #48D9E8 !important;
+        }
+        html.dark .article-code-card .copy-btn:hover {
+            background: #087F8C !important;
+            color: #FFFFFF !important;
+        }
+        html.dark .article-code-card pre {
+            color: #E2E8F0 !important;
+        }
+
+        html.dark .floating-action-pill {
+            background: rgba(33, 29, 48, 0.95) !important;
+            border-color: #393248 !important;
+        }
+        html.dark .floating-action-pill button, 
+        html.dark .floating-action-pill a {
+            color: #C4BDD3 !important;
+        }
+        html.dark .floating-action-pill button:hover, 
+        html.dark .floating-action-pill a:hover {
+            color: #F4EFFA !important;
+            background: #302840 !important;
+        }
+        html.dark #clapCountText {
+            color: #48D9E8 !important;
+        }
+
+        html.dark .toc-pill-item {
+            color: #C4BDD3 !important;
+            background: #211D30 !important;
+            border-color: #393248 !important;
+        }
+        html.dark .toc-pill-item:hover, 
+        html.dark .toc-pill-item.active {
+            color: #F4EFFA !important;
+            background: #302840 !important;
+            border-color: #48D9E8 !important;
+        }
+
+        html.dark .bottom-cta-box {
+            background: #211D30 !important;
+            border-color: #393248 !important;
+        }
+        html.dark .bottom-cta-box h3 {
+            color: #F4EFFA !important;
+        }
+        html.dark .bottom-cta-box p {
+            color: #C4BDD3 !important;
+        }
+        html.dark .btn-cta-blue {
+            background: #087F8C !important;
+            color: #FFFFFF !important;
+            box-shadow: 0 4px 14px rgba(8, 127, 140, 0.25) !important;
+        }
+        html.dark .btn-cta-blue:hover {
+            background: #066772 !important;
+            box-shadow: 0 6px 20px rgba(72, 217, 232, 0.35) !important;
+        }
+    </style>
+</head>
+
+<body class="min-h-screen flex flex-col antialiased selection:bg-cyan-500 selection:text-white">
+    <!-- Top Reading Scroll Progress Bar -->
+    <div id="readingProgressBar" class="fixed top-0 left-0 h-[3px] bg-gradient-to-r from-indigo-500 via-cyan-400 to-purple-500 z-[100000] w-0 transition-all duration-75"></div>
+
+    <div class="ambient-glow"></div>
+
+    <!-- Compact Floating Share Toolbar (Desktop) -->
+    <aside class="tv-floating-share-toolbar" aria-label="Article sharing options">
+        <!-- Clap Button -->
+        <button onclick="handleClap()" class="tv-share-btn tv-share-clap group" title="Applaud this story" aria-label="Applaud">
+            <span class="text-sm group-hover:scale-125 transition-transform">👏</span>
+            <span id="clapCountText" class="tv-clap-badge">148</span>
+        </button>
+
+        <div class="tv-share-divider"></div>
+
+        <!-- Copy Link Button -->
+        <button onclick="copyArticleUrl()" class="tv-share-btn" title="Copy Article Link" aria-label="Copy Link">
+            <span class="material-symbols-outlined text-[17px]">link</span>
+        </button>
+
+        <!-- Share on X (Twitter) -->
+        <a href="https://twitter.com/intent/tweet?text={{ post.title|urlencode }}&url={{ request.url|urlencode }}" target="_blank" rel="noopener noreferrer" class="tv-share-btn" title="Share on X" aria-label="Share on X">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+            </svg>
+        </a>
+
+        <!-- Share on LinkedIn -->
+        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.url|urlencode }}" target="_blank" rel="noopener noreferrer" class="tv-share-btn" title="Share on LinkedIn" aria-label="Share on LinkedIn">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.6 1.6 0 1 0 1.6 1.6 1.6 1.6 0 0 0-1.6-1.6z"/>
+            </svg>
+        </a>
+
+        <!-- Share on Facebook -->
+        <a href="https://www.facebook.com/sharer/sharer.php?u={{ request.url|urlencode }}" target="_blank" rel="noopener noreferrer" class="tv-share-btn" title="Share on Facebook" aria-label="Share on Facebook">
+            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+            </svg>
+        </a>
+
+        <!-- Share on WhatsApp -->
+        <a href="https://api.whatsapp.com/send?text={{ post.title|urlencode }}%20{{ request.url|urlencode }}" target="_blank" rel="noopener noreferrer" class="tv-share-btn" title="Share on WhatsApp" aria-label="Share on WhatsApp">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor">
+                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.01-1.24-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.32-.02-.45-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.72 4.31 3.81.6.26 1.07.42 1.44.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.17-.48-.29z"/>
+            </svg>
+        </a>
+
+        <!-- Bookmark Save Button -->
+        <button onclick="toggleBookmark(this)" class="tv-share-btn" title="Bookmark Story" aria-label="Bookmark Story">
+            <span class="material-symbols-outlined text-[17px]">bookmark</span>
+        </button>
+    </aside>
+
+    <!-- Universal Header Navbar -->
+    {% include "public/header.html" %}
+
+    <main class="flex-grow pt-24 pb-20">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+            
+            <!-- Breadcrumbs Navigation -->
+            <nav class="flex items-center gap-2 text-xs font-mono text-slate-400 pt-2">
+                <a href="/" class="hover:text-[#087F8C] dark:hover:text-cyan-400 transition-colors">Home</a>
+                <span>/</span>
+                <a href="/blog" class="hover:text-[#087F8C] dark:hover:text-cyan-400 transition-colors">Blog</a>
+                <span>/</span>
+                <span class="text-[#087F8C] dark:text-cyan-400 font-bold truncate max-w-[240px] sm:max-w-md">{{ post.title }}</span>
+            </nav>
+
+            <!-- NEXGEN CLEAN TEXT-FOCUSED ARTICLE READER -->
+            <div class="bg-white dark:bg-[#211D30] rounded-3xl border border-[#E0D7F0] dark:border-[#393248] shadow-sm p-6 sm:p-10 lg:p-12 transition-all">
+                
+                <!-- Category Pill & Metadata -->
+                <div class="flex items-center gap-3 mb-4 flex-wrap">
+                    <span class="inline-block px-3 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-[#EAE4F8] dark:bg-[#302541] text-[#087F8C] dark:text-[#25B8C4] border border-[#E0D7F0] dark:border-[#393248]">
+                        {{ post.category or 'INSIGHT' }}
+                    </span>
+                    <span class="text-xs font-mono text-[#625B70] dark:text-[#C4BDD3]">{{ post.published_at }}</span>
+                    <span class="text-[#E0D7F0] dark:text-[#393248]">•</span>
+                    <span class="text-xs font-mono text-[#625B70] dark:text-[#C4BDD3]">{{ post.read_time or '5 min read' }}</span>
+                </div>
+
+                <!-- Main Article Heading: Bold, Dark, Left-Aligned -->
+                <h1 class="font-['Outfit'] text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#111827] dark:text-[#F4EFFA] tracking-tight leading-snug mb-5">
+                    {{ post.title }}
+                </h1>
+
+                <!-- Author byline -->
+                <div class="flex items-center gap-3 pb-6 mb-8 border-b border-[#E0D7F0] dark:border-[#393248]">
+                    <div class="w-8 h-8 rounded-full bg-[#087F8C] text-white font-bold text-xs flex items-center justify-center font-['Outfit'] shadow-sm">
+                        {{ post.author_avatar or (post.author or 'AD')[:2].upper() }}
+                    </div>
+
+                <!-- Mobile / Tablet In-Article Share Bar (<1200px) -->
+                <div class="tv-inarticle-share-bar flex xl:hidden items-center justify-between gap-2 p-2.5 px-3.5 rounded-xl bg-[#F0EBFA] dark:bg-[#251F33] border border-[#E0D7F0] dark:border-[#393248] mb-8 flex-wrap">
+                    <span class="text-xs font-semibold text-[#625B70] dark:text-[#A8A1B7] flex items-center gap-1.5 font-['Outfit']">
+                        <span class="material-symbols-outlined text-sm text-[#087F8C] dark:text-[#25B8C4]">share</span>
+                        Share this story:
+                    </span>
+                    <div class="flex items-center gap-1.5">
+                        <button onclick="handleClap()" class="w-8 h-8 rounded-lg flex items-center justify-center bg-white dark:bg-[#1E192B] border border-[#E0D7F0] dark:border-[#393248] text-xs hover:border-[#087F8C] transition-all cursor-pointer" title="Applaud">
+                            <span>👏</span>
+                        </button>
+                        <button onclick="copyArticleUrl()" class="w-8 h-8 rounded-lg flex items-center justify-center bg-white dark:bg-[#1E192B] border border-[#E0D7F0] dark:border-[#393248] text-[#625B70] dark:text-[#A8A1B7] hover:text-[#087F8C] dark:hover:text-[#25B8C4] hover:border-[#087F8C] transition-all cursor-pointer" title="Copy Link">
+                            <span class="material-symbols-outlined text-sm">link</span>
+                        </button>
+                        <a href="https://twitter.com/intent/tweet?text={{ post.title|urlencode }}&url={{ request.url|urlencode }}" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg flex items-center justify-center bg-white dark:bg-[#1E192B] border border-[#E0D7F0] dark:border-[#393248] text-[#625B70] dark:text-[#A8A1B7] hover:text-[#087F8C] dark:hover:text-[#25B8C4] hover:border-[#087F8C] transition-all" title="Share on X">
+                            <span class="text-xs font-bold font-sans">𝕏</span>
+                        </a>
+                        <a href="https://www.linkedin.com/sharing/share-offsite/?url={{ request.url|urlencode }}" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg flex items-center justify-center bg-white dark:bg-[#1E192B] border border-[#E0D7F0] dark:border-[#393248] text-[#625B70] dark:text-[#A8A1B7] hover:text-[#087F8C] dark:hover:text-[#25B8C4] hover:border-[#087F8C] transition-all" title="Share on LinkedIn">
+                            <svg width="12" height="12" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19 3a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h14m-.5 15.5v-5.3a3.26 3.26 0 0 0-3.26-3.26c-.85 0-1.84.52-2.28 1.3v-1.11h-2.79v8.37h2.79v-4.93c0-.77.62-1.4 1.39-1.4a1.4 1.4 0 0 1 1.4 1.4v4.93h2.75M6.46 10.9v8.37H9.2V10.9H6.46M7.83 6.45a1.6 1.6 0 1 0 1.6 1.6 1.6 1.6 0 0 0-1.6-1.6z"/>
+                            </svg>
+                        </a>
+                        <a href="https://api.whatsapp.com/send?text={{ post.title|urlencode }}%20{{ request.url|urlencode }}" target="_blank" rel="noopener noreferrer" class="w-8 h-8 rounded-lg flex items-center justify-center bg-white dark:bg-[#1E192B] border border-[#E0D7F0] dark:border-[#393248] text-[#625B70] dark:text-[#A8A1B7] hover:text-[#087F8C] dark:hover:text-[#25B8C4] hover:border-[#087F8C] transition-all" title="Share on WhatsApp">
+                            <svg width="13" height="13" viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M12.04 2c-5.46 0-9.91 4.45-9.91 9.91 0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91 0-2.65-1.03-5.14-2.9-7.01A9.816 9.816 0 0 0 12.04 2m.01 1.67c2.2 0 4.26.86 5.82 2.42a8.225 8.225 0 0 1 2.41 5.83c0 4.54-3.7 8.24-8.24 8.24-1.48 0-2.93-.4-4.2-1.15l-.3-.18-3.12.82.83-3.04-.2-.31a8.196 8.196 0 0 1-1.26-4.38c0-4.54 3.7-8.24 8.24-8.24m4.52 11.66c-.25-.13-1.47-.72-1.7-.81-.23-.08-.39-.13-.56.13-.17.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.13-1.06-.39-2.01-1.24-.74-.66-1.24-1.48-1.39-1.73-.14-.25-.02-.39.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.17.04-.32-.02-.45-.06-.13-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.88.86-.88 2.1 0 1.24.9 2.44 1.03 2.61.13.17 1.78 2.72 4.31 3.81.6.26 1.07.42 1.44.54.61.19 1.16.17 1.6.1.49-.07 1.47-.6 1.68-1.18.21-.58.21-1.07.15-1.18-.07-.1-.23-.17-.48-.29z"/>
+                            </svg>
+                        </a>
+                    </div>
+                </div>
+                    <div>
+                        <span class="text-xs font-bold text-[#111827] dark:text-[#F4EFFA]">{{ post.author or 'ToolVerse Team' }}</span>
+                        <span class="text-[11px] text-[#625B70] dark:text-[#C4BDD3] ml-1">· {{ post.author_role or 'Staff Contributor' }}</span>
+                    </div>
+                </div>
+
+                <!-- Featured Image: Strictly Conditional (Never shown if empty) -->
+                {% if post.featured_image_url and post.featured_image_url.strip() %}
+                <div class="mb-8 overflow-hidden rounded-2xl border border-[#E0D7F0] dark:border-[#393248]">
+                    <img src="{{ post.featured_image_url }}" alt="{{ post.title }}" class="w-full max-h-[460px] object-cover" />
+                </div>
+                {% endif %}
+
+                <!-- Main Content: Left-aligned, comfortable line spacing, bold subheadings -->
+                <article class="article-body nexgen-prose text-[#374151] dark:text-[#C4BDD3] text-[15px] sm:text-base leading-relaxed space-y-4">
+                    {% if post.content %}
+                        {{ post.content | safe }}
+                    {% else %}
+                        <p>{{ post.excerpt }}</p>
+                    {% endif %}
+                </article>
+
+                <!-- Tag Pills -->
+                {% if post.tags_list %}
+                <div class="flex flex-wrap gap-2 pt-8 mt-8 border-t border-[#E0D7F0] dark:border-[#393248]">
+                    {% for tag in post.tags_list %}
+                    <span class="px-3 py-1 rounded-full bg-[#F5F1FC] dark:bg-[#302541] border border-[#E0D7F0] dark:border-[#393248] text-xs font-mono text-[#8B6CCF] dark:text-[#A78BFA]">#{{ tag }}</span>
+                    {% endfor %}
+                </div>
+                {% endif %}
+
+            </div>
+
+            <!-- 5. AUTHOR PROFILE & SOCIAL FOOTPRINT CARD -->
+            <div class="p-6 rounded-2xl bg-white dark:bg-slate-900/60 border border-[#E0D7F0] dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+                <div class="flex items-center gap-3.5">
+                    <div class="w-12 h-12 rounded-2xl bg-[#087F8C] text-white font-bold text-lg flex items-center justify-center font-display shadow-md">
+                        {{ post.author_avatar or (post.author or 'AD')[:2].upper() }}
+                    </div>
+                    <div>
+                        <div class="text-sm font-bold text-[#292337] dark:text-white flex items-center gap-1.5">
+                            <span>{{ post.author }}</span>
+                            <span class="material-symbols-outlined text-[#087F8C] dark:text-cyan-400 text-sm" title="Verified Author">verified</span>
+                        </div>
+                        <div class="text-xs text-[#625B70] dark:text-slate-400 font-mono">{{ post.author_role or 'Core Platform Architect' }}</div>
+                    </div>
+                </div>
+
+                <div class="flex items-center gap-2">
+                    <button onclick="alert('Followed author {{ post.author }}!')" class="px-4 py-2 rounded-xl bg-[#EAE4F8] hover:bg-[#E0D7F0] dark:bg-slate-800 dark:hover:bg-slate-700 text-[#292337] dark:text-slate-200 text-xs font-bold transition-all border border-[#E0D7F0] dark:border-slate-700">
+                        Follow
+                    </button>
+                    <a href="/blog" class="px-4 py-2 rounded-xl bg-[#087F8C] hover:bg-[#066772] text-white text-xs font-bold transition-all shadow-sm">
+                        All Articles &rarr;
+                    </a>
+                </div>
+            </div>
+
+            <!-- 6. BACK TO BLOG NAVIGATION -->
+            <div class="text-center pt-2">
+                <a href="/blog" class="inline-flex items-center gap-2 text-xs font-mono font-bold text-[#087F8C] dark:text-cyan-400 hover:text-[#066772] dark:hover:text-cyan-300 transition-colors">
+                    <span class="material-symbols-outlined text-sm">arrow_back</span>
+                    <span>Back to all insights & articles</span>
+                </a>
+            </div>
+
+        </div>
+    </main>
+
+    <!-- Toast Notification -->
+    <div id="copyToast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-2xl shadow-2xl border border-cyan-500/40 flex items-center gap-2.5">
+        <span class="material-symbols-outlined text-base text-cyan-400">check_circle</span>
+        <span>Article link copied to clipboard!</span>
+    </div>
+
+    <!-- Script for Live Progress Bar, TOC and Reactions -->
+    <script>
+        // Reading Progress Indicator
+        window.addEventListener('scroll', () => {
+            const winScroll = document.documentElement.scrollTop;
+            const height = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (winScroll / height) * 100;
+            const bar = document.getElementById('readingProgressBar');
+            if (bar) bar.style.width = scrolled + '%';
+        });
+
+        // Clap Reaction Counter
+        let claps = 148;
+        function handleClap() {
+            claps++;
+            const el = document.getElementById('clapCountText');
+            if (el) {
+                el.innerText = claps;
+                el.classList.add('text-white', 'scale-125');
+                setTimeout(() => el.classList.remove('text-white', 'scale-125'), 200);
+            }
+        }
+
+        // Bookmark Toggle
+        let isBookmarked = false;
+        function toggleBookmark(btn) {
+            isBookmarked = !isBookmarked;
+            if (isBookmarked) {
+                btn.classList.add('text-amber-400', 'bg-amber-500/20');
+                showToast('Article saved to your reading list!');
+            } else {
+                btn.classList.remove('text-amber-400', 'bg-amber-500/20');
+                showToast('Removed from reading list.');
+            }
+        }
+
+        // Copy Link Action
+        function copyArticleUrl() {
+            navigator.clipboard.writeText(window.location.href);
+            showToast('Article link copied to clipboard!');
+        }
+
+        function showToast(msg) {
+            const toast = document.getElementById('copyToast');
+            if (!toast) return;
+            toast.querySelector('span:last-child').innerText = msg;
+            toast.classList.remove('translate-y-20', 'opacity-0');
+            setTimeout(() => {
+                toast.classList.add('translate-y-20', 'opacity-0');
+            }, 2800);
+        }
+    </script>
+
+    <!-- Universal Footer -->
+    {% include "public/footer.html" %}
+
+    {% if post.custom_footer_code %}{{ post.custom_footer_code | safe }}{% endif %}
+</body>
+
+</html>

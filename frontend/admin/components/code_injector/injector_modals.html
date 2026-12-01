@@ -1,0 +1,100 @@
+<!-- Create / Edit Code Snippet Modal (DUAL-THEME & SCREEN-FITTED) -->
+<div id="codeSnippetModal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 dark:bg-black/85 backdrop-blur-md hidden" onclick="closeSnippetModal()">
+    <div class="relative w-full max-w-2xl max-h-[92vh] flex flex-col rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 shadow-2xl overflow-hidden backdrop-blur-2xl" onclick="event.stopPropagation()">
+        
+        <!-- Header -->
+        <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between flex-shrink-0 bg-white/95 dark:bg-slate-900/95">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-500/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shadow-inner">
+                    <span class="material-symbols-outlined text-xl" id="modalIcon">integration_instructions</span>
+                </div>
+                <div>
+                    <h3 class="font-outfit text-base font-bold text-slate-900 dark:text-white" id="modalSnippetTitle">New Code Injection Snippet</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 font-mono">Configure script placement, page targets, and code payload</p>
+                </div>
+            </div>
+            <button onclick="closeSnippetModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-sm">close</span>
+            </button>
+        </div>
+
+        <!-- Body -->
+        <form id="snippetForm" onsubmit="submitSnippetForm(event)" class="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-4 text-xs font-mono">
+            <input type="hidden" id="snippetId" value=""/>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-slate-700 dark:text-slate-300 uppercase text-[11px] mb-1 font-bold">Snippet Name *</label>
+                    <input 
+                        type="text" 
+                        id="snippetName" 
+                        required 
+                        placeholder="e.g. Google Analytics 4 (GA4)" 
+                        class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                    />
+                </div>
+
+                <div>
+                    <label class="block text-slate-700 dark:text-slate-300 uppercase text-[11px] mb-1 font-bold">Injection Placement *</label>
+                    <select id="snippetPlacement" required class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 cursor-pointer">
+                        <option value="head">&lt;head&gt; (Header / Meta / GA4 / GTM / Pixels)</option>
+                        <option value="body_start">&lt;body&gt; Top (GTM noscript / Top Alerts)</option>
+                        <option value="body_end">&lt;/body&gt; Bottom (Live Chat / Tracking / Intercom)</option>
+                        <option value="custom_css">Custom Global CSS (Injected in &lt;style&gt;)</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                <div>
+                    <label class="block text-slate-700 dark:text-slate-300 uppercase text-[11px] mb-1 font-bold">Target Page Rules</label>
+                    <select id="snippetTarget" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 cursor-pointer">
+                        <option value="all">All Public Pages (Global)</option>
+                        <option value="home_only">Homepage Only</option>
+                        <option value="tools_only">Tool Runner & Directory Pages Only</option>
+                        <option value="blog_only">Blog Articles Only</option>
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block text-slate-700 dark:text-slate-300 uppercase text-[11px] mb-1 font-bold">Description / Notes</label>
+                    <input 
+                        type="text" 
+                        id="snippetDescription" 
+                        placeholder="e.g. Tracks pageviews and conversion events" 
+                        class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2.5 text-slate-900 dark:text-white placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"
+                    />
+                </div>
+            </div>
+
+            <div>
+                <div class="flex items-center justify-between mb-1">
+                    <label class="block text-slate-700 dark:text-slate-300 uppercase text-[11px] font-bold">Code Content / Script Payload *</label>
+                    <span class="text-[11px] text-slate-500">Supports &lt;script&gt;, &lt;style&gt;, HTML, or CSS</span>
+                </div>
+                <textarea 
+                    id="snippetCodeContent" 
+                    required 
+                    rows="6"
+                    placeholder="<!-- Paste your code, tracking script or CSS here -->"
+                    class="w-full bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 rounded-xl p-3.5 text-indigo-700 dark:text-indigo-300 font-mono text-xs placeholder:text-slate-400 focus:outline-none focus:border-indigo-500 custom-scrollbar leading-relaxed resize-y"
+                ></textarea>
+            </div>
+
+            <div class="flex items-center gap-2">
+                <input type="checkbox" id="snippetIsActive" checked class="w-4 h-4 rounded text-indigo-600 bg-slate-100 dark:bg-slate-950 border-slate-300 dark:border-slate-800 cursor-pointer"/>
+                <label for="snippetIsActive" class="text-slate-700 dark:text-slate-300 text-xs font-sans cursor-pointer">Enable and inject snippet immediately on public site</label>
+            </div>
+        </form>
+
+        <!-- Footer -->
+        <div class="px-6 py-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-end gap-3 flex-shrink-0 bg-slate-50/90 dark:bg-slate-950/90">
+            <button type="button" onclick="closeSnippetModal()" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 font-sans font-semibold border border-slate-200 dark:border-slate-700 text-xs">
+                Cancel
+            </button>
+            <button type="button" onclick="document.getElementById('snippetForm').requestSubmit()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:via-purple-500 hover:to-pink-500 text-white font-sans font-bold shadow-lg shadow-indigo-500/20 text-xs">
+                Save Snippet
+            </button>
+        </div>
+    </div>
+</div>

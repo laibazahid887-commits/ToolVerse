@@ -1,0 +1,60 @@
+<!-- Dashboard: Instant Pro Upgrade Modal (DUAL-THEME & SCREEN-FITTED) -->
+<div id="dashUpgradeModal" class="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-slate-950/70 dark:bg-black/85 backdrop-blur-md hidden" onclick="closeDashboardUpgradeModal()">
+    <div class="relative w-full max-w-md max-h-[92vh] flex flex-col rounded-3xl bg-white dark:bg-slate-900 border border-indigo-200 dark:border-indigo-500/40 p-6 sm:p-7 shadow-2xl overflow-hidden backdrop-blur-2xl text-left" onclick="event.stopPropagation()">
+        
+        <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-600 flex items-center justify-center shadow-md">
+                    <span class="material-symbols-outlined text-xl text-white">workspace_premium</span>
+                </div>
+                <div>
+                    <h3 class="font-outfit text-lg font-bold text-slate-900 dark:text-white">Activate Pro Membership</h3>
+                    <p class="text-xs text-indigo-600 dark:text-indigo-300 font-mono">$9.99 / month • Unlimited Access</p>
+                </div>
+            </div>
+            <button onclick="closeDashboardUpgradeModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-sm">close</span>
+            </button>
+        </div>
+
+        <div class="flex-1 overflow-y-auto custom-scrollbar space-y-4 py-4">
+            <div class="space-y-2.5 text-xs text-slate-600 dark:text-slate-300 font-mono">
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-emerald-500 text-base">verified</span>
+                    <span>999,999 Daily Tool Executions</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-emerald-500 text-base">verified</span>
+                    <span>Zero Rate Limiting & High-Speed Sandboxing</span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <span class="material-symbols-outlined text-emerald-500 text-base">verified</span>
+                    <span>Pro Member Badge on Public Platform</span>
+                </div>
+            </div>
+
+            <div class="p-4 rounded-2xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 space-y-2 font-mono text-xs">
+                <div class="flex items-center justify-between text-slate-500 dark:text-slate-400">
+                    <span>Gateway Status:</span>
+                    <span class="text-emerald-600 dark:text-emerald-400 font-bold flex items-center gap-1">
+                        <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> Instant Simulated Pay
+                    </span>
+                </div>
+                <div class="flex items-center justify-between font-bold text-slate-900 dark:text-white text-sm">
+                    <span>Total:</span>
+                    <span class="text-emerald-600 dark:text-emerald-400">$9.99 / month</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="space-y-2.5 pt-3 border-t border-slate-100 dark:border-slate-800 flex-shrink-0">
+            <button id="dashConfirmUpgradeBtn" onclick="confirmDashboardUpgrade()" class="w-full py-3 px-4 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:via-purple-500 hover:to-pink-500 text-white font-bold text-xs sm:text-sm shadow-xl shadow-indigo-500/25 flex items-center justify-center gap-2 cursor-pointer transition-all hover:scale-[1.02] active:scale-[0.98]">
+                <span class="material-symbols-outlined text-base">rocket_launch</span>
+                <span id="dashUpgradeBtnText">Confirm & Activate Pro Unlimited</span>
+            </button>
+            <button onclick="closeDashboardUpgradeModal()" class="w-full py-2 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white text-xs font-mono transition-colors">
+                Cancel
+            </button>
+        </div>
+    </div>
+</div>

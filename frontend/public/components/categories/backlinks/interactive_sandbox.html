@@ -1,0 +1,66 @@
+<!-- Interactive WASM Domain Authority Audit Sandbox -->
+<section class="mb-12">
+    <div class="glass-card rounded-3xl p-6 sm:p-8 border border-indigo-200 bg-white/95 shadow-xl">
+        <div class="flex items-center justify-between mb-4">
+            <div class="flex items-center gap-2">
+                <div class="w-8 h-8 rounded-lg bg-indigo-100 text-indigo-600 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-lg">domain</span>
+                </div>
+                <h3 class="font-display text-lg font-bold text-slate-900">Instant WASM Domain Authority Inspector</h3>
+            </div>
+            <span class="text-xs font-mono text-emerald-600 font-semibold flex items-center gap-1">
+                <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> 100% Local Privacy
+            </span>
+        </div>
+
+        <!-- Input Box -->
+        <div class="flex flex-col sm:flex-row items-center gap-3 mb-6">
+            <div class="relative w-full">
+                <input id="domainInput" type="text" value="acmecorp.com" placeholder="Enter target domain URL (e.g. 'stripe.com', 'vercel.com')..." class="w-full pl-10 pr-4 py-3 rounded-2xl bg-slate-50 border border-slate-200 text-xs sm:text-sm text-slate-800 focus:outline-none focus:ring-2 focus:ring-indigo-500/20 focus:border-indigo-500 font-sans transition-all">
+                <span class="material-symbols-outlined absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-base">language</span>
+            </div>
+            <button onclick="auditDomainDA()" class="btn-gradient text-white text-xs font-bold px-6 py-3 rounded-2xl shadow-md transition-all shrink-0 w-full sm:w-auto inline-flex items-center justify-center gap-2 cursor-pointer">
+                <span class="material-symbols-outlined text-sm">rocket_launch</span> Audit Domain DA
+            </button>
+        </div>
+
+        <!-- Metric Cards Grid -->
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mb-4">
+            <div class="p-3 rounded-xl bg-indigo-50/80 border border-indigo-100 text-center">
+                <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Domain Auth (DA)</div>
+                <div id="daScore" class="text-xl font-extrabold text-indigo-700">78 / 100</div>
+            </div>
+            <div class="p-3 rounded-xl bg-cyan-50/80 border border-cyan-100 text-center">
+                <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Total Backlinks</div>
+                <div id="daLinks" class="text-xl font-extrabold text-cyan-700">12,480</div>
+            </div>
+            <div class="p-3 rounded-xl bg-purple-50/80 border border-purple-100 text-center">
+                <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Ref Domains</div>
+                <div id="daRef" class="text-xl font-extrabold text-purple-700">892</div>
+            </div>
+            <div class="p-3 rounded-xl bg-emerald-50/80 border border-emerald-100 text-center">
+                <div class="text-[11px] font-bold text-slate-400 uppercase tracking-wider">Toxicity Risk</div>
+                <div id="daToxicity" class="text-xl font-extrabold text-emerald-700">Low (2%)</div>
+            </div>
+        </div>
+
+        <!-- Referring Domains List -->
+        <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200">
+            <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Top Referring Domains</div>
+            <div class="grid grid-cols-1 sm:grid-cols-3 gap-2 text-xs">
+                <div class="flex items-center justify-between p-2 rounded-lg bg-white border border-slate-200">
+                    <span class="font-mono text-slate-800 font-semibold">techcrunch.com</span>
+                    <span class="font-bold text-emerald-600">92 DA</span>
+                </div>
+                <div class="flex items-center justify-between p-2 rounded-lg bg-white border border-slate-200">
+                    <span class="font-mono text-slate-800 font-semibold">wired.com</span>
+                    <span class="font-bold text-emerald-600">91 DA</span>
+                </div>
+                <div class="flex items-center justify-between p-2 rounded-lg bg-white border border-slate-200">
+                    <span class="font-mono text-slate-800 font-semibold">github.com</span>
+                    <span class="font-bold text-emerald-600">96 DA</span>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>

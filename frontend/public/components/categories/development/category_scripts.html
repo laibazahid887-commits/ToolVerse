@@ -1,0 +1,105 @@
+<!-- Toast Notification -->
+<div id="toast" class="fixed bottom-6 right-6 z-50 transform translate-y-20 opacity-0 transition-all duration-300 pointer-events-none bg-slate-900 text-white text-xs font-semibold px-4 py-3 rounded-xl shadow-2xl border border-slate-700 flex items-center gap-2">
+    <span class="material-symbols-outlined text-base text-emerald-400">check_circle</span>
+    <span id="toastMsg">Tool Loaded</span>
+</div>
+
+<script>
+    function showToast(msg) {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toastMsg');
+        if (!toast) return;
+        toastMsg.innerText = msg;
+        toast.classList.remove('translate-y-20', 'opacity-0', 'pointer-events-none');
+        setTimeout(() => {
+            toast.classList.add('translate-y-20', 'opacity-0', 'pointer-events-none');
+        }, 3000);
+    }
+
+    let currentMode = 'json';
+
+    function setPlaygroundMode(mode) {
+        currentMode = mode;
+        ['json', 'base64', 'url'].forEach(m => {
+            const btn = document.getElementById(`mode-${m}`);
+            if (btn) {
+                if (m === mode) {
+                    btn.className = "px-3.5 py-1.5 rounded-lg bg-indigo-600 text-white font-bold text-xs shadow-xs transition-all";
+                } else {
+                    btn.className = "px-3.5 py-1.5 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 font-semibold text-xs transition-all";
+                }
+            }
+        });
+
+        const area = document.getElementById('codeEditorArea');
+        if (mode === 'json') {
+            area.value = '{\n  "status": "success",\n  "data": {\n    "user_id": 10452,\n    "username": "dev_ninja_99"\n  }\n}';
+            document.getElementById('editorStatus').innerText = 'Valid JSON';
+        } else if (mode === 'base64') {
+            area.value = 'Hello ToolVerse! Base64 encoding ready.';
+            document.getElementById('editorStatus').innerText = 'Text String';
+        } else if (mode === 'url') {
+            area.value = 'https://toolverse.dev/search?q=wasm developer tools&page=1';
+            document.getElementById('editorStatus').innerText = 'Raw URL';
+        }
+    }
+
+    function formatCodeInPlayground() {
+        const area = document.getElementById('codeEditorArea');
+        const val = area.value.trim();
+
+        if (currentMode === 'json') {
+            try {
+                const parsed = JSON.parse(val);
+                area.value = JSON.stringify(parsed, null, 2);
+                showToast("JSON formatted successfully!");
+            } catch(e) {
+                showToast("Invalid JSON syntax!");
+            }
+        } else if (currentMode === 'base64') {
+            area.value = btoa(val);
+            showToast("Encoded string to Base64!");
+        } else if (currentMode === 'url') {
+            area.value = encodeURIComponent(val);
+            showToast("Percent-encoded URL string!");
+        }
+    }
+
+    function copyCodeFromPlayground() {
+        const val = document.getElementById('codeEditorArea').value;
+        navigator.clipboard.writeText(val);
+        showToast("Code copied to clipboard!");
+    }
+
+    function filterTools(cat) {
+        document.querySelectorAll('.filter-btn').forEach(btn => {
+            btn.className = "filter-btn px-4 py-2 rounded-xl bg-white text-slate-600 hover:bg-slate-50 border border-slate-200 font-medium text-xs transition-all";
+        });
+        const activeBtn = document.getElementById(`filter-${cat}`);
+        if (activeBtn) activeBtn.className = "filter-btn px-4 py-2 rounded-xl bg-indigo-600 text-white font-bold text-xs shadow-md transition-all";
+
+        document.querySelectorAll('.tool-card').forEach(card => {
+            if (cat === 'all' || card.dataset.category === cat) {
+                card.classList.remove('hidden');
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+    }
+
+    function searchTools() {
+        const query = document.getElementById('toolSearch').value.toLowerCase().trim();
+        document.querySelectorAll('.tool-card').forEach(card => {
+            const title = card.dataset.title.toLowerCase();
+            if (title.includes(query)) {
+                card.classList.remove('hidden');
+            } else {
+                card.classList.add('hidden');
+            }
+        });
+    }
+
+    function launchToolModal(name) {
+        showToast(`Launching ${name} in WASM Sandbox...`);
+    }
+</script>

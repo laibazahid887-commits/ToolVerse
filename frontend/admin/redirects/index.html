@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+
+{% block title %}URL Redirects & 301 Rules Manager — ToolVerse Control Center{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    {% include "admin/components/redirects/header_actions.html" %}
+    <!-- 4 KPI Metrics Cards -->
+    {% include "admin/components/redirects/kpi_cards.html" %}
+
+    <!-- Main Redirects Table Board -->
+    {% include "admin/components/redirects/redirects_board.html" %}
+</div>
+
+<!-- Create / Edit Modal & Live Tester Modal -->
+{% include "admin/components/redirects/redirects_modals.html" %}
+{% endblock %}
+
+{% block extra_scripts %}
+{% include "admin/components/redirects/redirects_scripts.html" %}
+{% endblock %}

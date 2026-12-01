@@ -1,0 +1,147 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;family=Outfit:wght@500;600;700;800;900&amp;family=JetBrains+Mono:wght@400;500;600&amp;display=swap" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0" rel="stylesheet"/><link href="/tool/rotate-pdf/css/style.css" rel="stylesheet"/>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-6">
+<section class="workspace-wrapper" id="workspace" style="max-width: 1024px; margin-left: auto; margin-right: auto; margin-bottom: 3.5rem;">
+<div class="glass-card workspace-canvas">
+<!-- File Upload Dropzone -->
+<div class="dropzone-container" id="dropzone">
+<div class="dropzone-content">
+<div class="dropzone-icon">
+<span class="material-symbols-outlined">cloud_upload</span>
+</div>
+<h2 class="dropzone-title">Select or Drop PDF File Here</h2>
+<p class="dropzone-desc">Drag and drop your document or click to browse from device</p>
+<div class="dropzone-badges-row">
+<span class="dropzone-badge-pill">
+<span>📄</span>
+<span>PDF Document</span>
+</span>
+<span class="dropzone-badge-pill">
+<span>🔄</span>
+<span>Any Angle</span>
+</span>
+<button class="dropzone-badge-pill sample-btn" id="samplePdfBtn" type="button">
+<span>🚀</span>
+<span>Try Sample PDF</span>
+</button>
+</div>
+</div>
+<input accept=".pdf,application/pdf" id="fileInput" type="file"/>
+</div>
+<!-- Interactive Rotation Studio -->
+<div class="rotation-studio" id="rotationStudio">
+<!-- Top Toolbar -->
+<div class="studio-toolbar">
+<div class="toolbar-file-info">
+<div class="brand-icon" style="width: 34px; height: 34px; border-radius: 10px; background: #FEE2E2; color: #DC2626;">
+<span class="material-symbols-outlined" style="font-size: 1.25rem;">description</span>
+</div>
+<div>
+<h3 id="docName" style="font-size: 0.95rem; font-weight: 700;">document.pdf</h3>
+<div class="mono-font" id="docMeta" style="font-size: 0.78rem; color: var(--text-muted);">0 pages</div>
+</div>
+</div>
+<div class="toolbar-actions">
+<select class="btn-secondary" id="filterSelect" style="padding: 0.45rem 0.85rem; font-size: 0.85rem;">
+<option value="all">Apply to: All Pages</option>
+<option value="odd">Apply to: Odd Pages Only</option>
+<option value="even">Apply to: Even Pages Only</option>
+</select>
+<button class="btn-secondary" id="rotateAllLeftBtn" title="Rotate All Counter-Clockwise" type="button">
+<span class="material-symbols-outlined" style="font-size: 1.1rem;">rotate_left</span>
+<span>Rotate All -90°</span>
+</button>
+<button class="btn-secondary" id="rotateAllRightBtn" title="Rotate All Clockwise" type="button">
+<span class="material-symbols-outlined" style="font-size: 1.1rem;">rotate_right</span>
+<span>Rotate All +90°</span>
+</button>
+<button class="btn-secondary" id="resetAllBtn" title="Reset All Rotations" type="button">
+<span class="material-symbols-outlined" style="font-size: 1.1rem;">restart_alt</span>
+<span>Reset</span>
+</button>
+<button class="btn-secondary" id="clearDocBtn" style="color: #EF4444;" title="Upload Different File" type="button">
+<span class="material-symbols-outlined" style="font-size: 1.1rem;">close</span>
+<span>Clear</span>
+</button>
+</div>
+</div>
+<!-- Dynamic Pages Rotation Grid -->
+<div class="pages-grid" id="pagesGridContainer"></div>
+<!-- Output Filename Setting -->
+<div class="config-panel">
+<div class="config-item">
+<label class="config-label" for="outputFilename">Output Document Filename</label>
+<input class="config-input" id="outputFilename" placeholder="e.g. statement_corrected.pdf" type="text" value="rotated_document.pdf"/>
+</div>
+</div>
+<!-- Action Trigger & Progress Bar -->
+<div class="action-trigger-bar">
+<button class="btn-primary-cta" id="applyRotateBtn" style="width: 100%; max-width: 340px; font-size: 1.05rem;" type="button">
+<span class="material-symbols-outlined">save</span>
+<span>Save &amp; Download Rotated PDF</span>
+</button>
+<div class="progress-container" id="progressContainer">
+<div class="progress-bar-bg">
+<div class="progress-bar-fill" id="progressBarFill"></div>
+</div>
+<div class="progress-status-text" id="progressStatusText">
+                                Applying page transformations...
+                            </div>
+</div>
+</div>
+</div>
+<!-- Result Success Output Panel -->
+<div class="output-panel" id="outputPanel">
+<div class="result-card">
+<div class="result-icon-badge">
+<span class="material-symbols-outlined">task_alt</span>
+</div>
+<div>
+<h3 class="result-title">PDF Rotated Successfully!</h3>
+<p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.25rem;">
+                                Your document has been permanently transformed with all orientations preserved in exact detail.
+                            </p>
+</div>
+<div class="result-summary-row">
+<div class="result-metric-box">
+<span class="result-metric-label">Total Pages</span>
+<span class="result-metric-value mono-font" id="resultTotalPages">0</span>
+</div>
+<div class="result-metric-box">
+<span class="result-metric-label">Pages Rotated</span>
+<span class="result-metric-value" id="resultRotatedCount">0 Pages</span>
+</div>
+<div class="result-metric-box">
+<span class="result-metric-label">File Size</span>
+<span class="result-metric-value mono-font" id="resultOutputSize">0 MB</span>
+</div>
+</div>
+<div class="result-buttons">
+<button class="btn-primary-cta" id="downloadRotatedBtn" type="button">
+<span class="material-symbols-outlined">download</span>
+<span>Download Rotated PDF</span>
+</button>
+<button class="btn-secondary" id="previewRotatedBtn" type="button">
+<span class="material-symbols-outlined">visibility</span>
+<span>Preview Document</span>
+</button>
+<button class="btn-secondary" id="resetStudioBtn" type="button">
+<span class="material-symbols-outlined">restart_alt</span>
+<span>Rotate Another Document</span>
+</button>
+</div>
+</div>
+</div>
+</div>
+</section>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/rotate-pdf/js/app.js"></script>
+{% endblock %}

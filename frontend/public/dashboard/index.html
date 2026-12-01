@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="en" class="light">
+<head>
+    <!-- Common Head Meta, Fonts & Styles -->
+    {% include "public/components/shared/head_meta.html" %}
+</head>
+<body class="min-h-screen font-sans flex flex-col justify-between selection:bg-[#087F8C] selection:text-white bg-[#F4F7FA] text-[#334155]">
+
+    <!-- Top Announcement Bar (Dynamic Settings) -->
+    {% include "public/components/shared/announcement_bar.html" %}
+
+    <!-- Ambient Background Radial Gradient Blurs -->
+    {% include "public/components/shared/ambient_bg.html" %}
+
+    <!-- Universal Header Navigation -->
+    {% include "public/header.html" %}
+
+    <!-- Main Dashboard Content -->
+    <main class="flex-1 w-full px-0 pt-20 pb-16 space-y-6">
+
+        <!-- Pending Subscription Orders Notification Banner (if any) -->
+        {% if subscription_orders %}
+        {% for o in subscription_orders %}
+        {% if o.status == 'Pending' %}
+        <div class="w-full border-y border-amber-500/30 px-4 sm:px-6 lg:px-8 py-4 sm:py-5 bg-gradient-to-r from-amber-500/15 via-orange-500/10 to-transparent flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-sm backdrop-blur-md">
+
+
+            <div class="flex items-center gap-3.5">
+                <div class="w-10 h-10 rounded-2xl bg-amber-500 text-white flex items-center justify-center shrink-0 shadow-md shadow-amber-500/30 animate-pulse">
+                    <span class="material-symbols-outlined text-xl">pending_actions</span>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2 flex-wrap">
+                        <span class="font-outfit text-sm font-bold text-slate-900 dark:text-white">Payment Under Review ({{ o.plan }} Plan)</span>
+                        <span class="px-2 py-0.5 rounded-full bg-amber-500/20 text-amber-600 dark:text-amber-400 border border-amber-500/30 font-mono text-[10px] font-extrabold uppercase">Order #{{ o.order_code }}</span>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-400 font-mono mt-0.5">
+                        TxID: <span class="text-slate-900 dark:text-white font-bold">{{ o.transaction_id }}</span> • Method: {{ o.payment_method }} • Submitted: {{ (o.created_at or '')[:16] }}
+                    </p>
+                </div>
+            </div>
+            <div class="flex items-center gap-2 self-end sm:self-center">
+                <span class="text-xs text-amber-600 dark:text-amber-400 font-mono font-bold flex items-center gap-1.5">
+                    <span class="w-2 h-2 rounded-full bg-amber-500 animate-ping"></span>
+                    <span>Awaiting Admin Verification</span>
+                </span>
+            </div>
+        </div>
+        {% endif %}
+        {% endfor %}
+        {% endif %}
+
+        <!-- Master Unified SaaS Dashboard Frame (Top Profile Bar + Docked Sidebar + Workspace Shell) -->
+        <div class="w-full border-y border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900/95 shadow-xl backdrop-blur-2xl overflow-hidden">
+            
+            <!-- 1. Top Integrated User Header Banner -->
+            {% include "public/components/dashboard/profile_header.html" %}
+
+            <!-- 2. Master Docked Split: Left Rail Sidebar + Right Tabbed Workspace -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 items-stretch min-h-[700px]">
+                
+                <!-- Left Docked Sidebar (col-span-12 lg:col-span-3) -->
+                <div class="lg:col-span-3 border-b lg:border-b-0 lg:border-r border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-950/60 p-4 sm:p-5 flex flex-col justify-between">
+                    {% include "public/components/dashboard/dashboard_sidebar.html" %}
+                </div>
+
+                <!-- Right Workspace Area (col-span-12 lg:col-span-9) -->
+                <div class="lg:col-span-9 p-5 sm:p-7 lg:p-8 space-y-6 bg-transparent">
+
+                    <!-- TAB PANEL 1: OVERVIEW (Default) -->
+                    <div id="userPanel-overview" class="user-tab-panel space-y-6">
+                        <!-- 4 Bento KPI Metric Cards -->
+                        {% include "public/components/dashboard/kpi_cards.html" %}
+
+                        <!-- Worker / Staff Assigned Tasks & Progress Updates -->
+                        {% include "public/components/dashboard/worker_tasks.html" %}
+
+                        <!-- 2-Column Split: Recent Activity & Quick Tools -->
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                            {% include "public/components/dashboard/activity_table.html" %}
+                            {% include "public/components/dashboard/quick_tools.html" %}
+                        </div>
+                    </div>
+
+                    <!-- TAB PANEL 2: TOOL ACTIVITY -->
+                    <div id="userPanel-activity" class="user-tab-panel hidden space-y-6">
+                        {% include "public/components/dashboard/activity_table.html" %}
+                    </div>
+
+                    <!-- TAB PANEL 3: SAVED FAVORITES -->
+                    <div id="userPanel-favorites" class="user-tab-panel hidden space-y-6">
+                        {% include "public/components/dashboard/saved_favorites.html" %}
+                    </div>
+
+                    <!-- TAB PANEL 4: ASSIGNED TASKS -->
+                    <div id="userPanel-tasks" class="user-tab-panel hidden space-y-6">
+                        {% include "public/components/dashboard/worker_tasks.html" %}
+                    </div>
+
+                    <!-- TAB PANEL 5: PLAN & QUOTA -->
+                    <div id="userPanel-subscription" class="user-tab-panel hidden space-y-6">
+                        {% include "public/components/dashboard/account_settings.html" %}
+                    </div>
+
+                    <!-- TAB PANEL 6: ACCOUNT PROFILE SETTINGS -->
+                    <div id="userPanel-settings" class="user-tab-panel hidden space-y-6">
+                        {% include "public/components/dashboard/account_settings.html" %}
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <!-- 5. Instant Pro Upgrade Modal -->
+    {% include "public/components/dashboard/dashboard_upgrade_modal.html" %}
+
+    <!-- Universal Footer -->
+    {% include "public/footer.html" %}
+
+    <!-- Dashboard Scripts & API Handlers -->
+    {% include "public/components/dashboard/dashboard_scripts.html" %}
+
+</body>
+</html>

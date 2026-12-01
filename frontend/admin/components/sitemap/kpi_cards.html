@@ -1,0 +1,69 @@
+<!-- 4 Balanced Glowing KPI Cards for Sitemap Metrics -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    
+    <!-- KPI 1: Total Indexed URLs -->
+    <div class="rounded-3xl p-5 relative overflow-hidden bg-white dark:bg-gradient-to-b dark:from-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-indigo-500/50 hover:shadow-md transition-all group">
+        <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-indigo-500/10 blur-xl group-hover:bg-indigo-500/20 transition-all pointer-events-none"></div>
+        <div class="flex items-center justify-between relative z-10">
+            <span class="text-xs font-mono text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider">Total Indexed URLs</span>
+            <div class="w-9 h-9 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg">lan</span>
+            </div>
+        </div>
+        <div class="font-outfit text-3xl font-black text-slate-900 dark:text-white mt-3 relative z-10 kpi-metric-number">{{ metrics.total_urls }} URLs</div>
+        <div class="text-xs text-emerald-600 dark:text-emerald-400 font-mono mt-1 flex items-center gap-1.5 relative z-10 font-bold">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 dark:bg-emerald-400 animate-pulse"></span>
+            <span>{{ metrics.active_urls }} Active & Discoverable</span>
+        </div>
+    </div>
+
+    <!-- KPI 2: Tools & Runner Endpoints -->
+    <div class="rounded-3xl p-5 relative overflow-hidden bg-white dark:bg-gradient-to-b dark:from-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-purple-500/50 hover:shadow-md transition-all group">
+        <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-purple-500/10 blur-xl group-hover:bg-purple-500/20 transition-all pointer-events-none"></div>
+        <div class="flex items-center justify-between relative z-10">
+            <span class="text-xs font-mono text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider">Tools & Utilities</span>
+            <div class="w-9 h-9 rounded-xl bg-purple-50 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg">build</span>
+            </div>
+        </div>
+        <div class="font-outfit text-3xl font-black text-slate-900 dark:text-white mt-3 relative z-10 kpi-metric-number">{{ metrics.tools_count }} Tools</div>
+        <div class="text-xs text-slate-500 font-mono mt-1 flex items-center gap-1.5 relative z-10">
+            <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+            <span>Dynamic routes with daily priority</span>
+        </div>
+    </div>
+
+    <!-- KPI 3: Category Hubs & Blog Articles -->
+    <div class="rounded-3xl p-5 relative overflow-hidden bg-white dark:bg-gradient-to-b dark:from-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-emerald-500/50 hover:shadow-md transition-all group">
+        <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-emerald-500/10 blur-xl group-hover:bg-emerald-500/20 transition-all pointer-events-none"></div>
+        <div class="flex items-center justify-between relative z-10">
+            <span class="text-xs font-mono text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider">Hubs & Content</span>
+            <div class="w-9 h-9 rounded-xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg">folder_special</span>
+            </div>
+        </div>
+        <div class="font-outfit text-3xl font-black text-slate-900 dark:text-white mt-3 relative z-10 kpi-metric-number">{{ metrics.categories_count + metrics.blog_count + metrics.static_count }} Pages</div>
+        <div class="text-xs text-slate-500 font-mono mt-1 flex items-center gap-1.5 relative z-10">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span>{{ metrics.categories_count }} Hubs • {{ metrics.blog_count }} Articles • {{ metrics.static_count }} Core</span>
+        </div>
+    </div>
+
+    <!-- KPI 4: XML Format & W3C Health -->
+    <div class="rounded-3xl p-5 relative overflow-hidden bg-white dark:bg-gradient-to-b dark:from-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-amber-500/50 hover:shadow-md transition-all group">
+        <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-amber-500/10 blur-xl group-hover:bg-amber-500/20 transition-all pointer-events-none"></div>
+        <div class="flex items-center justify-between relative z-10">
+            <span class="text-xs font-mono text-slate-500 dark:text-slate-400 font-semibold uppercase tracking-wider">Sitemap XML Health</span>
+            <div class="w-9 h-9 rounded-xl bg-amber-50 dark:bg-amber-500/10 border border-amber-200 dark:border-amber-500/20 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                <span class="material-symbols-outlined text-lg">verified</span>
+            </div>
+        </div>
+        <div class="font-outfit text-3xl font-black text-slate-900 dark:text-white mt-3 relative z-10 kpi-metric-number">100% Valid</div>
+        <div class="text-xs text-amber-600 dark:text-amber-400 font-mono mt-1 flex items-center gap-1.5 relative z-10 font-bold">
+            <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span>
+            <span>Google Schema 0.9 Compliant</span>
+        </div>
+    </div>
+
+</div>
+

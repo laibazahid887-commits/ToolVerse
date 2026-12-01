@@ -1,0 +1,448 @@
+{% extends "base.html" %}
+
+{% block title %}Content Engine — ToolVerse Admin{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+    <!-- MAIN HEADER & PRIMARY CTA BUTTON -->
+    <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-1">
+        <div>
+            <h1 class="font-outfit text-2xl sm:text-3xl font-extrabold text-[#292337] dark:text-[#F4EFFA] tracking-tight">Content Engine</h1>
+            <p class="text-xs text-[#625B70] dark:text-[#C4BDD3] mt-1">Author, schedule, and publish SEO optimized articles.</p>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+            <!-- View Public Blog Link -->
+            <a href="{{ url_for('user.blog') }}" target="_blank" class="btn-admin-secondary">
+                <span class="material-symbols-outlined text-sm text-[#087F8C] dark:text-[#48D9E8]">open_in_new</span>
+                <span>Live Blog</span>
+            </a>
+
+            <!-- Draft New Article CTA Button -->
+            <a href="{{ url_for('admin.blog_compose') }}" class="btn-admin-primary">
+                <span class="material-symbols-outlined text-sm">edit</span>
+                <span>Draft New Article</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- 4 KEY METRIC CARDS -->
+    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
+        
+        <!-- CARD 1: TOTAL ARTICLES -->
+        <div class="admin-card p-5 sm:p-6 relative overflow-hidden group transition-all">
+            <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#625B70] dark:text-[#C4BDD3]">TOTAL ARTICLES</span>
+                <div class="w-8 h-8 rounded-xl bg-[#087F8C]/10 text-[#087F8C] dark:text-[#48D9E8] flex items-center justify-center">
+                    <span class="material-symbols-outlined text-base">article</span>
+                </div>
+            </div>
+            <div class="mt-3 font-outfit text-3xl sm:text-4xl font-black text-[#292337] dark:text-[#F4EFFA] tracking-tight">
+                {{ metrics.total_posts if metrics and metrics.total_posts is not none else 0 }}
+            </div>
+            <div class="text-[11px] text-[#625B70] dark:text-[#C4BDD3]/70 mt-1">Total posts in database</div>
+        </div>
+
+        <!-- CARD 2: PUBLISHED (Emerald) -->
+        <div class="admin-card p-5 sm:p-6 relative overflow-hidden group transition-all">
+            <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#625B70] dark:text-[#C4BDD3]">PUBLISHED</span>
+                <div class="w-8 h-8 rounded-xl bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-base">check_circle</span>
+                </div>
+            </div>
+            <div class="mt-3 font-outfit text-3xl sm:text-4xl font-black text-emerald-600 dark:text-emerald-400 tracking-tight">
+                {{ metrics.total_published if metrics and metrics.total_published is not none else 0 }}
+            </div>
+            <div class="text-[11px] text-[#625B70] dark:text-[#C4BDD3]/70 mt-1">Live on public site</div>
+        </div>
+
+        <!-- CARD 3: DRAFTS (Amber/Yellow) -->
+        <div class="admin-card p-5 sm:p-6 relative overflow-hidden group transition-all">
+            <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#625B70] dark:text-[#C4BDD3]">DRAFTS</span>
+                <div class="w-8 h-8 rounded-xl bg-amber-500/10 text-amber-600 dark:text-amber-400 flex items-center justify-center">
+                    <span class="material-symbols-outlined text-base">edit_document</span>
+                </div>
+            </div>
+            <div class="mt-3 font-outfit text-3xl sm:text-4xl font-black text-amber-600 dark:text-amber-400 tracking-tight">
+                {{ metrics.total_drafts if metrics and metrics.total_drafts is not none else 0 }}
+            </div>
+            <div class="text-[11px] text-[#625B70] dark:text-[#C4BDD3]/70 mt-1">Unpublished revisions</div>
+        </div>
+
+        <!-- CARD 4: MONTHLY VIEWS -->
+        <div class="admin-card p-5 sm:p-6 relative overflow-hidden group transition-all">
+            <div class="flex items-center justify-between">
+                <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#625B70] dark:text-[#C4BDD3]">MONTHLY VIEWS</span>
+                <div class="w-8 h-8 rounded-xl bg-[#087F8C]/10 text-[#087F8C] dark:text-[#48D9E8] flex items-center justify-center">
+                    <span class="material-symbols-outlined text-base">trending_up</span>
+                </div>
+            </div>
+            <div class="mt-3 font-outfit text-3xl sm:text-4xl font-black text-[#087F8C] dark:text-[#48D9E8] tracking-tight">
+                {{ "{:,}".format(metrics.total_views) if metrics and metrics.total_views is not none else 0 }}
+            </div>
+            <div class="text-[11px] text-[#625B70] dark:text-[#C4BDD3]/70 mt-1">Aggregated impressions</div>
+        </div>
+
+    </div>
+
+    <!-- MAIN ARTICLES DATA TABLE -->
+    <div class="admin-card overflow-hidden">
+        
+        <!-- Filter bar -->
+        <div class="p-4 sm:p-5 flex flex-wrap items-center justify-between gap-3 border-b border-[#E0D7F0] dark:border-[#393248]">
+            <div class="flex flex-wrap items-center gap-2">
+                <span class="text-xs font-mono font-semibold text-[#625B70] dark:text-[#C4BDD3]">Status Filter:</span>
+                <div class="flex items-center gap-1.5 text-xs">
+                    <a href="{{ url_for('admin.blog_management', status='all', category=current_category, search=current_search) }}" class="admin-filter-pill {% if current_status in ['all', '', None] %}active{% endif %}">All</a>
+                    <a href="{{ url_for('admin.blog_management', status='Published', category=current_category, search=current_search) }}" class="admin-filter-pill {% if current_status == 'Published' %}active{% endif %}">Published</a>
+                    <a href="{{ url_for('admin.blog_management', status='Draft', category=current_category, search=current_search) }}" class="admin-filter-pill {% if current_status == 'Draft' %}active{% endif %}">Drafts</a>
+                </div>
+            </div>
+
+            <div class="text-xs font-mono text-[#625B70] dark:text-[#C4BDD3]">
+                Showing <strong class="text-[#292337] dark:text-[#F4EFFA]">{{ posts|length if posts else 0 }}</strong> Articles
+            </div>
+        </div>
+
+        <!-- Table Container -->
+        <div class="overflow-x-auto custom-scrollbar">
+            <table class="admin-table">
+                <thead>
+                    <tr>
+                        <th>ARTICLE TITLE</th>
+                        <th class="hidden md:table-cell">CATEGORIES</th>
+                        <th>STATUS</th>
+                        <th class="hidden sm:table-cell">DEPLOY DATE</th>
+                        <th class="text-right pr-2">ACTIONS</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% if posts %}
+                    {% for p in posts %}
+                    <tr class="group hover:bg-[#F0EBFA]/50 dark:hover:bg-[#2A2338]/40 transition-colors">
+                        
+                        <!-- ARTICLE TITLE & SLUG -->
+                        <td class="pr-4">
+                            <div class="space-y-1 max-w-[440px]">
+                                <div class="flex items-center gap-2 flex-wrap">
+                                    {% if p.featured %}
+                                    <span class="inline-flex items-center gap-1 px-2 py-0.5 rounded-md bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 font-bold text-[9px] font-mono tracking-wider uppercase">
+                                        <span class="material-symbols-outlined text-[11px] font-bold">star</span> FEATURED
+                                    </span>
+                                    {% endif %}
+                                    <span class="font-outfit font-bold text-[#292337] dark:text-[#F4EFFA] group-hover:text-[#087F8C] dark:group-hover:text-[#48D9E8] transition-colors text-sm line-clamp-1">
+                                        {{ p.title }}
+                                    </span>
+                                </div>
+                                <div>
+                                    <a href="{{ url_for('user.blog_detail', slug=p.slug) }}" target="_blank" class="font-mono text-[11px] text-[#087F8C] dark:text-[#48D9E8] hover:underline transition-all inline-block truncate max-w-full">
+                                        /blog/{{ p.slug }}
+                                    </a>
+                                </div>
+                            </div>
+                        </td>
+
+                        <!-- CATEGORIES -->
+                        <td class="whitespace-nowrap hidden md:table-cell">
+                            <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-[#F0EBFA] dark:bg-[#302541] border border-[#E0D7F0] dark:border-[#393248] text-[#8B6CCF] dark:text-[#A78BFA] text-[10px] font-mono font-bold uppercase tracking-wide">
+                                <span class="w-1.5 h-1.5 rounded-full bg-[#8B6CCF] dark:bg-[#A78BFA]"></span> {{ p.category or 'WEB ARCHITECTURE' }}
+                            </span>
+                        </td>
+
+                        <!-- STATUS -->
+                        <td class="whitespace-nowrap">
+                            {% if (p.status or '')|lower == 'published' %}
+                            <button 
+                                type="button"
+                                data-post-id="{{ p.id }}"
+                                data-status="Published"
+                                onclick="toggleStatus(this.dataset.postId, this.dataset.status)"
+                                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-[10px] font-mono font-bold uppercase tracking-wide transition-all cursor-pointer"
+                                title="Click to switch to Draft"
+                            >
+                                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span> PUBLISHED
+                            </button>
+                            {% else %}
+                            <button 
+                                type="button"
+                                data-post-id="{{ p.id }}"
+                                data-status="Draft"
+                                onclick="toggleStatus(this.dataset.postId, this.dataset.status)"
+                                class="inline-flex items-center gap-1.5 px-3 py-1 rounded-xl bg-amber-500/10 hover:bg-amber-500/20 border border-amber-500/25 text-amber-600 dark:text-amber-400 text-[10px] font-mono font-bold uppercase tracking-wide transition-all cursor-pointer"
+                                title="Click to switch to Published"
+                            >
+                                <span class="w-1.5 h-1.5 rounded-full bg-amber-500"></span> DRAFT
+                            </button>
+                            {% endif %}
+                        </td>
+
+                        <!-- DEPLOY DATE & VIEWS BADGE -->
+                        <td class="whitespace-nowrap font-mono hidden sm:table-cell">
+                            <div class="text-xs font-semibold text-[#292337] dark:text-[#F4EFFA]">
+                                {{ p.published_at or 'Aug 27, 2026' }}
+                            </div>
+                            <div class="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-[#087F8C]/10 border border-[#087F8C]/20 text-[#087F8C] dark:text-[#48D9E8] text-[10px] font-mono font-semibold mt-1">
+                                <span class="material-symbols-outlined text-[11px]">visibility</span>
+                                <span>{{ p.views or 0 }} views</span>
+                            </div>
+                        </td>
+
+                        <!-- ADMIN ACTION BUTTONS -->
+                        <td class="text-right">
+                            <div class="inline-flex items-center justify-end gap-1 flex-wrap">
+                                
+                                <!-- 1. Star / Featured Toggle Button -->
+                                <button 
+                                    type="button" 
+                                    data-post-id="{{ p.id }}" 
+                                    data-featured="{{ 1 if p.featured else 0 }}"
+                                    onclick="toggleFeatured(this.dataset.postId, this.dataset.featured)"
+                                    class="w-8 h-8 rounded-xl border flex items-center justify-center transition-all cursor-pointer {% if p.featured %}bg-amber-500/15 border-amber-500/30 text-amber-600 dark:text-amber-400 shadow-sm hover:bg-amber-500/25{% else %}bg-[#F0EBFA] dark:bg-[#302541] border-[#E0D7F0] dark:border-[#393248] text-[#625B70] dark:text-[#C4BDD3] hover:text-[#087F8C] hover:bg-[#EAE4F8]{% endif %}"
+                                    title="{% if p.featured %}Unset Featured{% else %}Set as Featured Post{% endif %}"
+                                >
+                                    <span class="material-symbols-outlined text-sm">star</span>
+                                </button>
+
+                                <!-- 2. Edit Button (Pencil) -->
+                                <a 
+                                    href="{{ url_for('admin.blog_compose', id=p.id) }}" 
+                                    class="w-8 h-8 rounded-xl bg-[#F0EBFA] hover:bg-[#EAE4F8] dark:bg-[#302541] dark:hover:bg-[#393248] border border-[#E0D7F0] dark:border-[#393248] text-[#087F8C] dark:text-[#48D9E8] flex items-center justify-center transition-all"
+                                    title="Edit Article"
+                                >
+                                    <span class="material-symbols-outlined text-sm">edit_note</span>
+                                </a>
+
+                                <!-- 3. Preview Button -->
+                                <a 
+                                    href="{{ url_for('user.blog_detail', slug=p.slug) }}" 
+                                    target="_blank"
+                                    class="w-8 h-8 rounded-xl bg-[#F0EBFA] hover:bg-[#EAE4F8] dark:bg-[#302541] dark:hover:bg-[#393248] border border-[#E0D7F0] dark:border-[#393248] text-[#625B70] dark:text-[#C4BDD3] hover:text-[#087F8C] dark:hover:text-[#48D9E8] flex items-center justify-center transition-all"
+                                    title="Preview Live Article"
+                                >
+                                    <span class="material-symbols-outlined text-sm">search</span>
+                                </a>
+
+                                <!-- 4. Copy URL Button -->
+                                <button 
+                                    type="button" 
+                                    data-slug="{{ p.slug }}"
+                                    onclick="copyArticleLink(this.dataset.slug)"
+                                    class="w-8 h-8 rounded-xl bg-[#F0EBFA] hover:bg-[#EAE4F8] dark:bg-[#302541] dark:hover:bg-[#393248] border border-[#E0D7F0] dark:border-[#393248] text-[#625B70] dark:text-[#C4BDD3] hover:text-[#087F8C] dark:hover:text-[#48D9E8] flex items-center justify-center transition-all cursor-pointer"
+                                    title="Copy Article URL"
+                                >
+                                    <span class="material-symbols-outlined text-sm">content_copy</span>
+                                </button>
+
+                                <!-- 5. Delete Button -->
+                                <button 
+                                    type="button" 
+                                    data-post-id="{{ p.id }}"
+                                    data-post-title="{{ p.title }}"
+                                    onclick="confirmDeletePost(this.dataset.postId, this.dataset.postTitle)" 
+                                    class="w-8 h-8 rounded-xl bg-rose-500/10 hover:bg-rose-500/20 border border-rose-500/20 text-rose-600 dark:text-rose-400 flex items-center justify-center transition-all cursor-pointer"
+                                    title="Delete Article"
+                                >
+                                    <span class="material-symbols-outlined text-sm">delete</span>
+                                </button>
+
+                            </div>
+                        </td>
+
+                    </tr>
+                    {% endfor %}
+                    {% else %}
+                    <tr>
+                        <td colspan="5" class="py-12 text-center text-[#625B70] dark:text-[#C4BDD3]/70 font-mono">
+                            <div class="w-12 h-12 rounded-2xl bg-[#F0EBFA] dark:bg-[#302541] border border-[#E0D7F0] dark:border-[#393248] flex items-center justify-center mx-auto mb-3 text-[#087F8C] dark:text-[#48D9E8]">
+                                <span class="material-symbols-outlined text-2xl">article</span>
+                            </div>
+                            <div class="text-sm text-[#292337] dark:text-[#F4EFFA] font-bold">No Articles Found</div>
+                            <div class="text-xs text-[#625B70] dark:text-[#C4BDD3]/70 mt-1 max-w-sm mx-auto">No articles match the current filter or database is empty.</div>
+                            <a href="{{ url_for('admin.blog_compose') }}" class="mt-4 btn-admin-primary inline-flex">
+                                <span class="material-symbols-outlined text-sm">edit</span> Draft New Article
+                            </a>
+                        </td>
+                    </tr>
+                    {% endif %}
+                </tbody>
+            </table>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- DELETE CONFIRMATION MODAL -->
+<div id="deleteConfirmModal" class="admin-modal-backdrop hidden" onclick="closeDeleteModal()">
+    <div class="admin-modal-box max-w-md p-6 space-y-5" onclick="event.stopPropagation()">
+        <div class="flex items-center gap-3 text-rose-600 dark:text-rose-400">
+            <div class="w-10 h-10 rounded-xl bg-rose-500/10 border border-rose-500/20 flex items-center justify-center flex-shrink-0">
+                <span class="material-symbols-outlined text-xl">delete_forever</span>
+            </div>
+            <div>
+                <h3 class="font-outfit text-base font-bold text-[#292337] dark:text-[#F4EFFA]">Delete Article?</h3>
+                <p class="text-xs text-[#625B70] dark:text-[#C4BDD3] font-mono">This action cannot be undone.</p>
+            </div>
+        </div>
+
+        <p class="text-xs text-[#625B70] dark:text-[#C4BDD3] leading-relaxed">
+            Are you sure you want to permanently delete <strong id="deletePostTitleTarget" class="text-[#292337] dark:text-[#F4EFFA]"></strong>?
+        </p>
+
+        <div class="flex items-center justify-end gap-2.5 pt-3 border-t border-[#E0D7F0] dark:border-[#393248]">
+            <button 
+                type="button" 
+                onclick="closeDeleteModal()" 
+                class="btn-admin-secondary"
+            >
+                Cancel
+            </button>
+            <button 
+                type="button" 
+                id="confirmDeleteBtn" 
+                onclick="executeDeletePost()" 
+                class="px-4 py-2 rounded-xl bg-rose-600 hover:bg-rose-500 text-white text-xs font-mono font-bold transition-all shadow-md shadow-rose-500/20 cursor-pointer"
+            >
+                Delete Article
+            </button>
+        </div>
+    </div>
+</div>
+
+
+<!-- ========================================================= -->
+<!-- TOAST NOTIFICATION CONTAINER -->
+<!-- ========================================================= -->
+<div id="toastContainer" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+
+<!-- ========================================================= -->
+<!-- JAVASCRIPT CONTROLLER -->
+<!-- ========================================================= -->
+<script>
+    let pendingDeletePostId = null;
+
+    // Toggle Post Status (Published <-> Draft)
+    async function toggleStatus(postId, currentStatus) {
+        const newStatus = (currentStatus || '').toLowerCase() === 'published' ? 'Draft' : 'Published';
+        try {
+            const res = await fetch(`/admin/api/blog/${postId}/status`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ status: newStatus })
+            });
+            const data = await res.json();
+            if (data.success) {
+                showToast(`Status updated to ${newStatus}`, 'success');
+                setTimeout(() => window.location.reload(), 450);
+            } else {
+                showToast('Failed to toggle status', 'error');
+            }
+        } catch (err) {
+            showToast('Error: ' + err.message, 'error');
+        }
+    }
+
+    // Toggle Featured Pin
+    async function toggleFeatured(postId, currentFeatured) {
+        const isFeatured = currentFeatured === '1' || currentFeatured === 1 || currentFeatured === true;
+        const newFeatured = !isFeatured;
+        try {
+            const res = await fetch(`/admin/api/blog/${postId}/featured`, {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ featured: newFeatured })
+            });
+            const data = await res.json();
+            if (data.success) {
+                showToast(newFeatured ? 'Article set as Featured Hero' : 'Article unpinned from Featured', 'success');
+                setTimeout(() => window.location.reload(), 450);
+            } else {
+                showToast('Failed to update featured setting', 'error');
+            }
+        } catch (err) {
+            showToast('Error: ' + err.message, 'error');
+        }
+    }
+
+    // Copy Article Link
+    function copyArticleLink(slug) {
+        const fullUrl = `${window.location.origin}/blog/${slug}`;
+        navigator.clipboard.writeText(fullUrl).then(() => {
+            showToast('Article URL copied to clipboard!', 'success');
+        }).catch(() => {
+            showToast(`URL: /blog/${slug}`, 'info');
+        });
+    }
+
+    // Confirm Delete Modal Trigger
+    function confirmDeletePost(postId, postTitle) {
+        pendingDeletePostId = postId;
+        document.getElementById('deletePostTitleTarget').textContent = `"${postTitle}"`;
+        document.getElementById('deleteConfirmModal').classList.remove('hidden');
+    }
+
+    function closeDeleteModal() {
+        pendingDeletePostId = null;
+        document.getElementById('deleteConfirmModal').classList.add('hidden');
+    }
+
+    // Execute Delete
+    async function executeDeletePost() {
+        if (!pendingDeletePostId) return;
+        try {
+            const res = await fetch(`/admin/api/blog/${pendingDeletePostId}/delete`, {
+                method: 'POST'
+            });
+            const data = await res.json();
+            if (data.success) {
+                showToast('Article deleted permanently', 'success');
+                closeDeleteModal();
+                setTimeout(() => window.location.reload(), 500);
+            } else {
+                showToast('Failed to delete article', 'error');
+            }
+        } catch (err) {
+            showToast('Error: ' + err.message, 'error');
+        }
+    }
+
+    // Toast Notification Dispatcher
+    function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        
+        let bgClass = 'bg-slate-900 border-slate-700 text-slate-200';
+        let icon = 'info';
+        
+        if (type === 'success') {
+            bgClass = 'bg-slate-900/95 border-emerald-500/40 text-emerald-300 shadow-emerald-500/10';
+            icon = 'check_circle';
+        } else if (type === 'error') {
+            bgClass = 'bg-slate-900/95 border-rose-500/40 text-rose-300 shadow-rose-500/10';
+            icon = 'error';
+        }
+
+        toast.className = `flex items-center gap-2.5 px-4 py-3 rounded-2xl border text-xs font-mono shadow-2xl transition-all duration-300 transform translate-y-2 opacity-0 pointer-events-auto ${bgClass}`;
+        toast.innerHTML = `
+            <span class="material-symbols-outlined text-base flex-shrink-0">${icon}</span>
+            <span class="font-medium">${message}</span>
+        `;
+        
+        container.appendChild(toast);
+        
+        requestAnimationFrame(() => {
+            toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+
+        setTimeout(() => {
+            toast.classList.add('translate-y-2', 'opacity-0');
+            setTimeout(() => toast.remove(), 300);
+        }, 3500);
+    }
+</script>
+
+{% endblock %}

@@ -1,0 +1,17 @@
+{% extends "base.html" %}
+
+{% block title %}Public Pages & CMS Manager — ToolVerse Control Center{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+    <!-- Main Pages Directory Board (Search, Status Filter, Table & Actions) -->
+    {% include "admin/components/pages/pages_board.html" %}
+</div>
+
+<!-- Quick Edit Modal & Create Page Modal -->
+{% include "admin/components/pages/pages_modals.html" %}
+{% endblock %}
+
+{% block extra_scripts %}
+{% include "admin/components/pages/pages_scripts.html" %}
+{% endblock %}

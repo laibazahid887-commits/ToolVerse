@@ -1,0 +1,80 @@
+<!-- Team Staff & Roles Access KPI Cards -->
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
+    
+    <!-- KPI 1: Team Members -->
+    <div class="rounded-3xl p-5 relative overflow-hidden bg-white dark:bg-gradient-to-b dark:from-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-purple-500/50 hover:shadow-md transition-all group">
+        <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-purple-500/10 blur-2xl group-hover:bg-purple-500/20 transition-all pointer-events-none"></div>
+        <div class="flex items-center justify-between relative z-10">
+            <span class="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Total Staff &amp; Team</span>
+            <div class="w-10 h-10 rounded-2xl bg-purple-50 dark:bg-purple-500/10 border border-purple-200 dark:border-purple-500/20 text-purple-600 dark:text-purple-400 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-xl">badge</span>
+            </div>
+        </div>
+        <div class="mt-4 flex items-baseline gap-2 relative z-10">
+            <span class="font-outfit text-3xl font-black text-slate-900 dark:text-white tracking-tight kpi-metric-number">{{ metrics.team_members if metrics and metrics.team_members is not none else (team_members|length) }}</span>
+            <span class="text-purple-600 dark:text-purple-400 text-xs font-mono font-bold">Staff</span>
+        </div>
+        <div class="text-xs text-slate-500 mt-1 flex items-center gap-1.5 relative z-10">
+            <span class="w-1.5 h-1.5 rounded-full bg-purple-500"></span>
+            <span>Admins, Managers, Editors</span>
+        </div>
+    </div>
+
+    <!-- KPI 2: Administrators -->
+    <div class="rounded-3xl p-5 relative overflow-hidden bg-white dark:bg-gradient-to-b dark:from-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-indigo-500/50 hover:shadow-md transition-all group">
+        <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-indigo-500/10 blur-2xl group-hover:bg-indigo-500/20 transition-all pointer-events-none"></div>
+        <div class="flex items-center justify-between relative z-10">
+            <span class="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Super Admins</span>
+            <div class="w-10 h-10 rounded-2xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-xl">admin_panel_settings</span>
+            </div>
+        </div>
+        <div class="mt-4 flex items-baseline gap-2 relative z-10">
+            <span class="font-outfit text-3xl font-black text-slate-900 dark:text-white tracking-tight kpi-metric-number">{{ metrics.admins_count if metrics and metrics.admins_count is not none else 2 }}</span>
+            <span class="text-indigo-600 dark:text-indigo-400 text-xs font-mono font-bold">Full Access</span>
+        </div>
+        <div class="text-xs text-slate-500 mt-1 flex items-center gap-1.5 relative z-10">
+            <span class="w-1.5 h-1.5 rounded-full bg-indigo-500"></span>
+            <span>Unrestricted control clearance</span>
+        </div>
+    </div>
+
+    <!-- KPI 3: Roles & Permissions -->
+    <div class="rounded-3xl p-5 relative overflow-hidden bg-white dark:bg-gradient-to-b dark:from-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-cyan-500/50 hover:shadow-md transition-all group">
+        <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-cyan-500/10 blur-2xl group-hover:bg-cyan-500/20 transition-all pointer-events-none"></div>
+        <div class="flex items-center justify-between relative z-10">
+            <span class="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Access Roles</span>
+            <div class="w-10 h-10 rounded-2xl bg-cyan-50 dark:bg-cyan-500/10 border border-cyan-200 dark:border-cyan-500/20 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-xl">security</span>
+            </div>
+        </div>
+        <div class="mt-4 flex items-baseline gap-2 relative z-10">
+            <span class="font-outfit text-3xl font-black text-slate-900 dark:text-white tracking-tight kpi-metric-number">5</span>
+            <span class="text-cyan-600 dark:text-cyan-400 text-xs font-mono font-bold">Profiles</span>
+        </div>
+        <div class="text-xs text-slate-500 mt-1 flex items-center gap-1.5 relative z-10">
+            <span class="w-1.5 h-1.5 rounded-full bg-cyan-500"></span>
+            <span>Granular permission matrix</span>
+        </div>
+    </div>
+
+    <!-- KPI 4: Security Status -->
+    <div class="rounded-3xl p-5 relative overflow-hidden bg-white dark:bg-gradient-to-b dark:from-slate-900 dark:to-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm hover:border-emerald-500/50 hover:shadow-md transition-all group">
+        <div class="absolute -right-6 -bottom-6 w-24 h-24 rounded-full bg-emerald-500/10 blur-2xl group-hover:bg-emerald-500/20 transition-all pointer-events-none"></div>
+        <div class="flex items-center justify-between relative z-10">
+            <span class="text-xs font-mono font-semibold text-slate-500 dark:text-slate-400 uppercase tracking-wider">Session Security</span>
+            <div class="w-10 h-10 rounded-2xl bg-emerald-50 dark:bg-emerald-500/10 border border-emerald-200 dark:border-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center shadow-sm group-hover:scale-110 transition-transform">
+                <span class="material-symbols-outlined text-xl">verified_user</span>
+            </div>
+        </div>
+        <div class="mt-4 flex items-baseline gap-2 relative z-10">
+            <span class="font-outfit text-3xl font-black text-slate-900 dark:text-white tracking-tight kpi-metric-number">256-bit</span>
+            <span class="text-emerald-600 dark:text-emerald-400 text-xs font-mono font-bold">Active</span>
+        </div>
+        <div class="text-xs text-slate-500 mt-1 flex items-center gap-1.5 relative z-10">
+            <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+            <span>Zero-leak encrypted sessions</span>
+        </div>
+    </div>
+
+</div>

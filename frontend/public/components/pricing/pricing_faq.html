@@ -1,0 +1,28 @@
+<!-- Pricing: Frequently Asked Questions Accordion Section -->
+<section class="max-w-4xl mx-auto pt-8 border-t border-slate-200 dark:border-slate-800">
+    <h2 class="font-['Outfit'] text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white text-center mb-8">Frequently Asked Questions</h2>
+    {% set custom_faqs = (page_data.sections_data.faqs if (page_data and page_data.sections_data and page_data.sections_data.faqs) else none) %}
+    <div class="space-y-4 text-xs sm:text-sm">
+        {% if custom_faqs and custom_faqs|length > 0 %}
+            {% for item in custom_faqs %}
+            <div class="glass-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs">
+                <h4 class="font-bold text-slate-900 dark:text-white text-sm mb-1.5">{{ item.q }}</h4>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">{{ item.a | safe }}</p>
+            </div>
+            {% endfor %}
+        {% else %}
+            <div class="glass-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs">
+                <h4 class="font-bold text-slate-900 dark:text-white text-sm mb-1.5">Are all tools really 100% private?</h4>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Yes! All image, PDF, text, and data transformation tools execute strictly inside your browser sandbox. None of your files or inputs are ever uploaded to our servers.</p>
+            </div>
+            <div class="glass-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs">
+                <h4 class="font-bold text-slate-900 dark:text-white text-sm mb-1.5">Do Free, Plus, and Pro plans all include access to every tool?</h4>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Yes, absolutely! We do not lock individual tools behind paywalls. Every subscriber on Free, Plus, or Pro gets access to ALL 64+ online tools. The only difference is in daily execution quotas, processing credits, file sizes, and developer API privileges.</p>
+            </div>
+            <div class="glass-card bg-white dark:bg-slate-900 rounded-2xl p-5 border border-slate-200 dark:border-slate-800 shadow-xs">
+                <h4 class="font-bold text-slate-900 dark:text-white text-sm mb-1.5">Can I cancel or upgrade my subscription at any time?</h4>
+                <p class="text-slate-600 dark:text-slate-400 leading-relaxed">Yes. You can switch between Monthly and Annual billing or upgrade/cancel anytime directly from your dashboard with zero cancellation penalties.</p>
+            </div>
+        {% endif %}
+    </div>
+</section>

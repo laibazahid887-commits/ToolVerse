@@ -1,0 +1,32 @@
+<!-- Blog Detail: Author Profile & Social Footprint Card -->
+<div class="p-6 rounded-2xl bg-slate-900/60 border border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="flex items-center gap-3.5">
+        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-purple-600 text-white font-bold text-lg flex items-center justify-center font-display shadow-md">
+            {{ post.author_avatar or (post.author or 'AD')[:2].upper() }}
+        </div>
+        <div>
+            <div class="text-sm font-bold text-white flex items-center gap-1.5">
+                <span>{{ post.author }}</span>
+                <span class="material-symbols-outlined text-cyan-400 text-sm" title="Verified Author">verified</span>
+            </div>
+            <div class="text-xs text-slate-400 font-mono">{{ post.author_role or 'Core Platform Architect' }}</div>
+        </div>
+    </div>
+
+    <div class="flex items-center gap-2">
+        <button onclick="alert('Followed author {{ post.author }}!')" class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-700 text-slate-200 text-xs font-bold transition-all border border-slate-700 cursor-pointer">
+            Follow
+        </button>
+        <a href="/blog" class="px-4 py-2 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 text-indigo-300 border border-indigo-500/30 text-xs font-bold transition-all">
+            All Articles &rarr;
+        </a>
+    </div>
+</div>
+
+<!-- Back to Blog Navigation -->
+<div class="text-center pt-2">
+    <a href="/blog" class="inline-flex items-center gap-2 text-xs font-mono font-bold text-cyan-400 hover:text-cyan-300 transition-colors">
+        <span class="material-symbols-outlined text-sm">arrow_back</span>
+        <span>Back to all insights & articles</span>
+    </a>
+</div>

@@ -1,0 +1,9 @@
+<!-- Blog: Category Filter Pills -->
+<section class="flex items-center justify-center gap-2 flex-wrap pb-2">
+    {% for cat in blog_categories %}
+    <a href="{% if cat.name == 'All' %}/blog{% else %}/blog?category={{ cat.name }}{% endif %}" class="px-4 py-2 rounded-xl text-xs font-bold font-mono transition-all flex items-center gap-1.5 {% if ((current_category or 'all')|lower == cat.name|lower) or (cat.name == 'All' and (not current_category or current_category|lower == 'all')) %}btn-gradient text-white shadow-md shadow-indigo-500/25{% else %}bg-white/80 dark:bg-slate-900/80 text-slate-600 dark:text-slate-400 border border-slate-200/80 dark:border-slate-800 hover:text-indigo-600 dark:hover:text-white hover:border-indigo-300 dark:hover:border-indigo-700{% endif %}">
+        <span>{{ cat.name }}</span>
+        <span class="text-[10px] opacity-70 px-1.5 py-0.2 rounded-full bg-slate-100 dark:bg-slate-800">{{ cat.count }}</span>
+    </a>
+    {% endfor %}
+</section>

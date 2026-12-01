@@ -1,0 +1,129 @@
+<!-- CATEGORY CMS STUDIO & PAGE BUILDER MODAL -->
+<div id="categoryModal" class="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-slate-950/80 dark:bg-black/90 backdrop-blur-md hidden" onclick="closeCategoryModal()">
+    <div class="relative w-full max-w-2xl max-h-[92vh] flex flex-col rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-white/10 shadow-2xl overflow-hidden backdrop-blur-2xl" onclick="event.stopPropagation()">
+        
+        <!-- HEADER -->
+        <div class="px-6 py-4 border-b border-slate-100 dark:border-slate-800 flex items-center justify-between flex-shrink-0 bg-white/95 dark:bg-slate-900/95">
+            <div class="flex items-center gap-3">
+                <div class="w-10 h-10 rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-500/30 flex items-center justify-center shadow-inner">
+                    <span id="catModalIconPreview" class="material-symbols-outlined text-xl">folder</span>
+                </div>
+                <div>
+                    <h3 class="font-outfit text-base font-bold text-slate-900 dark:text-white" id="catModalTitle">Edit Category Hub CMS</h3>
+                    <p class="text-[11px] font-mono text-slate-400" id="catModalSubtitle">Configure hub presentation and SEO metadata</p>
+                </div>
+            </div>
+            <button onclick="closeCategoryModal()" class="w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-500 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white flex items-center justify-center transition-colors">
+                <span class="material-symbols-outlined text-sm">close</span>
+            </button>
+        </div>
+
+        <!-- TABS BAR -->
+        <div class="flex items-center gap-1 px-6 py-2 border-b border-slate-100 dark:border-slate-800 bg-slate-50/70 dark:bg-slate-950/50 overflow-x-auto custom-scrollbar flex-shrink-0 text-xs">
+            <button type="button" onclick="switchCategoryCmsTab('identity')" id="catTabBtn_identity" class="cat-cms-tab-btn active px-3.5 py-1.5 rounded-xl font-bold font-mono flex items-center gap-1.5 bg-indigo-600 text-white shadow-sm transition-all whitespace-nowrap">
+                <span class="material-symbols-outlined text-sm">folder</span>
+                <span>1. Hub Identity</span>
+            </button>
+            <button type="button" onclick="switchCategoryCmsTab('hero')" id="catTabBtn_hero" class="cat-cms-tab-btn px-3.5 py-1.5 rounded-xl font-semibold font-mono flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all whitespace-nowrap">
+                <span class="material-symbols-outlined text-sm">view_quilt</span>
+                <span>2. Hero & Banner</span>
+            </button>
+            <button type="button" onclick="switchCategoryCmsTab('seo')" id="catTabBtn_seo" class="cat-cms-tab-btn px-3.5 py-1.5 rounded-xl font-semibold font-mono flex items-center gap-1.5 text-slate-600 dark:text-slate-400 hover:bg-slate-200 dark:hover:bg-slate-800 transition-all whitespace-nowrap">
+                <span class="material-symbols-outlined text-sm">search_insights</span>
+                <span>3. SEO & Social</span>
+            </button>
+        </div>
+
+        <!-- BODY -->
+        <div class="flex-1 overflow-y-auto custom-scrollbar p-6 space-y-4 text-xs">
+            
+            <!-- TAB 1: IDENTITY -->
+            <div id="catTabContent_identity" class="cat-cms-tab-pane space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 mb-1 font-mono font-bold">Category Name <span class="text-rose-500">*</span></label>
+                        <input type="text" id="catName" required placeholder="Developer Tools" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-slate-900 dark:text-white font-medium focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"/>
+                    </div>
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 mb-1 font-mono font-bold">URL Slug Path</label>
+                        <input type="text" id="catSlug" placeholder="/categories/developer-tools" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"/>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 mb-1 font-mono font-bold">Material Icon</label>
+                        <input type="text" id="catIcon" placeholder="folder" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"/>
+                    </div>
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 mb-1 font-mono font-bold">Status</label>
+                        <select id="catStatus" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 cursor-pointer">
+                            <option value="Active">Active</option>
+                            <option value="Disabled">Disabled</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-slate-700 dark:text-slate-300 mb-1 font-mono font-bold">Navbar Visibility</label>
+                        <select id="catShowInNav" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 cursor-pointer">
+                            <option value="1">Show in Navbar Menu</option>
+                            <option value="0">Hide from Navbar</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div>
+                    <label class="block text-slate-700 dark:text-slate-300 mb-1 font-mono font-bold">Short Description</label>
+                    <textarea id="catDesc" rows="3" placeholder="Overview and summary of this category hub..." class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 leading-relaxed"></textarea>
+                </div>
+            </div>
+
+            <!-- TAB 2: HERO & BANNER -->
+            <div id="catTabContent_hero" class="cat-cms-tab-pane space-y-4 hidden">
+                <div>
+                    <label class="block text-slate-700 dark:text-slate-300 mb-1 font-mono font-bold">Category Hero Heading</label>
+                    <input type="text" id="catHeroHeading" placeholder="Developer Utilities & Code Tools" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"/>
+                </div>
+                <div>
+                    <label class="block text-slate-700 dark:text-slate-300 mb-1 font-mono font-bold">Category Hero Subheading</label>
+                    <textarea id="catHeroSubheading" rows="2" placeholder="Explore top free online developer tools with client-side execution." class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"></textarea>
+                </div>
+                <div>
+                    <label class="block text-slate-700 dark:text-slate-300 mb-1 font-mono font-bold">Banner / Featured Image URL</label>
+                    <input type="text" id="catBannerImage" placeholder="https://example.com/images/developer-tools-banner.jpg" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"/>
+                </div>
+            </div>
+
+            <!-- TAB 3: SEO -->
+            <div id="catTabContent_seo" class="cat-cms-tab-pane space-y-4 hidden">
+                <div>
+                    <label class="block text-slate-700 dark:text-slate-300 mb-1 font-mono font-bold">SEO Title Tag (50-60 chars)</label>
+                    <input type="text" id="catSeoTitle" placeholder="Free Online Developer Tools — Fast & Private | Tool Shopee" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"/>
+                </div>
+                <div>
+                    <label class="block text-slate-700 dark:text-slate-300 mb-1 font-mono font-bold">Meta Description (140-160 chars)</label>
+                    <textarea id="catMetaDesc" rows="3" placeholder="Discover the best free online developer utilities with instant client-side execution." class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-slate-900 dark:text-white focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20 leading-relaxed"></textarea>
+                </div>
+                <div>
+                    <label class="block text-slate-700 dark:text-slate-300 mb-1 font-mono font-bold">Meta Keywords</label>
+                    <input type="text" id="catMetaKeywords" placeholder="developer tools, json formatter, base64 encoder, code utilities" class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl p-2.5 text-slate-900 dark:text-white font-mono focus:outline-none focus:border-indigo-500 focus:ring-2 focus:ring-indigo-500/20"/>
+                </div>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <div class="px-6 py-4 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between flex-shrink-0 bg-slate-50/90 dark:bg-slate-950/90">
+            <div class="text-[11px] font-mono text-slate-400 flex items-center gap-1.5">
+                <span class="w-2 h-2 rounded-full bg-emerald-500"></span>
+                <span>Persistent category metadata</span>
+            </div>
+            <div class="flex items-center gap-3">
+                <button type="button" onclick="closeCategoryModal()" class="px-4 py-2.5 rounded-xl bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-700 font-semibold text-xs transition-colors">Cancel</button>
+                <button type="button" id="saveCatBtn" onclick="saveCategoryModal()" class="px-6 py-2.5 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 text-white font-bold hover:from-indigo-500 hover:via-purple-500 hover:to-pink-500 shadow-lg shadow-indigo-500/25 text-xs flex items-center gap-2 cursor-pointer transition-all hover:scale-[1.02]">
+                    <span class="material-symbols-outlined text-base">save</span>
+                    <span>Save Category CMS</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+

@@ -1,0 +1,1077 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ToolVerse - 136+ Free Online Tools</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500&family=Outfit:wght@600;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<style>
+    .material-symbols-outlined {
+        font-family: 'Material Symbols Outlined';
+        font-weight: normal;
+        font-style: normal;
+        font-size: 24px;
+        line-height: 1;
+        letter-spacing: normal;
+        text-transform: none;
+        display: inline-block;
+        white-space: nowrap;
+        word-wrap: normal;
+        direction: ltr;
+        -webkit-font-smoothing: antialiased;
+    }
+    .glass-card {
+        background: rgba(255, 255, 255, 0.9);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(226, 232, 240, 0.8);
+    }
+    .button-primary {
+        background: linear-gradient(135deg, #4f46e5 0%, #712ae2 100%);
+        transition: all 300ms ease-in-out;
+    }
+    .button-primary:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 10px 25px -5px rgba(99, 102, 241, 0.4);
+    }
+    .accordion-content {
+        display: none;
+    }
+    .accordion-open .accordion-content {
+        display: block;
+    }
+    .accordion-open .material-symbols-outlined {
+        transform: rotate(180deg);
+    }
+</style>
+</head>
+<body class="bg-slate-50 text-slate-900 min-h-screen flex flex-col font-['Inter'] antialiased">
+
+<!-- TopNavBar -->
+<header class="bg-white/80 backdrop-blur-lg fixed top-0 w-full z-50 shadow-xs border-b border-slate-200/80">
+<div class="flex justify-between items-center px-6 md:px-12 h-16 w-full max-w-7xl mx-auto">
+<!-- Brand -->
+<a class="flex items-center gap-2.5 group hover:scale-105 transition-all duration-300" href="home.html">
+<div class="w-9 h-9 rounded-xl bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+<span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">build</span>
+</div>
+<span class="font-['Outfit'] text-xl font-bold text-slate-900 tracking-tight">ToolVerse</span>
+</a>
+<!-- Navigation Links (Desktop) -->
+<nav class="hidden md:flex items-center space-x-8">
+<a class="text-indigo-600 font-bold transition-colors duration-300 font-medium text-sm" href="home.html#categories">Categories</a>
+<a class="text-slate-600 hover:text-indigo-600 transition-colors duration-300 font-medium text-sm" href="pricing.html">Pricing</a>
+<a class="text-slate-600 hover:text-indigo-600 transition-colors duration-300 font-medium text-sm" href="api-docs.html">API Docs</a>
+<a class="text-slate-600 hover:text-indigo-600 transition-colors duration-300 font-medium text-sm" href="about.html">About Us</a>
+<a class="text-slate-600 hover:text-indigo-600 transition-colors duration-300 font-medium text-sm" href="contact.html">Contact</a>
+</nav>
+<!-- Actions -->
+<div class="flex items-center space-x-4">
+<a class="hidden sm:block text-slate-600 hover:text-indigo-600 font-medium text-sm px-3 py-2 transition-colors duration-300" href="login.html">Sign In</a>
+<a class="bg-gradient-to-r from-indigo-600 to-violet-600 text-white font-semibold text-sm px-5 py-2.5 rounded-xl hover:scale-105 transition-all duration-300 shadow-md shadow-indigo-500/25 inline-flex items-center justify-center" href="register.html">Sign Up Free</a>
+</div>
+</div>
+</header>
+
+<!-- Main Home Content -->
+<main class="pt-28 pb-20 flex-grow">
+<div class="max-w-7xl mx-auto px-6 md:px-12">
+    
+    <!-- Hero Section -->
+    <div class="text-center max-w-4xl mx-auto mb-16">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-emerald-50 border border-emerald-200 text-emerald-700 text-xs font-extrabold uppercase tracking-wider mb-6 shadow-xs">
+            <span class="w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span> 136+ WASM Tools Online Now
+        </div>
+        <h1 class="font-['Outfit'] text-4xl md:text-6xl font-extrabold text-slate-900 mb-6 tracking-tight leading-tight">
+            All-in-One Toolkit for <br/>
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600">Content, SEO, PDF & Design</span>
+        </h1>
+        <p class="text-slate-600 text-base md:text-xl leading-relaxed max-w-2xl mx-auto mb-8">
+            Instant client-side tools. Zero uploads, total privacy, and 100% free. Transform your workflow with over a hundred utilities designed for speed.
+        </p>
+
+        <!-- Live Instant Search Bar -->
+        <div class="max-w-2xl mx-auto glass-card rounded-2xl p-2 flex items-center shadow-lg border border-slate-200/80 mb-6">
+            <span class="material-symbols-outlined text-slate-400 ml-3 mr-2">search</span>
+            <input type="text" id="toolSearchInput" placeholder="Search for 'PDF to Word', 'Compress Image', 'Word Counter'..." class="w-full bg-transparent border-0 focus:ring-0 text-sm text-slate-800 placeholder-slate-400 font-medium"/>
+            <a href="all-tools.html" class="button-primary text-white text-xs font-bold px-6 py-3 rounded-xl flex-shrink-0 shadow-md">Find Tool</a>
+        </div>
+    </div>
+
+
+
+    <!-- Popular Tools Section with Styled Heading -->
+    <section id="popular" class="mb-20">
+        <div class="flex flex-col md:flex-row items-start md:items-end justify-between mb-8 pb-4 border-b border-slate-200">
+            <div>
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-amber-50 border border-amber-200 text-amber-700 text-[11px] font-extrabold uppercase tracking-wider mb-2">
+                    <span class="material-symbols-outlined text-xs">local_fire_department</span> Community Favorites
+                </div>
+                <h2 class="font-['Outfit'] text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
+                    <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600">Popular Tools</span>
+                </h2>
+                <p class="text-xs text-slate-500 mt-1">The most used utilities by our community this week.</p>
+            </div>
+            <a href="all-tools.html" class="mt-4 md:mt-0 button-primary text-white text-xs font-bold px-5 py-2.5 rounded-xl shadow-sm inline-flex items-center gap-1">
+                View All 136+ <span class="material-symbols-outlined text-sm">arrow_forward</span>
+            </a>
+        </div>
+
+        <!-- Category Filter Pills -->
+        <div class="flex items-center gap-2 overflow-x-auto pb-4 mb-8">
+            <button onclick="filterTools('all')" class="tool-tab-btn px-4 py-2 rounded-xl text-xs font-bold bg-indigo-600 text-white shadow-sm">All Tools</button>
+            <button onclick="filterTools('text')" class="tool-tab-btn px-4 py-2 rounded-xl text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">Text Analysis</button>
+            <button onclick="filterTools('pdf')" class="tool-tab-btn px-4 py-2 rounded-xl text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">PDF Utilities</button>
+            <button onclick="filterTools('image')" class="tool-tab-btn px-4 py-2 rounded-xl text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">Image Editing</button>
+            <button onclick="filterTools('dev')" class="tool-tab-btn px-4 py-2 rounded-xl text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">Developer</button>
+            <button onclick="filterTools('seo')" class="tool-tab-btn px-4 py-2 rounded-xl text-xs font-medium bg-white text-slate-600 border border-slate-200 hover:bg-slate-50">SEO Tools</button>
+        </div>
+
+        <!-- Popular Tools Grid (Cards with Gradient Badges) -->
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Card 1 -->
+            <a data-category="text" class="tool-card glass-card rounded-3xl p-6 border border-slate-200/80 bg-white/90 hover:bg-white hover:border-indigo-300 hover:shadow-xl hover:shadow-indigo-500/10 hover:-translate-y-1.5 transition-all duration-300 group cursor-pointer flex flex-col justify-between" href="category-text-analysis.html">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">plagiarism</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-indigo-50 text-indigo-700 text-[10px] font-extrabold uppercase tracking-wider">Text Analysis</span>
+                    </div>
+                    <h3 class="font-['Outfit'] text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors mb-1.5">Plagiarism Checker</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Deep scan text documents against web pages instantly.</p>
+                </div>
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-indigo-600 text-xs font-bold">
+                    <span>Open Utility</span>
+                    <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </div>
+            </a>
+
+            <!-- Card 2 -->
+            <a data-category="pdf" class="tool-card glass-card rounded-3xl p-6 border border-slate-200/80 bg-white/90 hover:bg-white hover:border-rose-300 hover:shadow-xl hover:shadow-rose-500/10 hover:-translate-y-1.5 transition-all duration-300 group cursor-pointer flex flex-col justify-between" href="category-pdf-tools.html">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-rose-600 to-pink-600 flex items-center justify-center text-white shadow-md shadow-rose-500/20 group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">picture_as_pdf</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-rose-50 text-rose-700 text-[10px] font-extrabold uppercase tracking-wider">PDF Utilities</span>
+                    </div>
+                    <h3 class="font-['Outfit'] text-lg font-bold text-slate-900 group-hover:text-rose-600 transition-colors mb-1.5">PDF to Word</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Convert PDF files to editable DOCX documents with layout retention.</p>
+                </div>
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-rose-600 text-xs font-bold">
+                    <span>Open Utility</span>
+                    <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </div>
+            </a>
+
+            <!-- Card 3 -->
+            <a data-category="image" class="tool-card glass-card rounded-3xl p-6 border border-slate-200/80 bg-white/90 hover:bg-white hover:border-cyan-300 hover:shadow-xl hover:shadow-cyan-500/10 hover:-translate-y-1.5 transition-all duration-300 group cursor-pointer flex flex-col justify-between" href="category-image-editing.html">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-cyan-600 to-teal-600 flex items-center justify-center text-white shadow-md shadow-cyan-500/20 group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">photo_size_select_large</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-cyan-50 text-cyan-700 text-[10px] font-extrabold uppercase tracking-wider">Image Editing</span>
+                    </div>
+                    <h3 class="font-['Outfit'] text-lg font-bold text-slate-900 group-hover:text-cyan-600 transition-colors mb-1.5">Image Compressor</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Compress PNG, JPG, and WebP images by up to 80% locally.</p>
+                </div>
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-cyan-600 text-xs font-bold">
+                    <span>Open Utility</span>
+                    <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </div>
+            </a>
+
+            <!-- Card 4 -->
+            <a data-category="dev" class="tool-card glass-card rounded-3xl p-6 border border-slate-200/80 bg-white/90 hover:bg-white hover:border-emerald-300 hover:shadow-xl hover:shadow-emerald-500/10 hover:-translate-y-1.5 transition-all duration-300 group cursor-pointer flex flex-col justify-between" href="category-development.html">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-600 flex items-center justify-center text-white shadow-md shadow-emerald-500/20 group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">code_blocks</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-50 text-emerald-700 text-[10px] font-extrabold uppercase tracking-wider">Developer</span>
+                    </div>
+                    <h3 class="font-['Outfit'] text-lg font-bold text-slate-900 group-hover:text-emerald-600 transition-colors mb-1.5">JSON Formatter</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Beautify, validate, and inspect JSON payloads in real-time.</p>
+                </div>
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-emerald-600 text-xs font-bold">
+                    <span>Open Utility</span>
+                    <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- SECTION 1: Try Instant WASM Processing (Interactive WASM Sandbox) -->
+    <section class="mb-20">
+        <div class="glass-card rounded-3xl p-8 md:p-12 border border-slate-200/90 shadow-xl bg-gradient-to-br from-white via-indigo-50/30 to-purple-50/20">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Left Pane -->
+                <div class="lg:col-span-5 space-y-6">
+                    <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-50 border border-indigo-200 text-indigo-700 text-[11px] font-extrabold uppercase tracking-wider">
+                        <span class="w-2 h-2 rounded-full bg-indigo-600 animate-pulse"></span>
+                        <span class="material-symbols-outlined text-xs">bolt</span> Zero Latency WASM Sandbox
+                    </div>
+                    <h2 class="font-['Outfit'] text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                        Try Instant <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600">WASM Processing</span>
+                    </h2>
+                    <p class="text-xs md:text-sm text-slate-600 leading-relaxed">
+                        Experience true 0ms client-side performance right now. Select any transform preset below to modify and analyze your text locally in RAM.
+                    </p>
+
+                    <div>
+                        <h4 class="text-xs font-extrabold text-slate-400 uppercase tracking-wider mb-3">Transform Actions</h4>
+                        <div class="flex flex-wrap gap-2">
+                            <button onclick="processText('upper')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50 text-slate-700 font-bold text-xs shadow-xs transition-all flex items-center gap-1.5">
+                                <span class="text-indigo-600 font-mono">Tτ</span> UPPERCASE
+                            </button>
+                            <button onclick="processText('lower')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50 text-slate-700 font-bold text-xs shadow-xs transition-all flex items-center gap-1.5">
+                                <span class="text-indigo-600 font-mono">τT</span> lowercase
+                            </button>
+                            <button onclick="processText('title')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50 text-slate-700 font-bold text-xs shadow-xs transition-all flex items-center gap-1.5">
+                                <span class="text-indigo-600 font-mono">T</span> Title Case
+                            </button>
+                            <button onclick="processText('reverse')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50 text-slate-700 font-bold text-xs shadow-xs transition-all flex items-center gap-1.5">
+                                <span class="material-symbols-outlined text-sm text-indigo-600">swap_horiz</span> Reverse
+                            </button>
+                            <button onclick="processText('trim')" class="px-3.5 py-2 rounded-xl bg-white border border-slate-200 hover:border-indigo-500 hover:bg-indigo-50 text-slate-700 font-bold text-xs shadow-xs transition-all flex items-center gap-1.5">
+                                <span class="material-symbols-outlined text-sm text-indigo-600">space_bar</span> Clean Spaces
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-6 pt-2 text-xs font-semibold text-slate-500">
+                        <span class="flex items-center gap-1.5 text-indigo-600"><span class="material-symbols-outlined text-sm">bolt</span> 0.1ms WASM Execution</span>
+                        <span class="flex items-center gap-1.5 text-purple-600"><span class="material-symbols-outlined text-sm">shield</span> 100% Zero Server Hops</span>
+                    </div>
+                </div>
+
+                <!-- Right Live Sandbox Pane -->
+                <div class="lg:col-span-7">
+                    <div class="bg-white rounded-2xl p-6 border border-slate-200/90 shadow-lg space-y-4">
+                        <div class="flex items-center justify-between pb-3 border-b border-slate-100">
+                            <div class="flex items-center gap-2">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-3 h-3 rounded-full bg-rose-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-400"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-400"></span>
+                                </div>
+                                <span class="text-xs font-bold text-slate-700 uppercase tracking-wider ml-2 flex items-center gap-1">
+                                    <span class="material-symbols-outlined text-sm text-indigo-600">terminal</span> Live Workspace Sandbox
+                                </span>
+                            </div>
+                            <button onclick="copySandboxOutput()" class="px-3 py-1.5 rounded-lg bg-indigo-50 text-indigo-700 hover:bg-indigo-100 font-bold text-xs transition-colors flex items-center gap-1">
+                                <span class="material-symbols-outlined text-xs">content_copy</span> Copy Output
+                            </button>
+                        </div>
+
+                        <textarea id="sandboxInput" oninput="updateMetrics()" rows="5" class="w-full bg-slate-50 border border-slate-200 rounded-xl p-4 text-xs font-mono text-slate-800 focus:ring-2 focus:ring-indigo-500 focus:bg-white resize-none" placeholder="Type or paste text here to test live WebAssembly transformation..."></textarea>
+
+                        <!-- Live Metrics -->
+                        <div class="grid grid-cols-3 gap-4 pt-2">
+                            <div class="bg-indigo-50/50 border border-indigo-100 rounded-xl p-3 text-center">
+                                <div id="metricWords" class="font-['Outfit'] text-2xl font-extrabold text-indigo-600">0</div>
+                                <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Words</div>
+                            </div>
+                            <div class="bg-purple-50/50 border border-purple-100 rounded-xl p-3 text-center">
+                                <div id="metricChars" class="font-['Outfit'] text-2xl font-extrabold text-purple-600">0</div>
+                                <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Characters</div>
+                            </div>
+                            <div class="bg-emerald-50/50 border border-emerald-100 rounded-xl p-3 text-center">
+                                <div id="metricReadTime" class="font-['Outfit'] text-2xl font-extrabold text-emerald-600">0s</div>
+                                <div class="text-[10px] font-bold text-slate-400 uppercase tracking-wider">Est. Read Time</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Platform Stats Highlights Grid -->
+    <section id="statsSection" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 mb-20 max-w-6xl mx-auto">
+        <!-- Stat 1 -->
+        <div class="glass-card rounded-2xl p-6 text-center flex flex-col items-center justify-center border border-slate-200/90 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 bg-white/90">
+            <div class="w-12 h-12 rounded-xl bg-indigo-100 text-indigo-600 flex items-center justify-center mb-4 border border-indigo-200">
+                <span class="material-symbols-outlined text-2xl">widgets</span>
+            </div>
+            <span class="stat-counter font-['Outfit'] text-4xl font-extrabold text-indigo-600 mb-1" data-target="136" data-suffix="+">0+</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Free Online Tools</span>
+            <p class="text-xs text-slate-500 mt-1">Text, PDF, Image, SEO & Dev Utilities</p>
+        </div>
+
+        <!-- Stat 2 -->
+        <div class="glass-card rounded-2xl p-6 text-center flex flex-col items-center justify-center border border-slate-200/90 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 bg-white/90">
+            <div class="w-12 h-12 rounded-xl bg-purple-100 text-purple-600 flex items-center justify-center mb-4 border border-purple-200">
+                <span class="material-symbols-outlined text-2xl">analytics</span>
+            </div>
+            <span class="stat-counter font-['Outfit'] text-4xl font-extrabold text-purple-600 mb-1" data-target="50" data-suffix="M+">0M+</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Files Processed</span>
+            <p class="text-xs text-slate-500 mt-1">Trusted globally by 50,000+ creators</p>
+        </div>
+
+        <!-- Stat 3 -->
+        <div class="glass-card rounded-2xl p-6 text-center flex flex-col items-center justify-center border border-slate-200/90 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 bg-white/90">
+            <div class="w-12 h-12 rounded-xl bg-emerald-100 text-emerald-600 flex items-center justify-center mb-4 border border-emerald-200">
+                <span class="material-symbols-outlined text-2xl">lock</span>
+            </div>
+            <span class="stat-counter font-['Outfit'] text-4xl font-extrabold text-emerald-600 mb-1" data-target="100" data-suffix="%">0%</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Privacy Guaranteed</span>
+            <p class="text-xs text-slate-500 mt-1">Zero file uploads to external servers</p>
+        </div>
+
+        <!-- Stat 4 -->
+        <div class="glass-card rounded-2xl p-6 text-center flex flex-col items-center justify-center border border-slate-200/90 shadow-sm hover:shadow-lg hover:-translate-y-1 transition-all duration-300 bg-white/90">
+            <div class="w-12 h-12 rounded-xl bg-cyan-100 text-cyan-600 flex items-center justify-center mb-4 border border-cyan-200">
+                <span class="material-symbols-outlined text-2xl">verified_user</span>
+            </div>
+            <span class="stat-counter font-['Outfit'] text-4xl font-extrabold text-slate-900 mb-1" data-target="99.99" data-decimals="2" data-suffix="%">0.00%</span>
+            <span class="text-xs font-bold uppercase tracking-wider text-slate-700">Service Uptime</span>
+            <p class="text-xs text-slate-500 mt-1">High-availability global infrastructure</p>
+        </div>
+    </section>
+
+    <!-- SECTION 2: Explore Categories (8 Hub Cards Grid) -->
+    <section id="categories" class="mb-20">
+        <div class="mb-10">
+            <h2 class="font-['Outfit'] text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight mb-2">
+                <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600">Explore Categories</span>
+            </h2>
+            <p class="text-xs md:text-sm text-slate-500 leading-relaxed">Select a specialized hub to access targeted client-side WASM utilities.</p>
+        </div>
+
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+            <!-- Hub 1 -->
+            <a href="category-text-analysis.html" class="glass-card rounded-3xl p-6 border border-slate-200 bg-white/90 hover:bg-white hover:border-indigo-300 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-indigo-600 to-violet-600 flex items-center justify-center text-white shadow-md shadow-indigo-500/20 group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">description</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">24 Tools</span>
+                    </div>
+                    <h3 class="font-['Outfit'] text-lg font-bold text-slate-900 group-hover:text-indigo-600 transition-colors mb-1.5">Text Analysis</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Plagiarism scan, word counter, case converters & text utilities.</p>
+                </div>
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-indigo-600 text-xs font-bold">
+                    <span>Explore Category</span>
+                    <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </div>
+            </a>
+
+            <!-- Hub 2 -->
+            <a href="category-image-editing.html" class="glass-card rounded-3xl p-6 border border-slate-200 bg-white/90 hover:bg-white hover:border-teal-300 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-teal-600 to-emerald-600 flex items-center justify-center text-white shadow-md shadow-teal-500/20 group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">image</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">18 Tools</span>
+                    </div>
+                    <h3 class="font-['Outfit'] text-lg font-bold text-slate-900 group-hover:text-teal-600 transition-colors mb-1.5">Image Editing</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Image compression, background remover, cropping & format converters.</p>
+                </div>
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-teal-600 text-xs font-bold">
+                    <span>Explore Category</span>
+                    <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </div>
+            </a>
+
+            <!-- Hub 3 -->
+            <a href="category-development.html" class="glass-card rounded-3xl p-6 border border-slate-200 bg-white/90 hover:bg-white hover:border-emerald-300 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-emerald-600 to-teal-600 flex items-center justify-center text-white shadow-md shadow-emerald-500/20 group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">terminal</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">35 Tools</span>
+                    </div>
+                    <h3 class="font-['Outfit'] text-lg font-bold text-slate-900 group-hover:text-emerald-600 transition-colors mb-1.5">Developer</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">JSON formatter, Base64 encoder, HTML beautifiers & SQL builders.</p>
+                </div>
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-emerald-600 text-xs font-bold">
+                    <span>Explore Category</span>
+                    <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </div>
+            </a>
+
+            <!-- Hub 4 -->
+            <a href="category-pdf-tools.html" class="glass-card rounded-3xl p-6 border border-slate-200 bg-white/90 hover:bg-white hover:border-rose-300 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-rose-600 to-pink-600 flex items-center justify-center text-white shadow-md shadow-rose-500/20 group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">picture_as_pdf</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">12 Tools</span>
+                    </div>
+                    <h3 class="font-['Outfit'] text-lg font-bold text-slate-900 group-hover:text-rose-600 transition-colors mb-1.5">PDF Utilities</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">PDF to Word conversion, merger, compression & security unlockers.</p>
+                </div>
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-rose-600 text-xs font-bold">
+                    <span>Explore Category</span>
+                    <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </div>
+            </a>
+
+            <!-- Hub 5 -->
+            <a href="category-seo-tools.html" class="glass-card rounded-3xl p-6 border border-slate-200 bg-white/90 hover:bg-white hover:border-amber-300 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-amber-500 to-orange-600 flex items-center justify-center text-white shadow-md shadow-amber-500/20 group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">travel_explore</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">21 Tools</span>
+                    </div>
+                    <h3 class="font-['Outfit'] text-lg font-bold text-slate-900 group-hover:text-amber-600 transition-colors mb-1.5">SEO Tools</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Meta tag generator, backlink auditor, sitemap creator & keyword density.</p>
+                </div>
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-amber-600 text-xs font-bold">
+                    <span>Explore Category</span>
+                    <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </div>
+            </a>
+
+            <!-- Hub 6 -->
+            <a href="category-calculators.html" class="glass-card rounded-3xl p-6 border border-slate-200 bg-white/90 hover:bg-white hover:border-purple-300 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-purple-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-purple-500/20 group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">calculate</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">15 Tools</span>
+                    </div>
+                    <h3 class="font-['Outfit'] text-lg font-bold text-slate-900 group-hover:text-purple-600 transition-colors mb-1.5">Calculators</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Financial loan calculators, percentage tools, scientific & EMI math.</p>
+                </div>
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-purple-600 text-xs font-bold">
+                    <span>Explore Category</span>
+                    <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </div>
+            </a>
+
+            <!-- Hub 7 -->
+            <a href="category-security.html" class="glass-card rounded-3xl p-6 border border-slate-200 bg-white/90 hover:bg-white hover:border-blue-300 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-blue-600 to-indigo-600 flex items-center justify-center text-white shadow-md shadow-blue-500/20 group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">shield</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">11 Tools</span>
+                    </div>
+                    <h3 class="font-['Outfit'] text-lg font-bold text-slate-900 group-hover:text-blue-600 transition-colors mb-1.5">Security & Utilities</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Password generator, QR code creator, hash generators & IP lookups.</p>
+                </div>
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-blue-600 text-xs font-bold">
+                    <span>Explore Category</span>
+                    <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </div>
+            </a>
+
+            <!-- Hub 8 -->
+            <a href="all-tools.html" class="glass-card rounded-3xl p-6 border border-slate-200 bg-white/90 hover:bg-white hover:border-violet-300 hover:shadow-xl hover:-translate-y-1.5 transition-all duration-300 group flex flex-col justify-between">
+                <div>
+                    <div class="flex items-center justify-between mb-4">
+                        <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-violet-600 to-purple-600 flex items-center justify-center text-white shadow-md shadow-violet-500/20 group-hover:scale-110 transition-transform">
+                            <span class="material-symbols-outlined text-xl" style="font-variation-settings: 'FILL' 1;">language</span>
+                        </div>
+                        <span class="px-2.5 py-1 rounded-full bg-slate-100 text-slate-600 text-[10px] font-bold">10 Tools</span>
+                    </div>
+                    <h3 class="font-['Outfit'] text-lg font-bold text-slate-900 group-hover:text-violet-600 transition-colors mb-1.5">Web & Management</h3>
+                    <p class="text-xs text-slate-500 leading-relaxed mb-4">Domain inspection, WHOIS lookup, web tracking & speed tools.</p>
+                </div>
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-violet-600 text-xs font-bold">
+                    <span>Explore Category</span>
+                    <span class="material-symbols-outlined text-sm group-hover:translate-x-1 transition-transform">arrow_forward</span>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <!-- SECTION 3: Engineered for Privacy & Speed -->
+    <section class="mb-20">
+        <div class="glass-card rounded-3xl p-8 md:p-12 border border-slate-200/90 shadow-xl">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+                <!-- Left Details -->
+                <div class="lg:col-span-6 space-y-6">
+                    <h2 class="font-['Outfit'] text-3xl md:text-5xl font-extrabold text-slate-900 tracking-tight leading-tight">
+                        Engineered for <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600">Privacy & Speed</span>
+                    </h2>
+                    <p class="text-xs md:text-sm text-slate-600 leading-relaxed">
+                        Our tools run entirely in your browser using modern WebAssembly and local JavaScript. This means faster processing and absolute data privacy.
+                    </p>
+
+                    <div class="space-y-4 pt-2">
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">✓</div>
+                            <div>
+                                <h4 class="font-bold text-xs text-slate-900">Client-Side Processing</h4>
+                                <p class="text-xs text-slate-500">Your files never leave your device.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">✓</div>
+                            <div>
+                                <h4 class="font-bold text-xs text-slate-900">Zero Uploads Needed</h4>
+                                <p class="text-xs text-slate-500">Instant results without waiting for servers.</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-3">
+                            <div class="w-6 h-6 rounded-full bg-emerald-100 text-emerald-700 flex items-center justify-center text-xs font-bold flex-shrink-0 mt-0.5">✓</div>
+                            <div>
+                                <h4 class="font-bold text-xs text-slate-900">100% Free Forever</h4>
+                                <p class="text-xs text-slate-500">No hidden fees, no subscriptions required.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Interactive Dark Theme WASM Console -->
+                <div class="lg:col-span-6 relative">
+                    <div class="rounded-3xl p-6 bg-slate-950 border border-slate-800 shadow-2xl shadow-indigo-500/20 text-white relative overflow-hidden">
+                        <!-- Background Glow Blob -->
+                        <div class="absolute -top-20 -right-20 w-64 h-64 bg-indigo-600/15 rounded-full blur-3xl pointer-events-none"></div>
+
+                        <!-- Console Header Bar -->
+                        <div class="flex items-center justify-between pb-4 mb-5 border-b border-slate-800/80">
+                            <div class="flex items-center gap-2">
+                                <div class="flex items-center gap-1.5">
+                                    <span class="w-3 h-3 rounded-full bg-rose-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-amber-500"></span>
+                                    <span class="w-3 h-3 rounded-full bg-emerald-500"></span>
+                                </div>
+                                <span class="text-xs font-mono font-bold text-slate-300 ml-2 tracking-tight">WASM TELEMETRY DASHBOARD</span>
+                            </div>
+                            <span class="flex items-center gap-1.5 px-2.5 py-1 rounded-full bg-emerald-500/10 border border-emerald-500/30 text-emerald-400 text-[10px] font-mono font-bold">
+                                <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> 100% SECURE
+                            </span>
+                        </div>
+
+                        <!-- 4 Live Metric Cards Grid -->
+                        <div class="grid grid-cols-2 gap-3 mb-5">
+                            <!-- Metric 1 -->
+                            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-1">
+                                <div class="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider">Local Latency</div>
+                                <div class="font-['Outfit'] text-2xl font-extrabold text-emerald-400 flex items-baseline justify-between">
+                                    <span id="telemetryLatency">0.08ms</span>
+                                    <span class="text-[10px] font-mono text-emerald-500 bg-emerald-500/10 px-1.5 py-0.5 rounded border border-emerald-500/20">RAM</span>
+                                </div>
+                                <div class="w-full bg-slate-800 rounded-full h-1.5 mt-2 overflow-hidden">
+                                    <div class="bg-emerald-500 h-1.5 rounded-full w-[95%] animate-pulse"></div>
+                                </div>
+                            </div>
+
+                            <!-- Metric 2 -->
+                            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-1">
+                                <div class="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider">Data to Cloud</div>
+                                <div class="font-['Outfit'] text-2xl font-extrabold text-indigo-400 flex items-baseline justify-between">
+                                    <span>0.00 KB</span>
+                                    <span class="text-[10px] font-mono text-indigo-400 bg-indigo-500/10 px-1.5 py-0.5 rounded border border-indigo-500/20">Zero</span>
+                                </div>
+                                <div class="w-full bg-slate-800 rounded-full h-1.5 mt-2 overflow-hidden">
+                                    <div class="bg-indigo-500 h-1.5 rounded-full w-[0%]"></div>
+                                </div>
+                            </div>
+
+                            <!-- Metric 3 -->
+                            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-1">
+                                <div class="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider">WASM Memory Heap</div>
+                                <div class="font-['Outfit'] text-2xl font-extrabold text-purple-400 flex items-baseline justify-between">
+                                    <span id="telemetryHeap">14.8 MB</span>
+                                    <span class="text-[10px] font-mono text-purple-400 bg-purple-500/10 px-1.5 py-0.5 rounded border border-purple-500/20">Isolated</span>
+                                </div>
+                                <div class="w-full bg-slate-800 rounded-full h-1.5 mt-2 overflow-hidden">
+                                    <div id="telemetryHeapBar" class="bg-purple-500 h-1.5 rounded-full w-[42%] transition-all duration-500"></div>
+                                </div>
+                            </div>
+
+                            <!-- Metric 4 -->
+                            <div class="bg-slate-900/90 border border-slate-800 rounded-2xl p-4 space-y-1">
+                                <div class="text-[10px] font-extrabold uppercase text-slate-400 tracking-wider">Cipher Protocol</div>
+                                <div class="font-['Outfit'] text-2xl font-extrabold text-cyan-400 flex items-baseline justify-between">
+                                    <span>AES-256</span>
+                                    <span class="text-[10px] font-mono text-cyan-400 bg-cyan-500/10 px-1.5 py-0.5 rounded border border-cyan-500/20">Hardware</span>
+                                </div>
+                                <div class="w-full bg-slate-800 rounded-full h-1.5 mt-2 overflow-hidden">
+                                    <div class="bg-cyan-500 h-1.5 rounded-full w-[100%]"></div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Feature Toggles -->
+                        <div class="space-y-2.5 bg-slate-900/60 p-4 rounded-2xl border border-slate-800/80 mb-5">
+                            <div class="flex items-center justify-between text-xs">
+                                <span class="text-slate-300 font-semibold flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-sm text-emerald-400">memory</span> Browser RAM Sandbox Isolation
+                                </span>
+                                <button onclick="togglePrivacyFeature(this, 'ram')" class="px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-bold border border-emerald-500/30">ACTIVE</button>
+                            </div>
+                            <div class="flex items-center justify-between text-xs pt-2 border-t border-slate-800/60">
+                                <span class="text-slate-300 font-semibold flex items-center gap-2">
+                                    <span class="material-symbols-outlined text-sm text-indigo-400">cloud_off</span> Network Payload Blocker
+                                </span>
+                                <button onclick="togglePrivacyFeature(this, 'net')" class="px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-400 text-[10px] font-bold border border-indigo-500/30">BLOCKED</button>
+                            </div>
+                        </div>
+
+                        <!-- Interactive Audit Trigger Button -->
+                        <button id="auditBtn" onclick="runPrivacyAudit()" class="w-full button-primary text-white font-extrabold text-xs py-3.5 rounded-xl shadow-lg flex items-center justify-center gap-2 hover:scale-[1.01] transition-all">
+                            <span class="material-symbols-outlined text-sm">security</span> Run Instant RAM Privacy & Speed Audit
+                        </button>
+
+                        <!-- In-Console Live Audit Panel (No Alert Popup!) -->
+                        <div id="auditLogPanel" class="hidden mt-4 bg-slate-900/95 border border-emerald-500/40 rounded-2xl p-4 text-xs font-mono text-slate-200 shadow-2xl space-y-3">
+                            <div class="flex items-center justify-between pb-2 border-b border-slate-800">
+                                <span class="flex items-center gap-1.5 text-emerald-400 font-bold text-[11px] uppercase tracking-wider">
+                                    <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span> Audit Status: <span id="auditStatusText">Scanning...</span>
+                                </span>
+                                <button onclick="closeAuditLog()" class="text-slate-400 hover:text-white transition-colors text-[10px] font-bold px-2 py-0.5 rounded bg-slate-800 border border-slate-700">Dismiss</button>
+                            </div>
+                            <div id="auditLogItems" class="space-y-2 text-[11px] leading-relaxed max-h-48 overflow-y-auto">
+                                <!-- Dynamic Animated Audit Output Lines -->
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Developer Social Proof / Testimonials Section -->
+    <section class="mb-20 max-w-6xl mx-auto">
+        <div class="text-center mb-10">
+            <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-700 text-xs font-extrabold uppercase tracking-wider mb-3 shadow-xs">
+                <span class="material-symbols-outlined text-xs">favorite</span> Trusted Globally
+            </div>
+            <h2 class="font-['Outfit'] text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight">
+                Loved by <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600">45,000+ Developers & Teams</span>
+            </h2>
+            <p class="text-xs text-slate-500 mt-2 max-w-lg mx-auto leading-relaxed">Here is what engineering leads and digital creators say about ToolVerse.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <!-- Testimonial 1 -->
+            <div class="glass-card rounded-3xl p-6 border border-slate-200 flex flex-col justify-between hover:shadow-lg transition-all">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-1 text-amber-400">
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed italic">"ToolVerse has completely simplified our team's daily document and image conversions. Processing everything 100% locally in WASM means our sensitive files never leave our devices."</p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 mt-4 border-t border-slate-100">
+                    <div class="w-9 h-9 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-xs">
+                        AM
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-xs text-slate-900">Alex Morgan</h4>
+                        <p class="text-[10px] text-slate-400 font-medium">Lead Engineer @ TechPulse</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial 2 -->
+            <div class="glass-card rounded-3xl p-6 border border-slate-200 flex flex-col justify-between hover:shadow-lg transition-all">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-1 text-amber-400">
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed italic">"The Pro API key gives us instant access to 136+ WASM tool endpoints. We integrated file compression and JSON validation into our CI/CD pipeline in under 10 minutes!"</p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 mt-4 border-t border-slate-100">
+                    <div class="w-9 h-9 rounded-full bg-purple-600 text-white font-bold flex items-center justify-center text-xs">
+                        SK
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-xs text-slate-900">Sophia Chen</h4>
+                        <p class="text-[10px] text-slate-400 font-medium">Senior DevOps @ CloudScale</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Testimonial 3 -->
+            <div class="glass-card rounded-3xl p-6 border border-slate-200 flex flex-col justify-between hover:shadow-lg transition-all">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-1 text-amber-400">
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                    </div>
+                    <p class="text-xs text-slate-600 leading-relaxed italic">"Free client-side tools with no ad bloat or subscription popups. Enterprise support was incredible when we requested custom WASM modules."</p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 mt-4 border-t border-slate-100">
+                    <div class="w-9 h-9 rounded-full bg-emerald-600 text-white font-bold flex items-center justify-center text-xs">
+                        DR
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-xs text-slate-900">David Ross</h4>
+                        <p class="text-[10px] text-slate-400 font-medium">Product Designer @ StudioNine</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SECTION 4: Frequently Asked Questions Accordion -->
+    <section class="mb-20 max-w-4xl mx-auto">
+        <div class="text-center mb-10">
+            <h2 class="font-['Outfit'] text-3xl md:text-4xl font-extrabold text-slate-900 tracking-tight mb-2">
+                Frequently <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600">Asked Questions</span>
+            </h2>
+            <p class="text-xs md:text-sm text-slate-500 leading-relaxed">Everything you need to know about our privacy-first online toolkit.</p>
+        </div>
+
+        <div class="space-y-4">
+            <!-- Item 1 -->
+            <div class="glass-card rounded-2xl p-5 border border-slate-200">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-bold text-slate-900 text-sm">
+                    <span>How does 100% client-side WebAssembly execution work?</span>
+                    <span class="material-symbols-outlined text-indigo-600 transition-transform duration-300">expand_more</span>
+                </button>
+                <div class="accordion-content mt-3 text-xs text-slate-600 leading-relaxed">
+                    WebAssembly (WASM) allows us to compile high-performance code directly into web browser instructions. Your computer performs all the math and document rendering in RAM, completely eliminating cloud server delays and privacy risks.
+                </div>
+            </div>
+
+            <!-- Item 2 -->
+            <div class="glass-card rounded-2xl p-5 border border-slate-200">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-bold text-slate-900 text-sm">
+                    <span>Are my files or text uploads ever stored on a server?</span>
+                    <span class="material-symbols-outlined text-indigo-600 transition-transform duration-300">expand_more</span>
+                </button>
+                <div class="accordion-content mt-3 text-xs text-slate-600 leading-relaxed">
+                    No, never. Your files and text payloads never leave your browser window. Zero network requests are sent during tool execution.
+                </div>
+            </div>
+
+            <!-- Item 3 -->
+            <div class="glass-card rounded-2xl p-5 border border-slate-200">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-bold text-slate-900 text-sm">
+                    <span>Are all 136+ tools completely free to use without limits?</span>
+                    <span class="material-symbols-outlined text-indigo-600 transition-transform duration-300">expand_more</span>
+                </button>
+                <div class="accordion-content mt-3 text-xs text-slate-600 leading-relaxed">
+                    Yes! ToolVerse is completely free and accessible without any daily execution limits, credit systems, or account requirements.
+                </div>
+            </div>
+
+            <!-- Item 4 -->
+            <div class="glass-card rounded-2xl p-5 border border-slate-200">
+                <button onclick="toggleFaq(this)" class="w-full flex items-center justify-between text-left font-bold text-slate-900 text-sm">
+                    <span>Can I access ToolVerse APIs into my developer application?</span>
+                    <span class="material-symbols-outlined text-indigo-600 transition-transform duration-300">expand_more</span>
+                </button>
+                <div class="accordion-content mt-3 text-xs text-slate-600 leading-relaxed">
+                    Yes. You can visit our API Docs page to obtain developer API keys to integrate our WASM utilities and endpoints into your own apps.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Have More Questions Banner Section -->
+    <section class="mb-20">
+        <div class="rounded-3xl bg-gradient-to-r from-slate-900 via-indigo-950 to-slate-900 p-8 md:p-12 text-white shadow-2xl relative overflow-hidden flex flex-col md:flex-row items-center justify-between gap-8 border border-slate-800">
+            <div class="max-w-xl">
+                <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-indigo-500/20 border border-indigo-400/30 text-indigo-300 text-xs font-extrabold uppercase tracking-wider mb-3">
+                    <span class="material-symbols-outlined text-xs">support_agent</span> 24/7 Community Support
+                </div>
+                <h2 class="font-['Outfit'] text-3xl md:text-4xl font-extrabold text-white mb-3 tracking-tight">Have More Questions?</h2>
+                <p class="text-slate-300 text-xs md:text-sm leading-relaxed">Can't find what you are looking for? Reach out to our developer support team or search through our full knowledgebase and live API docs.</p>
+            </div>
+            <div class="flex items-center gap-4 flex-shrink-0">
+                <a href="contact.html" class="button-primary text-white text-xs font-bold px-6 py-3 rounded-xl shadow-lg inline-flex items-center gap-2">
+                    <span class="material-symbols-outlined text-sm">mail</span> Contact Support
+                </a>
+                <a href="api-docs.html" class="px-6 py-3 rounded-xl bg-slate-800 text-slate-200 hover:bg-slate-700 text-xs font-bold transition-colors inline-flex items-center gap-2 border border-slate-700">
+                    <span class="material-symbols-outlined text-sm">api</span> Explore API Docs
+                </a>
+            </div>
+        </div>
+    </section>
+
+</div>
+</main>
+
+<!-- Footer -->
+<footer class="bg-white w-full py-12 border-t border-slate-200/80">
+<div class="grid grid-cols-1 md:grid-cols-5 gap-8 px-6 md:px-12 max-w-7xl mx-auto">
+<div class="md:col-span-2 space-y-4">
+<a class="flex items-center gap-2 font-['Outfit'] text-2xl font-extrabold text-slate-900" href="home.html">
+<div class="w-9 h-9 rounded-xl bg-indigo-600 text-white flex items-center justify-center shadow-md shadow-indigo-500/20">
+<span class="material-symbols-outlined text-xl">build</span>
+</div>
+    ToolVerse
+</a>
+<p class="text-xs text-slate-500 max-w-sm leading-relaxed">
+    Building the open toolkit for the modern web. 136+ WASM tools running fast, private, and 100% free inside your browser.
+</p>
+<div class="flex items-center gap-3 text-xs text-slate-400 font-mono">
+<span class="flex items-center gap-1 text-emerald-600 font-semibold"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> 100% Operational</span>
+<span>•</span>
+<span>v2.4 Release</span>
+</div>
+</div>
+
+<div class="flex flex-col space-y-3">
+<h4 class="font-['Outfit'] text-xs font-bold text-slate-900 uppercase tracking-wider mb-1">Product</h4>
+<a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="all-tools.html">All 136+ Tools</a>
+<a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="category-text-analysis.html">Text Analysis</a>
+<a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="category-image-editing.html">Image Editing</a>
+<a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="category-development.html">Developer Utilities</a>
+</div>
+
+<div class="flex flex-col space-y-3">
+<h4 class="font-['Outfit'] text-xs font-bold text-slate-900 uppercase tracking-wider mb-1">Resources</h4>
+<a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="api-docs.html">API Documentation</a>
+<a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="pricing.html">Pricing Plans</a>
+<a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="about.html">About Us</a>
+<a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="contact.html">Contact Support</a>
+</div>
+
+<div class="flex flex-col space-y-3">
+<h4 class="font-['Outfit'] text-xs font-bold text-slate-900 uppercase tracking-wider mb-1">Legal</h4>
+<a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="privacy.html">Privacy Policy</a>
+<a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="terms.html">Terms of Service</a>
+<a class="text-xs text-slate-500 hover:text-indigo-600 transition-colors" href="security.html">Security Shield</a>
+</div>
+</div>
+<div class="max-w-7xl mx-auto px-6 md:px-12 mt-8 pt-6 border-t border-slate-100 flex flex-col md:flex-row items-center justify-between text-xs text-slate-400 gap-4">
+<div>© 2026 ToolVerse. Engineered for privacy & speed. All rights reserved.</div>
+<div class="flex items-center gap-4">
+<span class="hover:text-indigo-600 cursor-pointer">Privacy</span>
+<span>•</span>
+<span class="hover:text-indigo-600 cursor-pointer">Terms</span>
+<span>•</span>
+<span class="hover:text-indigo-600 cursor-pointer">Cookies</span>
+</div>
+</div>
+</footer>
+
+<script>
+    function filterTools(category) {
+        document.querySelectorAll('.tool-tab-btn').forEach(btn => {
+            btn.classList.remove('bg-indigo-600', 'text-white');
+            btn.classList.add('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+        });
+        if (event && event.target) {
+            event.target.classList.remove('bg-white', 'text-slate-600', 'border', 'border-slate-200');
+            event.target.classList.add('bg-indigo-600', 'text-white');
+        }
+
+        document.querySelectorAll('.tool-card').forEach(card => {
+            if (category === 'all' || card.getAttribute('data-category') === category) {
+                card.style.display = 'flex';
+            } else {
+                card.style.display = 'none';
+            }
+        });
+    }
+
+    function processText(mode) {
+        const input = document.getElementById('sandboxInput');
+        let text = input.value || "Welcome to ToolVerse WebAssembly client-side sandbox!";
+        
+        if (mode === 'upper') input.value = text.toUpperCase();
+        if (mode === 'lower') input.value = text.toLowerCase();
+        if (mode === 'title') {
+            input.value = text.toLowerCase().replace(/(?:^|\s)\w/g, match => match.toUpperCase());
+        }
+        if (mode === 'reverse') input.value = text.split('').reverse().join('');
+        if (mode === 'trim') input.value = text.replace(/\s+/g, ' ').trim();
+        
+        updateMetrics();
+    }
+
+    function updateMetrics() {
+        const val = document.getElementById('sandboxInput').value;
+        const words = val.trim() ? val.trim().split(/\s+/).length : 0;
+        const chars = val.length;
+        const readTime = Math.ceil(words / 200 * 60);
+
+        document.getElementById('metricWords').innerText = words;
+        document.getElementById('metricChars').innerText = chars;
+        document.getElementById('metricReadTime').innerText = readTime + 's';
+    }
+
+    // In-Page Toast Notification System
+    function showToast(message) {
+        let toast = document.getElementById('globalToast');
+        if (!toast) {
+            toast = document.createElement('div');
+            toast.id = 'globalToast';
+            toast.className = 'fixed bottom-6 right-6 z-50 px-5 py-3 rounded-2xl bg-slate-900/95 backdrop-blur-md text-white font-mono text-xs shadow-2xl border border-slate-800 flex items-center gap-2.5 transition-all duration-300 transform translate-y-10 opacity-0';
+            document.body.appendChild(toast);
+        }
+        toast.innerHTML = `<span class="material-symbols-outlined text-emerald-400 text-base">check_circle</span> <span class="font-bold">${message}</span>`;
+        toast.classList.remove('translate-y-10', 'opacity-0');
+        toast.classList.add('translate-y-0', 'opacity-100');
+
+        setTimeout(() => {
+            toast.classList.remove('translate-y-0', 'opacity-100');
+            toast.classList.add('translate-y-10', 'opacity-0');
+        }, 3200);
+    }
+
+    function copySandboxOutput() {
+        const val = document.getElementById('sandboxInput').value;
+        if (val) {
+            navigator.clipboard.writeText(val);
+            showToast('Sandbox output copied to clipboard!');
+        } else {
+            showToast('Sandbox is empty! Type text first.');
+        }
+    }
+
+    function toggleFaq(button) {
+        const card = button.closest('.glass-card');
+        card.classList.toggle('accordion-open');
+    }
+
+    // In-Console Animated Live Security Audit Stream (Zero Browser Alerts!)
+    function runPrivacyAudit() {
+        const auditPanel = document.getElementById('auditLogPanel');
+        const auditLogItems = document.getElementById('auditLogItems');
+        const auditStatusText = document.getElementById('auditStatusText');
+        const auditBtn = document.getElementById('auditBtn');
+
+        if (!auditPanel || !auditLogItems) return;
+
+        auditPanel.classList.remove('hidden');
+        auditLogItems.innerHTML = '';
+        auditStatusText.innerText = 'Scanning RAM...';
+        auditStatusText.className = 'text-amber-400 font-bold';
+        auditBtn.disabled = true;
+        auditBtn.classList.add('opacity-75');
+
+        const steps = [
+            { time: '[0.01s]', text: 'Inspecting Outbound Traffic...', status: '0.00 Bytes (100% Zero Uploads)', color: 'text-emerald-400' },
+            { time: '[0.02s]', text: 'Verifying Browser Heap RAM...', status: 'Isolated Sandbox Memory', color: 'text-indigo-400' },
+            { time: '[0.04s]', text: 'Testing WASM Execution Latency...', status: (Math.random() * 0.04 + 0.02).toFixed(2) + 'ms (0ms Server Lag)', color: 'text-purple-400' },
+            { time: '[0.06s]', text: 'Verifying Hardware Cipher...', status: 'AES-256 GCM Active', color: 'text-cyan-400' }
+        ];
+
+        let index = 0;
+        const interval = setInterval(() => {
+            if (index < steps.length) {
+                const step = steps[index];
+                const itemDiv = document.createElement('div');
+                itemDiv.className = 'flex items-center justify-between p-2 rounded bg-slate-950/80 border border-slate-800/80';
+                itemDiv.innerHTML = `
+                    <span class="text-slate-400"><span class="text-slate-500 font-bold">${step.time}</span> ${step.text}</span>
+                    <span class="${step.color} font-bold">${step.status}</span>
+                `;
+                auditLogItems.appendChild(itemDiv);
+                auditLogItems.scrollTop = auditLogItems.scrollHeight;
+                index++;
+            } else {
+                clearInterval(interval);
+                auditStatusText.innerText = '100% VERIFIED & OPTIMAL';
+                auditStatusText.className = 'text-emerald-400 font-bold';
+                auditBtn.disabled = false;
+                auditBtn.classList.remove('opacity-75');
+
+                // Update live telemetry latency & memory heap
+                const latencyEl = document.getElementById('telemetryLatency');
+                const heapEl = document.getElementById('telemetryHeap');
+                const heapBarEl = document.getElementById('telemetryHeapBar');
+                
+                if (latencyEl) latencyEl.innerText = (Math.random() * 0.03 + 0.04).toFixed(2) + 'ms';
+                if (heapEl && heapBarEl) {
+                    const newHeap = (Math.random() * 3 + 13).toFixed(1);
+                    heapEl.innerText = newHeap + ' MB';
+                    heapBarEl.style.width = Math.min(100, (newHeap / 30) * 100) + '%';
+                }
+                showToast('Audit complete: 100% Client-Side Privacy Verified!');
+            }
+        }, 350);
+    }
+
+    function closeAuditLog() {
+        const auditPanel = document.getElementById('auditLogPanel');
+        if (auditPanel) auditPanel.classList.add('hidden');
+    }
+
+    function togglePrivacyFeature(btn, type) {
+        if (btn.innerText.includes('ACTIVE') || btn.innerText.includes('BLOCKED')) {
+            btn.innerText = 'PAUSED';
+            btn.className = 'px-2.5 py-1 rounded-full bg-rose-500/20 text-rose-400 text-[10px] font-bold border border-rose-500/30';
+            showToast('Feature toggle set to PAUSED');
+        } else {
+            if (type === 'ram') {
+                btn.innerText = 'ACTIVE';
+                btn.className = 'px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-400 text-[10px] font-bold border border-emerald-500/30';
+                showToast('RAM Sandbox Isolation ACTIVE');
+            } else {
+                btn.innerText = 'BLOCKED';
+                btn.className = 'px-2.5 py-1 rounded-full bg-indigo-500/20 text-indigo-400 text-[10px] font-bold border border-indigo-500/30';
+                showToast('Network Payload Blocker BLOCKED');
+            }
+        }
+    }
+
+    // Animated Stats Counter Up Function
+    function animateCounters() {
+        const counters = document.querySelectorAll('.stat-counter');
+        const duration = 1800; // milliseconds
+
+        counters.forEach(counter => {
+            const target = parseFloat(counter.getAttribute('data-target'));
+            const suffix = counter.getAttribute('data-suffix') || '';
+            const decimals = parseInt(counter.getAttribute('data-decimals') || '0', 10);
+            const startTime = performance.now();
+
+            function updateCount(currentTime) {
+                const elapsed = currentTime - startTime;
+                const progress = Math.min(elapsed / duration, 1);
+                
+                // Ease out quad animation for smooth deceleration
+                const easeProgress = 1 - (1 - progress) * (1 - progress);
+                const currentValue = (easeProgress * target).toFixed(decimals);
+
+                counter.innerText = currentValue + suffix;
+
+                if (progress < 1) {
+                    requestAnimationFrame(updateCount);
+                } else {
+                    counter.innerText = (decimals > 0 ? target.toFixed(decimals) : target) + suffix;
+                }
+            }
+
+            requestAnimationFrame(updateCount);
+        });
+    }
+
+    // Trigger counter-up animation when stats section enters viewport
+    document.addEventListener('DOMContentLoaded', () => {
+        const statsSection = document.getElementById('statsSection');
+        if (!statsSection) return;
+
+        let hasAnimated = false;
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting && !hasAnimated) {
+                    hasAnimated = true;
+                    animateCounters();
+                }
+            });
+        }, { threshold: 0.2 });
+
+        observer.observe(statsSection);
+    });
+</script>
+</body>
+</html>

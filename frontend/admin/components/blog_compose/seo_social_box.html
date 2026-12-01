@@ -1,0 +1,183 @@
+<!-- SECTION 2: SEARCH ENGINE OPTIMIZATION & SOCIAL OPENGRAPH -->
+<div class="glass-card rounded-2xl sm:rounded-3xl p-6 border border-slate-800/90 space-y-5">
+    
+    <!-- Box Header with Auto-Generate Button -->
+    <div class="flex items-center justify-between pb-3 border-b border-slate-800/80">
+        <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-cyan-400 text-lg">search_insights</span>
+            <h3 class="font-outfit text-base font-bold text-white tracking-tight">Search Engine Optimization (SEO)</h3>
+        </div>
+        <button 
+            type="button" 
+            onclick="autoGenerateMetaTags()"
+            class="px-3 py-1.5 rounded-xl bg-gradient-to-r from-cyan-600/20 to-indigo-600/20 hover:from-cyan-600/30 hover:to-indigo-600/30 border border-cyan-500/40 text-cyan-300 hover:text-white text-xs font-mono font-bold transition-all flex items-center gap-1.5 cursor-pointer shadow-sm"
+            title="Auto-generate SEO Title & Meta Description from Headline"
+        >
+            <span class="material-symbols-outlined text-sm text-cyan-400">auto_awesome</span>
+            <span>Auto-Generate SEO</span>
+        </button>
+    </div>
+
+    <!-- 1. Custom SEO Title Tag -->
+    <div class="space-y-1.5">
+        <div class="flex items-center justify-between">
+            <label class="text-[11px] font-mono font-bold text-slate-300 flex items-center gap-1">
+                <span class="material-symbols-outlined text-xs text-cyan-400">title</span>
+                <span>CUSTOM META TITLE (&lt;title&gt;)</span>
+            </label>
+            <span id="metaTitleCounter" class="text-[10px] text-slate-400 font-mono font-bold px-2 py-0.5 rounded-full bg-slate-900 border border-slate-800">
+                {{ (post.seo_title|length) if post and post.seo_title else 0 }} / 60
+            </span>
+        </div>
+        <input 
+            type="text" 
+            id="seoTitleInput" 
+            value="{{ post.seo_title if post and post.seo_title else '' }}"
+            oninput="updateMetaTitleCount(this.value); updateBlogSerpSnippet();"
+            placeholder="e.g. Free AVIF to JPG Converter & Optimization Guide (2026) | ToolVerse"
+            class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500 font-mono transition-colors"
+        />
+        <p class="text-[10.5px] text-slate-500 font-sans">Recommended length: 50–60 characters. Appears as the clickable blue title in Google search results.</p>
+    </div>
+
+    <!-- 2. Meta Description -->
+    <div class="space-y-1.5">
+        <div class="flex items-center justify-between">
+            <label class="text-[11px] font-mono font-bold text-slate-300 flex items-center gap-1">
+                <span class="material-symbols-outlined text-xs text-cyan-400">notes</span>
+                <span>META DESCRIPTION TAG (&lt;meta name="description"&gt;)</span>
+            </label>
+            <span id="metaDescCounter" class="text-[10px] text-slate-400 font-mono font-bold px-2 py-0.5 rounded-full bg-slate-900 border border-slate-800">
+                {{ (post.meta_description|length) if post and post.meta_description else 0 }} / 160
+            </span>
+        </div>
+        <textarea 
+            id="metaDescriptionInput" 
+            rows="3" 
+            oninput="updateMetaDescCount(this.value); updateBlogSerpSnippet();"
+            placeholder="e.g. Convert AVIF to JPG online instantly with zero cloud upload. High quality, client-side WebAssembly compression, 100% private and free on ToolVerse."
+            class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-cyan-500 font-mono leading-relaxed transition-colors"
+        >{{ post.meta_description if post and post.meta_description else '' }}</textarea>
+        <p class="text-[10.5px] text-slate-500 font-sans">Recommended length: 130–160 characters. Summarizes article content for search engine snippets.</p>
+    </div>
+
+    <!-- Live Google Search Result Mini Card Preview -->
+    <div class="p-3.5 rounded-xl bg-slate-950/80 border border-slate-800 space-y-1.5">
+        <div class="flex items-center justify-between text-[10px] font-mono text-slate-400 uppercase tracking-wider">
+            <span class="flex items-center gap-1 text-emerald-400 font-bold">
+                <span class="material-symbols-outlined text-xs">preview</span>
+                <span>Live Google Search Card Preview</span>
+            </span>
+            <span>Googlebot Desktop</span>
+        </div>
+        <div class="p-3 rounded-lg bg-white text-slate-900 border border-slate-200 font-sans space-y-0.5">
+            <div class="flex items-center gap-1.5 text-xs text-slate-700">
+                <span class="w-3.5 h-3.5 rounded-full bg-indigo-600 text-white text-[8px] flex items-center justify-center font-bold font-outfit">T</span>
+                <span class="text-[11px] text-slate-500 font-mono truncate" id="blogSerpSlugPreview">https://toolverse.dev/blog/{{ post.slug if post and post.slug else 'article-slug' }}</span>
+            </div>
+            <div class="text-sm font-medium text-[#1a0dab] hover:underline cursor-pointer leading-snug line-clamp-1" id="blogSerpTitlePreview">
+                {{ post.seo_title if post and post.seo_title else (post.title if post and post.title else 'Blog Article Title | ToolVerse') }}
+            </div>
+            <div class="text-[11.5px] text-[#4d5156] leading-tight line-clamp-2" id="blogSerpDescPreview">
+                {{ post.meta_description if post and post.meta_description else (post.excerpt if post and post.excerpt else 'Article meta description snippet displayed on Google search results...') }}
+            </div>
+        </div>
+    </div>
+
+    <!-- Robots Matrix -->
+    <div class="space-y-1.5">
+        <label class="text-[11px] font-mono font-bold text-slate-300 flex items-center gap-1">
+            <span class="material-symbols-outlined text-xs text-emerald-400">smart_toy</span>
+            <span>ROBOTS INDEXING DIRECTIVE</span>
+        </label>
+        <select id="robotsMatrixSelect" class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white focus:outline-none focus:border-cyan-500 font-mono cursor-pointer">
+            <option value="Index, Follow (Standard)" {% if not post or post.robots_matrix == 'Index, Follow (Standard)' %}selected{% endif %}>Index, Follow (Standard Public Indexing)</option>
+            <option value="NoIndex, Follow" {% if post and post.robots_matrix == 'NoIndex, Follow' %}selected{% endif %}>NoIndex, Follow (Hide from search, follow links)</option>
+            <option value="NoIndex, NoFollow" {% if post and post.robots_matrix == 'NoIndex, NoFollow' %}selected{% endif %}>NoIndex, NoFollow (Strictly Private / Draft)</option>
+        </select>
+    </div>
+
+    <!-- SOCIAL & OPENGRAPH SUB-SECTION -->
+    <div class="pt-4 border-t border-slate-800/80 space-y-4">
+        <div class="flex items-center gap-2">
+            <span class="material-symbols-outlined text-purple-400 text-sm">share</span>
+            <div class="text-[11px] font-mono font-black uppercase tracking-wider text-purple-400">
+                SOCIAL &amp; OPENGRAPH PREVIEWS
+            </div>
+        </div>
+
+        <!-- OG Title -->
+        <div class="space-y-1.5">
+            <label class="text-[11px] font-mono font-bold text-slate-300">OG TITLE (SOCIAL SHARE TITLE)</label>
+            <input 
+                type="text" 
+                id="ogTitleInput" 
+                value="{{ post.og_title if post and post.og_title else '' }}"
+                placeholder="e.g. ToolVerse: 100% Private On-Device AVIF to JPG Conversion Guide"
+                class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-purple-500 font-mono"
+            />
+        </div>
+
+        <!-- OG Description -->
+        <div class="space-y-1.5">
+            <label class="text-[11px] font-mono font-bold text-slate-300">OG DESCRIPTION (SOCIAL SHARE SNIPPET)</label>
+            <textarea 
+                id="ogDescriptionInput" 
+                rows="2" 
+                placeholder="e.g. Fast, private, and free. Learn how to convert and optimize next-gen images directly in your browser without quality loss."
+                class="w-full bg-slate-950/90 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-purple-500 font-mono"
+            >{{ post.og_description if post and post.og_description else '' }}</textarea>
+        </div>
+
+        <!-- OG Image URL + PC Upload & Default Button -->
+        <div class="space-y-2">
+            <div class="flex items-center justify-between">
+                <label class="text-[11px] font-mono font-bold text-slate-300">OG IMAGE (SOCIAL CARD 1200x630 BANNER)</label>
+                <span class="text-[10px] text-purple-400 font-mono">Twitter / FB / LinkedIn</span>
+            </div>
+
+            <!-- Hidden File Input for OG PC Upload -->
+            <input 
+                type="file" 
+                id="ogFileInput" 
+                accept="image/png,image/jpeg,image/webp,image/gif,image/svg+xml" 
+                class="hidden" 
+                onchange="handleOgFileUpload(this)" 
+            />
+
+            <div class="flex items-center gap-2">
+                <input 
+                    type="text" 
+                    id="ogImageUrlInput" 
+                    value="{{ post.og_image_url if post and post.og_image_url else '/static/images/blog_hero_bg.jpg' }}"
+                    placeholder="/static/images/blog_hero_bg.jpg"
+                    class="flex-1 bg-slate-950/90 border border-slate-800 rounded-xl px-4 py-2.5 text-xs text-white placeholder-slate-600 focus:outline-none focus:border-purple-500 font-mono"
+                />
+                
+                <!-- Upload from PC Button -->
+                <button 
+                    type="button" 
+                    id="uploadOgFromPcBtn"
+                    onclick="document.getElementById('ogFileInput').click()" 
+                    class="px-3.5 py-2.5 rounded-xl bg-indigo-600/20 hover:bg-indigo-600/30 border border-indigo-500/40 hover:border-indigo-500/70 text-indigo-300 hover:text-white text-xs font-mono font-bold transition-all inline-flex items-center gap-1.5 flex-shrink-0 cursor-pointer shadow-sm"
+                    title="Upload OG Image from Computer"
+                >
+                    <span class="material-symbols-outlined text-sm text-indigo-400">upload_file</span>
+                    <span>Upload PC</span>
+                </button>
+
+                <!-- Default Cover Button -->
+                <button 
+                    type="button" 
+                    onclick="document.getElementById('ogImageUrlInput').value='/static/images/blog_hero_bg.jpg'; showToast('Default Hero Image set for OG', 'success');" 
+                    class="px-3.5 py-2.5 rounded-xl bg-slate-900 hover:bg-slate-800 border border-slate-800 text-cyan-400 hover:text-white text-xs font-mono font-semibold transition-colors inline-flex items-center gap-1.5 flex-shrink-0 cursor-pointer"
+                >
+                    <span class="material-symbols-outlined text-sm">image</span>
+                    <span>Default</span>
+                </button>
+            </div>
+        </div>
+
+    </div>
+
+</div>

@@ -1,0 +1,94 @@
+<!-- Categories Manager Table (DUAL-THEME HIGH-CONTRAST) -->
+<div class="glass-card rounded-3xl overflow-hidden bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800/80 shadow-sm dark:shadow-xl">
+    
+    <!-- Table Header & Action Controls (Integrated) -->
+    <div class="p-6 border-b border-slate-200 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
+                <span class="material-symbols-outlined text-xl">folder_copy</span>
+            </div>
+            <div>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                    <h1 class="font-outfit text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Category Hubs &amp; Taxonomies</h1>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/25 text-indigo-700 dark:text-indigo-400 text-xs font-mono font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>{{ categories|length }} Category Hubs</span>
+                    </span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Configure category pillars, tool assignments, and SEO slug routing.</p>
+            </div>
+        </div>
+
+        <div class="flex items-center gap-3 shrink-0">
+            <button onclick="openNewCategoryModal()" class="px-4 py-2.5 rounded-2xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:via-purple-500 hover:to-pink-500 text-white text-xs sm:text-sm font-bold shadow-md shadow-indigo-500/25 transition-all flex items-center gap-2 cursor-pointer hover:scale-[1.02] active:scale-[0.98]">
+                <span class="material-symbols-outlined text-base">add_circle</span>
+                <span>Create Category Hub</span>
+            </button>
+        </div>
+    </div>
+
+    <div class="overflow-x-auto custom-scrollbar">
+        <table class="w-full text-left text-xs">
+            <thead class="bg-slate-50 dark:bg-slate-900/90 text-slate-500 dark:text-slate-400 font-mono border-b border-slate-200 dark:border-slate-800 uppercase text-[10px]">
+                <tr>
+                    <th class="py-3.5 px-4">Order</th>
+                    <th class="py-3.5 px-4">Hub Name & Icon</th>
+                    <th class="py-3.5 px-4">URL Slug</th>
+                    <th class="py-3.5 px-4">Active Tools Assigned</th>
+                    <th class="py-3.5 px-4">Status</th>
+                    <th class="py-3.5 px-4 text-center">Header Nav</th>
+                    <th class="py-3.5 px-4 text-right">Actions</th>
+                </tr>
+            </thead>
+            <tbody id="categoryTableBody" class="divide-y divide-slate-100 dark:divide-slate-800/50">
+                {% if categories %}
+                {% for cat in categories %}
+                <tr class="hover:bg-slate-50 dark:hover:bg-white/[0.02] transition-colors group">
+                    <td class="py-4 px-4 font-mono text-slate-400 dark:text-slate-500 flex items-center gap-2">
+                        <span class="material-symbols-outlined text-slate-400 dark:text-slate-600 group-hover:text-slate-600 dark:group-hover:text-slate-400 text-base cursor-grab">drag_handle</span>
+                        <span class="text-indigo-600 dark:text-indigo-400 font-bold">#{{ loop.index }}</span>
+                    </td>
+                    <td class="py-4 px-4">
+                        <div class="flex items-center gap-3">
+                            <div class="w-8 h-8 rounded-xl bg-indigo-50 dark:bg-indigo-500/15 text-indigo-600 dark:text-indigo-400 border border-indigo-200 dark:border-indigo-500/30 flex items-center justify-center font-bold text-xs shadow-sm">
+                                <span class="material-symbols-outlined text-base cat-icon-text">{{ cat.icon }}</span>
+                            </div>
+                            <div>
+                                <div class="font-bold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors cat-name">{{ cat.name }}</div>
+                                <div class="text-[10px] text-slate-500 dark:text-slate-400">{{ cat.description }}</div>
+                            </div>
+                        </div>
+                    </td>
+                    <td class="py-4 px-4 font-mono text-slate-500 dark:text-slate-400 cat-slug">{{ cat.slug }}</td>
+                    <td class="py-4 px-4 font-mono text-indigo-700 dark:text-indigo-300 font-bold cat-count">{{ cat.tool_count }} {{ 'Tool' if cat.tool_count == 1 else 'Tools' }}</td>
+                    <td class="py-4 px-4">
+                        <span class="px-2.5 py-1 rounded-full bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 text-[10px] font-bold border border-emerald-200 dark:border-emerald-500/20 font-mono cat-status shadow-sm">{{ cat.status }}</span>
+                    </td>
+                    <td class="py-4 px-4 text-center">
+                        {% if cat.show_in_nav %}
+                        <input type="checkbox" checked onchange="toggleNavVis({{ cat.id }}, this.checked)" class="w-4 h-4 rounded text-indigo-600 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 cursor-pointer"/>
+                        {% else %}
+                        <input type="checkbox" onchange="toggleNavVis({{ cat.id }}, this.checked)" class="w-4 h-4 rounded text-indigo-600 bg-white dark:bg-slate-900 border-slate-300 dark:border-slate-700 cursor-pointer"/>
+                        {% endif %}
+                    </td>
+                    <td class="py-4 px-4 text-right space-x-1.5 whitespace-nowrap">
+                        <button type="button" onclick="editCategory(this, {{ cat.id }})" class="px-2.5 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-indigo-600 hover:text-white text-slate-700 dark:text-slate-300 text-xs font-bold transition-colors cursor-pointer border border-slate-200 dark:border-slate-700 shadow-sm">Configure</button>
+                        <button type="button" data-cat-id="{{ cat.id }}" data-cat-name="{{ cat.name or '' }}" onclick="deleteCategory(this.dataset.catId, this.dataset.catName)" class="p-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 hover:bg-rose-50 dark:hover:bg-rose-500/20 text-slate-500 dark:text-slate-400 hover:text-rose-600 dark:hover:text-rose-400 text-xs transition-colors cursor-pointer border border-slate-200 dark:border-slate-700 shadow-sm" title="Delete Category"><span class="material-symbols-outlined text-xs">delete</span></button>
+                    </td>
+                </tr>
+                {% endfor %}
+                {% else %}
+                <tr>
+                    <td colspan="7" class="py-14 px-4 text-center">
+                        <div class="flex flex-col items-center justify-center space-y-2 text-slate-500 dark:text-slate-400">
+                            <span class="material-symbols-outlined text-4xl text-slate-400 dark:text-slate-600">folder_off</span>
+                            <div class="font-bold text-slate-900 dark:text-slate-300">No Category Hubs Active</div>
+                            <div class="text-xs text-slate-500 max-w-sm">Categories will automatically appear when you add tools with category names, or you can create one above.</div>
+                        </div>
+                    </td>
+                </tr>
+                {% endif %}
+            </tbody>
+        </table>
+    </div>
+</div>

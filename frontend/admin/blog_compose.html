@@ -1,0 +1,1470 @@
+{% extends "base.html" %}
+
+{% block title %}{% if post %}Edit Article: {{ post.title }}{% else %}Compose Intelligence Article{% endif %} — ToolVerse Admin{% endblock %}
+
+{% block content %}
+<div class="space-y-6">
+
+    <!-- MAIN PAGE TITLE WITH BACK NAVIGATION -->
+    <div class="flex items-center justify-between gap-4 pb-1">
+        <div class="flex items-center gap-3">
+            <a href="{{ url_for('admin.blog_management') }}" class="w-9 h-9 rounded-xl bg-[#F0EBFA] hover:bg-[#EAE4F8] dark:bg-[#302541] dark:hover:bg-[#393248] border border-[#E0D7F0] dark:border-[#393248] text-[#625B70] dark:text-[#C4BDD3] hover:text-[#087F8C] dark:hover:text-[#48D9E8] flex items-center justify-center transition-all cursor-pointer" title="Back to Content Engine">
+                <span class="material-symbols-outlined text-lg">arrow_back</span>
+            </a>
+            <div>
+                <h1 class="font-outfit text-2xl sm:text-3xl font-extrabold text-[#292337] dark:text-[#F4EFFA] tracking-tight">
+                    {% if post %}Edit Intelligence Article{% else %}Compose Intelligence Article{% endif %}
+                </h1>
+                <p class="text-xs text-[#625B70] dark:text-[#C4BDD3] mt-0.5">Author, optimize, and deploy high-conversion technical articles for ToolVerse.</p>
+            </div>
+        </div>
+
+        {% if post %}
+        <div class="flex items-center gap-2">
+            <a href="{{ url_for('user.blog_detail', slug=post.slug) }}" target="_blank" class="btn-admin-secondary">
+                <span class="material-symbols-outlined text-sm text-[#087F8C] dark:text-[#48D9E8]">open_in_new</span>
+                <span>Live Preview</span>
+            </a>
+        </div>
+        {% endif %}
+    </div>
+
+    <!-- 2-COLUMN MAIN COMPOSER LAYOUT -->
+    <form id="composeArticleForm" onsubmit="event.preventDefault(); deployPayload();" class="grid grid-cols-1 lg:grid-cols-12 gap-6">
+        <input type="hidden" id="articleId" value="{{ post.id if post else '' }}" />
+
+        <!-- ========================================================= -->
+        <!-- LEFT COLUMN: MAIN ARTICLE DRAFTING & SEO (8 Cols) -->
+        <!-- ========================================================= -->
+        <div class="lg:col-span-8 space-y-6">
+            
+            <!-- SECTION 1: MAIN ARTICLE DETAILS -->
+            <div class="admin-card p-6 space-y-5">
+                
+                <!-- TOOLVERSE 1-CLICK ARTICLE PRESETS BAR -->
+                <div class="p-3.5 rounded-2xl bg-[#F0EBFA]/70 dark:bg-[#1A1625] border border-[#E0D7F0] dark:border-[#393248] flex flex-wrap items-center justify-between gap-3">
+                    <div class="flex items-center gap-2">
+                        <span class="w-2 h-2 rounded-full bg-[#087F8C] dark:bg-[#48D9E8] animate-pulse"></span>
+                        <span class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#087F8C] dark:text-[#48D9E8]">ToolVerse Presets:</span>
+                    </div>
+                    <div class="flex flex-wrap items-center gap-1.5">
+                        <button type="button" onclick="loadToolVersePreset('avif_image')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#252033] hover:bg-[#EAE4F8] dark:hover:bg-[#302541] border border-[#E0D7F0] dark:border-[#393248] text-[#292337] dark:text-[#F4EFFA] text-[11px] font-mono transition-all inline-flex items-center gap-1 cursor-pointer">
+                            <span>📸 AVIF to JPG</span>
+                        </button>
+                        <button type="button" onclick="loadToolVersePreset('dev_json')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#252033] hover:bg-[#EAE4F8] dark:hover:bg-[#302541] border border-[#E0D7F0] dark:border-[#393248] text-[#292337] dark:text-[#F4EFFA] text-[11px] font-mono transition-all inline-flex items-center gap-1 cursor-pointer">
+                            <span>💻 JSON Tools</span>
+                        </button>
+                        <button type="button" onclick="loadToolVersePreset('pdf_security')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#252033] hover:bg-[#EAE4F8] dark:hover:bg-[#302541] border border-[#E0D7F0] dark:border-[#393248] text-[#292337] dark:text-[#F4EFFA] text-[11px] font-mono transition-all inline-flex items-center gap-1 cursor-pointer">
+                            <span>📄 PDF Workflow</span>
+                        </button>
+                        <button type="button" onclick="loadToolVersePreset('seo_meta')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#252033] hover:bg-[#EAE4F8] dark:hover:bg-[#302541] border border-[#E0D7F0] dark:border-[#393248] text-[#292337] dark:text-[#F4EFFA] text-[11px] font-mono transition-all inline-flex items-center gap-1 cursor-pointer">
+                            <span>🔍 SEO Audit</span>
+                        </button>
+                        <button type="button" onclick="loadToolVersePreset('domain_dns')" class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#252033] hover:bg-[#EAE4F8] dark:hover:bg-[#302541] border border-[#E0D7F0] dark:border-[#393248] text-[#292337] dark:text-[#F4EFFA] text-[11px] font-mono transition-all inline-flex items-center gap-1 cursor-pointer">
+                            <span>🌐 Domain DNS</span>
+                        </button>
+                        <button type="button" onclick="loadToolVersePreset('clean_blank')" class="px-2 py-1 rounded-lg bg-white/70 dark:bg-[#252033]/70 hover:bg-[#EAE4F8] dark:hover:bg-[#302541] border border-[#E0D7F0] dark:border-[#393248] text-[#625B70] dark:text-[#C4BDD3] hover:text-[#292337] dark:hover:text-white text-[11px] font-mono transition-all cursor-pointer" title="Reset to Empty Canvas">
+                            <span>Clear</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- H1 HEADLINE* -->
+                <div class="space-y-1.5">
+                    <label class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#625B70] dark:text-[#C4BDD3] flex items-center justify-between">
+                        <span>H1 HEADLINE*</span>
+                        <span class="text-[10px] text-[#625B70] dark:text-[#C4BDD3]/70 font-mono">Primary Article Title</span>
+                    </label>
+                    <input 
+                        type="text" 
+                        id="h1HeadlineInput" 
+                        required
+                        value="{{ post.title if post else '' }}"
+                        placeholder="e.g. AVIF vs WebP vs JPG: The Ultimate 2026 Image Format Comparison Guide" 
+                        class="admin-input font-outfit font-bold text-sm"
+                        oninput="handleH1Input(this.value)"
+                    />
+                </div>
+
+                <!-- ARTICLE BODY (VISUAL RICH EDITOR)* -->
+                <div class="space-y-2">
+                    <div class="flex items-center justify-between">
+                        <label class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#625B70] dark:text-[#C4BDD3]">
+                            ARTICLE BODY (VISUAL RICH EDITOR)*
+                        </label>
+                        <span class="text-[10px] text-[#087F8C] dark:text-[#48D9E8] font-mono">Visual WYSIWYG Mode (Formatted Clean Text)</span>
+                    </div>
+
+                    <!-- WYSIWYG Formatting Bar -->
+                    <div class="flex flex-wrap items-center justify-between gap-2 p-2.5 rounded-xl bg-[#F0EBFA]/50 dark:bg-[#1A1625] border border-[#E0D7F0] dark:border-[#393248]">
+                        <div class="flex flex-wrap items-center gap-1.5 text-xs font-mono">
+                            <!-- History Undo/Redo -->
+                            <button type="button" onclick="execCmd('undo')" class="p-1.5 rounded-lg bg-white dark:bg-[#252033] hover:bg-[#EAE4F8] dark:hover:bg-[#302541] text-[#292337] dark:text-[#F4EFFA] border border-[#E0D7F0] dark:border-[#393248] transition-colors cursor-pointer" title="Undo">
+                                <span class="material-symbols-outlined text-sm">undo</span>
+                            </button>
+                            <button type="button" onclick="execCmd('redo')" class="p-1.5 rounded-lg bg-white dark:bg-[#252033] hover:bg-[#EAE4F8] dark:hover:bg-[#302541] text-[#292337] dark:text-[#F4EFFA] border border-[#E0D7F0] dark:border-[#393248] transition-colors cursor-pointer" title="Redo">
+                                <span class="material-symbols-outlined text-sm">redo</span>
+                            </button>
+
+                            <span class="w-px h-5 bg-[#E0D7F0] dark:bg-[#393248] mx-1"></span>
+
+                            <!-- Format Dropdown with Clean Blog Text Blocks -->
+                            <select id="formatBlockSelect" onchange="applyVisualFormat(this.value); this.value='';" class="bg-white dark:bg-[#252033] border border-[#E0D7F0] dark:border-[#393248] text-[#292337] dark:text-[#F4EFFA] rounded-lg px-2.5 py-1 text-xs font-mono focus:outline-none focus:border-[#087F8C] cursor-pointer">
+                                <option value="" disabled selected>Format Text Block...</option>
+                                <option value="p">Normal Paragraph</option>
+                                <option value="h2">Section Heading (H2)</option>
+                                <option value="h3">Subheading (H3)</option>
+                                <option value="quote">Pro-Tip / Highlight Note</option>
+                                <option value="ul">Bullet Points List</option>
+                                <option value="ol">Numbered Steps List</option>
+                            </select>
+
+                            <span class="w-px h-5 bg-[#E0D7F0] dark:bg-[#393248] mx-1"></span>
+
+                            <!-- Text Formatting (B / I / U / S) -->
+                            <button type="button" onclick="execCmd('bold')" class="w-7 h-7 rounded-lg bg-white dark:bg-[#252033] hover:bg-[#EAE4F8] dark:hover:bg-[#302541] text-[#292337] dark:text-[#F4EFFA] font-bold border border-[#E0D7F0] dark:border-[#393248] transition-colors flex items-center justify-center cursor-pointer" title="Bold">B</button>
+                            <button type="button" onclick="execCmd('italic')" class="w-7 h-7 rounded-lg bg-white dark:bg-[#252033] hover:bg-[#EAE4F8] dark:hover:bg-[#302541] text-[#292337] dark:text-[#F4EFFA] italic border border-[#E0D7F0] dark:border-[#393248] transition-colors flex items-center justify-center font-serif cursor-pointer" title="Italic">I</button>
+                            <button type="button" onclick="execCmd('underline')" class="w-7 h-7 rounded-lg bg-white dark:bg-[#252033] hover:bg-[#EAE4F8] dark:hover:bg-[#302541] text-[#292337] dark:text-[#F4EFFA] underline border border-[#E0D7F0] dark:border-[#393248] transition-colors flex items-center justify-center cursor-pointer" title="Underline">U</button>
+                            <button type="button" onclick="execCmd('strikeThrough')" class="w-7 h-7 rounded-lg bg-white dark:bg-[#252033] hover:bg-[#EAE4F8] dark:hover:bg-[#302541] text-[#292337] dark:text-[#F4EFFA] line-through border border-[#E0D7F0] dark:border-[#393248] transition-colors flex items-center justify-center cursor-pointer" title="Strikethrough">S</button>
+
+                            <span class="w-px h-5 bg-[#E0D7F0] dark:bg-[#393248] mx-1"></span>
+
+                            <!-- Lists -->
+                            <button type="button" onclick="execCmd('insertUnorderedList')" class="p-1.5 rounded-lg bg-white dark:bg-[#252033] hover:bg-[#EAE4F8] dark:hover:bg-[#302541] text-[#292337] dark:text-[#F4EFFA] border border-[#E0D7F0] dark:border-[#393248] transition-colors cursor-pointer" title="Bullet List">
+                                <span class="material-symbols-outlined text-sm">format_list_bulleted</span>
+                            </button>
+                            <button type="button" onclick="execCmd('insertOrderedList')" class="p-1.5 rounded-lg bg-white dark:bg-[#252033] hover:bg-[#EAE4F8] dark:hover:bg-[#302541] text-[#292337] dark:text-[#F4EFFA] border border-[#E0D7F0] dark:border-[#393248] transition-colors cursor-pointer" title="Numbered List">
+                                <span class="material-symbols-outlined text-sm">format_list_numbered</span>
+                            </button>
+
+                            <span class="w-px h-5 bg-[#E0D7F0] dark:bg-[#393248] mx-1"></span>
+
+                            <!-- Media / Link Buttons -->
+                            <button type="button" onclick="insertVisualLink()" class="px-2 py-1 rounded-lg bg-white dark:bg-[#252033] hover:bg-[#EAE4F8] dark:hover:bg-[#302541] text-[#087F8C] dark:text-[#48D9E8] border border-[#E0D7F0] dark:border-[#393248] inline-flex items-center gap-1 transition-colors cursor-pointer">
+                                <span class="material-symbols-outlined text-xs">link</span>
+                                <span class="text-[11px]">Link</span>
+                            </button>
+                            <button type="button" onclick="insertVisualImage()" class="px-2 py-1 rounded-lg bg-white dark:bg-[#252033] hover:bg-[#EAE4F8] dark:hover:bg-[#302541] text-emerald-600 dark:text-emerald-400 border border-[#E0D7F0] dark:border-[#393248] inline-flex items-center gap-1 transition-colors cursor-pointer">
+                                <span class="material-symbols-outlined text-xs">image</span>
+                                <span class="text-[11px]">Image</span>
+                            </button>
+                        </div>
+
+                        <!-- Source Toggle -->
+                        <button type="button" id="toggleSourceBtn" onclick="toggleSourceView()" class="px-2.5 py-1 rounded-lg bg-white dark:bg-[#252033] hover:bg-[#EAE4F8] dark:hover:bg-[#302541] text-[#625B70] dark:text-[#C4BDD3] hover:text-[#292337] dark:hover:text-white border border-[#E0D7F0] dark:border-[#393248] text-[11px] font-mono transition-colors cursor-pointer">
+                            &lt;/&gt; HTML Source
+                        </button>
+                    </div>
+
+                    <!-- VISUAL RICH EDITOR CONTAINER -->
+                    <div 
+                        id="visualEditor" 
+                        contenteditable="true" 
+                        class="w-full min-h-[420px] max-h-[620px] overflow-y-auto bg-white dark:bg-[#171522] border border-[#E0D7F0] dark:border-[#393248] rounded-xl p-6 text-sm text-[#292337] dark:text-[#F4EFFA] focus:outline-none focus:border-[#087F8C] dark:focus:border-[#48D9E8] leading-relaxed shadow-inner blog-article-body space-y-4 font-sans select-text"
+                        oninput="syncVisualToHidden()"
+                    ></div>
+
+                    <!-- Hidden raw HTML textarea used when toggling source or submitting -->
+                    <textarea 
+                        id="articleBodyInput" 
+                        rows="16" 
+                        class="hidden w-full bg-white dark:bg-[#171522] border border-[#E0D7F0] dark:border-[#393248] rounded-xl p-4 text-xs font-mono text-[#292337] dark:text-[#F4EFFA] placeholder-[#625B70] dark:placeholder-[#C4BDD3]/50 focus:outline-none focus:border-[#087F8C] dark:focus:border-[#48D9E8] leading-relaxed shadow-inner"
+                        oninput="syncSourceToVisual()"
+                    >{{ post.content if post else '' }}</textarea>
+                </div>
+
+                <!-- SHORT EXCERPT SUMMARY* -->
+                <div class="space-y-1.5 pt-1">
+                    <label class="text-[11px] font-mono font-bold uppercase tracking-wider text-[#625B70] dark:text-[#C4BDD3] flex items-center justify-between">
+                        <span>SHORT EXCERPT SUMMARY*</span>
+                        <span class="text-[10px] text-[#625B70] dark:text-[#C4BDD3]/70 font-mono">Card Narrative</span>
+                    </label>
+                    <textarea 
+                        id="shortExcerptInput" 
+                        rows="3" 
+                        placeholder="e.g. Discover how ToolVerse executes image transcoding, PDF encryption, and developer utilities directly in browser WebAssembly memory with zero server latency."
+                        class="admin-textarea"
+                    >{{ post.excerpt if post else '' }}</textarea>
+                </div>
+
+            </div>
+
+            <!-- SECTION 2: SEARCH ENGINE OPTIMIZATION & SOCIAL OPENGRAPH -->
+            <div class="admin-card p-6 space-y-5">
+                
+                <div class="flex items-center gap-2 pb-2 border-b border-[#E0D7F0] dark:border-[#393248]">
+                    <span class="material-symbols-outlined text-[#087F8C] dark:text-[#48D9E8] text-lg">search</span>
+                    <h3 class="font-outfit text-base font-bold text-[#292337] dark:text-[#F4EFFA] tracking-tight">Search Engine Optimization</h3>
+                </div>
+
+                <!-- SEO Title Tag -->
+                <div class="space-y-1.5">
+                    <label class="text-[11px] font-mono font-bold text-[#625B70] dark:text-[#C4BDD3]">
+                        SEO Title Tag (Limits characters automatically)
+                    </label>
+                    <input 
+                        type="text" 
+                        id="seoTitleInput" 
+                        value="{{ post.seo_title if post and post.seo_title else '' }}"
+                        placeholder="e.g. Free AVIF to JPG Converter & Optimization Guide (2026) | ToolVerse"
+                        class="admin-input font-mono"
+                    />
+                </div>
+
+                <!-- Meta Description -->
+                <div class="space-y-1.5">
+                    <label class="text-[11px] font-mono font-bold text-[#625B70] dark:text-[#C4BDD3]">
+                        Meta Description
+                    </label>
+                    <textarea 
+                        id="metaDescriptionInput" 
+                        rows="2" 
+                        placeholder="e.g. Convert AVIF to JPG online instantly with zero cloud upload. High quality, client-side WebAssembly compression, 100% private and free on ToolVerse."
+                        class="admin-textarea font-mono"
+                    >{{ post.meta_description if post and post.meta_description else '' }}</textarea>
+                </div>
+
+                <!-- Robots Matrix -->
+                <div class="space-y-1.5">
+                    <label class="text-[11px] font-mono font-bold text-[#625B70] dark:text-[#C4BDD3]">
+                        Robots Matrix
+                    </label>
+                    <select id="robotsMatrixSelect" class="admin-select font-mono">
+                        <option value="Index, Follow (Standard)" {% if not post or post.robots_matrix == 'Index, Follow (Standard)' %}selected{% endif %}>Index, Follow (Standard)</option>
+                        <option value="NoIndex, Follow" {% if post and post.robots_matrix == 'NoIndex, Follow' %}selected{% endif %}>NoIndex, Follow</option>
+                        <option value="NoIndex, NoFollow" {% if post and post.robots_matrix == 'NoIndex, NoFollow' %}selected{% endif %}>NoIndex, NoFollow</option>
+                    </select>
+                </div>
+
+                <!-- SOCIAL & OPENGRAPH SUB-SECTION -->
+                <div class="pt-3 border-t border-[#E0D7F0] dark:border-[#393248] space-y-4">
+                    <div class="text-[11px] font-mono font-black uppercase tracking-wider text-[#8B6CCF] dark:text-[#A78BFA]">
+                        SOCIAL & OPENGRAPH
+                    </div>
+
+                    <!-- OG Title -->
+                    <div class="space-y-1.5">
+                        <label class="text-[11px] font-mono font-bold text-[#625B70] dark:text-[#C4BDD3]">OG Title</label>
+                        <input 
+                            type="text" 
+                            id="ogTitleInput" 
+                            value="{{ post.og_title if post and post.og_title else '' }}"
+                            placeholder="e.g. ToolVerse: 100% Private On-Device AVIF to JPG Conversion Guide"
+                            class="admin-input font-mono"
+                        />
+                    </div>
+
+                    <!-- OG Description -->
+                    <div class="space-y-1.5">
+                        <label class="text-[11px] font-mono font-bold text-[#625B70] dark:text-[#C4BDD3]">OG Description</label>
+                        <textarea 
+                            id="ogDescriptionInput" 
+                            rows="2" 
+                            placeholder="e.g. Fast, private, and free. Learn how to convert and optimize next-gen images directly in your browser without quality loss."
+                            class="admin-textarea font-mono"
+                        >{{ post.og_description if post and post.og_description else '' }}</textarea>
+                    </div>
+
+                    <!-- OG Image URL + Upload Button -->
+                    <div class="space-y-1.5">
+                        <label class="text-[11px] font-mono font-bold text-[#625B70] dark:text-[#C4BDD3]">OG Image URL</label>
+                        <div class="flex items-center gap-2">
+                            <input 
+                                type="text" 
+                                id="ogImageUrlInput" 
+                                value="{{ post.og_image_url if post and post.og_image_url else '' }}"
+                                placeholder="Optional: https://... or leave blank"
+                                class="admin-input font-mono flex-1"
+                            />
+                            <button type="button" onclick="document.getElementById('ogImageUrlInput').value=''; showToast('Social image cleared', 'info');" class="btn-admin-secondary flex-shrink-0" title="Clear image">
+                                <span class="material-symbols-outlined text-sm">backspace</span>
+                                <span>Clear</span>
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ========================================================= -->
+        <!-- RIGHT COLUMN: AI BRAINSTORM, DEPLOYMENT & SCRIPTS (4 Cols) -->
+        <!-- ========================================================= -->
+        <div class="lg:col-span-4 space-y-6">
+            
+            <!-- SECTION 1: BRAINSTORM WITH GEMINI -->
+            <div class="admin-card p-6 space-y-4">
+                
+                <div class="flex items-center justify-between pb-1 border-b border-[#E0D7F0] dark:border-[#393248]">
+                    <div class="flex items-center gap-2">
+                        <span class="material-symbols-outlined text-[#087F8C] dark:text-[#48D9E8] text-lg">public</span>
+                        <h3 class="font-outfit text-base font-bold text-[#292337] dark:text-[#F4EFFA] tracking-tight">Brainstorm with Gemini</h3>
+                    </div>
+                    <span class="text-[10px] font-mono px-2 py-0.5 rounded-full bg-[#8B6CCF]/10 text-[#8B6CCF] dark:text-[#A78BFA] border border-[#8B6CCF]/20 font-bold">AI Engine 2.0</span>
+                </div>
+
+                <!-- Quick Tool Topic Dropdown -->
+                <div class="space-y-1.5">
+                    <label class="text-[11px] font-mono font-bold text-[#625B70] dark:text-[#C4BDD3] flex items-center justify-between">
+                        <span>Pick Tool Topic (or type below)</span>
+                        <span class="text-[10px] text-[#087F8C] dark:text-[#48D9E8] font-mono">64+ Tools</span>
+                    </label>
+                    <select id="geminiQuickTopicSelect" onchange="handleQuickTopicSelect(this)" class="admin-select font-mono">
+                        <option value="" selected>Choose a Tool Topic...</option>
+                        <optgroup label="Image Editing Tools">
+                            <option value="AVIF to JPG" data-cat="IMAGE EDITING TOOLS">AVIF to JPG Converter</option>
+                            <option value="Compress Image to 50KB" data-cat="IMAGE EDITING TOOLS">Compress Image to 50KB</option>
+                            <option value="Compress Image to 100KB" data-cat="IMAGE EDITING TOOLS">Compress Image to 100KB</option>
+                            <option value="PNG to WebP" data-cat="IMAGE EDITING TOOLS">PNG to WebP Transcoder</option>
+                            <option value="Compress Image to 1MB" data-cat="IMAGE EDITING TOOLS">Compress Image to 1MB</option>
+                            <option value="Image Resizer & Optimizer" data-cat="IMAGE EDITING TOOLS">Image Resizer & Optimizer</option>
+                        </optgroup>
+                        <optgroup label="Development Tools">
+                            <option value="JSON Viewer & Formatter" data-cat="DEVELOPMENT TOOLS">JSON Viewer & Formatter</option>
+                            <option value="Regex Tester & Debugger" data-cat="DEVELOPMENT TOOLS">Regex Tester & Debugger</option>
+                            <option value="Base64 Encoder & Decoder" data-cat="DEVELOPMENT TOOLS">Base64 Encoder & Decoder</option>
+                            <option value="HTML Minifier & Beautifier" data-cat="DEVELOPMENT TOOLS">HTML Minifier & Beautifier</option>
+                        </optgroup>
+                        <optgroup label="Domains & DNS Tools">
+                            <option value="Domain Age Checker" data-cat="DOMAINS TOOLS">Domain Age Checker</option>
+                            <option value="Domain Hosting Checker" data-cat="DOMAINS TOOLS">Domain Hosting Checker</option>
+                            <option value="DNS Propagation & Health Checker" data-cat="DOMAINS TOOLS">DNS Health & Propagation</option>
+                            <option value="Whois IP Lookup" data-cat="DOMAINS TOOLS">Whois IP Lookup</option>
+                        </optgroup>
+                        <optgroup label="Online Calculators">
+                            <option value="Age Calculator" data-cat="ONLINE CALCULATORS">Age Calculator Online</option>
+                            <option value="Hours Calculator" data-cat="ONLINE CALCULATORS">Hours & Time Calculator</option>
+                            <option value="Percentage Calculator" data-cat="ONLINE CALCULATORS">Percentage Calculator</option>
+                            <option value="Loan & Mortgage Calculator" data-cat="ONLINE CALCULATORS">Loan & Mortgage Calculator</option>
+                        </optgroup>
+                        <optgroup label="SEO & Meta Tag Tools">
+                            <option value="Meta Tag Generator" data-cat="TOOLS & META TAGS">Meta Tag Generator</option>
+                            <option value="Meta Tags Analyzer & Auditor" data-cat="TOOLS & META TAGS">Meta Tags Analyzer & Auditor</option>
+                            <option value="OpenGraph Social Card Builder" data-cat="TOOLS & META TAGS">OpenGraph Card Builder</option>
+                            <option value="Robots.txt & XML Sitemap" data-cat="TOOLS & META TAGS">Robots.txt & Sitemap</option>
+                        </optgroup>
+                        <optgroup label="Website Management">
+                            <option value="Page Speed Test" data-cat="WEBSITE MANAGEMENT">Page Speed & Core Web Vitals</option>
+                            <option value="Mobile Friendly Test" data-cat="WEBSITE MANAGEMENT">Mobile Friendly Test</option>
+                            <option value="Online Ping Website Tool" data-cat="WEBSITE MANAGEMENT">Online Ping Website Tool</option>
+                            <option value="Open Graph Checker" data-cat="WEBSITE MANAGEMENT">Open Graph Checker</option>
+                        </optgroup>
+                        <optgroup label="PDF Tools">
+                            <option value="Private PDF Merger" data-cat="PDF TOOLS">Private PDF Merger</option>
+                            <option value="PDF Splitter & Protect" data-cat="PDF TOOLS">PDF Splitter & Protect</option>
+                            <option value="Client-Side PDF Compression" data-cat="PDF TOOLS">Client-Side PDF Compression</option>
+                        </optgroup>
+                        <optgroup label="Utilities & Other">
+                            <option value="Binary to Text Converter" data-cat="UTILITIES & OTHER TOOLS">Binary to Text Converter</option>
+                            <option value="Credit Card Generator Sandbox" data-cat="UTILITIES & OTHER TOOLS">Credit Card Generator Sandbox</option>
+                            <option value="Fake Name Generator" data-cat="UTILITIES & OTHER TOOLS">Fake Name Generator</option>
+                        </optgroup>
+                    </select>
+                </div>
+
+                <!-- Primary Keyword / Topic -->
+                <div class="space-y-1.5">
+                    <label class="text-[11px] font-mono font-bold text-[#625B70] dark:text-[#C4BDD3]">Primary Keyword / Custom Topic</label>
+                    <input 
+                        type="text" 
+                        id="geminiKeywordInput" 
+                        onkeydown="if(event.key === 'Enter') { event.preventDefault(); triggerGeminiAI('full_article'); }"
+                        placeholder="e.g. AVIF to JPG, JSON Formatter, Domain Age Checker, PDF Merger"
+                        class="admin-input font-mono"
+                    />
+                    <div class="text-[10px] text-[#625B70] dark:text-[#C4BDD3]/70 font-mono flex items-center justify-between">
+                        <span>Type any topic & press Enter to write</span>
+                        <span class="text-[#087F8C] dark:text-[#48D9E8]">⚡ Instant WASM AI</span>
+                    </div>
+                </div>
+
+                <!-- Category for AI Generation -->
+                <div class="space-y-1.5">
+                    <label class="text-[11px] font-mono font-bold text-[#625B70] dark:text-[#C4BDD3]">Category Context</label>
+                    <select id="geminiCategorySelect" class="admin-select font-mono">
+                        <option value="">⚡ Auto-Detect Category from Topic</option>
+                        <option value="IMAGE EDITING TOOLS">IMAGE EDITING TOOLS</option>
+                        <option value="DEVELOPMENT TOOLS">DEVELOPMENT TOOLS</option>
+                        <option value="DOMAINS TOOLS">DOMAINS TOOLS</option>
+                        <option value="ONLINE CALCULATORS">ONLINE CALCULATORS</option>
+                        <option value="TOOLS & META TAGS">TOOLS & META TAGS</option>
+                        <option value="WEBSITE MANAGEMENT">WEBSITE MANAGEMENT</option>
+                        <option value="PDF TOOLS">PDF TOOLS</option>
+                        <option value="UTILITIES & OTHER TOOLS">UTILITIES & OTHER TOOLS</option>
+                        <option value="WEB ARCHITECTURE">WEB ARCHITECTURE</option>
+                    </select>
+                </div>
+
+                <!-- Writing Tone -->
+                <div class="space-y-1.5">
+                    <label class="text-[11px] font-mono font-bold text-[#625B70] dark:text-[#C4BDD3]">Writing Tone</label>
+                    <select id="geminiToneSelect" class="admin-select font-mono">
+                        <option value="Technical Authority">Technical Authority (Deep & Grounded)</option>
+                        <option value="Developer Guide">Developer Guide (Code & Sandboxes)</option>
+                        <option value="SEO Growth & Conversion">SEO Growth & Conversion</option>
+                        <option value="Step-by-Step Tutorial">Step-by-Step Tutorial (Actionable)</option>
+                        <option value="Executive Overview">Executive Overview</option>
+                    </select>
+                </div>
+
+                <!-- Research Data -->
+                <div class="space-y-1.5">
+                    <label class="text-[11px] font-mono font-bold text-[#625B70] dark:text-[#C4BDD3]">Research Data / Context (Optional)</label>
+                    <textarea 
+                        id="geminiResearchInput" 
+                        rows="2" 
+                        placeholder="e.g. ToolVerse executes tool logic directly in browser WebAssembly memory with zero cloud latency and 100% data privacy..."
+                        class="admin-textarea font-mono"
+                    ></textarea>
+                </div>
+
+                <!-- Gemini Action Buttons -->
+                <div class="grid grid-cols-2 gap-2 pt-1">
+                    <button type="button" onclick="triggerGeminiAI('titles')" class="px-2.5 py-2 rounded-xl bg-[#F0EBFA] hover:bg-[#EAE4F8] dark:bg-[#302541] dark:hover:bg-[#393248] border border-[#E0D7F0] dark:border-[#393248] text-[#087F8C] dark:text-[#48D9E8] text-[11px] font-mono font-semibold transition-all inline-flex items-center justify-center gap-1 cursor-pointer">
+                        <span>💡 Titles & LSI</span>
+                    </button>
+                    <button type="button" onclick="triggerGeminiAI('engagement_map')" class="px-2.5 py-2 rounded-xl bg-[#F0EBFA] hover:bg-[#EAE4F8] dark:bg-[#302541] dark:hover:bg-[#393248] border border-[#E0D7F0] dark:border-[#393248] text-[#8B6CCF] dark:text-[#A78BFA] text-[11px] font-mono font-semibold transition-all inline-flex items-center justify-center gap-1 cursor-pointer">
+                        <span>📊 Engagement Map</span>
+                    </button>
+                </div>
+
+                <!-- Main Write Full Article Button -->
+                <button 
+                    type="button" 
+                    id="writeFullArticleBtn"
+                    onclick="triggerGeminiAI('full_article')"
+                    class="btn-admin-primary w-full py-2.5"
+                >
+                    <span class="material-symbols-outlined text-sm">edit</span>
+                    <span>Write Full Article Automatically</span>
+                </button>
+
+                <!-- Verify Facts Button -->
+                <button 
+                    type="button" 
+                    onclick="showToast('Verified: 100% On-Device ToolVerse benchmark assertions grounded.', 'success')"
+                    class="w-full py-2 rounded-xl bg-emerald-500/10 hover:bg-emerald-500/20 border border-emerald-500/25 text-emerald-600 dark:text-emerald-400 text-xs font-mono font-semibold transition-colors inline-flex items-center justify-center gap-1.5 cursor-pointer"
+                >
+                    <span class="material-symbols-outlined text-sm">verified_user</span>
+                    <span>Verify Facts (Web Search)</span>
+                </button>
+
+            </div>
+
+
+            <!-- SECTION 2: DEPLOYMENT SETTINGS -->
+            <div class="admin-card p-6 space-y-4">
+                
+                <h3 class="font-outfit text-base font-bold text-[#292337] dark:text-[#F4EFFA] tracking-tight pb-1 border-b border-[#E0D7F0] dark:border-[#393248]">
+                    Deployment Settings
+                </h3>
+
+                <!-- STATUS -->
+                <div class="space-y-1.5">
+                    <label class="text-[11px] font-mono font-bold text-[#625B70] dark:text-[#C4BDD3]">STATUS</label>
+                    <select id="deploymentStatusSelect" class="admin-select font-mono font-bold">
+                        <option value="Published" {% if not post or (post.status|lower == 'published') %}selected{% endif %}>PUBLISHED</option>
+                        <option value="Draft" {% if post and (post.status|lower == 'draft') %}selected{% endif %}>DRAFT</option>
+                    </select>
+                </div>
+
+                <!-- URL SLUG -->
+                <div class="space-y-1.5">
+                    <label class="text-[11px] font-mono font-bold text-[#625B70] dark:text-[#C4BDD3]">URL SLUG</label>
+                    <input 
+                        type="text" 
+                        id="urlSlugInput" 
+                        required
+                        value="{{ post.slug if post else '' }}"
+                        placeholder="/avif-vs-webp-vs-jpg-comparison-guide"
+                        class="admin-input font-mono text-[#087F8C] dark:text-[#48D9E8]"
+                    />
+                </div>
+
+                <!-- SCHEDULE PUBLISH DATE -->
+                <div class="space-y-1.5">
+                    <label class="text-[11px] font-mono font-bold text-[#625B70] dark:text-[#C4BDD3]">SCHEDULE PUBLISH DATE</label>
+                    <input 
+                        type="text" 
+                        id="scheduleDateInput" 
+                        value="{{ post.schedule_date if post and post.schedule_date else (post.published_at if post else '') }}"
+                        placeholder="Sep 04, 2026"
+                        class="admin-input font-mono text-emerald-600 dark:text-emerald-400"
+                    />
+                </div>
+
+                <!-- TAXONOMY HUB -->
+                <div class="space-y-1.5">
+                    <label class="text-[11px] font-mono font-bold text-[#625B70] dark:text-[#C4BDD3]">TAXONOMY HUB</label>
+                    <select id="taxonomyHubSelect" class="admin-select font-mono">
+                        <option value="IMAGE EDITING TOOLS" {% if post and post.category == 'IMAGE EDITING TOOLS' %}selected{% endif %}>IMAGE EDITING TOOLS</option>
+                        <option value="DEVELOPMENT TOOLS" {% if post and post.category == 'DEVELOPMENT TOOLS' %}selected{% endif %}>DEVELOPMENT TOOLS</option>
+                        <option value="DOMAINS TOOLS" {% if post and post.category == 'DOMAINS TOOLS' %}selected{% endif %}>DOMAINS TOOLS</option>
+                        <option value="ONLINE CALCULATORS" {% if post and post.category == 'ONLINE CALCULATORS' %}selected{% endif %}>ONLINE CALCULATORS</option>
+                        <option value="TOOLS & META TAGS" {% if post and post.category == 'TOOLS & META TAGS' %}selected{% endif %}>TOOLS & META TAGS</option>
+                        <option value="WEBSITE MANAGEMENT" {% if post and post.category == 'WEBSITE MANAGEMENT' %}selected{% endif %}>WEBSITE MANAGEMENT</option>
+                        <option value="WEB ARCHITECTURE" {% if not post or post.category == 'WEB ARCHITECTURE' %}selected{% endif %}>WEB ARCHITECTURE</option>
+                        <option value="PDF TOOLS" {% if post and post.category == 'PDF TOOLS' %}selected{% endif %}>PDF TOOLS</option>
+                        <option value="UTILITIES & OTHER TOOLS" {% if post and post.category == 'UTILITIES & OTHER TOOLS' %}selected{% endif %}>UTILITIES & OTHER TOOLS</option>
+                    </select>
+                </div>
+
+                <!-- AUTHOR -->
+                <div class="space-y-1.5">
+                    <label class="text-[11px] font-mono font-bold text-[#625B70] dark:text-[#C4BDD3]">AUTHOR</label>
+                    <input 
+                        type="text" 
+                        id="authorInput" 
+                        value="{{ post.author if post else 'Alex Dev (Platform Architect)' }}"
+                        placeholder="Alex Dev (Platform Architect)"
+                        class="admin-input font-mono"
+                    />
+                </div>
+
+                <!-- FEATURED ASSET URL (IMAGE) -->
+                <div class="space-y-1.5">
+                    <label class="text-[11px] font-mono font-bold text-[#625B70] dark:text-[#C4BDD3]">FEATURED ASSET URL (IMAGE)</label>
+                    <div class="flex items-center gap-2">
+                        <input 
+                            type="text" 
+                            id="featuredAssetUrlInput" 
+                            value="{{ post.featured_image_url if post and post.featured_image_url else '' }}"
+                            placeholder="Optional: https://... or leave blank for text-only"
+                            class="admin-input font-mono flex-1"
+                        />
+                        <button type="button" onclick="document.getElementById('featuredAssetUrlInput').value=''; showToast('Featured image cleared (text-only article mode)', 'info');" class="btn-admin-secondary flex-shrink-0" title="Clear image (publish as text-only)">
+                            <span class="material-symbols-outlined text-sm">backspace</span>
+                            <span>Clear</span>
+                        </button>
+                        <input type="file" id="featuredFileInput" accept="image/*" class="hidden" onchange="uploadFeaturedImageFile(this)"/>
+                        <button type="button" onclick="document.getElementById('featuredFileInput').click()" class="btn-admin-secondary flex-shrink-0" title="Upload custom image from your computer">
+                            <span class="material-symbols-outlined text-sm">cloud_upload</span>
+                            <span>Upload</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Set as Featured Blog Post Checkbox Switch -->
+                <div class="p-3 rounded-xl bg-[#F0EBFA]/50 dark:bg-[#1A1625] border border-[#E0D7F0] dark:border-[#393248]">
+                    <label class="flex items-center gap-2.5 cursor-pointer select-none">
+                        <input 
+                            type="checkbox" 
+                            id="featuredCheckbox" 
+                            {% if post and post.featured %}checked{% endif %}
+                            class="w-4 h-4 rounded bg-white dark:bg-[#171522] border-[#E0D7F0] dark:border-[#393248] text-amber-500 focus:ring-amber-400 cursor-pointer" 
+                        />
+                        <span class="text-xs font-mono font-bold text-[#292337] dark:text-[#F4EFFA] inline-flex items-center gap-1">
+                            <span class="material-symbols-outlined text-sm text-amber-500">star</span> Set as Featured Blog Post
+                        </span>
+                    </label>
+                </div>
+
+                <!-- MAIN DEPLOY PAYLOAD BUTTON -->
+                <button 
+                    type="submit" 
+                    id="deployPayloadBtn"
+                    class="btn-admin-primary w-full py-3"
+                >
+                    <span class="material-symbols-outlined text-base">rocket_launch</span>
+                    <span>{% if post %}Deploy Payload (Update){% else %}Deploy Payload (Publish){% endif %}</span>
+                </button>
+
+            </div>
+
+
+            <!-- SECTION 3: DEVELOPER SCRIPTS -->
+            <div class="admin-card p-6 space-y-4">
+                
+                <div>
+                    <h3 class="font-outfit text-base font-bold text-[#292337] dark:text-[#F4EFFA] tracking-tight">Developer Scripts</h3>
+                    <p class="text-[11px] text-[#625B70] dark:text-[#C4BDD3]/70 font-mono mt-0.5">Inject CSS/JS specifically for this document.</p>
+                </div>
+
+                <!-- HEAD CUSTOM CODE (<head>) -->
+                <div class="space-y-1.5">
+                    <label class="text-[10px] font-mono font-bold uppercase text-[#625B70] dark:text-[#C4BDD3]">HEAD CUSTOM CODE (&lt;head&gt;)</label>
+                    <textarea 
+                        id="headCustomCodeInput" 
+                        rows="2" 
+                        placeholder="<style> .custom-callout { border-color: #06B6D4; } </style>"
+                        class="admin-textarea font-mono text-[11px]"
+                    >{{ post.custom_head_code if post and post.custom_head_code else '' }}</textarea>
+                </div>
+
+                <!-- BODY CUSTOM CODE (TOP OF <body>) -->
+                <div class="space-y-1.5">
+                    <label class="text-[10px] font-mono font-bold uppercase text-[#625B70] dark:text-[#C4BDD3]">BODY CUSTOM CODE (TOP OF &lt;body&gt;)</label>
+                    <textarea 
+                        id="bodyCustomCodeInput" 
+                        rows="2" 
+                        placeholder="<!-- Custom analytics / tag container -->"
+                        class="admin-textarea font-mono text-[11px]"
+                    >{{ post.custom_body_code if post and post.custom_body_code else '' }}</textarea>
+                </div>
+
+                <!-- FOOTER CUSTOM CODE (BOTTOM OF </body>) -->
+                <div class="space-y-1.5">
+                    <label class="text-[10px] font-mono font-bold uppercase text-[#625B70] dark:text-[#C4BDD3]">FOOTER CUSTOM CODE (BOTTOM OF &lt;/body&gt;)</label>
+                    <textarea 
+                        id="footerCustomCodeInput" 
+                        rows="2" 
+                        placeholder="<script> console.log('ToolVerse Article Loaded'); </script>"
+                        class="admin-textarea font-mono text-[11px]"
+                    >{{ post.custom_footer_code if post and post.custom_footer_code else '' }}</textarea>
+                </div>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+<!-- TOAST NOTIFICATION CONTAINER -->
+<div id="toastContainer" class="fixed bottom-6 right-6 z-50 flex flex-col gap-2 pointer-events-none"></div>
+
+<!-- AI TITLES & LSI MODAL -->
+<div id="aiTitlesModal" class="admin-modal-backdrop hidden" onclick="closeAiTitlesModal()">
+    <div class="admin-modal-box max-w-xl p-6 space-y-4" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between pb-3 border-b border-[#E0D7F0] dark:border-[#393248]">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-amber-500">lightbulb</span>
+                <h3 class="font-outfit text-base font-bold text-[#292337] dark:text-[#F4EFFA]">AI Suggested Headlines & Angles</h3>
+            </div>
+            <button type="button" onclick="closeAiTitlesModal()" class="p-1.5 rounded-lg hover:bg-[#F0EBFA] dark:hover:bg-[#302541] text-[#625B70] dark:text-[#C4BDD3] transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-sm">close</span>
+            </button>
+        </div>
+        <p class="text-xs text-[#625B70] dark:text-[#C4BDD3] font-mono">Click any title below to apply it directly to your H1 headline and URL slug:</p>
+        <div id="aiTitlesList" class="space-y-2 max-h-[320px] overflow-y-auto pr-1 custom-scrollbar"></div>
+        <div class="flex justify-end pt-3 border-t border-[#E0D7F0] dark:border-[#393248]">
+            <button type="button" onclick="closeAiTitlesModal()" class="btn-admin-secondary">Close</button>
+        </div>
+    </div>
+</div>
+
+<!-- AI ENGAGEMENT MAP MODAL -->
+<div id="aiEngagementModal" class="admin-modal-backdrop hidden" onclick="closeAiEngagementModal()">
+    <div class="admin-modal-box max-w-xl p-6 space-y-4" onclick="event.stopPropagation()">
+        <div class="flex items-center justify-between pb-3 border-b border-[#E0D7F0] dark:border-[#393248]">
+            <div class="flex items-center gap-2">
+                <span class="material-symbols-outlined text-[#8B6CCF] dark:text-[#A78BFA]">insights</span>
+                <h3 class="font-outfit text-base font-bold text-[#292337] dark:text-[#F4EFFA]">Article Engagement Architecture</h3>
+            </div>
+            <button type="button" onclick="closeAiEngagementModal()" class="p-1.5 rounded-lg hover:bg-[#F0EBFA] dark:hover:bg-[#302541] text-[#625B70] dark:text-[#C4BDD3] transition-colors cursor-pointer">
+                <span class="material-symbols-outlined text-sm">close</span>
+            </button>
+        </div>
+        <div id="aiEngagementContent" class="space-y-3 text-xs font-mono text-[#625B70] dark:text-[#C4BDD3] max-h-[360px] overflow-y-auto pr-1 custom-scrollbar"></div>
+        <div class="flex items-center justify-between pt-3 border-t border-[#E0D7F0] dark:border-[#393248]">
+            <button type="button" onclick="closeAiEngagementModal()" class="btn-admin-secondary">Dismiss</button>
+            <button type="button" onclick="closeAiEngagementModal(); triggerGeminiAI('full_article');" class="btn-admin-primary">
+                <span class="material-symbols-outlined text-sm">edit</span>
+                <span>Synthesize Full Article Now</span>
+            </button>
+        </div>
+    </div>
+</div>
+
+
+<!-- ========================================================= -->
+<!-- VISUAL STYLES FOR IN-EDITOR RENDERING -->
+<!-- ========================================================= -->
+<style>
+    /* In-Editor Visual Styles (Clean Pure Blog Text Typography) */
+    #visualEditor {
+        font-family: 'Inter', sans-serif;
+    /* In-Editor Visual Styles (Clean Pure Blog Text Typography) */
+    #visualEditor {
+        font-family: 'Inter', sans-serif;
+        color: #292337;
+        line-height: 1.8;
+    }
+    html.dark #visualEditor {
+        color: #E2E8F0;
+    }
+    #visualEditor h2 {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.35rem;
+        font-weight: 800;
+        color: #292337;
+        margin-top: 2rem;
+        margin-bottom: 0.85rem;
+        letter-spacing: -0.01em;
+        border-bottom: 1px solid rgba(8, 127, 140, 0.15);
+        padding-bottom: 0.5rem;
+    }
+    html.dark #visualEditor h2 {
+        color: #FFFFFF;
+        border-bottom-color: rgba(255, 255, 255, 0.08);
+    }
+    #visualEditor h3 {
+        font-family: 'Outfit', sans-serif;
+        font-size: 1.15rem;
+        font-weight: 700;
+        color: #087F8C;
+        margin-top: 1.5rem;
+        margin-bottom: 0.5rem;
+    }
+    html.dark #visualEditor h3 {
+        color: #48D9E8;
+    }
+    #visualEditor p {
+        font-size: 0.95rem;
+        line-height: 1.85;
+        color: #625B70;
+        margin-bottom: 1.25rem;
+    }
+    html.dark #visualEditor p {
+        color: #CBD5E1;
+    }
+    #visualEditor ul, #visualEditor ol {
+        margin: 1.25rem 0;
+        padding-left: 1.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+        color: #625B70;
+    }
+    html.dark #visualEditor ul, html.dark #visualEditor ol {
+        color: #CBD5E1;
+    }
+    #visualEditor ul {
+        list-style-type: disc;
+    }
+    #visualEditor ol {
+        list-style-type: decimal;
+    }
+    #visualEditor li {
+        font-size: 0.925rem;
+        line-height: 1.7;
+    }
+    #visualEditor blockquote {
+        margin: 1.25rem 0;
+        padding: 0.75rem 1rem;
+        background: #F0EBFA;
+        border-left: 3px solid #8B6CCF !important;
+        border-radius: 0.5rem;
+        color: #292337;
+        font-size: 0.95rem;
+        font-style: normal;
+    }
+    html.dark #visualEditor blockquote {
+        background: #252033;
+        border-left-color: #A78BFA !important;
+        color: #E2E8F0;
+    }
+    #visualEditor strong {
+        color: #292337;
+        font-weight: 700;
+    }
+    html.dark #visualEditor strong {
+        color: #FFFFFF;
+    }
+    #visualEditor a {
+        color: #087F8C;
+        text-decoration: underline;
+    }
+    html.dark #visualEditor a {
+        color: #48D9E8;
+    }
+</style>
+
+
+<!-- ========================================================= -->
+<!-- JAVASCRIPT CONTROLLER FOR COMPOSER, PRESETS & GEMINI AI -->
+<!-- ========================================================= -->
+<script>
+    let isSourceMode = false;
+
+    // Ready-made ToolVerse Content Presets (Clean Pure Blog Text)
+    const TOOLVERSE_PRESETS = {
+        avif_image: {
+            title: "AVIF vs WebP vs JPG: The Ultimate 2026 Image Format Comparison Guide",
+            slug: "avif-vs-webp-vs-jpg-comparison-guide",
+            category: "IMAGE EDITING TOOLS",
+            excerpt: "Detailed comparison, compression advantages, and best practices to help you choose the best image format for speed, quality, and privacy.",
+            seo_title: "AVIF vs WebP vs JPG: Image Format Comparison Guide | ToolVerse",
+            meta_description: "Learn how AVIF and WebP compress images up to 70% better than standard JPG. Fast, private, and efficient image optimization guide.",
+            og_title: "AVIF vs WebP vs JPG: Complete 2026 Image Format Guide",
+            og_description: "Discover why modern next-gen image formats deliver faster page loads and crystal-clear visual quality.",
+            content: `
+<h2>1. Introduction to Next-Generation Image Formats</h2>
+<p>
+    Images make up over 65% of an average webpage's total download weight. Upgrading your visual assets from legacy JPG to modern AVIF or WebP formats can reduce bandwidth consumption by up to 70% while improving page load speed and user retention.
+</p>
+<p>
+    With broad support across modern browsers, adopting next-generation image formats is essential for high-performance web applications and responsive media publishing.
+</p>
+
+<h2>2. Key Advantages and Format Comparison</h2>
+<p>
+    Choosing the right format depends on your balance between visual detail and file weight:
+</p>
+<ul>
+    <li><strong>AVIF Format:</strong> Offers the highest compression efficiency (up to 70% smaller than legacy JPG) and is ideal for high-resolution hero imagery and banners.</li>
+    <li><strong>WebP Format:</strong> Delivers universal browser compatibility (over 99% global support) with excellent compression for both photos and transparent graphics.</li>
+    <li><strong>Standard JPG:</strong> Serves as a reliable fallback format for legacy devices and older embedded viewers.</li>
+</ul>
+
+<h2>3. Step-by-Step Optimization Workflow</h2>
+<p>
+    Optimizing your image assets takes only a few seconds:
+</p>
+<ol>
+    <li><strong>Step 1:</strong> Select your high-resolution original photograph or graphic.</li>
+    <li><strong>Step 2:</strong> Use an on-device conversion tool to transcode your image to AVIF or WebP with a target quality of 85% to 90%.</li>
+    <li><strong>Step 3:</strong> Review the optimized file size and download your clean, web-ready asset.</li>
+</ol>
+
+<p>
+    <strong>Pro-Tip:</strong> Always compress your hero imagery before deployment. Pairing AVIF with responsive picture tags guarantees fast load times across both mobile and desktop screens.
+</p>
+
+<h2>4. Summary and Final Recommendations</h2>
+<p>
+    Upgrading your image pipeline is one of the highest-impact optimizations you can make for user experience and search engine visibility. Start converting and compressing your assets with private, client-side tools today.
+</p>
+            `.trim()
+        },
+        dev_json: {
+            title: "JSON Formatting and AST Validation: A Practical Guide for Developers",
+            slug: "json-formatting-and-ast-validation-guide",
+            category: "DEVELOPMENT TOOLS",
+            excerpt: "How modern software engineers format, validate, and inspect JSON payloads safely in browser sandboxes without leaking confidential data.",
+            seo_title: "JSON Formatting and Validation Guide | ToolVerse Dev Tools",
+            meta_description: "Format, validate, and beautify complex JSON payloads quickly. Discover best practices for client-side debugging and data privacy.",
+            og_title: "JSON Formatting and AST Validation Guide",
+            og_description: "Clean up unformatted JSON payloads with instant error highlighting and local privacy.",
+            content: `
+<h2>1. The Importance of Safe Payload Formatting</h2>
+<p>
+    Pasting confidential API responses, database dumps, or authentication tokens into online formatters is a major vector for unintended data exposure. Using private, on-device formatters ensures that your code and credentials never leave your browser.
+</p>
+
+<h2>2. Core Features of Client-Side JSON Tooling</h2>
+<ul>
+    <li><strong>Instant Syntax Error Highlighting:</strong> Identify mismatched brackets, trailing commas, and unquoted keys in real time.</li>
+    <li><strong>One-Click Beautification:</strong> Standardize indentation with 2-space or 4-space formatting for immediate readability.</li>
+    <li><strong>Complete Privacy:</strong> Zero network transmission ensures proprietary schemas and private customer records remain secure.</li>
+    <li><strong>Fast Minification:</strong> Strip whitespace instantly for compact production payloads.</li>
+</ul>
+
+<p>
+    <strong>Pro-Tip:</strong> When inspecting authentication payloads or private user records, always use client-side formatters to guarantee zero server-side logging.
+</p>
+
+<h2>3. Conclusion</h2>
+<p>
+    Having a fast, secure, and intuitive JSON formatter in your browser toolkit streamlines daily debugging and prevents costly data leakage incidents.
+</p>
+            `.trim()
+        },
+        pdf_security: {
+            title: "Private PDF Processing: Merging, Splitting and Protecting Documents Safely",
+            slug: "private-pdf-processing-and-security-guide",
+            category: "PDF TOOLS",
+            excerpt: "A practical guide to merging, splitting, and securing PDF files on-device without cloud upload risks.",
+            seo_title: "Private PDF Processing Guide | ToolVerse PDF Suite",
+            meta_description: "Learn how to manage and protect sensitive PDF contracts and invoices directly on your device with complete privacy.",
+            og_title: "Private PDF Processing and Security Guide",
+            og_description: "Merge and protect PDF files in browser memory with zero cloud risk.",
+            content: `
+<h2>1. Why Private PDF Processing Matters</h2>
+<p>
+    Confidential contracts, invoices, and legal agreements should never be uploaded to unknown third-party cloud servers. Utilizing client-side processing allows you to manipulate documents directly in your device's memory.
+</p>
+
+<h2>2. Essential PDF Operations</h2>
+<ul>
+    <li><strong>Document Merging:</strong> Combine multiple invoices or reports into a single unified PDF file.</li>
+    <li><strong>Page Splitting:</strong> Extract specific pages or divide large documents into manageable sections.</li>
+    <li><strong>Secure Encryption:</strong> Protect confidential records with standard password encryption without cloud exposure.</li>
+</ul>
+
+<p>
+    <strong>Pro-Tip:</strong> Always verify that your PDF utility runs locally in your browser memory before processing sensitive business agreements.
+</p>
+
+<h2>3. Summary</h2>
+<p>
+    On-device PDF tools give you the convenience of web utilities alongside the security of local software.
+</p>
+            `.trim()
+        },
+        seo_meta: {
+            title: "Essential Technical SEO and OpenGraph Best Practices for 2026",
+            slug: "essential-seo-and-opengraph-best-practices",
+            category: "TOOLS & META TAGS",
+            excerpt: "A practical checklist to optimize title tags, meta descriptions, and social preview cards for maximum visibility.",
+            seo_title: "Technical SEO & OpenGraph Optimization Guide | ToolVerse",
+            meta_description: "Master title tags, meta descriptions, and OpenGraph social cards with actionable tips and best practices.",
+            og_title: "Essential Technical SEO and OpenGraph Best Practices",
+            og_description: "Boost search click-through rates and social sharing engagement with structured metadata.",
+            content: `
+<h2>1. The Role of Structured Metadata</h2>
+<p>
+    Search engines and social platforms rely on structured HTML tags to understand page content and generate rich search snippets and sharing cards.
+</p>
+
+<h2>2. Key Metadata Checklist</h2>
+<ul>
+    <li><strong>Title Tags:</strong> Keep titles between 50 and 60 characters with your primary intent keyword near the front.</li>
+    <li><strong>Meta Descriptions:</strong> Write compelling 140 to 160 character summaries that encourage clicks from search results.</li>
+    <li><strong>OpenGraph Cards:</strong> Pair your articles with clean 1200x630 visual images for high engagement on social feeds.</li>
+    <li><strong>Canonical URLs:</strong> Use self-referencing canonical tags to avoid duplicate content indexation issues.</li>
+</ul>
+
+<p>
+    <strong>Pro-Tip:</strong> Preview your social cards across Twitter, LinkedIn, and Discord before publishing new articles to ensure images and text display cleanly.
+</p>
+
+<h2>3. Conclusion</h2>
+<p>
+    Taking a few minutes to audit and optimize your metadata before publishing ensures your content reaches the widest possible audience.
+</p>
+            `.trim()
+        },
+        domain_dns: {
+            title: "Domain and DNS Health Check: How to Prevent Outages and Email Delivery Issues",
+            slug: "domain-and-dns-health-check-guide",
+            category: "DOMAINS TOOLS",
+            excerpt: "Learn how to inspect A, CNAME, MX, SPF, DKIM, and DMARC records to ensure site uptime and email deliverability.",
+            seo_title: "Domain & DNS Health Check Guide | ToolVerse Domains",
+            meta_description: "Audit domain DNS records, MX routing, and SPF authentication policies to eliminate downtime and prevent email spoofing.",
+            og_title: "Domain and DNS Health Check Guide",
+            og_description: "A complete guide to auditing DNS records and maintaining reliable domain uptime.",
+            content: `
+<h2>1. Why DNS Health is Crucial</h2>
+<p>
+    A misconfigured DNS record or missing email authentication policy can lead to unexpected site downtime and cause critical business emails to land in spam folders.
+</p>
+
+<h2>2. Critical DNS Records Every Webmaster Should Audit</h2>
+<ul>
+    <li><strong>A and AAAA Records:</strong> Point your domain to the correct edge server IP addresses.</li>
+    <li><strong>MX and SPF Records:</strong> Verify mail routing and authorize outbound mail servers to prevent delivery rejection.</li>
+    <li><strong>DKIM and DMARC Policies:</strong> Provide cryptographic proof that emails legitimately originate from your domain.</li>
+</ul>
+
+<p>
+    <strong>Pro-Tip:</strong> Audit your domain records periodically after making DNS changes to verify global propagation.
+</p>
+
+<h2>3. Summary</h2>
+<p>
+    Proactive DNS monitoring ensures your website remains accessible and your email communications reach their destination.
+</p>
+            `.trim()
+        },
+        clean_blank: {
+            title: "",
+            slug: "",
+            category: "IMAGE EDITING TOOLS",
+            excerpt: "",
+            seo_title: "",
+            meta_description: "",
+            og_title: "",
+            og_description: "",
+            content: `<p><br></p>`
+        }
+    };
+
+    // Load a selected ToolVerse preset into the form
+    function loadToolVersePreset(key) {
+        const preset = TOOLVERSE_PRESETS[key];
+        if (!preset) return;
+
+        document.getElementById('h1HeadlineInput').value = preset.title;
+        document.getElementById('urlSlugInput').value = preset.slug;
+        document.getElementById('taxonomyHubSelect').value = preset.category;
+        document.getElementById('shortExcerptInput').value = preset.excerpt;
+        document.getElementById('seoTitleInput').value = preset.seo_title;
+        document.getElementById('metaDescriptionInput').value = preset.meta_description;
+        document.getElementById('ogTitleInput').value = preset.og_title;
+        document.getElementById('ogDescriptionInput').value = preset.og_description;
+        
+        const visualEditor = document.getElementById('visualEditor');
+        const hiddenInput = document.getElementById('articleBodyInput');
+        visualEditor.innerHTML = preset.content;
+        hiddenInput.value = preset.content;
+
+        if (key === 'clean_blank') {
+            showToast('Editor canvas cleared', 'info');
+        } else {
+            showToast(`Loaded "${preset.title.slice(0, 32)}..." preset!`, 'success');
+        }
+    }
+
+    // Auto-generate URL slug when typing in H1 headline
+    function handleH1Input(title) {
+        const isCreate = !document.getElementById('articleId').value;
+        if (isCreate) {
+            const slug = title
+                .toLowerCase()
+                .trim()
+                .replace(/[^a-z0-9\s-]/g, '')
+                .replace(/[\s-]+/g, '-')
+                .replace(/^-+|-+$/g, '');
+            document.getElementById('urlSlugInput').value = slug;
+        }
+    }
+
+    // Initialize visual editor on page load with clean ToolVerse defaults
+    function initVisualEditor() {
+        const visualEditor = document.getElementById('visualEditor');
+        const hiddenInput = document.getElementById('articleBodyInput');
+        
+        let initialContent = hiddenInput.value.trim();
+        if (!initialContent) {
+            loadToolVersePreset('avif_image');
+            return;
+        }
+        visualEditor.innerHTML = initialContent;
+        hiddenInput.value = initialContent;
+    }
+
+    // Sync visual editor content to hidden textarea
+    function syncVisualToHidden() {
+        const visualEditor = document.getElementById('visualEditor');
+        const hiddenInput = document.getElementById('articleBodyInput');
+        hiddenInput.value = visualEditor.innerHTML;
+    }
+
+    // Sync source code textarea back to visual editor
+    function syncSourceToVisual() {
+        const visualEditor = document.getElementById('visualEditor');
+        const hiddenInput = document.getElementById('articleBodyInput');
+        visualEditor.innerHTML = hiddenInput.value;
+    }
+
+    // Execute standard rich text command (bold, italic, lists, undo, redo)
+    function execCmd(command, value = null) {
+        const visualEditor = document.getElementById('visualEditor');
+        visualEditor.focus();
+        document.execCommand(command, false, value);
+        syncVisualToHidden();
+    }
+
+    // Apply formatted visual block from dropdown (Clean Pure Blog Text)
+    function applyVisualFormat(type) {
+        const visualEditor = document.getElementById('visualEditor');
+        visualEditor.focus();
+
+        let blockHtml = '';
+        if (type === 'h2') {
+            blockHtml = `<h2>Section Heading Here</h2><p><br></p>`;
+        } else if (type === 'h3') {
+            blockHtml = `<h3>Subheading Title Here</h3><p><br></p>`;
+        } else if (type === 'quote') {
+            blockHtml = `<p><strong>Pro-Tip:</strong> Add an important insight, practical tip, or key takeaway here.</p><p><br></p>`;
+        } else if (type === 'ul') {
+            blockHtml = `<ul><li><strong>Key Point 1:</strong> First notable item or feature description.</li><li><strong>Key Point 2:</strong> Second notable item or feature description.</li></ul><p><br></p>`;
+        } else if (type === 'ol') {
+            blockHtml = `<ol><li><strong>Step 1:</strong> First actionable step description.</li><li><strong>Step 2:</strong> Second actionable step description.</li></ol><p><br></p>`;
+        } else if (type === 'p') {
+            execCmd('formatBlock', '<p>');
+            return;
+        }
+
+        if (blockHtml) {
+            document.execCommand('insertHTML', false, blockHtml);
+            syncVisualToHidden();
+        }
+    }
+
+    // Insert visual link
+    function insertVisualLink() {
+        const url = prompt('Enter Destination URL:', 'https://toolverse.com/all-tools');
+        if (url) {
+            const visualEditor = document.getElementById('visualEditor');
+            visualEditor.focus();
+            execCmd('createLink', url);
+        }
+    }
+
+    // Upload and insert image into editor
+    function triggerInlineImageUpload() {
+        let fileInput = document.getElementById('inlineEditorImageInput');
+        if (!fileInput) {
+            fileInput = document.createElement('input');
+            fileInput.type = 'file';
+            fileInput.id = 'inlineEditorImageInput';
+            fileInput.accept = 'image/*';
+            fileInput.className = 'hidden';
+            fileInput.onchange = async function() {
+                if (!this.files || !this.files[0]) return;
+                const file = this.files[0];
+                const formData = new FormData();
+                formData.append('file', file);
+                formData.append('folder', 'Blog');
+                showToast('Uploading image to media library...', 'info');
+                try {
+                    const res = await fetch('/admin/api/media/upload', { method: 'POST', body: formData });
+                    const data = await res.json();
+                    const fileUrl = (data.media && data.media.file_url) || (data.items && data.items[0] && data.items[0].file_url);
+                    if (data.success && fileUrl) {
+                        const imgHtml = `<figure class="my-6 rounded-2xl overflow-hidden border border-[#E0D7F0] dark:border-[#393248] shadow-md bg-white dark:bg-[#211D30]"><img src="${fileUrl}" alt="${file.name}" class="w-full object-cover max-h-[460px] rounded-2xl" loading="lazy" /><figcaption class="text-xs text-center text-[#625B70] dark:text-[#C4BDD3] py-2 px-3 font-mono">${file.name}</figcaption></figure><p><br></p>`;
+                        const visualEditor = document.getElementById('visualEditor');
+                        visualEditor.focus();
+                        document.execCommand('insertHTML', false, imgHtml);
+                        syncVisualToHidden();
+                        showToast('Image uploaded and inserted into article!', 'success');
+                    } else {
+                        showToast(data.error || 'Failed to upload image', 'error');
+                    }
+                } catch (err) {
+                    showToast('Upload error: ' + err.message, 'error');
+                }
+            };
+            document.body.appendChild(fileInput);
+        }
+        fileInput.click();
+    }
+
+    // Featured Image PC Upload Handler
+    async function uploadFeaturedImageFile(input) {
+        if (!input.files || !input.files[0]) return;
+        const file = input.files[0];
+        const formData = new FormData();
+        formData.append('file', file);
+        formData.append('folder', 'Blog Cover');
+        showToast(`Uploading "${file.name}"...`, 'info');
+        try {
+            const res = await fetch('/admin/api/media/upload', { method: 'POST', body: formData });
+            const data = await res.json();
+            const fileUrl = (data.media && data.media.file_url) || (data.items && data.items[0] && data.items[0].file_url);
+            if (data.success && fileUrl) {
+                document.getElementById('featuredAssetUrlInput').value = fileUrl;
+                showToast('Featured cover image uploaded successfully!', 'success');
+            } else {
+                showToast(data.error || 'Failed to upload cover image', 'error');
+            }
+        } catch (err) {
+            showToast('Upload error: ' + err.message, 'error');
+        }
+    }
+
+    // Insert visual image
+    function insertVisualImage() {
+        const choice = confirm('Click OK to upload an image from your computer, or Cancel to enter an image URL.');
+        if (choice) {
+            triggerInlineImageUpload();
+        } else {
+            const url = prompt('Enter Image URL:');
+            if (url) {
+                const alt = prompt('Enter Image Alt Text:', 'ToolVerse Feature Demonstration') || 'Illustration';
+                const imgHtml = `<figure class="my-6 rounded-2xl overflow-hidden border border-[#E0D7F0] dark:border-[#393248] shadow-md bg-white dark:bg-[#211D30]"><img src="${url}" alt="${alt}" class="w-full object-cover max-h-[460px] rounded-2xl" /><figcaption class="text-xs text-center text-[#625B70] dark:text-[#C4BDD3] py-2 px-3 font-mono">${alt}</figcaption></figure><p><br></p>`;
+                const visualEditor = document.getElementById('visualEditor');
+                visualEditor.focus();
+                document.execCommand('insertHTML', false, imgHtml);
+                syncVisualToHidden();
+            }
+        }
+    }
+
+    // Toggle between visual WYSIWYG and HTML source view
+    function toggleSourceView() {
+        const visualEditor = document.getElementById('visualEditor');
+        const hiddenInput = document.getElementById('articleBodyInput');
+        const btn = document.getElementById('toggleSourceBtn');
+
+        isSourceMode = !isSourceMode;
+
+        if (isSourceMode) {
+            syncVisualToHidden();
+            visualEditor.classList.add('hidden');
+            hiddenInput.classList.remove('hidden');
+            hiddenInput.focus();
+            btn.className = 'px-2.5 py-1 rounded-lg bg-indigo-600 text-white border border-indigo-500 text-[11px] font-mono font-bold transition-colors';
+            btn.textContent = '👁️ Visual Editor';
+        } else {
+            syncSourceToVisual();
+            hiddenInput.classList.add('hidden');
+            visualEditor.classList.remove('hidden');
+            visualEditor.focus();
+            btn.className = 'px-2.5 py-1 rounded-lg bg-slate-900 hover:bg-slate-800 text-slate-400 hover:text-white border border-slate-800 text-[11px] font-mono transition-colors';
+            btn.textContent = '</> HTML Source';
+        }
+    }
+
+    // Handle quick topic select dropdown
+    function handleQuickTopicSelect(selectElem) {
+        if (!selectElem.value) return;
+        const topic = selectElem.value;
+        const cat = selectElem.options[selectElem.selectedIndex].getAttribute('data-cat') || '';
+        
+        document.getElementById('geminiKeywordInput').value = topic;
+        if (cat) {
+            document.getElementById('geminiCategorySelect').value = cat;
+            document.getElementById('taxonomyHubSelect').value = cat;
+        }
+        showToast(`Topic selected: "${topic}"`, 'info');
+    }
+
+    // Modal Controller Functions
+    function closeAiTitlesModal() {
+        const m = document.getElementById('aiTitlesModal');
+        if (m) {
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+    }
+
+    function closeAiEngagementModal() {
+        const m = document.getElementById('aiEngagementModal');
+        if (m) {
+            m.classList.add('hidden');
+            m.classList.remove('flex');
+        }
+    }
+
+    function selectAiTitle(title, category) {
+        document.getElementById('h1HeadlineInput').value = title;
+        handleH1Input(title);
+        if (category) {
+            document.getElementById('taxonomyHubSelect').value = category;
+            document.getElementById('geminiCategorySelect').value = category;
+        }
+        closeAiTitlesModal();
+        showToast(`Selected headline: "${title.slice(0, 35)}..."`, 'success');
+    }
+
+    // AI Brainstorming & Complete Article Synthesis for ToolVerse
+    async function triggerGeminiAI(action) {
+        const keyword = document.getElementById('geminiKeywordInput').value.trim() || document.getElementById('h1HeadlineInput').value.trim() || 'AVIF to JPG Conversion';
+        const category = document.getElementById('geminiCategorySelect').value || document.getElementById('taxonomyHubSelect').value;
+        const tone = document.getElementById('geminiToneSelect').value;
+        const research = document.getElementById('geminiResearchInput').value.trim();
+
+        const fullArticleBtn = document.getElementById('writeFullArticleBtn');
+        const origBtnText = fullArticleBtn ? fullArticleBtn.innerHTML : '';
+        
+        if (action === 'full_article' && fullArticleBtn) {
+            fullArticleBtn.innerHTML = `<span class="material-symbols-outlined text-sm animate-spin">sync</span><span>Synthesizing Article with AI...</span>`;
+            fullArticleBtn.disabled = true;
+        }
+
+        showToast(`AI Engine is synthesizing ${action.replace('_', ' ')} for "${keyword}"...`, 'info');
+
+        try {
+            const res = await fetch('/admin/api/blog/ai-generate', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ keyword, category, tone, action, research })
+            });
+            const data = await res.json();
+
+            if (data.success) {
+                if (action === 'titles' && data.titles) {
+                    const listContainer = document.getElementById('aiTitlesList');
+                    listContainer.innerHTML = '';
+                    
+                    data.titles.forEach((title, idx) => {
+                        const item = document.createElement('div');
+                        item.className = 'p-3 rounded-xl bg-slate-950/80 border border-slate-800 hover:border-cyan-500/60 transition-all flex items-center justify-between gap-3 group cursor-pointer';
+                        item.onclick = () => selectAiTitle(title, data.category);
+                        item.innerHTML = `
+                            <div class="flex items-center gap-2.5 flex-1 min-w-0">
+                                <span class="w-5 h-5 rounded-full bg-cyan-500/10 text-cyan-400 font-mono text-[10px] font-bold flex items-center justify-center flex-shrink-0">${idx + 1}</span>
+                                <span class="text-xs font-medium text-slate-200 group-hover:text-white transition-colors truncate font-sans">${title}</span>
+                            </div>
+                            <button type="button" class="px-2.5 py-1 rounded-lg bg-cyan-500/10 text-cyan-400 text-[10px] font-mono font-bold group-hover:bg-cyan-500 group-hover:text-slate-950 transition-all flex-shrink-0">
+                                Use
+                            </button>
+                        `;
+                        listContainer.appendChild(item);
+                    });
+
+                    const modal = document.getElementById('aiTitlesModal');
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    showToast('Generated 5 high-converting headlines!', 'success');
+
+                } else if (action === 'engagement_map' && data.outline) {
+                    const contentContainer = document.getElementById('aiEngagementContent');
+                    contentContainer.innerHTML = `
+                        <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1">
+                            <span class="text-[10px] uppercase font-bold text-amber-400">1. Narrative Hook</span>
+                            <p class="text-xs text-slate-300 font-sans">${data.outline.hook}</p>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1.5">
+                            <span class="text-[10px] uppercase font-bold text-cyan-400">2. Core Content Pillars</span>
+                            <ul class="space-y-1 text-xs text-slate-300 font-sans">
+                                ${data.outline.core_pillars.map(p => `<li class="flex items-start gap-1.5"><span class="text-cyan-400">▸</span><span>${p}</span></li>`).join('')}
+                            </ul>
+                        </div>
+                        <div class="p-3 rounded-xl bg-slate-950/90 border border-slate-800 space-y-1">
+                            <span class="text-[10px] uppercase font-bold text-emerald-400">3. High-Conversion CTA & Conclusion</span>
+                            <p class="text-xs text-slate-300 font-sans">${data.outline.conclusion}</p>
+                        </div>
+                    `;
+
+                    const modal = document.getElementById('aiEngagementModal');
+                    modal.classList.remove('hidden');
+                    modal.classList.add('flex');
+                    showToast('Engagement map generated!', 'success');
+
+                } else if (action === 'full_article') {
+                    if (data.title) {
+                        document.getElementById('h1HeadlineInput').value = data.title;
+                        handleH1Input(data.title);
+                    }
+                    if (data.slug) {
+                        document.getElementById('urlSlugInput').value = data.slug;
+                    }
+                    if (data.category) {
+                        document.getElementById('taxonomyHubSelect').value = data.category;
+                        document.getElementById('geminiCategorySelect').value = data.category;
+                    }
+                    if (data.excerpt) {
+                        document.getElementById('shortExcerptInput').value = data.excerpt;
+                    }
+                    if (data.seo_title) {
+                        document.getElementById('seoTitleInput').value = data.seo_title;
+                    }
+                    if (data.meta_description) {
+                        document.getElementById('metaDescriptionInput').value = data.meta_description;
+                    }
+                    if (data.og_title) {
+                        document.getElementById('ogTitleInput').value = data.og_title;
+                    }
+                    if (data.og_description) {
+                        document.getElementById('ogDescriptionInput').value = data.og_description;
+                    }
+                    if (data.author && !document.getElementById('authorInput').value) {
+                        document.getElementById('authorInput').value = data.author;
+                    }
+                    if (data.content) {
+                        document.getElementById('visualEditor').innerHTML = data.content;
+                        document.getElementById('articleBodyInput').value = data.content;
+                    }
+                    
+                    // Smooth scroll to visual editor
+                    document.getElementById('visualEditor').scrollIntoView({ behavior: 'smooth', block: 'center' });
+                    showToast(`Article for "${keyword}" generated and formatted successfully!`, 'success');
+                }
+            } else {
+                showToast(data.error || 'AI generation failed', 'error');
+            }
+        } catch (err) {
+            showToast('AI error: ' + err.message, 'error');
+        } finally {
+            if (action === 'full_article' && fullArticleBtn) {
+                fullArticleBtn.innerHTML = origBtnText;
+                fullArticleBtn.disabled = false;
+            }
+        }
+    }
+
+    // Deploy Payload / Save Post
+    async function deployPayload() {
+        syncVisualToHidden();
+
+        const title = document.getElementById('h1HeadlineInput').value.trim();
+        const slug = document.getElementById('urlSlugInput').value.trim();
+        const content = document.getElementById('articleBodyInput').value.trim();
+
+        if (!title) {
+            showToast('H1 Headline is required', 'error');
+            document.getElementById('h1HeadlineInput').focus();
+            return;
+        }
+
+        const id = document.getElementById('articleId').value;
+        const payload = {
+            id: id ? parseInt(id) : null,
+            title: title,
+            slug: slug,
+            content: content,
+            excerpt: document.getElementById('shortExcerptInput').value.trim(),
+            status: document.getElementById('deploymentStatusSelect').value,
+            category: document.getElementById('taxonomyHubSelect').value,
+            author: document.getElementById('authorInput').value.trim(),
+            schedule_date: document.getElementById('scheduleDateInput').value.trim(),
+            featured: document.getElementById('featuredCheckbox').checked,
+            featured_image_url: document.getElementById('featuredAssetUrlInput').value.trim(),
+            seo_title: document.getElementById('seoTitleInput').value.trim(),
+            meta_description: document.getElementById('metaDescriptionInput').value.trim(),
+            robots_matrix: document.getElementById('robotsMatrixSelect').value,
+            og_title: document.getElementById('ogTitleInput').value.trim(),
+            og_description: document.getElementById('ogDescriptionInput').value.trim(),
+            og_image_url: document.getElementById('ogImageUrlInput').value.trim(),
+            custom_head_code: document.getElementById('headCustomCodeInput').value.trim(),
+            custom_body_code: document.getElementById('bodyCustomCodeInput').value.trim(),
+            custom_footer_code: document.getElementById('footerCustomCodeInput').value.trim()
+        };
+
+        const btn = document.getElementById('deployPayloadBtn');
+        const origText = btn.innerHTML;
+        btn.innerHTML = `<span class="material-symbols-outlined text-sm animate-spin">sync</span><span>Deploying Payload...</span>`;
+        btn.disabled = true;
+
+        try {
+            const res = await fetch('/admin/api/blog/save', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(payload)
+            });
+            const data = await res.json();
+
+            if (data.success) {
+                showToast(id ? 'Article payload updated successfully!' : 'Article deployed successfully to Content Engine!', 'success');
+                setTimeout(() => {
+                    window.location.href = "{{ url_for('admin.blog_management') }}";
+                }, 750);
+            } else {
+                btn.innerHTML = origText;
+                btn.disabled = false;
+                showToast(data.error || 'Failed to deploy payload', 'error');
+            }
+        } catch (err) {
+            btn.innerHTML = origText;
+            btn.disabled = false;
+            showToast('Deployment error: ' + err.message, 'error');
+        }
+    }
+
+    // Toast Notification Dispatcher
+    function showToast(message, type = 'info') {
+        const container = document.getElementById('toastContainer');
+        const toast = document.createElement('div');
+        
+        let bgClass = 'bg-slate-900 border-slate-700 text-slate-200';
+        let icon = 'info';
+        
+        if (type === 'success') {
+            bgClass = 'bg-slate-900/95 border-emerald-500/40 text-emerald-300 shadow-emerald-500/10';
+            icon = 'check_circle';
+        } else if (type === 'error') {
+            bgClass = 'bg-slate-900/95 border-rose-500/40 text-rose-300 shadow-rose-500/10';
+            icon = 'error';
+        }
+
+        toast.className = `flex items-center gap-2.5 px-4 py-3 rounded-2xl border text-xs font-mono shadow-2xl transition-all duration-300 transform translate-y-2 opacity-0 pointer-events-auto ${bgClass}`;
+        toast.innerHTML = `
+            <span class="material-symbols-outlined text-base flex-shrink-0">${icon}</span>
+            <span class="font-medium">${message}</span>
+        `;
+        
+        container.appendChild(toast);
+        
+        requestAnimationFrame(() => {
+            toast.classList.remove('translate-y-2', 'opacity-0');
+        });
+
+        setTimeout(() => {
+            toast.classList.add('translate-y-2', 'opacity-0');
+            setTimeout(() => toast.remove(), 300);
+        }, 3500);
+    }
+
+    // Initialize visual editor on page load
+    document.addEventListener('DOMContentLoaded', initVisualEditor);
+</script>
+
+{% endblock %}

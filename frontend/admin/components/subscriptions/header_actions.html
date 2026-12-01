@@ -1,0 +1,47 @@
+<!-- Header Actions for Subscriptions & Payment Orders -->
+<div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4 pb-1">
+    <div>
+        <div class="flex items-center gap-2.5 flex-wrap">
+            <h1 class="font-outfit text-2xl lg:text-3xl font-extrabold text-[#292337] dark:text-[#F4EFFA] tracking-tight">
+                Subscription Orders &amp; Approvals
+            </h1>
+            {% if metrics and metrics.pending and metrics.pending > 0 %}
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-amber-500/10 border border-amber-500/20 text-amber-600 dark:text-amber-400 text-[11px] font-mono font-semibold">
+                <span class="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+                {{ metrics.pending }} Pending Review
+            </span>
+            {% else %}
+            <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-emerald-500/10 border border-emerald-500/20 text-emerald-600 dark:text-emerald-400 text-[11px] font-mono font-semibold">
+                <span class="w-1.5 h-1.5 rounded-full bg-emerald-500"></span>
+                All Caught Up
+            </span>
+            {% endif %}
+        </div>
+        <p class="text-xs text-[#625B70] dark:text-[#C4BDD3] mt-1">
+            Review manual payment proofs, approve tier upgrades, and inspect transaction verification details.
+        </p>
+    </div>
+
+    <!-- Quick Action Toolbar -->
+    <div class="flex items-center gap-2.5 flex-wrap shrink-0">
+        <a href="{{ url_for('user.pricing') }}" target="_blank" class="btn-admin-secondary text-xs">
+            <span class="material-symbols-outlined text-sm text-[#087F8C] dark:text-[#48D9E8]">visibility</span>
+            <span>View Public Pricing</span>
+        </a>
+
+        <a href="{{ url_for('user.subscription_checkout') }}?plan=plus&billing=monthly" target="_blank" class="btn-admin-secondary text-xs">
+            <span class="material-symbols-outlined text-sm text-[#087F8C] dark:text-[#48D9E8]">open_in_new</span>
+            <span>Checkout Page</span>
+        </a>
+
+        <button type="button" onclick="openCleanupTestDataModal()" class="btn-admin-secondary text-xs flex items-center gap-1.5 cursor-pointer font-mono text-amber-600 dark:text-amber-400 hover:border-amber-500/30" title="Scan & Safely Clean Up Automated Test Users and Test Orders">
+            <span class="material-symbols-outlined text-sm text-amber-500">cleaning_services</span>
+            <span>Test Data Cleanup</span>
+        </button>
+
+        <button type="button" onclick="location.reload()" class="btn-admin-primary text-xs">
+            <span class="material-symbols-outlined text-sm">refresh</span>
+            <span>Refresh</span>
+        </button>
+    </div>
+</div>

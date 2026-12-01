@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <title>Meta Tags & Social Previews - ToolVerse</title>
+    {% include "public/components/shared/head_meta.html" %}
+</head>
+<body class="light-mesh-gradient min-h-screen font-sans text-slate-900 flex flex-col antialiased relative">
+
+    <!-- Ambient Background Radial Gradient Blurs -->
+    {% include "public/components/shared/ambient_bg.html" %}
+
+    <!-- Header Navigation -->
+    {% include "public/header.html" %}
+
+    <!-- Main Content Canvas -->
+    <main class="relative z-10 pt-24 pb-20 flex-grow max-w-7xl mx-auto px-6 md:px-12 w-full">
+        {% include "public/components/categories/meta_tags/breadcrumbs_hero.html" %}
+        {% include "public/components/categories/meta_tags/interactive_sandbox.html" %}
+        {% include "public/components/categories/meta_tags/filter_controls.html" %}
+        {% include "public/components/categories/meta_tags/tools_grid.html" %}
+
+        <!-- Pro Access Banner -->
+        {% include "public/components/categories/shared/pro_banner.html" %}
+    </main>
+
+    <!-- Master Universal Footer -->
+    {% include "public/footer.html" %}
+
+    <!-- Toast Notification -->
+    {% include "public/components/shared/toast.html" %}
+
+    <!-- Category Specific Scripts -->
+    {% include "public/components/categories/meta_tags/category_scripts.html" %}
+
+</body>
+</html>

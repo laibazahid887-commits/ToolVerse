@@ -1,0 +1,497 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>PTCL Speed Test - Real-Time Broadband Bandwidth & Latency Diagnostic</title>
+  <meta name="description" content="Accurately measure your broadband bandwidth, latency, jitter, download and upload speeds in real-time with PTCL Speed Test.">
+  
+  <!-- Fonts & Icons -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="css/style.css?v=2.0">
+
+  <!-- Supabase Real-Time Client SDK -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+</head>
+<body>
+
+  <!-- Ambient Radial Background Blurs -->
+  <div class="ambient-blur ambient-blur-1"></div>
+  <div class="ambient-blur ambient-blur-2"></div>
+  <div class="ambient-blur ambient-blur-3"></div>
+
+  <!-- ====================================================================
+       BLOCK 1: GLOBAL NAVIGATION HEADER
+       ==================================================================== -->
+  <!-- ====================================================================
+       BLOCK 1: GLOBAL NAVIGATION HEADER
+       ==================================================================== -->
+  <header class="global-navbar">
+    <div class="nav-content">
+      
+      <!-- LEFT: BRAND LOGO + SUBTITLE -->
+      <div class="nav-left">
+        <a href="#" class="brand-logo">
+          <div class="brand-logo-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+          </div>
+          <div class="brand-text-group">
+            <span class="brand-name">ToolVerse</span>
+            <span class="brand-tagline">TIER C DEVELOPER SUITE</span>
+          </div>
+        </a>
+      </div>
+
+      <!-- CENTER: SEARCH TRIGGER BAR -->
+      <div class="nav-center">
+        <button class="search-trigger-btn" id="searchTriggerBtn" aria-label="Search Tools">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          <span class="search-placeholder">Search 136+ SaaS tools...</span>
+          <span class="kbd-shortcut">ctrl + K</span>
+        </button>
+      </div>
+
+      <!-- RIGHT: CATEGORIES DROPDOWN, THEME TOGGLE, DIVIDER, SIGN UP -->
+      <div class="nav-right">
+        
+        <div class="category-dropdown-wrap">
+          <div class="category-icon">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z"/><path d="m22 12.5-8.58 3.91a2 2 0 0 1-1.66 0L3.18 12.5"/><path d="m22 17.5-8.58 3.91a2 2 0 0 1-1.66 0L3.18 17.5"/></svg>
+          </div>
+          <select aria-label="Tool Category" class="category-select">
+            <option value="website-mgmt" selected>Categories</option>
+            <option value="website-mgmt">Website Mgmt</option>
+            <option value="text-analysis">Text Analysis</option>
+            <option value="design-studio">Design Studio</option>
+            <option value="image-editing">Image Editing</option>
+            <option value="keywords">Keywords Tools</option>
+            <option value="backlink">Backlink Tools</option>
+            <option value="tracking">Website Tracking</option>
+            <option value="domains">Domains Tools</option>
+            <option value="meta-tags">Meta Tags</option>
+            <option value="online-pdf">Online PDF</option>
+            <option value="development">Development</option>
+            <option value="calculators">Calculators</option>
+            <option value="utilities">Utilities</option>
+          </select>
+          <div class="dropdown-chevron">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+        </div>
+
+        <button class="icon-btn" id="themeToggleBtn" aria-label="Toggle Theme">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="4"/><path d="M12 2v2"/><path d="M12 20v2"/><path d="m4.93 4.93 1.41 1.41"/><path d="m17.66 17.66 1.41 1.41"/><path d="M2 12h2"/><path d="M20 12h2"/><path d="m6.34 17.66-1.41 1.41"/><path d="m19.07 4.93-1.41 1.41"/></svg>
+        </button>
+
+        <div class="nav-divider"></div>
+
+        <button class="auth-btn">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" y1="8" x2="19" y2="14"/><line x1="16" y1="11" x2="22" y2="11"/></svg>
+          <span>Sign Up</span>
+        </button>
+
+      </div>
+    </div>
+  </header>
+
+  <div class="page-container">
+
+    <!-- ====================================================================
+         BLOCK 2: TOOL HERO HEADER
+         ==================================================================== -->
+    <section class="hero-section">
+      <nav class="breadcrumb" aria-label="Breadcrumb">
+        <a href="#">Home</a>
+        <span>&rsaquo;</span>
+        <a href="#">Website Mgmt</a>
+        <span>&rsaquo;</span>
+        <span>PTCL Speed Test</span>
+      </nav>
+
+      <h1 class="hero-title">
+        <span class="hero-title-icon">
+          <svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+        </span>
+        PTCL Speed Test
+      </h1>
+
+      <p class="hero-subtitle">
+        Accurately measure your broadband bandwidth, latency, jitter, download and upload speeds in real time with high-precision diagnostic nodes.
+      </p>
+    </section>
+
+    <!-- ====================================================================
+         BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS
+         ==================================================================== -->
+    <!-- ====================================================================
+         BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS
+         ==================================================================== -->
+    <main class="workspace-card">
+
+      <!-- TOP NETWORK & STATUS BAR -->
+      <div class="workspace-header-bar">
+        <div class="net-status-badge">
+          <span class="status-pulse-dot"></span>
+          <span class="net-status-text">NETWORK ONLINE</span>
+        </div>
+        <div class="net-details-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2.5"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+          <span id="metaIspIp">PTCL Broadband (Detecting...)</span>
+        </div>
+      </div>
+
+      <!-- MAIN DASHBOARD CONTENT -->
+      <div class="output-panel">
+        
+        <!-- LEFT: GAUGE & ACTION HERO -->
+        <div class="speedometer-wrapper">
+          <canvas id="speedometerCanvas" width="380" height="290"></canvas>
+          <div class="gauge-readout">
+            <div class="gauge-number" id="gaugeNumber">0.0</div>
+            <div class="gauge-unit" id="gaugeUnit">Mbps</div>
+            <div class="gauge-phase" id="gaugePhase">Click GO to start diagnostic</div>
+          </div>
+          <div class="gauge-action-area">
+            <button type="button" class="btn-primary-cta" id="startCtaBtn">
+              <span class="pulse-ring"></span>
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+              <span id="ctaBtnText">Start PTCL Speed Test</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- RIGHT: METRICS DASHBOARD (Exact Decent Style) -->
+        <div class="decent-metrics-container">
+          
+          <!-- TOP 2-COLUMN METRICS: DOWNLOAD & UPLOAD -->
+          <div class="metrics-top-row">
+            
+            <!-- DOWNLOAD CARD -->
+            <div class="decent-metric-box download" id="cardDownload">
+              <div class="decent-metric-header">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12l4 4 4-4"/></svg>
+                <span class="decent-metric-title">DOWNLOAD <span class="decent-unit">Mbps</span></span>
+              </div>
+              <div class="decent-accent-line download-line">
+                <div class="decent-line-fill" id="barFillDownload"></div>
+              </div>
+              <div class="decent-metric-value-wrap">
+                <span class="decent-value" id="valDownload">--</span>
+              </div>
+            </div>
+
+            <!-- UPLOAD CARD -->
+            <div class="decent-metric-box upload" id="cardUpload">
+              <div class="decent-metric-header">
+                <svg width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16V8M8 12l4 4 4-4"/></svg>
+                <span class="decent-metric-title">UPLOAD <span class="decent-unit">Mbps</span></span>
+              </div>
+              <div class="decent-accent-line upload-line">
+                <div class="decent-line-fill" id="barFillUpload"></div>
+              </div>
+              <div class="decent-metric-value-wrap">
+                <span class="decent-value" id="valUpload">--</span>
+              </div>
+            </div>
+
+          </div>
+
+          <!-- BOTTOM PING MS ROW -->
+          <div class="decent-ping-row" id="cardPing">
+            <div class="decent-ping-label">Ping <span class="decent-unit">ms</span></div>
+            
+            <div class="decent-ping-stats">
+              <div class="decent-ping-badge idle" title="Idle Latency">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#EAB308" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M8 12h8"/></svg>
+                <span class="decent-ping-num" id="valPing">--</span>
+              </div>
+
+              <div class="decent-ping-badge down" title="Download Loaded Latency">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#06B6D4" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 8v8M8 12l4 4 4-4"/></svg>
+                <span class="decent-ping-num" id="valPingDown">--</span>
+              </div>
+
+              <div class="decent-ping-badge up" title="Upload Loaded Latency">
+                <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#A855F7" stroke-width="2.2"><circle cx="12" cy="12" r="10"/><path d="M12 16V8M8 12l4 4 4-4"/></svg>
+                <span class="decent-ping-num" id="valPingUp">--</span>
+              </div>
+            </div>
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- BOTTOM TELEMETRY FOOTER -->
+      <div class="workspace-footer-telemetry">
+        <div class="telemetry-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#38BDF8" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/></svg>
+          <span>Server Node: <strong id="metaServerNode">PTCL Islamabad Core Exchange</strong></span>
+        </div>
+        <div class="telemetry-pill">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="#10B981" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          <span>Status: <strong>Ultra-Low Latency Diagnostic Active</strong></span>
+        </div>
+      </div>
+
+    </main>
+
+    <!-- ====================================================================
+         BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION (BELOW THE FOLD)
+         ==================================================================== -->
+    <section class="seo-section">
+      <h2 class="section-h2">How to use PTCL Speed Test in 3 Simple Steps</h2>
+
+      <div class="steps-grid">
+        <div class="step-card">
+          <div class="step-number">1</div>
+          <h3>Select Exchange Server Node</h3>
+          <p>Choose your nearest test exchange node or domain host to ensure ultra-low routing latency during diagnostics.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">2</div>
+          <h3>Run Speed Test Diagnostic</h3>
+          <p>Click the primary action button to trigger high-precision latency ping, download, and upload throughput tests.</p>
+        </div>
+
+        <div class="step-card">
+          <div class="step-number">3</div>
+          <h3>Analyze Bandwidth Metrics</h3>
+          <p>Review your download and upload speeds, jitter stability score, and export diagnostic summary reports instantly.</p>
+        </div>
+      </div>
+
+      <h2 class="section-h2">Key Features & Benefits of PTCL Speed Test</h2>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </div>
+          <div>
+            <h4>Real-Time Telemetry Sync</h4>
+            <p>Live stream speed test results with instant database logging and multi-client synchronization.</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
+          </div>
+          <div>
+            <h4>Ultra-Low Latency Ping</h4>
+            <p>Accurate sub-millisecond round-trip time diagnostics across primary exchange servers.</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </div>
+          <div>
+            <h4>Jitter & Stability Metrics</h4>
+            <p>Track network packet variance to ensure smooth video streaming, gaming, and calls.</p>
+          </div>
+        </div>
+
+        <div class="feature-card">
+          <div class="feature-icon">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/></svg>
+          </div>
+          <div>
+            <h4>Diagnostic Export</h4>
+            <p>One-click output summary copying, report file downloads, and quick result sharing.</p>
+          </div>
+        </div>
+      </div>
+
+      <h2 class="section-h2">Frequently Asked Questions</h2>
+
+      <div class="faq-accordion">
+        <div class="faq-item active">
+          <div class="faq-question">
+            <span>How does the broadband speed test measure bandwidth?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="faq-answer">
+            The speed test downloads and uploads controlled payload data blocks between your browser and local server nodes. By measuring the exact data volume transferred per second, it computes your true Megabits per second (Mbps) bandwidth rate.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What is latency (ping) and jitter, and why do they matter?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="faq-answer">
+            Ping measures the reaction time of your connection in milliseconds (ms), indicating how fast data travels round-trip. Jitter measures the variance in ping times. Lower ping and jitter ensure smooth online gaming, video calls, and responsive browsing.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>How can I improve my Wi-Fi and broadband connection speeds?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="faq-answer">
+            Connect directly via an Ethernet cable, position your router in an open central location, disconnect unused background devices, and switch to a 5 GHz Wi-Fi band to minimize wireless channel interference.
+          </div>
+        </div>
+
+        <div class="faq-item">
+          <div class="faq-question">
+            <span>What is the difference between Megabits (Mbps) and Megabytes (MB/s)?</span>
+            <svg class="faq-icon" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+          </div>
+          <div class="faq-answer">
+            Internet speeds are measured in Megabits per second (Mbps), while file sizes are measured in Megabytes (MB). There are 8 bits in 1 byte, so a 100 Mbps internet connection downloads approximately 12.5 MB of data per second.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         BLOCK 5: RELATED TOOLS CAROUSEL & FOOTER
+         ==================================================================== -->
+    <section class="carousel-section">
+      <h3 class="carousel-title">Related Website Mgmt Tools</h3>
+
+      <div class="carousel-scroll">
+        <a href="#" class="tool-card">
+          <div class="tool-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"/><line x1="2" y1="12" x2="22" y2="12"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          </div>
+          <div>
+            <h4>Domain IP Search</h4>
+            <p>Resolve domain hostnames to IP addresses with geolocation metadata.</p>
+          </div>
+        </a>
+
+        <a href="#" class="tool-card">
+          <div class="tool-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg>
+          </div>
+          <div>
+            <h4>Server Response Inspector</h4>
+            <p>Inspect HTTP response status codes, headers, and redirect chains.</p>
+          </div>
+        </a>
+
+        <a href="#" class="tool-card">
+          <div class="tool-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76z"/></svg>
+          </div>
+          <div>
+            <h4>Web Performance Audit</h4>
+            <p>Analyze webpage load speed, asset sizes, and optimization targets.</p>
+          </div>
+        </a>
+
+        <a href="#" class="tool-card">
+          <div class="tool-card-icon">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+          </div>
+          <div>
+            <h4>WHOIS Metadata Scanner</h4>
+            <p>Lookup domain registration details, name servers, and expiration dates.</p>
+          </div>
+        </a>
+      </div>
+    </section>
+  </div>
+
+  <footer class="global-footer">
+    <div class="footer-container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="#" class="brand-logo" style="margin-bottom: 0.75rem;">
+            <div class="brand-logo-icon">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>
+            </div>
+            <span>ToolVerse</span>
+          </a>
+          <p style="font-size: 0.875rem; color: var(--text-muted); line-height: 1.5;">
+            Enterprise suite of high-performance web applications, speed diagnostics, and domain management tools.
+          </p>
+        </div>
+
+        <div class="footer-col">
+          <h5>Categories</h5>
+          <ul>
+            <li><a href="#">Website Mgmt</a></li>
+            <li><a href="#">Text Analysis</a></li>
+            <li><a href="#">Image Editing</a></li>
+            <li><a href="#">SEO & Keywords</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Resources</h5>
+          <ul>
+            <li><a href="#">API Documentation</a></li>
+            <li><a href="#">Diagnostic Nodes</a></li>
+            <li><a href="#">Status Page</a></li>
+            <li><a href="#">Help Center</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h5>Legal</h5>
+          <ul>
+            <li><a href="#">Privacy Policy</a></li>
+            <li><a href="#">Terms of Service</a></li>
+            <li><a href="#">Security Guarantee</a></li>
+            <li><a href="#">Contact Us</a></li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <span>&copy; 2026 ToolVerse. All rights reserved.</span>
+        <span>Built with High-Performance Glassmorphism UI</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Global Ctrl+K Search Modal -->
+  <div class="modal-backdrop" id="searchModalBackdrop">
+    <div class="search-modal">
+      <div class="search-modal-header">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <input type="text" id="searchModalInput" placeholder="Search 136+ enterprise tools...">
+      </div>
+      <div class="search-results">
+        <div class="search-result-item">
+          <div>
+            <strong>PTCL Speed Test</strong>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">Website Mgmt &bull; Active Tool</div>
+          </div>
+          <span class="trust-badge">Open</span>
+        </div>
+        <div class="search-result-item">
+          <div>
+            <strong>Domain IP Search</strong>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">Website Mgmt</div>
+          </div>
+        </div>
+        <div class="search-result-item">
+          <div>
+            <strong>Server Response Inspector</strong>
+            <div style="font-size: 0.8rem; color: var(--text-muted);">Website Mgmt</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="js/supabase-client.js?v=2.0"></script>
+  <script src="js/speed-engine.js?v=2.0"></script>
+  <script src="js/app.js?v=2.0"></script>
+</body>
+</html>

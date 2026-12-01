@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Merge PDF Online - Free, Fast & Secure Document Combiner</title>
+    <meta name="description" content="Combine multiple PDF files into a single organized document in seconds. Easy drag-and-drop reordering, custom page selection, and instant high-fidelity output.">
+
+    <!-- Anti-flicker Theme Script -->
+    <script>
+        (function() {
+            var saved = localStorage.getItem('tv_theme');
+            var dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+            if (saved === 'dark' || (!saved && dark)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        })();
+    </script>
+
+    <!-- Google Fonts Universal Optimization -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@500;600;700;800;900&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,400,0,0">
+
+    <!-- Design System Stylesheet -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body class="light-mesh-gradient">
+    <!-- Atmospheric Background Mists -->
+    <div class="ambient-bg"></div>
+
+<!-- Main Content Container with 1:1 Optical Vertical Rhythm (pt-28 = ~104px) -->
+    <main class="container-max" style="padding-top: 2.5rem;">
+
+        <!-- ==========================================================================
+             BLOCK 2: STANDARDIZED HERO HEADER (max-w-4xl centered)
+             ========================================================================== -->
+        <header class="tool-hero" style="max-width: 896px; margin: 0 auto 2.5rem auto;">
+            <!-- Floating Glass Breadcrumb Pill -->
+            <nav class="breadcrumb-pill">
+                <a href="/" style="display: inline-flex; align-items: center; gap: 0.25rem;">
+                    <span class="material-symbols-outlined" style="font-size: 1rem;">home</span>
+                    <span>Home</span>
+                </a>
+                <span>/</span>
+                <span>Online PDF Tools</span>
+                <span>/</span>
+                <span style="color: var(--accent-indigo); font-weight: 700; display: inline-flex; align-items: center; gap: 0.35rem;">
+                    <span class="pulse-dot"></span>
+                    <span>Merge PDF</span>
+                </span>
+            </nav>
+
+            <!-- Interactive Tool Icon & Master Title -->
+            <div class="hero-title-wrap">
+                <div class="hero-icon-box">
+                    <span class="material-symbols-outlined">call_merge</span>
+                </div>
+                <h1 class="hero-heading">Merge PDF Documents</h1>
+            </div>
+
+            <!-- Clean Subtitle -->
+            <p class="hero-subtitle">
+                Combine multiple PDF files into one clean, continuous document. Arrange the order, select custom page ranges, and download your consolidated file instantly.
+            </p>
+        </header>
+
+        <!-- ==========================================================================
+             BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS (Archetype 3: max-w-5xl 1024px)
+             ========================================================================== -->
+        <section class="workspace-wrapper" id="workspace" style="max-width: 1024px; margin-left: auto; margin-right: auto; margin-bottom: 3.5rem;">
+            <div class="glass-card workspace-canvas">
+                
+                <!-- Large File Upload Dropzone -->
+                <div class="dropzone-container" id="dropzone">
+                    <div class="dropzone-content">
+                        <div class="dropzone-icon">
+                            <span class="material-symbols-outlined">cloud_upload</span>
+                        </div>
+                        <h2 class="dropzone-title">Select or Drop PDF Files Here</h2>
+                        <p class="dropzone-desc">Drag and drop documents or click to browse from your device</p>
+                        <div class="dropzone-badges-row">
+                            <span class="dropzone-badge-pill">
+                                <span>📄</span>
+                                <span>2+ PDF Files</span>
+                            </span>
+                            <span class="dropzone-badge-pill">
+                                <span>⚖️</span>
+                                <span>Max 100MB</span>
+                            </span>
+                            <button type="button" class="dropzone-badge-pill sample-btn" id="samplePdfBtn">
+                                <span>🚀</span>
+                                <span>Try Sample PDFs</span>
+                            </button>
+                        </div>
+                    </div>
+                    <input type="file" id="fileInput" multiple accept=".pdf,application/pdf">
+                </div>
+
+                <!-- Queued Documents Management Section -->
+                <div class="queue-section" id="queueSection">
+                    <div class="queue-header">
+                        <div class="queue-title-group">
+                            <h3 style="font-size: 1.15rem; font-weight: 700;">Selected Documents</h3>
+                            <span class="metric-pill" id="totalFilesCount">0 documents</span>
+                            <span class="metric-pill" id="totalSize">0 B</span>
+                        </div>
+                        
+                        <div class="queue-actions">
+                            <select id="sortSelect" class="btn-secondary" style="padding: 0.45rem 0.85rem; font-size: 0.85rem;">
+                                <option value="manual">Manual Order</option>
+                                <option value="az">Sort Name (A-Z)</option>
+                                <option value="za">Sort Name (Z-A)</option>
+                                <option value="size">Sort by Size</option>
+                            </select>
+                            <button type="button" class="btn-secondary" id="addMoreBtn">
+                                <span class="material-symbols-outlined" style="font-size: 1.1rem;">add</span>
+                                <span>Add More</span>
+                            </button>
+                            <button type="button" class="btn-secondary" id="clearAllBtn" style="color: #EF4444;">
+                                <span class="material-symbols-outlined" style="font-size: 1.1rem;">delete_sweep</span>
+                                <span>Clear</span>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Dynamic Reorderable File Card List -->
+                    <div class="file-list" id="fileListContainer"></div>
+
+                    <!-- Merge Settings Panel -->
+                    <div class="config-panel">
+                        <div class="config-item">
+                            <label for="outputFilename" class="config-label">Output Document Name</label>
+                            <input type="text" id="outputFilename" class="config-input" value="merged_document.pdf" placeholder="e.g. quarterly_report_final.pdf">
+                        </div>
+                        <div class="config-item" style="justify-content: flex-end; padding-bottom: 0.25rem;">
+                            <label class="toggle-switch-label">
+                                <input type="checkbox" id="blankPageToggle" class="hidden-checkbox">
+                                <span class="toggle-switch"></span>
+                                <span>Add blank separator page between documents</span>
+                            </label>
+                        </div>
+                    </div>
+
+                    <!-- Action Trigger & Progress Bar -->
+                    <div class="action-trigger-bar">
+                        <button type="button" class="btn-primary-cta" id="mergeBtn" style="width: 100%; max-width: 320px; font-size: 1.05rem;">
+                            <span class="material-symbols-outlined">merge_type</span>
+                            <span>Merge PDF Files</span>
+                        </button>
+
+                        <div class="progress-container" id="progressContainer">
+                            <div class="progress-bar-bg">
+                                <div class="progress-bar-fill" id="progressBarFill"></div>
+                            </div>
+                            <div class="progress-status-text" id="progressStatusText">
+                                Preparing documents...
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Result Success Output Panel -->
+                <div class="output-panel" id="outputPanel">
+                    <div class="result-card">
+                        <div class="result-icon-badge">
+                            <span class="material-symbols-outlined">task_alt</span>
+                        </div>
+                        <div>
+                            <h3 class="result-title">Documents Merged Successfully!</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.95rem; margin-top: 0.25rem;">
+                                Your unified document is ready with all pages organized in exact sequence.
+                            </p>
+                        </div>
+
+                        <div class="result-summary-row">
+                            <div class="result-metric-box">
+                                <span class="result-metric-label">Total Pages</span>
+                                <span class="result-metric-value mono-font" id="resultTotalPages">0</span>
+                            </div>
+                            <div class="result-metric-box">
+                                <span class="result-metric-label">Documents Combined</span>
+                                <span class="result-metric-value" id="resultFilesMerged">0 Files</span>
+                            </div>
+                            <div class="result-metric-box">
+                                <span class="result-metric-label">Consolidated Size</span>
+                                <span class="result-metric-value mono-font" id="resultOutputSize">0 MB</span>
+                            </div>
+                        </div>
+
+                        <div class="result-buttons">
+                            <button type="button" class="btn-primary-cta" id="downloadMergedBtn">
+                                <span class="material-symbols-outlined">download</span>
+                                <span>Download Merged PDF</span>
+                            </button>
+                            <button type="button" class="btn-secondary" id="previewMergedBtn">
+                                <span class="material-symbols-outlined">visibility</span>
+                                <span>Preview Document</span>
+                            </button>
+                            <button type="button" class="btn-secondary" id="resetMergeBtn">
+                                <span class="material-symbols-outlined">restart_alt</span>
+                                <span>Merge New Files</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION
+             ========================================================================== -->
+        <section class="educational-section" id="how-to">
+            <div class="section-header">
+                <h2 class="section-title">How to Merge PDFs in 3 Simple Steps</h2>
+                <p class="section-subtitle">Effortlessly unite contracts, reports, and receipts into one seamless file.</p>
+            </div>
+
+            <div class="steps-grid">
+                <div class="glass-card step-card">
+                    <div class="step-number-badge">1</div>
+                    <h3 class="step-card-title">Upload Documents</h3>
+                    <p class="step-card-desc">
+                        Drag and drop two or more PDF files into the dropzone or choose files from your local storage.
+                    </p>
+                </div>
+
+                <div class="glass-card step-card">
+                    <div class="step-number-badge">2</div>
+                    <h3 class="step-card-title">Organize & Customize</h3>
+                    <p class="step-card-desc">
+                        Reorder documents using drag handles or position arrows. Set specific page ranges or add separator pages if desired.
+                    </p>
+                </div>
+
+                <div class="glass-card step-card">
+                    <div class="step-number-badge">3</div>
+                    <h3 class="step-card-title">Merge & Download</h3>
+                    <p class="step-card-desc">
+                        Click the primary merge button and receive your unified document in high fidelity instantly.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Key Features Section (Div Arrangement & Sizing matching Image 2) -->
+        <section class="educational-section" id="features">
+            <div class="section-header" style="text-align: center; margin-bottom: 2rem;">
+                <div class="enterprise-badge">ENTERPRISE GRADE</div>
+                <h2 class="section-title">Key Features & Benefits of Merge PDF</h2>
+                <p class="section-subtitle">Engineered for high accuracy, lightning speed, and effortless usability.</p>
+            </div>
+
+            <div class="features-grid">
+                <!-- Card 1: Privacy Shield -->
+                <div class="feature-card-v2">
+                    <div class="feature-card-header">
+                        <div class="feature-icon-box-v2 icon-purple">
+                            <span class="material-symbols-outlined">lock</span>
+                        </div>
+                        <span class="feature-badge badge-blue">Privacy Shield</span>
+                    </div>
+                    <h3 class="feature-card-title">100% Private & Secure</h3>
+                    <p class="feature-card-desc">
+                        Data is processed securely with zero persistent server storage, safeguarding your proprietary information.
+                    </p>
+                </div>
+
+                <!-- Card 2: Instant Speed -->
+                <div class="feature-card-v2">
+                    <div class="feature-card-header">
+                        <div class="feature-icon-box-v2 icon-indigo">
+                            <span class="material-symbols-outlined">bolt</span>
+                        </div>
+                        <span class="feature-badge badge-purple">Instant</span>
+                    </div>
+                    <h3 class="feature-card-title">Lightning Fast Performance</h3>
+                    <p class="feature-card-desc">
+                        Optimized computation engine delivers sub-second response times for maximum productivity.
+                    </p>
+                </div>
+
+                <!-- Card 3: Cross-Platform -->
+                <div class="feature-card-v2">
+                    <div class="feature-card-header">
+                        <div class="feature-icon-box-v2 icon-emerald">
+                            <span class="material-symbols-outlined">smartphone</span>
+                        </div>
+                        <span class="feature-badge badge-green">Cross-Platform</span>
+                    </div>
+                    <h3 class="feature-card-title">Fully Responsive UI</h3>
+                    <p class="feature-card-desc">
+                        Seamless experience across all devices including mobile phones, tablets, laptops, and 4K desktop screens.
+                    </p>
+                </div>
+
+                <!-- Card 4: Unlimited Free -->
+                <div class="feature-card-v2">
+                    <div class="feature-card-header">
+                        <div class="feature-icon-box-v2 icon-amber">
+                            <span class="material-symbols-outlined">check_circle</span>
+                        </div>
+                        <span class="feature-badge badge-amber">Unlimited</span>
+                    </div>
+                    <h3 class="feature-card-title">100% Free Forever</h3>
+                    <p class="feature-card-desc">
+                        Unlimited daily usage with zero hidden paywalls, subscriptions, or credit card requirements.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Frequently Asked Questions Accordion -->
+        <section class="educational-section" id="faqs">
+            <div class="section-header">
+                <h2 class="section-title">Frequently Asked Questions</h2>
+                <p class="section-subtitle">Quick answers to common questions about merging PDF documents.</p>
+            </div>
+
+            <div class="faq-list">
+                <div class="glass-card faq-item">
+                    <button type="button" class="faq-question-btn">
+                        <span>How do I change the order of merged PDF files?</span>
+                        <span class="material-symbols-outlined faq-chevron">expand_more</span>
+                    </button>
+                    <div class="faq-answer">
+                        You can easily drag and drop the document cards in the queue area or use the up and down arrow buttons next to each file to arrange them in your preferred reading order.
+                    </div>
+                </div>
+
+                <div class="glass-card faq-item">
+                    <button type="button" class="faq-question-btn">
+                        <span>Can I select only specific pages from each file?</span>
+                        <span class="material-symbols-outlined faq-chevron">expand_more</span>
+                    </button>
+                    <div class="faq-answer">
+                        Yes! In the page filter input on each file card, specify comma-separated pages or ranges such as "1-4, 7". Leaving the field blank will automatically include all pages.
+                    </div>
+                </div>
+
+                <div class="glass-card faq-item">
+                    <button type="button" class="faq-question-btn">
+                        <span>Is there a limit on how many files I can combine?</span>
+                        <span class="material-symbols-outlined faq-chevron">expand_more</span>
+                    </button>
+                    <div class="faq-answer">
+                        You can combine dozens of PDF documents in a single operation. The memory pipeline is tuned to handle large multi-chapter reports and portfolios smoothly.
+                    </div>
+                </div>
+
+                <div class="glass-card faq-item">
+                    <button type="button" class="faq-question-btn">
+                        <span>Are my documents safe and private?</span>
+                        <span class="material-symbols-outlined faq-chevron">expand_more</span>
+                    </button>
+                    <div class="faq-answer">
+                        Your documents are processed securely in temporary runtime memory and discarded as soon as the merged file is streamed back to your browser. Your files are never stored or reviewed.
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ==========================================================================
+             BLOCK 5: RELATED TOOLS CAROUSEL & MASTER UNIVERSAL FOOTER
+             ========================================================================== -->
+        <section class="related-tools-section" id="related">
+            <div class="section-header">
+                <h2 class="section-title">Explore Related Document Tools</h2>
+                <p class="section-subtitle">Complementary utilities to organize, convert, and secure your files.</p>
+            </div>
+
+            <div class="related-grid">
+                <a href="#workspace" class="glass-card related-card">
+                    <div class="related-icon">
+                        <span class="material-symbols-outlined">call_split</span>
+                    </div>
+                    <div class="related-title">Split PDF</div>
+                    <div class="related-desc">Extract individual pages or divide documents into smaller files.</div>
+                </a>
+
+                <a href="#workspace" class="glass-card related-card">
+                    <div class="related-icon">
+                        <span class="material-symbols-outlined">compress</span>
+                    </div>
+                    <div class="related-title">Compress PDF</div>
+                    <div class="related-desc">Reduce document file size while preserving high visual quality.</div>
+                </a>
+
+                <a href="#workspace" class="glass-card related-card">
+                    <div class="related-icon">
+                        <span class="material-symbols-outlined">lock</span>
+                    </div>
+                    <div class="related-title">Protect PDF</div>
+                    <div class="related-desc">Encrypt confidential documents with strong password security.</div>
+                </a>
+
+                <a href="#workspace" class="glass-card related-card">
+                    <div class="related-icon">
+                        <span class="material-symbols-outlined">transform</span>
+                    </div>
+                    <div class="related-title">Convert Document</div>
+                    <div class="related-desc">Convert formats seamlessly between image and document formats.</div>
+                </a>
+            </div>
+        </section>
+
+    </main>
+
+<!-- Toast Notification Anchor -->
+    <div class="toast-container" id="toastContainer"></div>
+
+    <!-- Core Application Logic -->
+    <script src="js/app.js"></script>
+</body>
+</html>

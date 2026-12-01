@@ -1,0 +1,193 @@
+{% extends "public/tool_master_layout.html" %}
+
+{% block extra_head %}
+<link href="/tool/image-compressor/style.css" rel="stylesheet"/><link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&amp;display=swap" rel="stylesheet"/>
+{% endblock %}
+
+{% block tool_workspace %}
+<div class="space-y-6">
+<main class="main-container">
+<!-- BLOCK 2: TOOL HERO HEADER -->
+
+<!-- BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS -->
+<section class="card-wrapper">
+  <!-- WORKSPACE CARD HEADING -->
+  <div class="tool-workspace-header">
+    <div class="tool-workspace-title">
+      <div class="tool-workspace-icon">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M4 14h6m0 0v6m0-6L3 21m17-7h-6m0 0v6m0-6l7 7M4 10h6m0 0V4m0 6L3 3m17 7h-6m0 0V4m0 6l7-7"/></svg>
+      </div>
+      <span>Smart Image Compressor Studio</span>
+    </div>
+    <div class="tool-workspace-pill">
+      <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+      <span>Ready</span>
+    </div>
+  </div>
+
+<!-- INPUT PANEL: DROPZONE -->
+<div class="dropzone-canvas" id="dropzone">
+<input accept="image/*,.jpg,.jpeg,.png,.webp,.avif" hidden="" id="fileInput" type="file"/>
+<div class="drop-cloud-icon">☁️</div>
+<h3 class="drop-title-text">Drag &amp; Drop your image here</h3>
+<p class="drop-sub-text">or click to browse files from your computer</p>
+<div class="drop-pill-row">
+<span class="drop-pill-tag">🖼️ JPG / PNG / WEBP / AVIF</span>
+<span class="drop-pill-tag">⚡ Smart Lossless Compression</span>
+<span class="drop-pill-tag sample" id="samplePill">🚀 Try Sample Image</span>
+</div>
+</div>
+<!-- ACTION TRIGGER BAR -->
+<div class="cta-wrapper">
+<button class="btn-primary-cta" id="processBtn">
+<span>Compress Image File</span>
+<span class="hidden" id="spinner">⏳</span>
+</button>
+</div>
+<!-- OUTPUT PANEL -->
+<div class="result-card hidden" id="resultCard">
+<div class="result-header-row">
+<h3 class="result-title">Compressed Image Result</h3>
+<div class="result-actions">
+<a class="btn-action-sm success" download="compressed_image.jpg" href="#" id="downloadBtn">Download Compressed Image</a>
+</div>
+</div>
+<div class="stats-grid">
+<div class="stat-box">
+<span class="stat-label">Original Size</span>
+<span class="stat-val" id="origSizeText">0 KB</span>
+</div>
+<div class="stat-box">
+<span class="stat-label">Compressed Size</span>
+<span class="stat-val" id="compressedSizeText">0 KB</span>
+</div>
+<div class="stat-box">
+<span class="stat-label">Size Savings</span>
+<span class="stat-val" id="savingsText">0%</span>
+</div>
+</div>
+<div class="result-preview-box">
+<img alt="Compressed Image Preview" id="convertedImg" src=""/>
+</div>
+</div>
+</section>
+<!-- BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION -->
+<section class="seo-section">
+<div class="section-tag">SIMPLE WORKFLOW</div>
+<h2 class="section-h2">How to Compress Images in 3 Steps</h2>
+<p class="section-sub">Reduce image file size dramatically without sacrificing image quality for fast page loading speed.</p>
+<div class="steps-row">
+<div class="step-card-box">
+<div class="step-card-icon">📁</div>
+<span class="step-card-num">01</span>
+<h3 class="step-card-title">Upload Image</h3>
+<p class="step-card-desc">Drag and drop your JPEG, PNG, WEBP, or AVIF image into the dropzone canvas above.</p>
+</div>
+<div class="step-card-box">
+<div class="step-card-icon">⚡</div>
+<span class="step-card-num">02</span>
+<h3 class="step-card-title">Smart Quantization</h3>
+<p class="step-card-desc">Our high-speed Python engine applies adaptive quantization matrices to shrink bytes.</p>
+</div>
+<div class="step-card-box">
+<div class="step-card-icon">📥</div>
+<span class="step-card-num">03</span>
+<h3 class="step-card-title">Download Compressed File</h3>
+<p class="step-card-desc">Instantly download your lightweight image ready for website publishing.</p>
+</div>
+</div>
+<div style="margin-top: 4rem;">
+<div class="section-tag">ENGINE FEATURES</div>
+<h2 class="section-h2">Key Features &amp; Benefits of Image Compressor</h2>
+<p class="section-sub">Engineered for web developers, designers, and digital marketers.</p>
+<div class="features-2x2">
+<div class="feature-box">
+<div class="feature-icon-sq">📐</div>
+<div class="feature-info">
+<h4>Smart Multi-Format Support</h4>
+<p>Compresses JPG, PNG, WEBP, and AVIF files seamlessly using optimized encoding profiles.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">⚡</div>
+<div class="feature-info">
+<h4>Ultra-Fast Processing</h4>
+<p>Multi-step iterative search optimizes image quality and quantization matrices in milliseconds.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">🔒</div>
+<div class="feature-info">
+<h4>100% Privacy Guarantee</h4>
+<p>Your photos stay on your device and are processed securely without permanent cloud storage.</p>
+</div>
+</div>
+<div class="feature-box">
+<div class="feature-icon-sq">💻</div>
+<div class="feature-info">
+<h4>Preserves Visual Sharpness</h4>
+<p>Advanced resampling algorithms maintain clear text, facial details, and colors even at high compression ratios.</p>
+</div>
+</div>
+</div>
+</div>
+<div style="margin-top: 4rem;">
+<div class="section-tag">GOT QUESTIONS?</div>
+<h2 class="section-h2">Frequently Asked Questions</h2>
+<p class="section-sub">Everything you need to know about compressing images online.</p>
+<div class="faq-accordion-list">
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Which image formats can I compress? <span>+</span></div>
+<div class="faq-card-ans hidden">You can compress JPG, JPEG, PNG, WEBP, and AVIF image files.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Is this image compressor free? <span>+</span></div>
+<div class="faq-card-ans hidden">Yes, it is 100% free with unlimited image compressions and zero watermarks added.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Will my compressed image lose visual quality? <span>+</span></div>
+<div class="faq-card-ans hidden">Our engine uses progressive encoding and color quantization to maintain visual crispness while shrinking byte size.</div>
+</div>
+<div class="faq-card-item">
+<div class="faq-card-title" onclick="this.nextElementSibling.classList.toggle('hidden')">Are my uploaded images stored on your server? <span>+</span></div>
+<div class="faq-card-ans hidden">No, all files are processed securely in temporary memory and never stored permanently.</div>
+</div>
+</div>
+</div>
+</section>
+<!-- BLOCK 5: RELATED TOOLS CAROUSEL & FOOTER -->
+<section class="carousel-section">
+<div class="carousel-header-row">
+<h3 class="carousel-title">Related Image &amp; File Tools</h3>
+<a class="carousel-link" href="#">View All 136 Tools →</a>
+</div>
+<div class="carousel-cards-grid">
+<a class="mini-tool-card" href="/tool/photo-resizer-in-kb">
+<span class="mini-tool-tag">Resize</span>
+<h4 class="mini-tool-title">Photo Resizer In KB</h4>
+<p class="mini-tool-desc">Resize photo file size to exact KB limits.</p>
+</a>
+<a class="mini-tool-card" href="/tool/compress-jpeg-to-200kb">
+<span class="mini-tool-tag">Compress</span>
+<h4 class="mini-tool-title">Compress JPEG to 200KB</h4>
+<p class="mini-tool-desc">Compress JPEG photos to 200KB limit.</p>
+</a>
+<a class="mini-tool-card" href="/tool/compress-jpeg-to-100kb">
+<span class="mini-tool-tag">Compress</span>
+<h4 class="mini-tool-title">Compress JPEG to 100KB</h4>
+<p class="mini-tool-desc">Compress JPEG photos to 100KB limit.</p>
+</a>
+<a class="mini-tool-card" href="/tool/mb-to-kb">
+<span class="mini-tool-tag">Compress</span>
+<h4 class="mini-tool-title">MB to KB</h4>
+<p class="mini-tool-desc">Compress heavy photos to custom KB limits.</p>
+</a>
+</div>
+</section>
+</main>
+</div>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="/tool/image-compressor/app.js"></script>
+{% endblock %}

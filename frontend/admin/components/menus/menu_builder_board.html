@@ -1,0 +1,440 @@
+<div class="space-y-6">
+    <!-- Menus Studio Header Bar (Integrated) -->
+    <div class="p-5 sm:p-6 rounded-3xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+        <div class="flex items-center gap-3">
+            <div class="w-10 h-10 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 text-white flex items-center justify-center shadow-md shadow-indigo-500/20 shrink-0">
+                <span class="material-symbols-outlined text-xl">menu_open</span>
+            </div>
+            <div>
+                <div class="flex items-center gap-2.5 flex-wrap">
+                    <h1 class="font-outfit text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Navigation Menus Studio</h1>
+                    <span class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/25 text-indigo-600 dark:text-indigo-300 text-xs font-mono font-semibold">
+                        <span class="w-1.5 h-1.5 rounded-full bg-emerald-500 animate-pulse"></span>
+                        <span>{{ metrics.active_items }} Active Routes</span>
+                    </span>
+                </div>
+                <p class="text-xs text-slate-500 dark:text-slate-400">Drag &amp; drop to reorder, toggle visibility, and preview header &amp; footer links.</p>
+            </div>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-3">
+            <!-- Search Filter Form -->
+            <div class="relative min-w-[200px]">
+                <form method="GET" action="{{ url_for('admin.menus_management') }}">
+                    <input 
+                        type="text" 
+                        name="search" 
+                        value="{{ current_search or '' }}"
+                        placeholder="Search link label..." 
+                        class="w-full bg-slate-50 dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800 rounded-xl px-3.5 py-2 pl-9 text-xs text-slate-900 dark:text-white placeholder-slate-400 focus:outline-none focus:border-indigo-500 font-mono transition-all"
+                    />
+                    <span class="material-symbols-outlined text-sm text-slate-400 absolute left-2.5 top-2.5">search</span>
+                </form>
+            </div>
+
+            <!-- Primary Add Button -->
+            <button 
+                type="button" 
+                onclick="openCreateMenuModal()" 
+                class="px-4 py-2 rounded-xl bg-gradient-to-r from-indigo-600 via-purple-600 to-pink-600 hover:from-indigo-500 hover:via-purple-500 hover:to-pink-500 text-white text-xs font-bold transition-all inline-flex items-center gap-1.5 shadow-md shadow-indigo-600/20 cursor-pointer hover:scale-[1.02] active:scale-[0.98]"
+            >
+                <span class="material-symbols-outlined text-sm">add_link</span>
+                <span>Add Navigation Link</span>
+            </button>
+
+            <!-- Reset Factory Defaults Button -->
+            <button 
+                type="button" 
+                onclick="resetDefaultMenus()" 
+                class="px-3.5 py-2 rounded-xl bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300 text-xs font-medium transition-all inline-flex items-center gap-1 cursor-pointer"
+                title="Reset navigation menus back to standard platform defaults"
+            >
+                <span class="material-symbols-outlined text-sm text-amber-500">restart_alt</span>
+                <span>Reset Defaults</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- LIVE BROWSER SIMULATOR PREVIEW -->
+    <div class="relative overflow-hidden rounded-3xl bg-white dark:bg-slate-950/95 border border-slate-200 dark:border-white/10 shadow-lg dark:shadow-2xl backdrop-blur-xl">
+    <!-- Top Window Titlebar (macOS Style) -->
+    <div class="px-5 py-3.5 bg-slate-50 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800/90 flex flex-wrap items-center justify-between gap-3">
+        <!-- Traffic Light Dots & Simulator Title -->
+        <div class="flex items-center gap-3">
+            <div class="flex items-center gap-2">
+                <span class="w-3 h-3 rounded-full bg-[#ff5f56] shadow-sm shadow-rose-500/20"></span>
+                <span class="w-3 h-3 rounded-full bg-[#ffbd2e] shadow-sm shadow-amber-500/20"></span>
+                <span class="w-3 h-3 rounded-full bg-[#27c93f] shadow-sm shadow-emerald-500/20"></span>
+            </div>
+            <span class="text-xs font-mono font-bold text-slate-700 dark:text-slate-300 tracking-wide flex items-center gap-2 pl-2 border-l border-slate-200 dark:border-slate-800">
+                <span class="material-symbols-outlined text-sm text-indigo-600 dark:text-indigo-400">devices</span>
+                <span>Live Public Header Simulator</span>
+            </span>
+        </div>
+
+        <!-- Realistic Browser URL Omnibar -->
+        <div class="flex items-center gap-2 px-3.5 py-1.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-600 dark:text-slate-400 shadow-inner max-w-sm flex-1 sm:flex-initial justify-center">
+            <span class="material-symbols-outlined text-xs text-emerald-500 dark:text-emerald-400">lock</span>
+            <span class="text-slate-800 dark:text-slate-300">{{ request.host_url.rstrip('/') }}</span>
+            <span class="text-slate-400 dark:text-slate-600">/</span>
+            <a href="/" target="_blank" class="ml-2 text-indigo-600 dark:text-indigo-400 hover:text-indigo-500 dark:hover:text-indigo-300 flex items-center" title="Open public site">
+                <span class="material-symbols-outlined text-xs">open_in_new</span>
+            </a>
+        </div>
+
+        <!-- Viewport Tag -->
+        <div class="hidden sm:flex items-center gap-2">
+            <span class="px-2.5 py-1 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 text-[10px] font-mono font-bold border border-indigo-200 dark:border-indigo-500/20">
+                ● Live Synchronized
+            </span>
+        </div>
+    </div>
+
+    <!-- Simulated Website Header Bar -->
+    <div class="p-4 sm:p-5 bg-slate-50 dark:bg-gradient-to-r dark:from-slate-950 dark:via-slate-900/90 dark:to-slate-950">
+        <div class="rounded-2xl bg-white dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800/80 p-3.5 flex items-center justify-between gap-4 shadow-sm dark:shadow-xl overflow-x-auto">
+            
+            <!-- Brand Logo Mockup -->
+            <div class="flex items-center gap-2.5 flex-shrink-0">
+                <div class="w-8 h-8 rounded-xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 flex items-center justify-center text-white text-xs font-black shadow-md shadow-indigo-500/30">
+                    <span class="material-symbols-outlined text-base font-bold">build</span>
+                </div>
+                <div class="leading-none">
+                    <span class="font-outfit font-black text-slate-900 dark:text-white text-base tracking-tight">ToolVerse</span>
+                    <span class="block text-[9px] font-mono text-indigo-600 dark:text-indigo-400 font-bold uppercase tracking-widest">PRO SUITE</span>
+                </div>
+            </div>
+
+            <!-- Dynamic Header Menu Links Simulator -->
+            <div class="flex items-center gap-2 overflow-x-auto py-1">
+                {% if header_menus %}
+                    {% for item in header_menus %}
+                        {% if item.is_active %}
+                        <span class="px-3.5 py-1.5 rounded-xl bg-slate-50 dark:bg-slate-950/80 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-500/40 text-xs font-mono font-semibold transition-all whitespace-nowrap inline-flex items-center gap-2 shadow-sm">
+                            <span class="material-symbols-outlined text-sm text-indigo-600 dark:text-indigo-400">{{ item.icon or 'link' }}</span>
+                            <span>{{ item.title }}</span>
+                            {% if item.target == '_blank' %}
+                            <span class="text-[9px] text-slate-400 dark:text-slate-500">↗</span>
+                            {% endif %}
+                        </span>
+                        {% endif %}
+                    {% endfor %}
+                {% else %}
+                    <span class="text-xs text-slate-500 font-mono py-1">No active header navigation links.</span>
+                {% endif %}
+            </div>
+
+            <!-- Mockup Right CTA -->
+            <div class="flex items-center gap-2 flex-shrink-0">
+                <span class="px-4 py-1.5 rounded-xl bg-gradient-to-r from-indigo-600 to-purple-600 text-white text-xs font-bold font-mono shadow-md shadow-indigo-600/20 flex items-center gap-1.5">
+                    <span class="material-symbols-outlined text-sm">dashboard</span>
+                    <span class="hidden sm:inline">My Dashboard</span>
+                </span>
+            </div>
+        </div>
+    </div>
+</div>
+
+
+<!-- Interactive Visual Menu Builder Board -->
+<div class="space-y-6">
+
+    <!-- Section 1: Header Navbar Menu (Main Board) -->
+    <div class="relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800/90 p-6 sm:p-7 space-y-5 shadow-sm dark:shadow-2xl hover:border-indigo-400 dark:hover:border-indigo-500/30 transition-all backdrop-blur-xl">
+        <!-- Top Gradient Accent Line -->
+        <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500"></div>
+
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800/80">
+            <div class="flex items-center gap-3.5">
+                <div class="w-11 h-11 rounded-2xl bg-indigo-50 dark:bg-indigo-500/15 border border-indigo-200 dark:border-indigo-500/30 text-indigo-600 dark:text-indigo-400 flex items-center justify-center shadow-inner">
+                    <span class="material-symbols-outlined text-2xl">web</span>
+                </div>
+                <div>
+                    <h2 class="font-outfit text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2.5">
+                        <span>Header Main Navigation Menu</span>
+                        <span id="header-count-badge" class="px-2.5 py-0.5 rounded-full bg-indigo-50 dark:bg-indigo-500/10 text-indigo-600 dark:text-indigo-300 border border-indigo-200 dark:border-indigo-500/25 text-xs font-mono font-bold">{{ header_menus|length }} Links</span>
+                    </h2>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Drag items or use reorder arrows to change link hierarchy. Real-time synchronized with public website.</p>
+                </div>
+            </div>
+            
+            <div class="flex items-center gap-2">
+                <span class="hidden md:inline-flex items-center gap-1 text-[11px] font-mono text-slate-500 dark:text-slate-400 px-2.5 py-1 rounded-xl bg-slate-50 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800">
+                    <span class="material-symbols-outlined text-xs text-indigo-600 dark:text-indigo-400">swap_vert</span>
+                    <span>Drag rows to reorder</span>
+                </span>
+                <button 
+                    onclick="openCreateMenuModal('header')" 
+                    class="px-4 py-2 rounded-xl bg-indigo-50 dark:bg-indigo-600/20 hover:bg-indigo-100 dark:hover:bg-indigo-600/30 text-indigo-700 dark:text-indigo-300 hover:text-indigo-900 dark:hover:text-white border border-indigo-200 dark:border-indigo-500/30 text-xs font-mono font-bold transition-all cursor-pointer inline-flex items-center gap-1.5 shadow-sm hover:scale-[1.02] active:scale-[0.98]"
+                >
+                    <span class="material-symbols-outlined text-base">add_link</span>
+                    <span>Add Top Nav Link</span>
+                </button>
+            </div>
+        </div>
+
+        <div id="header-menu-container" class="menu-drop-zone space-y-3" data-placement="header">
+            {% if header_menus %}
+            {% for item in header_menus %}
+            <div class="menu-item-row group flex items-center justify-between p-4 rounded-2xl bg-white dark:bg-slate-900/90 border {% if item.is_active %}border-slate-200 dark:border-slate-800/90 hover:border-indigo-400 dark:hover:border-indigo-500/50 hover:bg-slate-50 dark:hover:bg-slate-850/95{% else %}border-slate-200/60 dark:border-slate-800/40 opacity-60 bg-slate-50/60 dark:bg-slate-950/60{% endif %} transition-all duration-200 shadow-sm hover:shadow-md cursor-grab active:cursor-grabbing" draggable="true" data-id="{{ item.id }}" data-placement="header">
+                <div class="flex items-center gap-3.5 min-w-0">
+                    <!-- Drag Grip Handle -->
+                    <span class="material-symbols-outlined text-slate-400 dark:text-slate-600 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 text-xl cursor-grab flex-shrink-0 select-none transition-colors" title="Drag to reorder">drag_indicator</span>
+                    
+                    <!-- Sequence Number -->
+                    <span class="sequence-badge w-8 h-8 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs font-bold flex items-center justify-center flex-shrink-0 shadow-inner group-hover:border-indigo-300 dark:group-hover:border-indigo-500/40 transition-colors">
+                        {{ loop.index }}
+                    </span>
+                    
+                    <!-- Icon Chip -->
+                    <div class="w-10 h-10 rounded-xl bg-indigo-50 dark:bg-indigo-500/10 border border-indigo-200 dark:border-indigo-500/20 text-indigo-600 dark:text-indigo-400 flex items-center justify-center flex-shrink-0 shadow-sm group-hover:scale-105 transition-transform">
+                        <span class="material-symbols-outlined text-lg">{{ item.icon or 'link' }}</span>
+                    </div>
+                    
+                    <!-- Details -->
+                    <div class="min-w-0">
+                        <div class="flex items-center gap-2 flex-wrap">
+                            <span class="font-bold text-slate-900 dark:text-white text-sm truncate group-hover:text-indigo-600 dark:group-hover:text-indigo-200 transition-colors item-title-text">{{ item.title }}</span>
+                            {% if item.title|lower == 'categories' or item.url == '#categories' or item.url == '/categories' or item.url == '/all-tools#categories' %}
+                            <span class="px-2 py-0.5 rounded-md bg-purple-50 dark:bg-purple-950/60 text-purple-700 dark:text-purple-300 text-[10px] font-mono border border-purple-200 dark:border-purple-800 font-bold flex items-center gap-1">
+                                <span class="material-symbols-outlined text-[12px]">arrow_drop_down_circle</span>
+                                <span>DROPDOWN</span>
+                            </span>
+                            {% endif %}
+                            {% if item.target == '_blank' %}
+                            <span class="px-2 py-0.5 rounded-md bg-slate-100 dark:bg-slate-950 text-slate-600 dark:text-slate-400 text-[10px] font-mono border border-slate-200 dark:border-slate-800 font-bold">NEW TAB ↗</span>
+                            {% endif %}
+                            <span class="status-badge px-2 py-0.5 rounded-full {% if item.is_active %}bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/25{% else %}bg-amber-50 dark:bg-amber-500/10 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-500/25{% endif %} text-[10px] font-mono font-bold">
+                                {% if item.is_active %}● ACTIVE{% else %}○ HIDDEN{% endif %}
+                            </span>
+                        </div>
+                        <div class="text-xs font-mono text-slate-500 dark:text-slate-400 truncate flex items-center gap-1.5 mt-1">
+                            <span class="text-slate-400 dark:text-slate-500">Route:</span>
+                            <span class="text-slate-700 dark:text-slate-300 item-url-text bg-slate-100 dark:bg-slate-950/60 px-2 py-0.5 rounded-md border border-slate-200 dark:border-slate-800/80">{{ item.url }}</span>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Controls Toolbar -->
+                <div class="flex items-center gap-1.5 flex-shrink-0 bg-slate-50 dark:bg-slate-950/70 p-1.5 rounded-xl border border-slate-200 dark:border-slate-800/80">
+                    <!-- Move Up -->
+                    <button 
+                        type="button" 
+                        onclick="shiftMenuOrder('header', {{ item.id }}, -1)"
+                        {% if loop.first %}disabled class="btn-move-up p-2 rounded-lg text-slate-300 dark:text-slate-600 opacity-30 cursor-not-allowed"{% else %}class="btn-move-up p-2 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 transition-all cursor-pointer hover:scale-105"{% endif %}
+                        title="Move Up"
+                    >
+                        <span class="material-symbols-outlined text-base">arrow_upward</span>
+                    </button>
+                    <!-- Move Down -->
+                    <button 
+                        type="button" 
+                        onclick="shiftMenuOrder('header', {{ item.id }}, 1)"
+                        {% if loop.last %}disabled class="btn-move-down p-2 rounded-lg text-slate-300 dark:text-slate-600 opacity-30 cursor-not-allowed"{% else %}class="btn-move-down p-2 rounded-lg bg-white dark:bg-slate-900 hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white border border-slate-200 dark:border-slate-800 transition-all cursor-pointer hover:scale-105"{% endif %}
+                        title="Move Down"
+                    >
+                        <span class="material-symbols-outlined text-base">arrow_downward</span>
+                    </button>
+                    <!-- Edit Item -->
+                    <button 
+                        type="button"
+                        data-id="{{ item.id }}"
+                        data-title="{{ item.title }}"
+                        data-url="{{ item.url }}"
+                        data-icon="{{ item.icon }}"
+                        data-target="{{ item.target }}"
+                        data-placement="{{ item.placement }}"
+                        data-active="{{ item.is_active }}"
+                        onclick="openEditMenuModal(this.dataset)"
+                        class="p-2 rounded-lg bg-indigo-50 dark:bg-indigo-500/10 hover:bg-indigo-100 dark:hover:bg-indigo-500/20 text-indigo-600 dark:text-indigo-400 hover:text-indigo-800 dark:hover:text-white border border-indigo-200 dark:border-indigo-500/20 transition-all cursor-pointer hover:scale-105"
+                        title="Edit Menu Item"
+                    >
+                        <span class="material-symbols-outlined text-base">edit</span>
+                    </button>
+                    <!-- Toggle Visibility -->
+                    <button 
+                        type="button" 
+                        onclick="toggleMenuStatus({{ item.id }}, this)" 
+                        class="btn-toggle-status p-2 rounded-lg {% if item.is_active %}bg-emerald-50 dark:bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 hover:bg-emerald-100 dark:hover:bg-emerald-500/20 border border-emerald-200 dark:border-emerald-500/25{% else %}bg-amber-50 dark:bg-amber-500/10 text-amber-600 dark:text-amber-400 hover:bg-amber-100 dark:hover:bg-amber-500/20 border border-amber-200 dark:border-amber-500/25{% endif %} transition-all cursor-pointer hover:scale-105"
+                        title="{% if item.is_active %}Hide Link from Navbar{% else %}Show Link on Navbar{% endif %}"
+                    >
+                        <span class="material-symbols-outlined text-base">{% if item.is_active %}visibility{% else %}visibility_off{% endif %}</span>
+                    </button>
+                    <!-- Delete Item -->
+                    <button 
+                        type="button" 
+                        onclick="deleteMenuItem({{ item.id }}, '{{ item.title }}')" 
+                        class="p-2 rounded-lg bg-rose-50 dark:bg-rose-500/10 text-rose-600 dark:text-rose-400 hover:bg-rose-100 dark:hover:bg-rose-500/20 border border-rose-200 dark:border-rose-500/20 transition-all cursor-pointer hover:scale-105"
+                        title="Delete Menu Link"
+                    >
+                        <span class="material-symbols-outlined text-base">delete</span>
+                    </button>
+                </div>
+            </div>
+            {% endfor %}
+            {% else %}
+            <div class="py-12 text-center text-slate-500 text-xs font-mono empty-msg rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/40">
+                <span class="material-symbols-outlined text-3xl text-slate-400 dark:text-slate-600 block mb-2">menu</span>
+                No menu items configured in Header navigation. Click "+ Add Top Nav Link" to create one.
+            </div>
+            {% endif %}
+        </div>
+    </div>
+
+
+    <!-- 2-Column Grid for Footer Sections -->
+    <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+
+        <!-- Section 2: Footer Quick Links & Tools -->
+        <div class="relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800/90 p-6 space-y-4 shadow-sm dark:shadow-xl hover:border-purple-400 dark:hover:border-purple-500/30 transition-all backdrop-blur-xl">
+            <!-- Top Gradient Accent Line -->
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-purple-500 to-indigo-500"></div>
+
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800/80">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-purple-50 dark:bg-purple-500/15 border border-purple-200 dark:border-purple-500/30 text-purple-600 dark:text-purple-400 flex items-center justify-center shadow-inner">
+                        <span class="material-symbols-outlined text-xl">apps</span>
+                    </div>
+                    <div>
+                        <h2 class="font-outfit text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <span>Footer Quick Links</span>
+                            <span id="footer-quick-count-badge" class="px-2 py-0.5 rounded-full bg-purple-50 dark:bg-purple-500/10 text-purple-600 dark:text-purple-300 border border-purple-200 dark:border-purple-500/25 text-[10px] font-mono font-bold">{{ footer_quick_menus|length }}</span>
+                        </h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Featured categories & tools displayed in footer.</p>
+                    </div>
+                </div>
+                <button 
+                    onclick="openCreateMenuModal('footer_quick')" 
+                    class="px-3.5 py-1.5 rounded-xl bg-purple-50 dark:bg-purple-600/20 hover:bg-purple-100 dark:hover:bg-purple-600/30 text-purple-700 dark:text-purple-300 hover:text-purple-900 dark:hover:text-white border border-purple-200 dark:border-purple-500/30 text-xs font-mono font-bold transition-all cursor-pointer inline-flex items-center gap-1 shadow-sm hover:scale-[1.02]"
+                >
+                    <span class="material-symbols-outlined text-sm">add</span>
+                    <span>Add</span>
+                </button>
+            </div>
+
+            <div id="footer-quick-container" class="menu-drop-zone space-y-2.5" data-placement="footer_quick">
+                {% if footer_quick_menus %}
+                {% for item in footer_quick_menus %}
+                <div class="menu-item-row group flex items-center justify-between p-3.5 rounded-2xl bg-white dark:bg-slate-900/90 border {% if item.is_active %}border-slate-200 dark:border-slate-800/90 hover:border-purple-400 dark:hover:border-purple-500/50 hover:bg-slate-50 dark:hover:bg-slate-850/95{% else %}border-slate-200/60 dark:border-slate-800/40 opacity-60 bg-slate-50/60 dark:bg-slate-950/60{% endif %} transition-all duration-200 shadow-sm cursor-grab active:cursor-grabbing" draggable="true" data-id="{{ item.id }}" data-placement="footer_quick">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="material-symbols-outlined text-slate-400 dark:text-slate-600 group-hover:text-purple-600 dark:group-hover:text-purple-400 text-lg cursor-grab flex-shrink-0 select-none transition-colors">drag_indicator</span>
+                        <span class="sequence-badge w-7 h-7 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs font-bold flex items-center justify-center flex-shrink-0 group-hover:border-purple-300 dark:group-hover:border-purple-500/40">
+                            {{ loop.index }}
+                        </span>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-slate-900 dark:text-white text-xs truncate group-hover:text-purple-600 dark:group-hover:text-purple-200 transition-colors item-title-text">{{ item.title }}</span>
+                                <span class="status-badge px-1.5 py-0.2 rounded-full {% if item.is_active %}bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20{% else %}bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-500/30{% endif %} text-[9px] font-mono font-bold">
+                                    {% if item.is_active %}ACTIVE{% else %}HIDDEN{% endif %}
+                                </span>
+                            </div>
+                            <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate item-url-text mt-0.5">{{ item.url }}</div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-1 flex-shrink-0 bg-slate-50 dark:bg-slate-950/70 p-1 rounded-xl border border-slate-200 dark:border-slate-800/80">
+                        <button type="button" onclick="shiftMenuOrder('footer_quick', {{ item.id }}, -1)" {% if loop.first %}disabled class="btn-move-up p-1.5 text-slate-300 dark:text-slate-600 opacity-30 cursor-not-allowed"{% else %}class="btn-move-up p-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer hover:scale-110 transition-transform"{% endif %} title="Move Up"><span class="material-symbols-outlined text-sm">arrow_upward</span></button>
+                        <button type="button" onclick="shiftMenuOrder('footer_quick', {{ item.id }}, 1)" {% if loop.last %}disabled class="btn-move-down p-1.5 text-slate-300 dark:text-slate-600 opacity-30 cursor-not-allowed"{% else %}class="btn-move-down p-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer hover:scale-110 transition-transform"{% endif %} title="Move Down"><span class="material-symbols-outlined text-sm">arrow_downward</span></button>
+                        <button 
+                            type="button"
+                            data-id="{{ item.id }}"
+                            data-title="{{ item.title }}"
+                            data-url="{{ item.url }}"
+                            data-icon="{{ item.icon }}"
+                            data-target="{{ item.target }}"
+                            data-placement="{{ item.placement }}"
+                            data-active="{{ item.is_active }}"
+                            onclick="openEditMenuModal(this.dataset)"
+                            class="p-1.5 text-purple-600 dark:text-purple-400 hover:text-purple-800 dark:hover:text-purple-300 cursor-pointer hover:scale-110 transition-transform"
+                            title="Edit"
+                        ><span class="material-symbols-outlined text-sm">edit</span></button>
+                        <button type="button" onclick="toggleMenuStatus({{ item.id }}, this)" class="btn-toggle-status p-1.5 {% if item.is_active %}text-emerald-600 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300{% else %}text-amber-600 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-300{% endif %} cursor-pointer hover:scale-110 transition-transform" title="Toggle Status"><span class="material-symbols-outlined text-sm">{% if item.is_active %}visibility{% else %}visibility_off{% endif %}</span></button>
+                        <button type="button" onclick="deleteMenuItem({{ item.id }}, '{{ item.title }}')" class="p-1.5 text-rose-600 dark:text-rose-400 hover:text-rose-800 dark:hover:text-rose-300 cursor-pointer hover:scale-110 transition-transform" title="Delete"><span class="material-symbols-outlined text-sm">delete</span></button>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="py-8 text-center text-slate-500 text-xs font-mono empty-msg rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/40">No quick links configured.</div>
+                {% endif %}
+            </div>
+        </div>
+
+
+        <!-- Section 3: Footer Legal & Support -->
+        <div class="relative overflow-hidden rounded-3xl bg-white dark:bg-slate-900/70 border border-slate-200 dark:border-slate-800/90 p-6 space-y-4 shadow-sm dark:shadow-xl hover:border-cyan-400 dark:hover:border-cyan-500/30 transition-all backdrop-blur-xl">
+            <!-- Top Gradient Accent Line -->
+            <div class="absolute top-0 left-0 right-0 h-1 bg-gradient-to-r from-cyan-500 to-blue-500"></div>
+
+            <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800/80">
+                <div class="flex items-center gap-3">
+                    <div class="w-10 h-10 rounded-2xl bg-cyan-50 dark:bg-cyan-500/15 border border-cyan-200 dark:border-cyan-500/30 text-cyan-600 dark:text-cyan-400 flex items-center justify-center shadow-inner">
+                        <span class="material-symbols-outlined text-xl">policy</span>
+                    </div>
+                    <div>
+                        <h2 class="font-outfit text-base font-bold text-slate-900 dark:text-white flex items-center gap-2">
+                            <span>Footer Legal & Policies</span>
+                            <span id="footer-legal-count-badge" class="px-2 py-0.5 rounded-full bg-cyan-50 dark:bg-cyan-500/10 text-cyan-600 dark:text-cyan-300 border border-cyan-200 dark:border-cyan-500/25 text-[10px] font-mono font-bold">{{ footer_legal_menus|length }}</span>
+                        </h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400">Privacy, terms, security, and contact links.</p>
+                    </div>
+                </div>
+                <button 
+                    onclick="openCreateMenuModal('footer_legal')" 
+                    class="px-3.5 py-1.5 rounded-xl bg-cyan-50 dark:bg-cyan-600/20 hover:bg-cyan-100 dark:hover:bg-cyan-600/30 text-cyan-700 dark:text-cyan-300 hover:text-cyan-900 dark:hover:text-white border border-cyan-200 dark:border-cyan-500/30 text-xs font-mono font-bold transition-all cursor-pointer inline-flex items-center gap-1 shadow-sm hover:scale-[1.02]"
+                >
+                    <span class="material-symbols-outlined text-sm">add</span>
+                    <span>Add</span>
+                </button>
+            </div>
+
+            <div id="footer-legal-container" class="menu-drop-zone space-y-2.5" data-placement="footer_legal">
+                {% if footer_legal_menus %}
+                {% for item in footer_legal_menus %}
+                <div class="menu-item-row group flex items-center justify-between p-3.5 rounded-2xl bg-white dark:bg-slate-900/90 border {% if item.is_active %}border-slate-200 dark:border-slate-800/90 hover:border-cyan-400 dark:hover:border-cyan-500/50 hover:bg-slate-50 dark:hover:bg-slate-850/95{% else %}border-slate-200/60 dark:border-slate-800/40 opacity-60 bg-slate-50/60 dark:bg-slate-950/60{% endif %} transition-all duration-200 shadow-sm cursor-grab active:cursor-grabbing" draggable="true" data-id="{{ item.id }}" data-placement="footer_legal">
+                    <div class="flex items-center gap-3 min-w-0">
+                        <span class="material-symbols-outlined text-slate-400 dark:text-slate-600 group-hover:text-cyan-600 dark:group-hover:text-cyan-400 text-lg cursor-grab flex-shrink-0 select-none transition-colors">drag_indicator</span>
+                        <span class="sequence-badge w-7 h-7 rounded-xl bg-slate-100 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-slate-700 dark:text-slate-300 font-mono text-xs font-bold flex items-center justify-center flex-shrink-0 group-hover:border-cyan-300 dark:group-hover:border-cyan-500/40">
+                            {{ loop.index }}
+                        </span>
+                        <div class="min-w-0">
+                            <div class="flex items-center gap-2">
+                                <span class="font-bold text-slate-900 dark:text-white text-xs truncate group-hover:text-cyan-600 dark:group-hover:text-cyan-200 transition-colors item-title-text">{{ item.title }}</span>
+                                <span class="status-badge px-1.5 py-0.2 rounded-full {% if item.is_active %}bg-emerald-50 dark:bg-emerald-500/10 text-emerald-700 dark:text-emerald-400 border border-emerald-200 dark:border-emerald-500/20{% else %}bg-amber-50 dark:bg-amber-500/15 text-amber-700 dark:text-amber-400 border border-amber-200 dark:border-amber-500/30{% endif %} text-[9px] font-mono font-bold">
+                                    {% if item.is_active %}ACTIVE{% else %}HIDDEN{% endif %}
+                                </span>
+                            </div>
+                            <div class="text-[11px] font-mono text-slate-500 dark:text-slate-400 truncate item-url-text mt-0.5">{{ item.url }}</div>
+                        </div>
+                    </div>
+
+                    <div class="flex items-center gap-1 flex-shrink-0 bg-slate-50 dark:bg-slate-950/70 p-1 rounded-xl border border-slate-200 dark:border-slate-800/80">
+                        <button type="button" onclick="shiftMenuOrder('footer_legal', {{ item.id }}, -1)" {% if loop.first %}disabled class="btn-move-up p-1.5 text-slate-300 dark:text-slate-600 opacity-30 cursor-not-allowed"{% else %}class="btn-move-up p-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer hover:scale-110 transition-transform"{% endif %} title="Move Up"><span class="material-symbols-outlined text-sm">arrow_upward</span></button>
+                        <button type="button" onclick="shiftMenuOrder('footer_legal', {{ item.id }}, 1)" {% if loop.last %}disabled class="btn-move-down p-1.5 text-slate-300 dark:text-slate-600 opacity-30 cursor-not-allowed"{% else %}class="btn-move-down p-1.5 text-slate-600 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white cursor-pointer hover:scale-110 transition-transform"{% endif %} title="Move Down"><span class="material-symbols-outlined text-sm">arrow_downward</span></button>
+                        <button 
+                            type="button"
+                            data-id="{{ item.id }}"
+                            data-title="{{ item.title }}"
+                            data-url="{{ item.url }}"
+                            data-icon="{{ item.icon }}"
+                            data-target="{{ item.target }}"
+                            data-placement="{{ item.placement }}"
+                            data-active="{{ item.is_active }}"
+                            onclick="openEditMenuModal(this.dataset)"
+                            class="p-1.5 text-cyan-600 dark:text-cyan-400 hover:text-cyan-800 dark:hover:text-cyan-300 cursor-pointer hover:scale-110 transition-transform"
+                            title="Edit"
+                        ><span class="material-symbols-outlined text-sm">edit</span></button>
+                        <button type="button" onclick="toggleMenuStatus({{ item.id }}, this)" class="btn-toggle-status p-1.5 {% if item.is_active %}text-emerald-600 dark:text-emerald-400 hover:text-emerald-800 dark:hover:text-emerald-300{% else %}text-amber-600 dark:text-amber-400 hover:text-amber-800 dark:hover:text-amber-300{% endif %} cursor-pointer hover:scale-110 transition-transform" title="Toggle Status"><span class="material-symbols-outlined text-sm">{% if item.is_active %}visibility{% else %}visibility_off{% endif %}</span></button>
+                        <button type="button" onclick="deleteMenuItem({{ item.id }}, '{{ item.title }}')" class="p-1.5 text-rose-600 dark:text-rose-400 hover:text-rose-800 dark:hover:text-rose-300 cursor-pointer hover:scale-110 transition-transform" title="Delete"><span class="material-symbols-outlined text-sm">delete</span></button>
+                    </div>
+                </div>
+                {% endfor %}
+                {% else %}
+                <div class="py-8 text-center text-slate-500 text-xs font-mono empty-msg rounded-2xl border border-dashed border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950/40">No legal links configured.</div>
+                {% endif %}
+            </div>
+        </div>
+
+    </div>
+
+</div>
+</div>

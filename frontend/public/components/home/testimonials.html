@@ -1,0 +1,83 @@
+<!-- Developer Social Proof / Testimonials Section -->
+<section class="mb-20 max-w-6xl mx-auto">
+    <div class="text-center mb-10">
+        <h2 class="font-['Outfit'] text-3xl md:text-4xl font-extrabold text-slate-900 dark:text-slate-100 tracking-tight">
+            Loved by <span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-600 via-purple-600 to-violet-600">45,000+ Creators & Teams</span>
+        </h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-2 max-w-lg mx-auto leading-relaxed">Here is what engineering leads and digital creators say about ToolVerse.</p>
+    </div>
+
+    {% set custom_testimonials = (page_data.sections_data.testimonials if (page_data and page_data.sections_data and page_data.sections_data.testimonials) else none) %}
+
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        {% if custom_testimonials and custom_testimonials|length > 0 %}
+            {% for item in custom_testimonials %}
+            <div class="glass-card rounded-3xl p-6 border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:shadow-lg transition-all">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-1 text-amber-400">
+                        {% for i in range(item.rating or 5) %}
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        {% endfor %}
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed italic">"{{ item.comment }}"</p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 mt-4 border-t border-slate-100 dark:border-slate-800">
+                    <div class="w-9 h-9 rounded-full bg-gradient-to-tr from-indigo-600 to-purple-600 text-white font-bold flex items-center justify-center text-xs shadow-sm">
+                        {{ item.avatar or (item.name[:2]|upper) }}
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-xs text-slate-900 dark:text-slate-100">{{ item.name }}</h4>
+                        <p class="text-[10px] text-slate-400 font-medium">{{ item.role }}</p>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+        {% else %}
+            <!-- Default Testimonial 1 -->
+            <div class="glass-card rounded-3xl p-6 border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:shadow-lg transition-all">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-1 text-amber-400">
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed italic">"ToolVerse has completely simplified our team's daily document and image conversions. Processing everything 100% locally in WASM means our sensitive files never leave our devices."</p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 mt-4 border-t border-slate-100 dark:border-slate-800">
+                    <div class="w-9 h-9 rounded-full bg-indigo-600 text-white font-bold flex items-center justify-center text-xs">
+                        SJ
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-xs text-slate-900 dark:text-slate-100">Sarah Jenkins</h4>
+                        <p class="text-[10px] text-slate-400 font-medium">Lead Frontend Dev @ Veloce</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Default Testimonial 2 -->
+            <div class="glass-card rounded-3xl p-6 border border-slate-200 dark:border-slate-800 flex flex-col justify-between hover:shadow-lg transition-all">
+                <div class="space-y-3">
+                    <div class="flex items-center gap-1 text-amber-400">
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                        <span class="material-symbols-outlined text-sm">star</span>
+                    </div>
+                    <p class="text-xs text-slate-600 dark:text-slate-300 leading-relaxed italic">"The Pro API key gives us instant access to tool endpoints. We integrated file compression and JSON validation into our CI/CD pipeline in under 10 minutes!"</p>
+                </div>
+                <div class="flex items-center gap-3 pt-4 mt-4 border-t border-slate-100 dark:border-slate-800">
+                    <div class="w-9 h-9 rounded-full bg-purple-600 text-white font-bold flex items-center justify-center text-xs">
+                        AD
+                    </div>
+                    <div>
+                        <h4 class="font-bold text-xs text-slate-900 dark:text-slate-100">Alexandre Dumas</h4>
+                        <p class="text-[10px] text-slate-400 font-medium">Full-Stack Engineer</p>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+</section>

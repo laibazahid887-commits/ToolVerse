@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>MP4 to GIF Converter - ToolVerse</title>
+  <meta name="description" content="Convert MP4 video clips into smooth, animated GIF loops instantly using fast sharp curve tracing algorithms." />
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+    <!-- BLOCK 1: GLOBAL NAVIGATION HEADER -->
+  <nav class="navbar">
+    <div class="nav-container">
+      <div class="nav-left">
+        <a href="/" class="nav-brand-link" style="text-decoration: none; color: inherit;">
+          <div class="nav-brand-box">
+            <div class="nav-logo-icon">&lt;&gt;</div>
+            <div class="nav-brand-text-box">
+              <span class="nav-brand-name">ToolVerse</span>
+              <span class="nav-brand-subtitle">TIER C DEVELOPER SUITE</span>
+            </div>
+          </div>
+        </a>
+      </div>
+
+      <div class="nav-center">
+        <div class="nav-search-pill">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="#94A3B8" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" class="search-icon"><circle cx="11" cy="11" r="8"></circle><line x1="21" y1="21" x2="16.65" y2="16.65"></line></svg>
+          <input type="text" placeholder="Search 136+ SaaS tools..." class="nav-search-input" />
+          <kbd class="kbd-shortcut">ctrl + K</kbd>
+        </div>
+      </div>
+
+      <div class="nav-right">
+        <button class="nav-categories-btn">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="margin-right: 4px;"><polygon points="12 2 2 7 12 12 22 7 12 2"></polygon><polyline points="2 17 12 22 22 17"></polyline><polyline points="2 12 12 17 22 12"></polyline></svg>
+          <span>Categories</span>
+          <span class="chevron-down" style="font-size: 0.7rem; margin-left: 2px; color: #64748B;">▼</span>
+        </button>
+
+        <button class="nav-theme-toggle" title="Toggle Theme">
+          <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="#6366F1" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"></circle><line x1="12" y1="1" x2="12" y2="3"></line><line x1="12" y1="21" x2="12" y2="23"></line><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"></line><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"></line><line x1="1" y1="12" x2="3" y2="12"></line><line x1="21" y1="12" x2="23" y2="12"></line><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"></line><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"></line></svg>
+        </button>
+
+        <div class="nav-divider-v"></div>
+
+        <button class="nav-signup-btn">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"></path><circle cx="8.5" cy="7" r="4"></circle><line x1="20" y1="8" x2="20" y2="14"></line><line x1="23" y1="11" x2="17" y2="11"></line></svg>
+          <span>Sign Up</span>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- MAIN 5-BLOCK CONTAINER -->
+  <main class="main-container">
+
+    <!-- BLOCK 2: TOOL HERO HEADER -->
+    <header class="hero-section">
+      <div class="breadcrumbs">
+        <a href="/">Home</a> &gt; <a href="/">Video Editing</a> &gt; <span>MP4 to GIF Converter</span>
+      </div>
+
+      <h1 class="hero-title">
+        <span class="hero-icon-inline">🎬</span>
+        <span>MP4 to GIF Converter</span>
+      </h1>
+      <p class="hero-subtitle">Convert MP4 video clips into smooth, animated GIF loops instantly using fast sharp curve tracing algorithms.</p>
+
+      <div class="trust-badges">
+        <span class="trust-badge">⚡ 100% Free</span>
+        <span class="trust-badge purple">🚀 Fast WASM Processing</span>
+        <span class="trust-badge">🔒 No File Storage Privacy Guarantee</span>
+      </div>
+    </header>
+
+    <!-- BLOCK 3: INTERACTIVE TOOL WORKSPACE CANVAS -->
+    <section class="card-wrapper">
+      <div id="dropzone" class="dropzone-canvas">
+        <input type="file" id="fileInput" accept="video/mp4" hidden />
+        <div class="drop-cloud-icon">☁️</div>
+        <h3 class="drop-title-text">Drag & Drop your MP4 video here</h3>
+        <p class="drop-sub-text">or click to browse files from your computer</p>
+        <div class="drop-pill-row">
+          <span class="drop-pill-tag">🎬 MP4 Video Only</span>
+          <span class="drop-pill-tag">⚖️ Max 5MB</span>
+          <span class="drop-pill-tag sample" id="samplePill" style="cursor:pointer; background:#EEF2FF; color:#4F46E5; font-weight:700;">🚀 Try Sample Video</span>
+        </div>
+      </div>
+
+      <div class="cta-wrapper">
+        <button id="processBtn" class="btn-primary-cta">
+          <span>Convert MP4 to GIF</span>
+          <span id="spinner" class="hidden">⏳</span>
+        </button>
+      </div>
+
+      <div id="outputCard" class="result-card hidden">
+        <div class="result-header-row">
+          <h3 class="result-title">Animated GIF Result</h3>
+          <a id="downloadBtn" class="btn-action-sm success" href="#">Download GIF File</a>
+        </div>
+        <div class="stats-grid">
+          <div class="stat-box">
+            <span class="stat-label">Original MP4</span>
+            <span id="origSizeText" class="stat-val">0 MB</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">GIF Size</span>
+            <span id="gifSizeText" class="stat-val">0 KB</span>
+          </div>
+          <div class="stat-box">
+            <span class="stat-label">Dimensions</span>
+            <span id="dimsText" class="stat-val">480x360</span>
+          </div>
+        </div>
+        <div class="result-preview-box">
+          <img id="gifPreview" src="" alt="GIF Preview" />
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 4: EDUCATIONAL CONTENT & SEO SECTION -->
+    <section class="seo-section">
+      <div class="section-tag">SIMPLE WORKFLOW</div>
+      <h2 class="section-h2">How to Convert MP4 to GIF in 3 Steps</h2>
+
+      <div class="steps-row">
+        <div class="step-card-box">
+          <div class="step-card-icon">🎬</div>
+          <span class="step-card-num">01</span>
+          <h3 class="step-card-title">Upload MP4 Video</h3>
+          <p class="step-card-desc">Select or drag your MP4 video clip into the converter dropzone box.</p>
+        </div>
+        <div class="step-card-box">
+          <div class="step-card-icon">⚡</div>
+          <span class="step-card-num">02</span>
+          <h3 class="step-card-title">Instant Frame Export</h3>
+          <p class="step-card-desc">Our WASM engine extracts high-speed frames with custom color quantizers.</p>
+        </div>
+        <div class="step-card-box">
+          <div class="step-card-icon">📥</div>
+          <span class="step-card-num">03</span>
+          <h3 class="step-card-title">Download Animated GIF</h3>
+          <p class="step-card-desc">Save your looping GIF animation ready for Discord, Slack, or Web apps.</p>
+        </div>
+      </div>
+
+      <div style="margin-top: 4rem;">
+        <div class="section-tag">ENGINE FEATURES</div>
+        <h2 class="section-h2">Key Features of MP4 to GIF Converter</h2>
+
+        <div class="features-2x2">
+          <div class="feature-box">
+            <div class="feature-icon-sq">🎨</div>
+            <div class="feature-info">
+              <h4>256 Color Palette Dithering</h4>
+              <p>Generates smooth color gradients and reduces banding artifacts in video loops.</p>
+            </div>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon-sq">⚡</div>
+            <div class="feature-info">
+              <h4>Ultra Fast Transcoding</h4>
+              <p>Blazing fast video frame extraction directly inside your web browser.</p>
+            </div>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon-sq">🔒</div>
+            <div class="feature-info">
+              <h4>100% Privacy Guarantee</h4>
+              <p>Your video clips remain local and are never transmitted to external cloud servers.</p>
+            </div>
+          </div>
+          <div class="feature-box">
+            <div class="feature-icon-sq">📱</div>
+            <div class="feature-info">
+              <h4>Social Media Ready</h4>
+              <p>Optimized GIF output ready for instant sharing across social apps.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div style="margin-top: 4rem;">
+        <div class="section-tag">GOT QUESTIONS?</div>
+        <h2 class="section-h2">Frequently Asked Questions</h2>
+
+        <div class="faq-accordion-list">
+          <div class="faq-card-item">
+            <div class="faq-card-title">Is there a video length limit? <span>+</span></div>
+            <div class="faq-card-ans">For optimal speed and small file size, video clips under 30 seconds are recommended.</div>
+          </div>
+          <div class="faq-card-item">
+            <div class="faq-card-title">Will the output GIF loop infinitely? <span>+</span></div>
+            <div class="faq-card-ans">Yes, all generated GIFs loop infinitely automatically.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- BLOCK 5: RELATED TOOLS CAROUSEL & FOOTER -->
+    <section class="carousel-section">
+      <div class="carousel-header-row">
+        <h3 class="carousel-title">Related Image & Video Tools</h3>
+        <a href="#" class="carousel-link">View All 136 Tools &rarr;</a>
+      </div>
+
+      <div class="carousel-cards-grid">
+        <a href="/tool/jpg-to-svg" class="mini-tool-card">
+          <span class="mini-tool-tag">Vector</span>
+          <h4 class="mini-tool-title">JPG to SVG</h4>
+          <p class="mini-tool-desc">Convert JPG images to vector SVG paths.</p>
+        </a>
+        <a href="/tool/mb-to-kb" class="mini-tool-card">
+          <span class="mini-tool-tag">Compress</span>
+          <h4 class="mini-tool-title">MB to KB</h4>
+          <p class="mini-tool-desc">Compress heavy photos to exact KB limits.</p>
+        </a>
+        <a href="/tool/svg-to-png" class="mini-tool-card">
+          <span class="mini-tool-tag">Raster</span>
+          <h4 class="mini-tool-title">SVG to PNG</h4>
+          <p class="mini-tool-desc">Rasterize SVG vector files to HD PNG images.</p>
+        </a>
+        <a href="/tool/png-to-ico" class="mini-tool-card">
+          <span class="mini-tool-tag">Favicon</span>
+          <h4 class="mini-tool-title">PNG to ICO</h4>
+          <p class="mini-tool-desc">Generate multi-resolution ICO favicons.</p>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="global-footer-clean">
+    <div class="footer-inner-grid">
+      <div>
+        <h4 class="footer-brand-title">ToolVerse</h4>
+        <p class="footer-brand-desc">Enterprise-grade single tool workspace ecosystem powering 136 free online conversion tools.</p>
+      </div>
+      <div>
+        <h5 class="footer-col-title">Video Tools</h5>
+        <div class="footer-col-links">
+          <a href="/all-tools">MP4 to GIF</a>
+          <a href="/all-tools">MB to KB Compressor</a>
+        </div>
+      </div>
+      <div>
+        <h5 class="footer-col-title">Vector Tools</h5>
+        <div class="footer-col-links">
+          <a href="/all-tools">JPG to SVG</a>
+          <a href="/all-tools">PNG to SVG</a>
+          <a href="/all-tools">SVG Converter</a>
+        </div>
+      </div>
+      <div>
+        <h5 class="footer-col-title">Company</h5>
+        <div class="footer-col-links">
+          <a href="#">Privacy Guarantee</a>
+          <a href="#">Terms of Service</a>
+          <a href="#">API Docs</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-copyright-row">
+      <span>&copy; 2026 ToolVerse Inc. All rights reserved.</span>
+      <span>100% Private Client-Side Processing Engine</span>
+    </div>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

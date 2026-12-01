@@ -1,0 +1,475 @@
+<!-- ToolVerse Tool-Specific In-Depth Article & Educational Guide (MUSE SEO Layout) -->
+<article class="w-full max-w-7xl mx-auto mb-16" id="toolArticleSeoSection">
+    <div class="bg-white dark:bg-[#211D30] rounded-3xl border border-[#E0D7F0] dark:border-[#393248] shadow-sm p-6 sm:p-10 lg:p-12 transition-all">
+        
+        <!-- Section Category / Topic Pill -->
+        <div class="flex items-center gap-2 mb-4 flex-wrap">
+            <span class="inline-flex items-center gap-1.5 px-3.5 py-1 rounded-full text-[11px] font-mono font-bold uppercase tracking-wider bg-[#EAE4F8] dark:bg-[#302541] text-[#087F8C] dark:text-[#25B8C4] border border-[#E0D7F0] dark:border-[#393248]">
+                <span class="material-symbols-outlined text-xs">auto_stories</span>
+                <span>Technical Guide & Overview</span>
+            </span>
+            <span class="text-xs font-mono text-[#625B70] dark:text-[#C4BDD3]">{{ current_tool.name }}</span>
+        </div>
+
+        <!-- Main Article Heading: Bold, Dark, Left-Aligned (Visual Reference Anchor: Outfit 800) -->
+        <h2 class="font-['Outfit'] text-2xl sm:text-3xl lg:text-4xl font-extrabold text-[#111827] dark:text-[#F4EFFA] tracking-tight leading-snug mb-5">
+            {{ tool_seo.article_heading or ('Understanding ' ~ current_tool.name ~ ': Architecture, Benefits & Best Practices') }}
+        </h2>
+
+        <!-- Optional Article Lead Introduction (Visual Reference Anchor: Inter 400, relaxed) -->
+        {% if tool_seo.article_intro and tool_seo.article_intro.strip() %}
+        <p class="font-['Inter'] text-[#475569] dark:text-[#C4BDD3] text-base sm:text-lg leading-relaxed mb-8 pb-6 border-b border-[#E0D7F0] dark:border-[#393248] font-normal">
+            {{ tool_seo.article_intro }}
+        </p>
+        {% endif %}
+
+        <!-- Sanitized Article Content (Headings, Paragraphs, Lists) -->
+        {% if tool_seo.article_body_html and tool_seo.article_body_html.strip() %}
+        <div class="tool-seo-prose text-[#334155] dark:text-[#CBD5E1] text-[15px] sm:text-base leading-relaxed">
+            {{ tool_seo.article_body_html | safe }}
+        </div>
+        {% endif %}
+
+        <!-- Optional Tool-Specific Dynamic FAQs Accordion -->
+        {% if tool_seo.faqs_list and tool_seo.faqs_list|length > 0 %}
+        <div class="mt-12 pt-8 border-t border-[#E0D7F0] dark:border-[#393248]">
+            <div class="mb-6">
+                <span class="text-xs font-bold uppercase tracking-wider text-[#087F8C] dark:text-[#25B8C4]">
+                    Frequently Asked Questions
+                </span>
+                <h3 class="font-['Outfit'] text-xl sm:text-2xl font-extrabold text-[#111827] dark:text-[#F4EFFA] mt-1">
+                    {{ current_tool.name }} Specific Questions
+                </h3>
+            </div>
+
+            <div class="space-y-3">
+                {% for faq in tool_seo.faqs_list %}
+                <div class="glass-card faq-item border border-[#E0D7F0] dark:border-[#393248] rounded-2xl overflow-hidden bg-[#FAF7FD] dark:bg-[#1A1625]/60 transition">
+                    <button type="button" class="faq-toggle w-full px-5 py-4 text-left flex items-center justify-between font-['Outfit'] font-bold text-[#111827] dark:text-[#F4EFFA] text-[15px] sm:text-base hover:bg-[#EAE4F8]/50 dark:hover:bg-slate-800/40 transition cursor-pointer">
+                        <span>{{ faq.question }}</span>
+                        <i data-lucide="chevron-down" class="faq-chevron w-5 h-5 text-[#625B70] dark:text-[#C4BDD3] transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-answer-wrapper">
+                        <div class="faq-answer-inner px-5 pb-4 pt-2 font-['Inter'] text-[#334155] dark:text-[#CBD5E1] text-[14px] sm:text-[15px] leading-relaxed border-t border-[#E0D7F0] dark:border-[#393248]">
+                            {{ faq.answer }}
+                        </div>
+                    </div>
+                </div>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+    </div>
+</article>
+
+<style>
+/* ==========================================================================
+   Scoped Typography System for ToolVerse SEO Article Component
+   Strict visual consistency with Article Heading ('Outfit') and Intro ('Inter')
+   ========================================================================== */
+
+/* 1. Base Container & Reset */
+.tool-seo-prose {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 1.75 !important;
+    color: #334155 !important;
+    overflow-wrap: break-word !important;
+    word-wrap: break-word !important;
+}
+@media (min-width: 640px) {
+    .tool-seo-prose {
+        font-size: 16px !important;
+    }
+}
+html.dark .tool-seo-prose {
+    color: #CBD5E1 !important;
+}
+
+/* 2. Section Headings Hierarchy (Outfit Display Font, Clear Scale) */
+.tool-seo-prose h1,
+.tool-seo-prose h2,
+.tool-seo-prose h3,
+.tool-seo-prose h4,
+.tool-seo-prose h5,
+.tool-seo-prose h6 {
+    font-family: 'Outfit', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    color: #111827 !important;
+    letter-spacing: -0.015em !important;
+    line-height: 1.35 !important;
+    font-style: normal !important;
+}
+html.dark .tool-seo-prose h1,
+html.dark .tool-seo-prose h2,
+html.dark .tool-seo-prose h3,
+html.dark .tool-seo-prose h4,
+html.dark .tool-seo-prose h5,
+html.dark .tool-seo-prose h6 {
+    color: #F4EFFA !important;
+}
+
+.tool-seo-prose h1 {
+    font-size: 1.65rem !important;
+    font-weight: 800 !important;
+    margin-top: 2rem !important;
+    margin-bottom: 0.85rem !important;
+}
+
+.tool-seo-prose h2 {
+    font-size: 1.45rem !important;
+    font-weight: 800 !important;
+    margin-top: 2rem !important;
+    margin-bottom: 0.75rem !important;
+}
+@media (min-width: 640px) {
+    .tool-seo-prose h2 {
+        font-size: 1.6rem !important;
+    }
+}
+
+.tool-seo-prose h3 {
+    font-size: 1.25rem !important;
+    font-weight: 700 !important;
+    margin-top: 1.65rem !important;
+    margin-bottom: 0.6rem !important;
+}
+@media (min-width: 640px) {
+    .tool-seo-prose h3 {
+        font-size: 1.35rem !important;
+    }
+}
+
+.tool-seo-prose h4 {
+    font-size: 1.1rem !important;
+    font-weight: 600 !important;
+    margin-top: 1.25rem !important;
+    margin-bottom: 0.5rem !important;
+}
+
+.tool-seo-prose h5,
+.tool-seo-prose h6 {
+    font-size: 1rem !important;
+    font-weight: 600 !important;
+    margin-top: 1rem !important;
+    margin-bottom: 0.4rem !important;
+}
+
+/* Eliminate awkward top margin on the first heading element */
+.tool-seo-prose > :first-child:is(h1, h2, h3, h4, h5, h6),
+.tool-seo-prose > blockquote > :first-child:is(h1, h2, h3, h4, h5, h6) {
+    margin-top: 0.25rem !important;
+}
+
+/* 3. Paragraphs and Body Copy */
+.tool-seo-prose p {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 1.75 !important;
+    color: #334155 !important;
+    margin-top: 0 !important;
+    margin-bottom: 1.15rem !important;
+}
+@media (min-width: 640px) {
+    .tool-seo-prose p {
+        font-size: 16px !important;
+    }
+}
+html.dark .tool-seo-prose p {
+    color: #CBD5E1 !important;
+}
+
+.tool-seo-prose p span,
+.tool-seo-prose li span {
+    font-family: inherit !important;
+    font-size: inherit !important;
+    font-weight: inherit !important;
+    line-height: inherit !important;
+    color: inherit !important;
+}
+
+/* 4. Normalization for Rich-Text Editor Nested Markup (e.g. <h3><p>, <h3><ol>) */
+.tool-seo-prose :is(h1, h2, h3, h4, h5, h6) p {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    letter-spacing: normal !important;
+    line-height: 1.75 !important;
+    color: #334155 !important;
+    margin-top: 0.4rem !important;
+    margin-bottom: 1rem !important;
+    display: block !important;
+}
+@media (min-width: 640px) {
+    .tool-seo-prose :is(h1, h2, h3, h4, h5, h6) p {
+        font-size: 16px !important;
+    }
+}
+html.dark .tool-seo-prose :is(h1, h2, h3, h4, h5, h6) p {
+    color: #CBD5E1 !important;
+}
+
+.tool-seo-prose :is(h1, h2, h3, h4, h5, h6) :is(ul, ol) {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    letter-spacing: normal !important;
+    line-height: 1.7 !important;
+    color: #334155 !important;
+    display: block !important;
+    margin-top: 0.5rem !important;
+    margin-bottom: 1rem !important;
+}
+@media (min-width: 640px) {
+    .tool-seo-prose :is(h1, h2, h3, h4, h5, h6) :is(ul, ol) {
+        font-size: 16px !important;
+    }
+}
+html.dark .tool-seo-prose :is(h1, h2, h3, h4, h5, h6) :is(ul, ol) {
+    color: #CBD5E1 !important;
+}
+
+.tool-seo-prose :is(h1, h2, h3, h4, h5, h6) li {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: inherit !important;
+    font-weight: 400 !important;
+    font-style: normal !important;
+    letter-spacing: normal !important;
+    line-height: 1.7 !important;
+    color: #334155 !important;
+    margin-bottom: 0.45rem !important;
+}
+html.dark .tool-seo-prose :is(h1, h2, h3, h4, h5, h6) li {
+    color: #CBD5E1 !important;
+}
+
+/* When a heading wrapper contains ONLY block elements (e.g. <h3><p>...</p></h3>), reset outer heading margins */
+.tool-seo-prose :is(h1, h2, h3, h4, h5, h6):has(> :is(p, ul, ol):first-child) {
+    margin-top: 0 !important;
+    margin-bottom: 0 !important;
+    padding: 0 !important;
+    font-weight: 400 !important;
+    line-height: inherit !important;
+}
+
+/* 5. Lists & List Items (Proper Indentation & Consistent Spacing) */
+.tool-seo-prose ul,
+.tool-seo-prose ol {
+    margin-top: 0.75rem !important;
+    margin-bottom: 1.25rem !important;
+    padding-left: 1.65rem !important;
+    color: #334155 !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+.tool-seo-prose ul {
+    list-style-type: disc !important;
+}
+.tool-seo-prose ol {
+    list-style-type: decimal !important;
+}
+html.dark .tool-seo-prose ul,
+html.dark .tool-seo-prose ol {
+    color: #CBD5E1 !important;
+}
+
+.tool-seo-prose li {
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 400 !important;
+    line-height: 1.7 !important;
+    color: #334155 !important;
+    margin-bottom: 0.45rem !important;
+    padding-left: 0.25rem !important;
+}
+@media (min-width: 640px) {
+    .tool-seo-prose li {
+        font-size: 16px !important;
+    }
+}
+html.dark .tool-seo-prose li {
+    color: #CBD5E1 !important;
+}
+
+.tool-seo-prose li > p {
+    margin-top: 0 !important;
+    margin-bottom: 0.35rem !important;
+    display: inline !important;
+}
+
+/* 6. Formatting, Emphasis & Strong Elements */
+.tool-seo-prose strong,
+.tool-seo-prose b {
+    font-weight: 700 !important;
+    color: #111827 !important;
+}
+html.dark .tool-seo-prose strong,
+html.dark .tool-seo-prose b {
+    color: #FFFFFF !important;
+}
+
+.tool-seo-prose em,
+.tool-seo-prose i {
+    font-style: italic !important;
+}
+
+.tool-seo-prose u {
+    text-decoration: underline !important;
+    text-underline-offset: 3px !important;
+}
+
+/* 7. Hyperlinks (Consistent ToolVerse Brand Teal Theme) */
+.tool-seo-prose a {
+    color: #087F8C !important;
+    text-decoration: underline !important;
+    text-underline-offset: 3px !important;
+    font-weight: 600 !important;
+    transition: color 0.15s ease-in-out !important;
+}
+.tool-seo-prose a:hover {
+    color: #066772 !important;
+}
+html.dark .tool-seo-prose a {
+    color: #25B8C4 !important;
+}
+html.dark .tool-seo-prose a:hover {
+    color: #48D9E8 !important;
+}
+
+/* 8. Callout Notes & Blockquotes */
+.tool-seo-prose blockquote {
+    border-left: 4px solid #087F8C !important;
+    padding: 0.9rem 1.25rem !important;
+    background-color: rgba(240, 235, 250, 0.5) !important;
+    border-radius: 0 0.875rem 0.875rem 0 !important;
+    margin: 1.5rem 0 !important;
+    color: #334155 !important;
+    font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif !important;
+}
+html.dark .tool-seo-prose blockquote {
+    background-color: rgba(48, 37, 65, 0.45) !important;
+    border-left-color: #25B8C4 !important;
+    color: #CBD5E1 !important;
+}
+
+/* Single-paragraph quotes get clean italic styling */
+.tool-seo-prose blockquote:not(:has(h1, h2, h3, h4, h5, h6, ul, ol)) {
+    font-style: italic !important;
+}
+
+/* When a blockquote wraps entire multi-section content, render as a transparent layout wrapper */
+.tool-seo-prose blockquote:has(h1, h2, h3, h4, h5, h6) {
+    border-left: none !important;
+    padding: 0 !important;
+    background: transparent !important;
+    border-radius: 0 !important;
+    margin: 0 !important;
+    font-style: normal !important;
+}
+.tool-seo-prose blockquote :is(h1, h2, h3, h4, h5, h6, ul, ol) {
+    font-style: normal !important;
+}
+
+/* 9. Inline Code Snippets */
+.tool-seo-prose code {
+    font-family: 'JetBrains Mono', monospace !important;
+    font-size: 0.875em !important;
+    padding: 0.18em 0.45em !important;
+    background-color: #F0EBFA !important;
+    color: #087F8C !important;
+    border: 1px solid #E0D7F0 !important;
+    border-radius: 0.375rem !important;
+}
+html.dark .tool-seo-prose code {
+    background-color: #302541 !important;
+    color: #48D9E8 !important;
+    border-color: #393248 !important;
+}
+
+/* 10. Horizontal Rules */
+.tool-seo-prose hr {
+    border: none !important;
+    border-top: 1px solid #E0D7F0 !important;
+    margin: 2rem 0 !important;
+}
+html.dark .tool-seo-prose hr {
+    border-top-color: #393248 !important;
+}
+
+/* 11. Inline Images inside Article Content */
+.tool-seo-prose img {
+    max-width: 100% !important;
+    height: auto !important;
+    border-radius: 0.875rem !important;
+    margin: 1.5rem auto !important;
+    display: block !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08) !important;
+    border: 1px solid #E0D7F0 !important;
+    transition: transform 0.2s ease, box-shadow 0.2s ease !important;
+}
+html.dark .tool-seo-prose img {
+    border-color: #393248 !important;
+    box-shadow: 0 4px 24px rgba(0, 0, 0, 0.4) !important;
+}
+
+.tool-seo-prose figure {
+    margin: 1.75rem 0 !important;
+    text-align: center !important;
+}
+.tool-seo-prose figcaption {
+    font-size: 0.8125rem !important;
+    color: #64748B !important;
+    margin-top: 0.5rem !important;
+    font-style: italic !important;
+}
+html.dark .tool-seo-prose figcaption {
+    color: #94A3B8 !important;
+}
+
+/* 12. Tables inside Article Content */
+.tool-seo-prose table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+    margin: 1.5rem 0 !important;
+    font-size: 0.875rem !important;
+    overflow-x: auto !important;
+    display: table !important;
+}
+.tool-seo-prose th,
+.tool-seo-prose td {
+    border: 1px solid #E0D7F0 !important;
+    padding: 0.625rem 0.875rem !important;
+    text-align: left !important;
+}
+html.dark .tool-seo-prose th,
+html.dark .tool-seo-prose td {
+    border-color: #393248 !important;
+}
+.tool-seo-prose th {
+    background-color: #F8F5FD !important;
+    font-weight: 700 !important;
+    color: #111827 !important;
+}
+html.dark .tool-seo-prose th {
+    background-color: #1A1625 !important;
+    color: #F4EFFA !important;
+}
+
+/* 13. Subscript, Superscript & Strikethrough */
+.tool-seo-prose sub {
+    vertical-align: sub !important;
+    font-size: smaller !important;
+}
+.tool-seo-prose sup {
+    vertical-align: super !important;
+    font-size: smaller !important;
+}
+.tool-seo-prose s,
+.tool-seo-prose strike,
+.tool-seo-prose del {
+    text-decoration: line-through !important;
+}
+</style>

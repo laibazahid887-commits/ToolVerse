@@ -1,0 +1,93 @@
+<!-- Integrated Dashboard User Profile Top Bar -->
+<div class="p-5 sm:p-6 lg:p-7 border-b border-slate-200 dark:border-slate-800 bg-gradient-to-r from-slate-50/90 via-indigo-50/20 to-slate-50/90 dark:from-slate-950/80 dark:via-indigo-950/10 dark:to-slate-950/80 flex flex-col md:flex-row md:items-center justify-between gap-5 relative overflow-hidden">
+    
+    <!-- User Identity & Badges -->
+    <div class="flex items-center gap-4 sm:gap-5 min-w-0">
+        <div class="relative shrink-0">
+            <div class="w-14 h-14 sm:w-16 sm:h-16 rounded-2xl bg-gradient-to-tr from-indigo-600 via-purple-600 to-pink-500 text-white flex items-center justify-center font-display text-2xl sm:text-3xl font-black shadow-lg shadow-indigo-500/25">
+                {{ (user.name or 'U')[:1].upper() }}
+            </div>
+            <span class="absolute -bottom-1 -right-1 w-4 h-4 rounded-full bg-emerald-500 border-2 border-white dark:border-slate-900 shadow-sm" title="Active Session"></span>
+        </div>
+        <div class="space-y-1 min-w-0">
+            <div class="flex flex-wrap items-center gap-2">
+                <h1 class="font-outfit text-lg sm:text-xl lg:text-2xl font-black text-slate-900 dark:text-white tracking-tight break-words">{{ user.name or 'User' }}</h1>
+                
+                {% if (user.plan or 'Free').lower() == 'pro' %}
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/25 shadow-sm">
+                    <span class="material-symbols-outlined text-xs">bolt</span> PRO VIP
+                </span>
+                {% elif (user.plan or 'Free').lower() == 'plus' %}
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-cyan-500/10 text-cyan-600 dark:text-cyan-400 border border-cyan-500/25 shadow-sm">
+                    <span class="material-symbols-outlined text-xs">star</span> PLUS MEMBER
+                </span>
+                {% else %}
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-slate-500/10 text-slate-600 dark:text-slate-400 border border-slate-500/20">
+                    <span class="material-symbols-outlined text-xs">loyalty</span> FREE TIER
+                </span>
+                {% endif %}
+
+                {% if user.role == 'admin' %}
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-rose-500/10 text-rose-600 dark:text-rose-400 border border-rose-500/20">
+                    👑 ADMIN
+                </span>
+                {% elif user.role == 'manager' %}
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-purple-500/10 text-purple-600 dark:text-purple-400 border border-purple-500/20">
+                    👔 MANAGER
+                </span>
+                {% elif user.role == 'worker' %}
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border border-emerald-500/20">
+                    🛠️ WORKER
+                </span>
+                {% elif user.role == 'editor' %}
+                <span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full text-[11px] font-mono font-bold bg-amber-500/10 text-amber-600 dark:text-amber-400 border border-amber-500/20">
+                    ✍️ EDITOR
+                </span>
+                {% endif %}
+            </div>
+            <p class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 font-mono break-all">{{ user.email }} • Member since {{ (user.created_at or '')[:10] }}</p>
+        </div>
+    </div>
+
+    <!-- Actions & Plan Upgrade CTAs -->
+    <div class="flex flex-wrap items-center gap-2.5 sm:gap-3">
+        {% if user.role == 'admin' %}
+        <a href="/admin/dashboard" class="px-3.5 py-2 rounded-xl bg-purple-600 hover:bg-purple-500 text-white text-xs sm:text-sm font-mono font-bold shadow-md shadow-purple-600/20 transition-all inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-base">admin_panel_settings</span>
+            <span>Admin Center &rarr;</span>
+        </a>
+        {% endif %}
+
+        {% if (user.plan or 'Free').lower() == 'free' %}
+        <button type="button" onclick="selectPlanUpgrade('Plus', 4.99)" class="px-3 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs sm:text-sm font-bold shadow-md shadow-cyan-500/20 transition-all inline-flex items-center gap-1.5 cursor-pointer">
+            <span class="material-symbols-outlined text-base">star</span>
+            <span>Get Plus ($4.99)</span>
+        </button>
+        <button type="button" onclick="selectPlanUpgrade('Pro', 9.99)" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-bold shadow-md shadow-purple-500/20 transition-all inline-flex items-center gap-1.5 cursor-pointer">
+            <span class="material-symbols-outlined text-base">rocket_launch</span>
+            <span>Upgrade to Pro ($9.99)</span>
+        </button>
+        {% elif (user.plan or 'Free').lower() == 'plus' %}
+        <button type="button" onclick="selectPlanUpgrade('Pro', 9.99)" class="px-3.5 py-2 rounded-xl bg-gradient-to-r from-purple-600 to-indigo-600 hover:from-purple-500 hover:to-indigo-500 text-white text-xs sm:text-sm font-bold shadow-md shadow-purple-500/20 transition-all inline-flex items-center gap-1.5 cursor-pointer">
+            <span class="material-symbols-outlined text-base">upgrade</span>
+            <span>Upgrade to Pro ($9.99)</span>
+        </button>
+        <button type="button" onclick="cancelUserSubscription()" class="px-3 py-2 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-mono font-semibold transition-colors cursor-pointer">
+            Downgrade
+        </button>
+        {% else %}
+        <span class="px-3 py-1.5 rounded-xl bg-purple-500/10 border border-purple-500/30 text-purple-600 dark:text-purple-400 font-bold text-xs font-mono inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-sm">verified</span> Pro Unlimited
+        </span>
+        <button type="button" onclick="cancelUserSubscription()" class="px-3 py-1.5 rounded-xl bg-slate-200 dark:bg-slate-800 hover:bg-slate-300 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs font-mono transition-colors cursor-pointer">
+            Cancel Plan
+        </button>
+        {% endif %}
+
+        <a href="/logout" class="px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-700 dark:text-slate-300 text-xs sm:text-sm font-semibold transition-all inline-flex items-center gap-1.5">
+            <span class="material-symbols-outlined text-base text-rose-500">logout</span>
+            <span class="hidden sm:inline">Sign Out</span>
+        </a>
+    </div>
+
+</div>
